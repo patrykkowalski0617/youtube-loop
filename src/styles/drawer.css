@@ -156,11 +156,22 @@
 
 #ytloop-drawer .ytloop-saved-main {
   display: flex;
-  padding-right: var(--space-6);
   flex: 1;
   flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
+  cursor: pointer;
+}
+
+#ytloop-drawer .ytloop-saved-thumb {
+  display: block;
+  flex: none;
+  align-self: flex-start;
+  width: var(--thumb-width);
+  aspect-ratio: var(--thumb-ratio);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  object-fit: cover;
   cursor: pointer;
 }
 
@@ -182,11 +193,14 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--fg-muted);
+  font-family: inherit;
   font-size: var(--text-micro);
   line-height: var(--control-height-sm);
   white-space: nowrap;
   text-overflow: ellipsis;
+  cursor: pointer;
 }
 
 #ytloop-drawer .ytloop-saved-note-more {
@@ -209,7 +223,7 @@
   height: var(--control-height-icon);
   border: 0;
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--fg-faint);
   font-family: inherit;
   font-size: var(--text-micro);
@@ -290,12 +304,22 @@
     opacity: 1;
   }
 
+  #ytloop-drawer .ytloop-saved-note:hover {
+    border-color: var(--accent);
+    background: var(--state-hover);
+    color: var(--fg);
+  }
+
   #ytloop-drawer .ytloop-saved-undo-btn:hover {
     border-color: var(--accent);
     background: var(--state-hover);
   }
 
-  #ytloop-drawer .ytloop-saved-del:hover,
+  #ytloop-drawer .ytloop-saved-del:hover {
+    background: var(--surface-sunken);
+    color: var(--fg);
+  }
+
   .ytloop-drawer .ytloop-icon-btn:hover {
     background: var(--state-hover);
     color: var(--fg);

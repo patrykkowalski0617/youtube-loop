@@ -22,10 +22,8 @@ import {
   mountSideDrawer,
   PANEL_ID,
   removeTimeline,
-  resetSavedTab,
   syncPanel,
   unmountPanel,
-  unmountSideDrawer,
   updateTimeline,
 } from "../ui";
 import { getVideoElement, getVideoId, isWatchPage, NAVIGATE_FINISH_EVENT } from "../youtube";
@@ -41,13 +39,13 @@ function leaveWatchPage(): void {
   unmountPanel();
   removeMarkers();
   removeTimeline();
-  resetSavedTab();
-  unmountSideDrawer();
 }
 
 async function init(): Promise<void> {
   if (!isWatchPage()) {
     leaveWatchPage();
+    await loadGlobal();
+    mountSideDrawer();
     return;
   }
   attachVideo();

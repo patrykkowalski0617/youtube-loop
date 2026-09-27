@@ -181,4 +181,23 @@ describe("saved tab", () => {
     expect(store.settings.end).toBe(20);
     expect(store.settings.constSpeed).toBe(0.8);
   });
+
+  it("shows the video's thumbnail on its card", async () => {
+    await renderSavedList();
+    const thumb = items()[1]?.querySelector<HTMLImageElement>(".ytloop-saved-thumb");
+    expect(thumb?.src).toBe(`https://i.ytimg.com/vi/${OTHER_ID}/mqdefault.jpg`);
+  });
+
+  it("loops a note's fragment with the looper switched on", async () => {
+    mock.store[SAVED_LIST_KEY] = [
+      entry({ fragments: [{ id: "a", start: 3, end: 7, comment: "the bend" }] }),
+    ];
+    await renderSavedList();
+    items()[0]?.querySelector<HTMLElement>(".ytloop-saved-note")?.click();
+    await flushAsync();
+    expect(store.settings.enabled).toBe(true);
+    expect(store.settings.start).toBe(3);
+    expect(store.settings.end).toBe(7);
+    expect(isSideDrawerOpen()).toBe(false);
+  });
 });

@@ -263,8 +263,9 @@ export function loadFragment(f: Fragment): void {
   stopPass();
   store.settings.start = f.start;
   store.settings.end = f.end;
+  store.settings.enabled = true;
   cancelTail();
-  if (store.video && store.settings.enabled) {
+  if (store.video) {
     seekToStart();
     if (speedActive()) {
       resetSpeed();
@@ -287,15 +288,21 @@ function applySettings(next: VideoSettings, keepFragmentsIfPresent: boolean): vo
   else releaseSpeed();
 }
 
-export async function loadEntry(e: SavedEntry): Promise<boolean> {
+export async function loadEntry(e: SavedEntry, startSeconds?: number): Promise<boolean> {
   if (e.videoId === store.videoId) {
     applySettings(normalizeVideoSettings(e), true);
     commit();
     return true;
   }
   await stageSettingsForNavigation(e);
-  location.href = watchUrl(e.videoId);
+  location.href = watchUrl(e.videoId, startSeconds);
   return false;
+}
+
+export async function loadEntryFragment(e: SavedEntry, f: Fragment): Promise<boolean> {
+  const applied = await loadEntry({ ...e, start: f.start, end: f.end, enabled: true }, f.start);
+  if (applied) loadFragment(f);
+  return applied;
 }
 
 export async function loadForVideo(videoId: string | null): Promise<void> {

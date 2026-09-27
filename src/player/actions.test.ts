@@ -1,10 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { defaultVideoSettings, emptyStats } from "../core";
+import { defaultVideoSettings, emptyStats, type SavedEntry } from "../core";
 import { SAVED_LIST_KEY, videoSettingsKey, videoStatsKey } from "../storage";
-import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
+import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
-import { removeSaved, setEnabled } from "./actions";
+import { loadEntryFragment, loadFragment, removeSaved, setEnabled } from "./actions";
 import { applySpeedMode } from "./speed";
 import { NEUTRAL_SPEED, store } from "./store";
 
@@ -73,5 +73,62 @@ describe("removeSaved", () => {
     await removeSaved(OTHER_VIDEO_ID);
     expect(store.settings.fragments).toEqual([FRAGMENT]);
     expect(store.stats.seconds).toBe(PLAYED_SECONDS);
+  });
+});
+
+const NOTED = { id: "f2", start: 12.5, end: 18, comment: "bend" };
+const SEEK_FROM = 40;
+
+const savedEntry = (videoId: string): SavedEntry => ({
+  ...defaultVideoSettings(),
+  videoId,
+  title: "A song",
+  savedAt: 1,
+  fragments: [FRAGMENT, NOTED],
+});
+
+describe("loading a fragment", () => {
+  let mock: ChromeMock;
+
+  beforeEach(() => {
+    mock = installChromeMock({ [SAVED_LIST_KEY]: [] });
+    store.videoId = VIDEO_ID;
+    store.settings = { ...defaultVideoSettings(), fragments: [FRAGMENT, NOTED] };
+    store.video = { currentTime: SEEK_FROM, playbackRate: NEUTRAL_SPEED } as HTMLVideoElement;
+    vi.stubGlobal("location", { href: "" });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    store.video = null;
+    store.videoId = null;
+    uninstallChromeMock();
+  });
+
+  it("switches the looper on and jumps to the fragment's start", () => {
+    loadFragment(NOTED);
+    expect(store.settings.enabled).toBe(true);
+    expect(store.settings.start).toBe(NOTED.start);
+    expect(store.settings.end).toBe(NOTED.end);
+    expect(store.video?.currentTime).toBe(NOTED.start);
+  });
+
+  it("loops a note's fragment on the video already open", async () => {
+    const applied = await loadEntryFragment(savedEntry(VIDEO_ID), NOTED);
+    expect(applied).toBe(true);
+    expect(store.settings.enabled).toBe(true);
+    expect(store.settings.start).toBe(NOTED.start);
+    expect(store.video?.currentTime).toBe(NOTED.start);
+  });
+
+  it("stages the fragment switched on and opens another video at its start", async () => {
+    const applied = await loadEntryFragment(savedEntry(OTHER_VIDEO_ID), NOTED);
+    expect(applied).toBe(false);
+    expect(location.href).toBe(`https://www.youtube.com/watch?v=${OTHER_VIDEO_ID}&t=12s`);
+    expect(mock.store[videoSettingsKey(OTHER_VIDEO_ID)]).toMatchObject({
+      enabled: true,
+      start: NOTED.start,
+      end: NOTED.end,
+    });
   });
 });

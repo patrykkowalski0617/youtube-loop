@@ -267,6 +267,7 @@ export const pl: Dictionary = {
     sortLastPlayed: "Ostatnio ćwiczone",
     sortTitle: "Tytuł A-Z",
     moreNotes: (count: number) => `+${count}`,
+    loopNote: "Zapętl ten fragment",
     remove: "Usuń",
     removeIn: (seconds: number) => `Usuwam za ${seconds}s`,
     undo: "↶ Cofnij",

@@ -7,6 +7,7 @@ import {
   isSameRange,
   normalizeComment,
   normalizeFragments,
+  type NoteSummary,
   withFragment,
   withFragmentComment,
   withoutFragment,
@@ -111,18 +112,28 @@ describe("withFragmentComment", () => {
 describe("fragmentNotes", () => {
   const withNotes = (...comments: string[]): unknown =>
     comments.map((comment, i) => ({ id: `f${i}`, start: i, end: i + 0.5, comment }));
+  const written = (summary: NoteSummary): { comments: string[]; hidden: number } => ({
+    comments: summary.notes.map((f) => f.comment),
+    hidden: summary.hidden,
+  });
 
   it("lists the notes people wrote and skips the fragments without one", () => {
-    expect(fragmentNotes(withNotes("bend", "", "slide"), SAVED_NOTES_LIMIT)).toEqual({
-      notes: ["bend", "slide"],
+    expect(written(fragmentNotes(withNotes("bend", "", "slide"), SAVED_NOTES_LIMIT))).toEqual({
+      comments: ["bend", "slide"],
       hidden: 0,
     });
   });
 
+  it("keeps the whole fragment behind each note", () => {
+    expect(fragmentNotes(withNotes("", "bend"), SAVED_NOTES_LIMIT).notes).toEqual([
+      { id: "f1", start: 1, end: 1.5, comment: "bend" },
+    ]);
+  });
+
   it("caps the list and counts what it left out", () => {
     const many = withNotes("a", "b", "c", "d", "e", "f");
-    expect(fragmentNotes(many, SAVED_NOTES_LIMIT)).toEqual({
-      notes: ["a", "b", "c", "d"],
+    expect(written(fragmentNotes(many, SAVED_NOTES_LIMIT))).toEqual({
+      comments: ["a", "b", "c", "d"],
       hidden: 2,
     });
   });

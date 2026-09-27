@@ -6,6 +6,10 @@ const DOCUMENT_TITLE_SUFFIX = /\s*-\s*YouTube\s*$/;
 const WATCH_PATH = "/watch";
 const WATCH_URL = "https://www.youtube.com/watch?v=";
 const VIDEO_ID_PARAM = "v";
+const START_PARAM = "&t=";
+const SECONDS_SUFFIX = "s";
+const THUMBNAIL_URL = "https://i.ytimg.com/vi/";
+const THUMBNAIL_FILE = "/mqdefault.jpg";
 
 export const PROGRESS_BAR_SELECTOR = ".ytp-progress-bar";
 const PLAYER_SELECTOR = "#movie_player, .html5-video-player";
@@ -35,4 +39,11 @@ export function getVideoTitle(fallback: string): string {
   return fromDocument || fallback;
 }
 
-export const watchUrl = (videoId: string): string => WATCH_URL + encodeURIComponent(videoId);
+export function watchUrl(videoId: string, startSeconds?: number): string {
+  const url = WATCH_URL + encodeURIComponent(videoId);
+  if (startSeconds == null) return url;
+  return `${url}${START_PARAM}${Math.floor(startSeconds)}${SECONDS_SUFFIX}`;
+}
+
+export const thumbnailUrl = (videoId: string): string =>
+  THUMBNAIL_URL + encodeURIComponent(videoId) + THUMBNAIL_FILE;

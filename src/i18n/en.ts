@@ -249,6 +249,7 @@ export const en = {
     sortLastPlayed: "Recently played",
     sortTitle: "Title A-Z",
     moreNotes: (count: number) => `+${count}`,
+    loopNote: "Loop this fragment",
     remove: "Remove",
     removeIn: (seconds: number) => `Removing in ${seconds}s`,
     undo: "↶ Undo",

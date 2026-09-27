@@ -58,14 +58,12 @@ export function withoutFragment(list: Fragment[], id: string): Fragment[] {
 }
 
 export interface NoteSummary {
-  notes: string[];
+  notes: Fragment[];
   hidden: number;
 }
 
 export function fragmentNotes(fragments: unknown, limit: number): NoteSummary {
-  const written = normalizeFragments(fragments)
-    .map((f) => f.comment)
-    .filter((comment) => comment !== "");
+  const written = normalizeFragments(fragments).filter((f) => f.comment !== "");
   return { notes: written.slice(0, limit), hidden: Math.max(0, written.length - limit) };
 }
 

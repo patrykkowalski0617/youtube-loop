@@ -67,6 +67,8 @@
   --drawer-width-wide: 420px;
   --menu-min-width: 160px;
   --chart-height: 92px;
+  --thumb-width: 112px;
+  --thumb-ratio: 16 / 9;
   --bar-track-height: 8px;
   --bar-label-width: 62px;
   --bar-value-width: 56px;
