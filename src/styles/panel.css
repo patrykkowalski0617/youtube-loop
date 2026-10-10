@@ -179,11 +179,6 @@
     color var(--duration-fast) var(--ease-out);
 }
 
-#ytloop-panel .ytloop-deck-add:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
 #ytloop-panel .ytloop-deck-add.is-added {
   background: var(--accent-wash);
   color: var(--accent);

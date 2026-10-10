@@ -230,7 +230,7 @@ export const en = {
     heading: "Fragments",
     empty: "No fragments yet.",
     add: "+",
-    addTitle: "Save the current fragment",
+    addTitle: "Save the video, with the marked fragment if there is one",
     addNoteOnBar: "Double-click to add a note",
     editNoteOnBar: "Double-click to edit the note",
     notePlaceholder: "Your note",

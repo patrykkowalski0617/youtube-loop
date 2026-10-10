@@ -44,12 +44,6 @@ export function byId(root: ParentNode, id: string): HTMLElement {
   return query(root, `#${id}`);
 }
 
-export function buttonById(root: ParentNode, id: string): HTMLButtonElement {
-  const node = byId(root, id);
-  if (!(node instanceof HTMLButtonElement)) throw new Error(`Not a button: ${id}`);
-  return node;
-}
-
 export function flashState(el: HTMLElement, className: string, ms: number): void {
   el.classList.add(className);
   setTimeout(() => {

@@ -2,6 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { attachVideo, loadForVideo, loadGlobal, store } from "../player";
+import { SAVED_LIST_KEY } from "../storage";
+import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
 import { byId, inputById } from "./dom";
 import { mountPanel, unmountPanel } from "./panel";
@@ -103,13 +105,18 @@ describe("panel", () => {
     ]);
   });
 
-  it("offers the add button only once both ends are marked", () => {
-    const add = byId(panel, ids.fragAdd) as HTMLButtonElement;
-    expect(add.disabled).toBe(true);
-    video.currentTime = START;
-    byId(panel, ids.setStart).click();
-    video.currentTime = END;
-    byId(panel, ids.setEnd).click();
-    expect(add.disabled).toBe(false);
+  it("saves the video without a fragment when no range is marked", async () => {
+    const mock = installChromeMock({ [SAVED_LIST_KEY]: [] });
+    try {
+      byId(panel, ids.fragAdd).click();
+      expect(store.settings.fragments).toEqual([]);
+      await vi.waitFor(() => {
+        expect(mock.store[SAVED_LIST_KEY]).toEqual([
+          expect.objectContaining({ videoId: VIDEO_ID, fragments: [] }),
+        ]);
+      });
+    } finally {
+      uninstallChromeMock();
+    }
   });
 });

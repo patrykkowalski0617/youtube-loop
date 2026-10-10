@@ -11,7 +11,7 @@ import {
   TIME_SCRUB_STEP,
 } from "../core";
 import {
-  addFragment,
+  saveCurrent,
   setConstSpeed,
   setEnabled,
   setEnd,
@@ -117,7 +117,8 @@ export function wirePanel(panel: HTMLElement): void {
   });
   const add = byId(panel, ids.fragAdd);
   add.addEventListener("click", () => {
-    if (addFragment()) flashState(add, ADDED_CLASS, FLASH_MS);
+    saveCurrent();
+    flashState(add, ADDED_CLASS, FLASH_MS);
   });
 
   enableDrag(byId(panel, ids.drag), panel);

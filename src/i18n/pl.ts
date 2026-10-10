@@ -248,7 +248,7 @@ export const pl: Dictionary = {
     heading: "Fragmenty",
     empty: "Brak zapisanych fragmentów.",
     add: "+",
-    addTitle: "Zapisz bieżący fragment",
+    addTitle: "Zapisz film, razem z zaznaczonym fragmentem, jeśli jest",
     addNoteOnBar: "Kliknij dwukrotnie, aby dodać notatkę",
     editNoteOnBar: "Kliknij dwukrotnie, aby zmienić notatkę",
     notePlaceholder: "Twoja notatka",

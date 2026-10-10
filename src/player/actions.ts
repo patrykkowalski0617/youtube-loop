@@ -238,13 +238,13 @@ export async function removeTagFrom(videoId: string, tags: string[], name: strin
   await pruneTags();
 }
 
-export function addFragment(): boolean {
+export function saveCurrent(): void {
   const { start, end } = store.settings;
-  if (start == null || end == null) return false;
-  store.settings.fragments = withFragment(store.settings.fragments, start, end);
+  if (start != null && end != null) {
+    store.settings.fragments = withFragment(store.settings.fragments, start, end);
+    notify("fragments");
+  }
   void persistFragments(true);
-  notify("fragments");
-  return true;
 }
 
 export function removeFragment(id: string): void {
