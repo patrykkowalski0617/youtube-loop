@@ -1,25 +1,22 @@
-import {
-  assignLanes,
-  formatTimePrecise,
-  type Fragment,
-  isSameRange,
-  laneCount,
-  type LanePlacement,
-} from "../core";
-import { t } from "../i18n";
-import { loadFragment, removeFragment, store } from "../player";
+import { assignLanes, laneCount, type LanePlacement, PERCENT } from "../core";
+import { store } from "../player";
 import { getPlayerElement, PROGRESS_BAR_SELECTOR } from "../youtube";
 
-import { el } from "./dom";
-import { noteGestureTitle, openNoteEditor } from "./noteEditor";
+import { buildSelectionDock } from "./fragmentGestures";
+import {
+  clearSelection,
+  draftOf,
+  isSelected,
+  keepSelectionWithin,
+  selectedIds,
+  watchSelection,
+} from "./fragmentState";
+import { isEditorOpenIn } from "./noteEditor";
+import { buildBar } from "./timelineBar";
 
 const TIMELINE_ID = "ytloop-timeline";
-const BAR_CLASS = "ytloop-timeline-bar";
-const CURRENT_CLASS = "current";
-const LABEL_CLASS = "ytloop-timeline-label";
-const LANE_PROPERTY = "--ytloop-lane";
+const DOCK_CLASS = "ytloop-timeline-dock";
 const LANES_PROPERTY = "--ytloop-lanes";
-const FULL_PERCENT = 100;
 
 let renderedSignature = "";
 
@@ -40,53 +37,26 @@ function signatureOf(placements: LanePlacement[], duration: number): string {
   const bars = placements
     .map(
       (p) =>
-        `${p.fragment.id}:${p.lane}:${p.fragment.start}:${p.fragment.end}:${p.fragment.comment}`,
+        `${p.fragment.id}:${p.lane}:${p.fragment.start}:${p.fragment.end}:${p.fragment.comment}:${String(isSelected(p.fragment.id))}:${String(draftOf(p.fragment.id))}`,
     )
     .join("|");
   return `${duration}#${String(start)}#${String(end)}#${bars}`;
 }
 
-function buildBar(placement: LanePlacement, duration: number): HTMLElement {
-  const { fragment, lane } = placement;
-  const bar = el("div", BAR_CLASS);
-  bar.role = "button";
-  bar.tabIndex = 0;
-  bar.style.left = `${(fragment.start / duration) * FULL_PERCENT}%`;
-  bar.style.width = `${((fragment.end - fragment.start) / duration) * FULL_PERCENT}%`;
-  bar.style.setProperty(LANE_PROPERTY, String(lane));
-  const range = t.fragments.range(
-    formatTimePrecise(fragment.start),
-    formatTimePrecise(fragment.end),
-  );
-  bar.title = `${fragment.comment ? `${fragment.comment} · ` : ""}${range} · ${noteGestureTitle(fragment)}`;
-  if (isCurrent(fragment)) bar.classList.add(CURRENT_CLASS);
-  bar.appendChild(el("span", LABEL_CLASS, fragment.comment));
-  bar.addEventListener("click", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    loadFragment(fragment);
-  });
-  bar.addEventListener("dblclick", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    openNoteEditor({
-      host: bar,
-      fragment,
-      close: () => {
-        renderedSignature = "";
-        updateTimeline();
-      },
-      onRemove: () => {
-        removeFragment(fragment.id);
-      },
-    });
-  });
-  return bar;
+function rerender(): void {
+  renderedSignature = "";
+  updateTimeline();
 }
 
-function isCurrent(f: Fragment): boolean {
-  const { start, end } = store.settings;
-  return start != null && end != null && isSameRange(f, start, end);
+function selectionDock(duration: number): HTMLElement | null {
+  const dock = buildSelectionDock(DOCK_CLASS);
+  if (!dock) return null;
+  const ids = selectedIds();
+  const earliest = Math.min(
+    ...store.settings.fragments.filter((f) => ids.includes(f.id)).map((f) => f.start),
+  );
+  dock.style.left = `${(earliest / duration) * PERCENT}%`;
+  return dock;
 }
 
 function position(strip: HTMLElement, player: HTMLElement): void {
@@ -108,14 +78,21 @@ export function updateTimeline(): void {
     removeTimeline();
     return;
   }
+  keepSelectionWithin(fragments);
   const strip = ensureStrip(player);
+  if (isEditorOpenIn(strip)) {
+    position(strip, player);
+    return;
+  }
   const placements = assignLanes(fragments);
   const signature = signatureOf(placements, duration);
   if (signature !== renderedSignature) {
     renderedSignature = signature;
     strip.innerHTML = "";
     strip.style.setProperty(LANES_PROPERTY, String(laneCount(placements)));
-    for (const placement of placements) strip.appendChild(buildBar(placement, duration));
+    for (const placement of placements) strip.appendChild(buildBar(placement, duration, rerender));
+    const dock = selectionDock(duration);
+    if (dock) strip.appendChild(dock);
   }
   position(strip, player);
 }
@@ -123,4 +100,7 @@ export function updateTimeline(): void {
 export function removeTimeline(): void {
   getStrip()?.remove();
   renderedSignature = "";
+  clearSelection();
 }
+
+watchSelection(updateTimeline);

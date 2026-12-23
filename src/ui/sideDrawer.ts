@@ -10,6 +10,7 @@ import {
   DRAWER_TABS_ID,
   el,
 } from "./dom";
+import { buildHistoryControls, stopHistoryControls, syncHistoryControls } from "./historyControls";
 import { markLanguage } from "./language";
 import { closeLanguageMenu } from "./languageSelect";
 import { renderSavedTab } from "./savedTab";
@@ -62,6 +63,7 @@ export function renderSideDrawer(): void {
     tabs.innerHTML = "";
     tabs.append(segmented(tabChoices(), active, setActiveTab, TABS_CLASS));
   }
+  syncHistoryControls();
   renderBody();
 }
 
@@ -124,7 +126,7 @@ function buildHead(): HTMLElement {
 
 export function mountSideDrawer(): void {
   if (drawerOf()) return;
-  dock().appendChild(buildHandle());
+  dock().append(buildHandle(), buildHistoryControls());
   const drawer = el("div", DRAWER_CLASS);
   drawer.id = DRAWER_ID;
   markLanguage(drawer);
@@ -143,6 +145,7 @@ export function mountSideDrawer(): void {
 
 export function unmountSideDrawer(): void {
   closeLanguageMenu();
+  stopHistoryControls();
   document.removeEventListener(OUTSIDE_EVENT, closeOnOutsideClick, true);
   document.getElementById(DRAWER_HANDLE_ID)?.remove();
   document.getElementById(DRAWER_DOCK_ID)?.remove();

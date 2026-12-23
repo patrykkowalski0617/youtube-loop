@@ -1,4 +1,4 @@
-import { FRAGMENT_COMMENT_MAX, SAME_TIME_EPSILON } from "./constants";
+import { FRAGMENT_COMMENT_MAX, MERGE_MIN_FRAGMENTS, SAME_TIME_EPSILON } from "./constants";
 import { type Fragment } from "./types";
 
 const ID_PREFIX = "f";
@@ -54,7 +54,20 @@ export function withFragment(list: Fragment[], start: number, end: number): Frag
 }
 
 export function withoutFragment(list: Fragment[], id: string): Fragment[] {
-  return list.filter((f) => f.id !== id);
+  const kept = list.filter((f) => f.id !== id);
+  return kept.length === list.length ? list : kept;
+}
+
+export function withMergedFragments(list: Fragment[], ids: string[]): Fragment[] {
+  const chosen = list.filter((f) => ids.includes(f.id));
+  if (chosen.length < MERGE_MIN_FRAGMENTS) return list;
+  const start = Math.min(...chosen.map((f) => f.start));
+  const end = Math.max(...chosen.map((f) => f.end));
+  return withFragment(
+    list.filter((f) => !ids.includes(f.id)),
+    start,
+    end,
+  );
 }
 
 export interface NoteSummary {
@@ -69,5 +82,6 @@ export function fragmentNotes(fragments: unknown, limit: number): NoteSummary {
 
 export function withFragmentComment(list: Fragment[], id: string, comment: string): Fragment[] {
   const clean = normalizeComment(comment);
+  if (list.every((f) => f.id !== id || f.comment === clean)) return list;
   return list.map((f) => (f.id === id ? { ...f, comment: clean } : f));
 }

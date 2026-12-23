@@ -6,6 +6,7 @@ import { crx } from "@crxjs/vite-plugin";
 import manifest from "./manifest.json" with { type: "json" };
 
 const RELEASE_DIR = "release";
+const DEV_PORT = 5190;
 
 export default defineConfig({
   plugins: [
@@ -16,6 +17,11 @@ export default defineConfig({
       outFileName: `youtube-loop-${manifest.version}.zip`,
     }),
   ],
+  server: {
+    port: DEV_PORT,
+    strictPort: true,
+    cors: { origin: /^chrome-extension:\/\// },
+  },
   build: {
     outDir: "dist",
     emptyOutDir: true,

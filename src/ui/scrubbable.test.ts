@@ -97,3 +97,64 @@ describe("scrubbable field", () => {
     expect(committed).toEqual([]);
   });
 });
+
+describe("scrubbing signal", () => {
+  let field: HTMLInputElement;
+  let signals: boolean[];
+
+  const gesture = (fromY: number, toY: number): void => {
+    field.dispatchEvent(
+      new PointerEvent("pointerdown", { button: 0, clientY: fromY, pointerId: 1 }),
+    );
+    field.dispatchEvent(new PointerEvent("pointermove", { clientY: toY, pointerId: 1 }));
+  };
+
+  beforeEach(() => {
+    HTMLElement.prototype.setPointerCapture = () => undefined;
+    HTMLElement.prototype.releasePointerCapture = () => undefined;
+    HTMLElement.prototype.hasPointerCapture = () => false;
+    document.body.innerHTML = '<input id="signalled">';
+    field = byId(document, "signalled") as HTMLInputElement;
+    field.value = String(START_VALUE);
+    signals = [];
+    makeScrubbable(field, {
+      step: STEP,
+      read: () => Number(field.value),
+      format: String,
+      commit: () => undefined,
+      onScrub: (active) => signals.push(active),
+    });
+  });
+
+  it("announces the start once the drag passes the dead zone, and the end on release", () => {
+    gesture(100, 100 - SCRUB_PIXELS_PER_STEP * 3);
+    expect(signals).toEqual([true]);
+    field.dispatchEvent(new PointerEvent("pointerup", { pointerId: 1 }));
+    expect(signals).toEqual([true, false]);
+  });
+
+  it("announces the start only once however long the drag goes on", () => {
+    gesture(100, 100 - SCRUB_PIXELS_PER_STEP * 3);
+    field.dispatchEvent(new PointerEvent("pointermove", { clientY: 10, pointerId: 1 }));
+    field.dispatchEvent(new PointerEvent("pointermove", { clientY: 5, pointerId: 1 }));
+    expect(signals).toEqual([true]);
+  });
+
+  it("stays silent for a twitch inside the dead zone", () => {
+    gesture(100, 100 - (SCRUB_DEAD_ZONE_PX - 1));
+    field.dispatchEvent(new PointerEvent("pointerup", { pointerId: 1 }));
+    expect(signals).toEqual([]);
+  });
+
+  it("stays silent for a plain click", () => {
+    gesture(100, 100);
+    field.dispatchEvent(new PointerEvent("pointerup", { pointerId: 1 }));
+    expect(signals).toEqual([]);
+  });
+
+  it("announces the end when the drag is cancelled", () => {
+    gesture(100, 100 - SCRUB_PIXELS_PER_STEP * 3);
+    field.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 1 }));
+    expect(signals).toEqual([true, false]);
+  });
+});

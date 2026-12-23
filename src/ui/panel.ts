@@ -2,6 +2,7 @@ import { type ChangeKind, subscribe } from "../player";
 
 import { resetBurst } from "./burst";
 import { PANEL_ID } from "./dom";
+import { syncFragmentList } from "./fragmentList";
 import { syncInputs, syncPlayButton, syncStatus } from "./panelSync";
 import { buildPanel } from "./panelTemplate";
 import { getPanel } from "./panelVisibility";
@@ -26,6 +27,10 @@ export function syncPanel(kind: ChangeKind): void {
       syncInputs(panel);
       syncStatus(panel);
       syncPlayButton(panel);
+      syncFragmentList(panel);
+      break;
+    case "fragments":
+      syncFragmentList(panel);
       break;
     case "status":
       syncStatus(panel);

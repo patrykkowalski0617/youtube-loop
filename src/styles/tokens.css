@@ -16,6 +16,7 @@
   --c-ember-deep: oklch(0.346 0.123 34.5);
   --c-ember-glow: oklch(0.923 0.071 79.8);
   --c-ember-ink: oklch(0.936 0.054 76.9);
+  --c-amber-soft: oklch(0.694 0.199 45);
 
   --bg: var(--c-ink-0);
   --fg: var(--c-ink-950);
@@ -67,6 +68,11 @@
   --drawer-width-wide: 420px;
   --menu-min-width: 160px;
   --chart-height: 92px;
+  --aside-width: 260px;
+  --aside-gap: var(--space-3);
+  --aside-max-height: 320px;
+  --history-icon: 18px;
+  --disabled-opacity: 0.4;
   --thumb-width: 112px;
   --thumb-ratio: 16 / 9;
   --bar-track-height: 8px;
@@ -106,6 +112,8 @@
   --timeline-fill: color-mix(in oklab, var(--c-ink-0) 62%, transparent);
   --timeline-fill-hover: var(--c-ink-0);
   --timeline-shade: color-mix(in oklab, var(--c-ink-950) 70%, transparent);
+  --selection-fill: var(--c-amber-soft);
+  --selection-ink: var(--c-ink-950);
   --timeline-note-hint: color-mix(in oklab, var(--c-ink-950) 55%, var(--c-ink-0));
 
   --z-markers: 30;

@@ -10,6 +10,7 @@ import {
   type NoteSummary,
   withFragment,
   withFragmentComment,
+  withMergedFragments,
   withoutFragment,
 } from "./fragments";
 
@@ -145,5 +146,64 @@ describe("fragmentNotes", () => {
 
   it("reads notes off fragments stored before the field existed", () => {
     expect(fragmentNotes([{ id: "old", start: 1, end: 2 }], SAVED_NOTES_LIMIT).notes).toEqual([]);
+  });
+});
+
+describe("withoutFragment identity", () => {
+  it("returns the same list when the id is unknown", () => {
+    const list = normalizeFragments([{ id: "a", start: 1, end: 2 }]);
+    expect(withoutFragment(list, "missing")).toBe(list);
+  });
+});
+
+describe("withFragmentComment identity", () => {
+  it("returns the same list when the note does not change", () => {
+    const list = normalizeFragments([{ id: "a", start: 1, end: 2, comment: "same" }]);
+    expect(withFragmentComment(list, "a", "same")).toBe(list);
+    expect(withFragmentComment(list, "a", "  same  ")).toBe(list);
+  });
+});
+
+describe("withMergedFragments", () => {
+  const list = normalizeFragments([
+    { id: "a", start: 10, end: 20, comment: "keep?" },
+    { id: "b", start: 5, end: 12, comment: "drop" },
+    { id: "c", start: 30, end: 40 },
+    { id: "d", start: 15, end: 50 },
+  ]);
+
+  it("replaces the chosen fragments with one from the earliest start to the latest end", () => {
+    const merged = withMergedFragments(list, ["a", "b"]);
+    expect(merged.map((f) => [f.start, f.end])).toEqual([
+      [5, 20],
+      [15, 50],
+      [30, 40],
+    ]);
+  });
+
+  it("drops the notes of the merged fragments", () => {
+    const merged = withMergedFragments(list, ["a", "b"]);
+    expect(merged.find((f) => f.start === 5)?.comment).toBe("");
+  });
+
+  it("leaves the fragments that were not chosen untouched", () => {
+    const merged = withMergedFragments(list, ["a", "b"]);
+    expect(merged.some((f) => f.id === "c")).toBe(true);
+    expect(merged.some((f) => f.id === "d")).toBe(true);
+  });
+
+  it("does nothing for fewer than two fragments", () => {
+    expect(withMergedFragments(list, ["a"])).toBe(list);
+    expect(withMergedFragments(list, [])).toBe(list);
+    expect(withMergedFragments(list, ["a", "missing"])).toBe(list);
+  });
+
+  it("does not duplicate a range that already exists outside the selection", () => {
+    const twin = normalizeFragments([
+      { id: "a", start: 1, end: 2 },
+      { id: "b", start: 3, end: 4 },
+      { id: "c", start: 1, end: 4 },
+    ]);
+    expect(withMergedFragments(twin, ["a", "b"]).map((f) => f.id)).toEqual(["c"]);
   });
 });

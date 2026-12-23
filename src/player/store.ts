@@ -1,8 +1,12 @@
 import {
   defaultGlobalSettings,
   defaultVideoSettings,
+  emptyHistory,
   emptyStats,
+  type Fragment,
   type GlobalSettings,
+  type History,
+  isSameRange,
   type Tag,
   type VideoSettings,
   type VideoStats,
@@ -19,6 +23,7 @@ export type ChangeListener = (kind: ChangeKind) => void;
 export interface Store {
   videoId: string | null;
   settings: VideoSettings;
+  fragmentHistory: History<Fragment[]>;
   global: GlobalSettings;
   tags: Tag[];
   stats: VideoStats;
@@ -36,6 +41,7 @@ export interface Store {
 export const store: Store = {
   videoId: null,
   settings: defaultVideoSettings(),
+  fragmentHistory: emptyHistory(),
   global: defaultGlobalSettings(),
   tags: [],
   stats: emptyStats(),
@@ -73,3 +79,8 @@ export const currentRamp = () => ({
   target: store.settings.speedTarget,
   step: store.settings.speedStep,
 });
+
+export const isCurrentFragment = (f: Fragment): boolean => {
+  const { start, end } = store.settings;
+  return start != null && end != null && isSameRange(f, start, end);
+};

@@ -1,0 +1,158 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import {
+  defaultVideoSettings,
+  emptyHistory,
+  type Fragment,
+  HISTORY_LIMIT,
+  normalizeFragments,
+} from "../core";
+import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
+import { flushAsync } from "../testing/flush";
+
+import { loadForVideo } from "./actions";
+import {
+  canRedoFragments,
+  canUndoFragments,
+  mergeFragments,
+  redoFragments,
+  removeFragment,
+  saveCurrent,
+  setFragmentComment,
+  undoFragments,
+} from "./fragmentActions";
+import { store } from "./store";
+
+const VIDEO_ID = "video";
+const OTHER_VIDEO_ID = "another";
+const OVER_LIMIT = HISTORY_LIMIT + 5;
+
+const FIRST = { id: "a", start: 10, end: 20, comment: "intro" };
+const SECOND = { id: "b", start: 30, end: 40, comment: "" };
+const NEW_RANGE = { start: 50, end: 60 };
+
+const ids = (): string[] => store.settings.fragments.map((f) => f.id);
+
+const seed = (fragments: Partial<Fragment>[]): void => {
+  store.settings = { ...defaultVideoSettings(), fragments: normalizeFragments(fragments) };
+};
+
+describe("fragment actions", () => {
+  beforeEach(() => {
+    installChromeMock();
+    store.videoId = VIDEO_ID;
+    store.fragmentHistory = emptyHistory();
+    seed([FIRST, SECOND]);
+  });
+
+  afterEach(async () => {
+    await flushAsync();
+    store.videoId = null;
+    uninstallChromeMock();
+  });
+
+  it("removes a fragment and brings it back on undo", () => {
+    removeFragment(FIRST.id);
+    expect(ids()).toEqual([SECOND.id]);
+    undoFragments();
+    expect(ids()).toEqual([FIRST.id, SECOND.id]);
+  });
+
+  it("removes it again on redo", () => {
+    removeFragment(FIRST.id);
+    undoFragments();
+    redoFragments();
+    expect(ids()).toEqual([SECOND.id]);
+  });
+
+  it("restores the old note after a note change is undone", () => {
+    setFragmentComment(FIRST.id, "verse");
+    expect(store.settings.fragments[0]?.comment).toBe("verse");
+    undoFragments();
+    expect(store.settings.fragments[0]?.comment).toBe(FIRST.comment);
+  });
+
+  it("records nothing when the note stays the same", () => {
+    setFragmentComment(FIRST.id, FIRST.comment);
+    expect(canUndoFragments()).toBe(false);
+  });
+
+  it("records nothing when the fragment to remove does not exist", () => {
+    removeFragment("missing");
+    expect(canUndoFragments()).toBe(false);
+  });
+
+  it("merges fragments into one and undoes the merge", () => {
+    mergeFragments([FIRST.id, SECOND.id]);
+    expect(store.settings.fragments).toHaveLength(1);
+    expect(store.settings.fragments[0]).toMatchObject({
+      start: FIRST.start,
+      end: SECOND.end,
+      comment: "",
+    });
+    undoFragments();
+    expect(ids()).toEqual([FIRST.id, SECOND.id]);
+    expect(store.settings.fragments[0]?.comment).toBe(FIRST.comment);
+  });
+
+  it("records nothing for a merge of fewer than two fragments", () => {
+    mergeFragments([FIRST.id]);
+    expect(canUndoFragments()).toBe(false);
+  });
+
+  it("saves the marked range as a fragment and undoes that", () => {
+    store.settings.start = NEW_RANGE.start;
+    store.settings.end = NEW_RANGE.end;
+    saveCurrent();
+    expect(store.settings.fragments).toHaveLength(3);
+    undoFragments();
+    expect(store.settings.fragments).toHaveLength(2);
+  });
+
+  it("records nothing when the marked range is already saved", () => {
+    store.settings.start = FIRST.start;
+    store.settings.end = FIRST.end;
+    saveCurrent();
+    expect(store.settings.fragments).toHaveLength(2);
+    expect(canUndoFragments()).toBe(false);
+  });
+
+  it("offers a redo only after an undo", () => {
+    removeFragment(FIRST.id);
+    expect(canRedoFragments()).toBe(false);
+    undoFragments();
+    expect(canRedoFragments()).toBe(true);
+  });
+
+  it("drops the redo branch when something new is done after an undo", () => {
+    removeFragment(FIRST.id);
+    undoFragments();
+    setFragmentComment(SECOND.id, "new");
+    expect(canRedoFragments()).toBe(false);
+  });
+
+  it("does nothing when asked to undo or redo with an empty history", () => {
+    undoFragments();
+    redoFragments();
+    expect(ids()).toEqual([FIRST.id, SECOND.id]);
+  });
+
+  it("can undo no more than the history limit", () => {
+    for (let n = 0; n < OVER_LIMIT; n += 1) setFragmentComment(FIRST.id, `note ${n}`);
+    let undone = 0;
+    while (canUndoFragments()) {
+      undoFragments();
+      undone += 1;
+    }
+    expect(undone).toBe(HISTORY_LIMIT);
+  });
+
+  it("starts every video with an empty history", async () => {
+    removeFragment(FIRST.id);
+    expect(canUndoFragments()).toBe(true);
+    await loadForVideo(OTHER_VIDEO_ID);
+    expect(canUndoFragments()).toBe(false);
+    expect(canRedoFragments()).toBe(false);
+  });
+});

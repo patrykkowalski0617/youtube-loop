@@ -1,6 +1,7 @@
 import { clampToBox, toPanelSpot } from "../core";
 import { persistPanelPosition, setPanelSpot } from "../player";
 
+import { placeAside } from "./panelAside";
 import { boxOf, viewportBox } from "./viewport";
 
 const HEADER_CONTROLS_SELECTOR = "input, button, label";
@@ -10,6 +11,7 @@ export function placePanel(target: HTMLElement, left: number, top: number): void
   target.style.top = `${top}px`;
   target.style.right = "auto";
   target.style.bottom = "auto";
+  placeAside(target);
 }
 
 export function enableDrag(handle: HTMLElement, target: HTMLElement): void {

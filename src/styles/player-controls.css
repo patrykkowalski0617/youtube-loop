@@ -1,0 +1,5 @@
+.ytloop-reveal-controls .ytp-chrome-bottom,
+.ytloop-reveal-controls .ytp-gradient-bottom {
+  opacity: 1 !important;
+  visibility: visible !important;
+}

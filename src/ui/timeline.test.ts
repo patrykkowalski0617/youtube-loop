@@ -6,6 +6,7 @@ import { store } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
+import { clearSelection, selectedIds } from "./fragmentState";
 import { isEditingNote } from "./noteEditor";
 import { removeTimeline, updateTimeline } from "./timeline";
 
@@ -92,21 +93,23 @@ describe("timeline strip", () => {
     expect(current[0]?.style.left).toBe("10%");
   });
 
-  it("shows the note on the bar and keeps the times in the tooltip", () => {
+  it("shows the note on the bar and the gestures in the tooltip", () => {
     updateTimeline();
     expect(bars()[0]?.querySelector(".ytloop-timeline-label")?.textContent).toBe("chorus");
-    expect(bars()[0]?.title).toBe("chorus · 0:00.00 – 1:40.00 · Double-click to edit the note");
-    expect(bars()[1]?.title).toBe("0:20.00 – 0:30.00 · Double-click to add a note");
+    expect(bars()[0]?.title).toBe(
+      "Double-click to edit the note · Right-click to select for merging",
+    );
+    expect(bars()[1]?.title).toBe("Double-click to add a note · Right-click to select for merging");
   });
 
   it("gives the longer fragment the lane the strip draws highest", () => {
     updateTimeline();
-    const laneOf = (id: string): string =>
+    const laneOf = (left: string): string =>
       bars()
-        .find((b) => b.title.includes(id))
+        .find((b) => b.style.left === left)
         ?.style.getPropertyValue("--ytloop-lane") ?? "";
-    expect(laneOf("0:00.00 – 1:40.00")).toBe("0");
-    expect(laneOf("0:20.00 – 0:30.00")).toBe("1");
+    expect(laneOf("0%")).toBe("0");
+    expect(laneOf("10%")).toBe("1");
   });
 
   it("edits the note on a double click and saves it on Enter", async () => {
@@ -121,14 +124,21 @@ describe("timeline strip", () => {
     expect(store.settings.fragments.find((f) => f.id === SUB.id)?.comment).toBe("the bend");
   });
 
-  it("removes the fragment from the editor", async () => {
+  it("empties the field from the clear button and keeps the editor open", async () => {
     updateTimeline();
-    bars()[1]?.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
-    bars()[1]
-      ?.querySelector(".ytloop-note-remove")
-      ?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    bars()[0]?.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    const input = bars()[0]?.querySelector<HTMLInputElement>(".ytloop-note-input");
+    bars()[0]
+      ?.querySelector(".ytloop-note-clear")
+      ?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true }));
     await flushAsync();
-    expect(store.settings.fragments.map((f) => f.id)).toEqual([PARENT.id, LATER.id]);
+    expect(input?.value).toBe("");
+    expect(document.activeElement).toBe(input);
+    expect(isEditingNote()).toBe(true);
+    expect(store.settings.fragments[0]?.comment).toBe("chorus");
+    input?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    await flushAsync();
+    expect(store.settings.fragments[0]?.comment).toBe("");
   });
 
   it("keeps every kind of key event from reaching the player", () => {
@@ -210,5 +220,60 @@ describe("timeline strip", () => {
     store.settings.fragments = [];
     updateTimeline();
     expect(strip()).toBeNull();
+  });
+});
+
+describe("timeline selection", () => {
+  const fire = (target: HTMLElement, type: string): void => {
+    target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true }));
+  };
+
+  beforeEach(() => {
+    installChromeMock();
+    mountPlayer();
+    store.videoId = "video";
+    store.video = { duration: DURATION } as HTMLVideoElement;
+    store.settings = {
+      ...defaultVideoSettings(),
+      fragments: normalizeFragments([PARENT, SUB, LATER]),
+    };
+    updateTimeline();
+  });
+
+  afterEach(() => {
+    clearSelection();
+    removeTimeline();
+    store.video = null;
+    uninstallChromeMock();
+  });
+
+  it("selects a bar on a right click", () => {
+    const [first] = bars();
+    if (first) fire(first, "contextmenu");
+    expect(bars()[0]?.classList.contains("selected")).toBe(true);
+    expect(bars()[1]?.classList.contains("selected")).toBe(false);
+  });
+
+  it("offers the merge dock once something is selected and merges at two", () => {
+    expect(document.querySelector(".ytloop-selection-dock")).toBeNull();
+    const [first, , third] = bars();
+    if (first) fire(first, "contextmenu");
+    if (third) fire(third, "contextmenu");
+    const merge = document.querySelector<HTMLButtonElement>(".ytloop-dock-merge");
+    expect(merge?.disabled).toBe(false);
+    merge?.click();
+    expect(store.settings.fragments.map((f) => [f.start, f.end])).toEqual([
+      [0, 140],
+      [20, 30],
+    ]);
+    expect(selectedIds()).toEqual([]);
+  });
+
+  it("clears the selection from the dock", () => {
+    const [first] = bars();
+    if (first) fire(first, "contextmenu");
+    document.querySelectorAll<HTMLButtonElement>(".ytloop-dock-btn")[1]?.click();
+    expect(selectedIds()).toEqual([]);
+    expect(document.querySelector(".ytloop-selection-dock")).toBeNull();
   });
 });

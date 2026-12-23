@@ -22,6 +22,10 @@ export const ids = {
   speedStep: "ytloop-speed-step",
   gotoStart: "ytloop-goto-start",
   fragAdd: "ytloop-frag-add",
+  fragToggle: "ytloop-frag-toggle",
+  fragAside: "ytloop-frag-aside",
+  fragDock: "ytloop-frag-dock",
+  fragList: "ytloop-frag-list",
 } as const;
 
 export const MODE_RADIO_NAME = "ytloop-speed-mode";
@@ -61,6 +65,8 @@ const panelMarkup = (): string => {
     <button id="${ids.fragAdd}" class="ytloop-deck-add" title="${t.fragments.addTitle}">${t.fragments.add}</button>
   </div>
 
+  <button id="${ids.fragToggle}" class="ytloop-fragments-toggle" aria-expanded="false"></button>
+
   <section class="ytloop-tempo">
       <div class="ytloop-mode-row">
         <div class="ytloop-segments">
@@ -86,7 +92,12 @@ const panelMarkup = (): string => {
 
   <div class="ytloop-transport">
     <button id="${ids.gotoStart}" class="ytloop-play"></button>
-  </div>`;
+  </div>
+
+  <aside id="${ids.fragAside}" class="ytloop-aside" hidden>
+    <div id="${ids.fragDock}" class="ytloop-aside-dock-slot"></div>
+    <ul id="${ids.fragList}" class="ytloop-fragment-list"></ul>
+  </aside>`;
 };
 
 export function buildPanel(): HTMLDivElement {

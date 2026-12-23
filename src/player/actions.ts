@@ -5,6 +5,7 @@ import {
   DEFAULT_SPEED_STEP,
   DEFAULT_SPEED_TARGET,
   DEFAULT_TAIL_SECONDS,
+  emptyHistory,
   emptyStats,
   type Fragment,
   keptTags,
@@ -19,9 +20,6 @@ import {
   type SpeedMode,
   speedModeFlags,
   type VideoSettings,
-  withFragment,
-  withFragmentComment,
-  withoutFragment,
   withoutTagName,
   withTag,
   withTagName,
@@ -187,21 +185,22 @@ export async function removeSaved(videoId: string): Promise<void> {
     applySettings(normalizeVideoSettings(null), false);
     store.stats = emptyStats();
     store.statsUndo = null;
+    store.fragmentHistory = emptyHistory();
     notify("settings");
   }
   notify("saved");
   await pruneTags();
 }
 
-async function persistToSaved(patch: Partial<SavedEntry>, createSaved: boolean): Promise<void> {
+export async function persistToSaved(
+  patch: Partial<SavedEntry>,
+  createSaved: boolean,
+): Promise<void> {
   persistSettings();
   if (!store.videoId) return;
   const changed = await mirrorToSaved(store.videoId, patch, createSaved ? currentSnapshot : null);
   if (changed) notify("saved");
 }
-
-const persistFragments = (createSaved: boolean): Promise<void> =>
-  persistToSaved({ fragments: store.settings.fragments }, createSaved);
 
 async function applyEntryTags(videoId: string, tags: string[]): Promise<void> {
   if (videoId === store.videoId) {
@@ -236,27 +235,6 @@ export async function renameTag(name: string, next: string): Promise<void> {
 export async function removeTagFrom(videoId: string, tags: string[], name: string): Promise<void> {
   await applyEntryTags(videoId, withoutTagName(tags, name));
   await pruneTags();
-}
-
-export function saveCurrent(): void {
-  const { start, end } = store.settings;
-  if (start != null && end != null) {
-    store.settings.fragments = withFragment(store.settings.fragments, start, end);
-    notify("fragments");
-  }
-  void persistFragments(true);
-}
-
-export function removeFragment(id: string): void {
-  store.settings.fragments = withoutFragment(store.settings.fragments, id);
-  void persistFragments(false);
-  notify("fragments");
-}
-
-export function setFragmentComment(id: string, comment: string): void {
-  store.settings.fragments = withFragmentComment(store.settings.fragments, id, comment);
-  void persistFragments(false);
-  notify("fragments");
 }
 
 export function loadFragment(f: Fragment): void {
@@ -309,6 +287,7 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
   endPractice();
   store.videoId = videoId;
   store.statsUndo = null;
+  store.fragmentHistory = emptyHistory();
   cancelTail();
   resetLoopRate();
   store.settings = normalizeVideoSettings(null);

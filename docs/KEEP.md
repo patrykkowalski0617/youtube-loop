@@ -133,3 +133,10 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   `pl.ts`. The dictionaries are reached through `DICTIONARIES` in `languages.ts`,
   so the active language is the only way to read a string and no module can pin
   itself to one language by importing its dictionary directly.
+- `src/styles/player-controls.css` forces YouTube's bottom control bar visible with two
+  `!important` declarations while a start or end readout is being scrubbed. YouTube
+  autohides the bar by writing `opacity` and `visibility` from its own rules, and the
+  point of the class is that the progress bar and the timeline strip stay on screen
+  during the drag. `src/ui/playerControls.ts` adds the class to the player element and
+  `scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
+  the panel, because YouTube re-renders its own chrome but never strips an unknown class.

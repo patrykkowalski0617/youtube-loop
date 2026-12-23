@@ -28,8 +28,10 @@ import {
 
 import { byId, flashState, inputById, onCommit } from "./dom";
 import { enableDrag } from "./drag";
+import { wireFragmentList } from "./fragmentList";
 import { ids, MODE_RADIO_NAME } from "./panelTemplate";
 import { setPanelVisible } from "./panelVisibility";
+import { revealPlayerControls } from "./playerControls";
 import { makeScrubbable } from "./scrubbable";
 
 const FLASH_MS = 1200;
@@ -53,6 +55,7 @@ function wireTimeInput(panel: HTMLElement, id: string, apply: (v: number | null)
     read: () => parseTime(field.value) ?? 0,
     format: formatTimePrecise,
     commit: apply,
+    onScrub: revealPlayerControls,
   });
 }
 
@@ -121,5 +124,6 @@ export function wirePanel(panel: HTMLElement): void {
     flashState(add, ADDED_CLASS, FLASH_MS);
   });
 
+  wireFragmentList(panel);
   enableDrag(byId(panel, ids.drag), panel);
 }

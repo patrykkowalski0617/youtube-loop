@@ -19,6 +19,7 @@ export interface ScrubbableOptions {
   read: () => number;
   format: (value: number) => string;
   commit: (value: number) => void;
+  onScrub?: (active: boolean) => void;
 }
 
 function apply(input: HTMLInputElement, value: number, options: ScrubbableOptions): void {
@@ -46,6 +47,7 @@ export function makeScrubbable(input: HTMLInputElement, options: ScrubbableOptio
     if (pointerId !== e.pointerId) return;
     const deltaUp = originY - e.clientY;
     if (!moved && Math.abs(deltaUp) < SCRUB_DEAD_ZONE_PX) return;
+    if (!moved) options.onScrub?.(true);
     moved = true;
     input.classList.add(DRAGGING_CLASS);
     e.preventDefault();
@@ -66,6 +68,7 @@ export function makeScrubbable(input: HTMLInputElement, options: ScrubbableOptio
     pointerId = null;
     input.classList.remove(DRAGGING_CLASS);
     if (moved) {
+      options.onScrub?.(false);
       e.preventDefault();
       return;
     }

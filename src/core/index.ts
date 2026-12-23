@@ -1,6 +1,7 @@
 export * from "./burst";
 export * from "./constants";
 export * from "./fragments";
+export * from "./history";
 export * from "./lanes";
 export * from "./panelPosition";
 export * from "./records";
