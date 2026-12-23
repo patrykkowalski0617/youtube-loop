@@ -70,8 +70,6 @@ export function notify(kind: ChangeKind): void {
 export const speedActive = (): boolean =>
   store.settings.constEnabled || store.settings.speedEnabled;
 
-export const hasRange = (): boolean => store.settings.start != null && store.settings.end != null;
-
 export const hasFragments = (): boolean => store.settings.fragments.length > 0;
 
 export const currentRamp = () => ({

@@ -25,6 +25,7 @@ export function isSameRange(
   return sameTime(f.start, start) && sameTime(f.end, end);
 }
 
+/** @internal */
 export function normalizeComment(value: unknown): string {
   return typeof value === "string" ? value.trim().slice(0, FRAGMENT_COMMENT_MAX) : "";
 }

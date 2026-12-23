@@ -6,7 +6,7 @@ const WHITESPACE = /\s+/gu;
 export const normalizeTagName = (raw: string): string =>
   raw.replace(WHITESPACE, " ").trim().slice(0, TAG_NAME_MAX);
 
-export const sameTagName = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+const sameTagName = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
 
 export const hasTagName = (names: string[], name: string): boolean =>
   names.some((taken) => sameTagName(taken, name));
@@ -56,6 +56,7 @@ function widestGap(hues: number[]): HueGap {
   return widest;
 }
 
+/** @internal */
 export function pickTagHue(taken: number[], random: () => number = Math.random): number {
   if (!taken.length) return random() * HUE_CIRCLE;
   const gap = widestGap(taken);

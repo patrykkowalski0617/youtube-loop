@@ -28,6 +28,7 @@ let idleSeconds = 0;
 let lastTickAt: number | null = null;
 let pausedAt: number | null = null;
 
+/** @internal */
 export function resetPractice(): void {
   passSeconds = 0;
   watchSeconds = 0;
@@ -48,6 +49,7 @@ function sinceLastTick(now: number): number {
   return Math.min(Math.max((now - previous) / MS_PER_SECOND, 0), PRACTICE_TICK_MAX_SECONDS);
 }
 
+/** @internal */
 export function flushPractice(): void {
   const at = Date.now();
   let next = store.stats;

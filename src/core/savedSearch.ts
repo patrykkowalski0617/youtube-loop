@@ -11,9 +11,11 @@ const searchableText = (entry: SavedEntry): string =>
     .join(" ")
     .toLowerCase();
 
+/** @internal */
 export const searchTerms = (query: string): string[] =>
   query.toLowerCase().split(/\s+/u).filter(Boolean);
 
+/** @internal */
 export function savedMatches(entry: SavedEntry, terms: string[]): boolean {
   if (!terms.length) return true;
   const haystack = searchableText(entry);

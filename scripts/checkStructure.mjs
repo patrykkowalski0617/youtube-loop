@@ -1,0 +1,106 @@
+import { readdirSync, statSync } from "node:fs";
+import { basename, dirname, extname, join, relative, sep } from "node:path";
+
+const ROOT = "src";
+const COMPONENTS = join(ROOT, "components");
+const STORE = join(ROOT, "store");
+const GROUP_FOLDERS = new Set([COMPONENTS, join(COMPONENTS, "ui")]);
+const COMPANION_FOLDERS = new Set(["elements", "hooks", "helpers"]);
+const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
+const CAMEL = /^[a-z][A-Za-z0-9]*$/;
+const HOOK = /^use[A-Z][A-Za-z0-9]*$/;
+const STEM_SUFFIXES = [".test", ".d"];
+
+const problems = [];
+const report = (path, message) => problems.push(`${relative(".", path)}: ${message}`);
+
+const stemOf = (file) => {
+  let stem = basename(file, extname(file));
+  for (const suffix of STEM_SUFFIXES)
+    if (stem.endsWith(suffix)) stem = stem.slice(0, -suffix.length);
+  return stem;
+};
+
+const isTest = (file) => /\.test\.tsx?$/.test(file);
+const isComponentFile = (file) => file.endsWith(".tsx") && !isTest(file);
+const insideComponents = (path) => path === COMPONENTS || path.startsWith(COMPONENTS + sep);
+const segments = (path) => relative(ROOT, path).split(sep);
+
+function checkName(path, isDirectory) {
+  const name = basename(path);
+  if (name.includes("-")) report(path, "kebab-case name");
+  if (isDirectory) return;
+  const stem = stemOf(name);
+  if (name.endsWith(".tsx") && !PASCAL.test(stem) && !isTest(name))
+    report(path, "a component file is PascalCase");
+  if (name.endsWith(".ts") && !name.endsWith(".d.ts") && !CAMEL.test(stem) && !PASCAL.test(stem))
+    report(path, "a logic file is camelCase");
+}
+
+function checkHookPlacement(path) {
+  const stem = stemOf(basename(path));
+  if (!HOOK.test(stem) || extname(path) === ".css") return;
+  const parts = segments(path);
+  const inHooks = parts.includes("hooks");
+  const isStore = path.startsWith(STORE + sep) && basename(dirname(path)) === stem;
+  if (!inHooks && !isStore) report(path, "a hook lives in a hooks/ folder");
+}
+
+function checkCompanionContent(path) {
+  const parent = basename(dirname(path));
+  if ((parent === "hooks" || parent === "helpers") && isComponentFile(path))
+    report(path, `no component inside ${parent}/`);
+}
+
+function checkComponentFolder(dir, entries) {
+  const files = entries.filter((e) => !statSync(join(dir, e)).isDirectory());
+  const name = basename(dir);
+  const components = files.filter(isComponentFile);
+  if (name === "utils") report(dir, "components use helpers/, utils/ is global only");
+  if (COMPANION_FOLDERS.has(name) || GROUP_FOLDERS.has(dir)) {
+    if (GROUP_FOLDERS.has(dir) && components.length)
+      report(dir, "no component files in a group folder");
+    if (name === "elements") {
+      for (const file of files.filter((f) => f.endsWith(".css")))
+        if (!files.includes(`${stemOf(file)}.tsx`))
+          report(join(dir, file), "a stylesheet is named after its component");
+    }
+    return;
+  }
+  if (components.length !== 1) report(dir, "exactly one component in a component folder root");
+  for (const file of components)
+    if (stemOf(file) !== name)
+      report(join(dir, file), "a component file is named after its folder");
+  if (!files.includes("index.ts")) report(dir, "a component folder has an index.ts barrel");
+  for (const file of files.filter((f) => f.endsWith(".css")))
+    if (stemOf(file) !== name) report(join(dir, file), "a stylesheet is named after its folder");
+  if (!PASCAL.test(name)) report(dir, "a component folder is PascalCase");
+  const parent = dirname(dir);
+  if (!GROUP_FOLDERS.has(parent) && basename(parent) !== "elements")
+    report(dir, "a child component folder lives under elements/");
+}
+
+function walk(dir) {
+  const entries = readdirSync(dir);
+  if (insideComponents(dir)) checkComponentFolder(dir, entries);
+  for (const entry of entries) {
+    const path = join(dir, entry);
+    const isDirectory = statSync(path).isDirectory();
+    checkName(path, isDirectory);
+    if (isDirectory) {
+      walk(path);
+      continue;
+    }
+    checkHookPlacement(path);
+    checkCompanionContent(path);
+    if (isComponentFile(path) && !insideComponents(path) && segments(path)[0] !== "App")
+      report(path, "components live under src/components or src/App");
+  }
+}
+
+walk(ROOT);
+
+if (problems.length) {
+  for (const problem of problems) console.error(problem);
+  process.exit(1);
+}

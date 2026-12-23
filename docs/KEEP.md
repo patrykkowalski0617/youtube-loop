@@ -30,7 +30,7 @@ Check this list before every cleanup.
 - `.env.local` holds the Firebase config; it is gitignored on purpose even though the
   values are public identifiers, so that a fork does not silently write to this
   project's database. `.env.example` documents the shape.
-- `src/background/service-worker.ts` is deliberately not named `index.ts`. CRXJS
+- `src/background/serviceWorker.ts` is deliberately not named `index.ts`. CRXJS
   names built chunks after the entry file, so a second `index.ts` entry collides
   with the content script's and the service-worker loader silently ends up
   importing the content-script chunk. Renaming it back breaks sync with no error
@@ -47,7 +47,7 @@ Check this list before every cleanup.
   knob, chevron, shadow offsets) stays literal in its rule. Only values that
   repeat as decisions - spacing, radius, type, duration, control heights -
   are tokens.
-- The two `!important` declarations in `src/styles/player-button.css` override
+- The two `!important` declarations in `src/styles/playerButton.css` override
   YouTube's own `.ytp-button` rules for display and padding; without them the
   loop icon sits at the wrong size and offset among the native controls. The
   icon is 24x24 and inherits white, turning brand red only while the panel is
@@ -133,7 +133,7 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   `pl.ts`. The dictionaries are reached through `DICTIONARIES` in `languages.ts`,
   so the active language is the only way to read a string and no module can pin
   itself to one language by importing its dictionary directly.
-- `src/styles/player-controls.css` forces YouTube's bottom control bar visible with two
+- `src/styles/playerControls.css` forces YouTube's bottom control bar visible with two
   `!important` declarations while a start or end readout is being scrubbed. YouTube
   autohides the bar by writing `opacity` and `visibility` from its own rules, and the
   point of the class is that the progress bar and the timeline strip stay on screen

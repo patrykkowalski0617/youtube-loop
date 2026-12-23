@@ -5,7 +5,7 @@ export interface AccountSnapshot {
   photoURL: string | null;
 }
 
-export type SyncStatus = "unconfigured" | "loading" | "signed-in" | "signed-out";
+type SyncStatus = "unconfigured" | "loading" | "signed-in" | "signed-out";
 
 export interface SyncState {
   status: SyncStatus;

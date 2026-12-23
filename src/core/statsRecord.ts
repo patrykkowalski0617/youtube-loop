@@ -18,6 +18,7 @@ export interface SpanInput {
   at: number;
 }
 
+/** @internal */
 export const tempoKey = (tempo: number): string => tempo.toFixed(TEMPO_DECIMALS);
 
 const hourKey = (at: number): string => String(new Date(at).getHours());

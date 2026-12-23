@@ -8,7 +8,9 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 
 - `npm run dev` — Vite dev server with extension HMR; load `dist/` unpacked.
 - `npm run build` — production build into `dist/` plus `release/youtube-loop-<version>.zip`.
-- `npm run check` — typecheck + lint (JS and CSS) + format check + tests. Must pass before any commit.
+- `npm run check` — structure + typecheck + lint (JS and CSS) + format check + dead code (knip) + tests. Must pass before any commit.
+- `npm run structure` — `scripts/checkStructure.mjs`: file and folder naming, hooks only in `hooks/`, component folder shape.
+- `npm run deadcode` — knip in production mode: unused files, exports and dependencies. An export used only by its test is marked `/** @internal */`.
 - `npm test` — Vitest once; `npm run test:watch` for watch mode.
 
 ## Layout
@@ -20,10 +22,11 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `src/player/` — loop engine driving the `<video>` element and the progress-bar markers.
 - `src/ui/` — panel, drawer, chart, fragments list, player button, drag. Markup + calls into core/player.
 - `src/sync/` — Google sign-in and the Firestore mirror. `index.ts` exports only the SDK-free modules (`config`, `messages`, `runtime`); everything that pulls the Firebase SDK is reached through `internal.ts` and must never be imported by `content/` or `ui/`.
-- `src/background/service-worker.ts` — the MV3 service worker: the only place that runs the sync engine. Every manifest entry point needs a distinct file name; two entries both called `index.ts` make the build wire one chunk into both loaders.
+- `src/background/serviceWorker.ts` — the MV3 service worker: the only place that runs the sync engine. Every manifest entry point needs a distinct file name; two entries both called `index.ts` make the build wire one chunk into both loaders.
 - `src/i18n/` — every user-visible string.
 - `src/styles/` — CSS. `tokens.css` holds every colour and shared measure; other files use `var(--…)` only.
 - `src/testing/` — helpers used only by tests (a `chrome.*` mock). Never imported by production modules.
+- `scripts/` — the structure check, the knip wrapper and the local ESLint rule (`no-comments`).
 - `docs/` — plan, open threads, things that look removable but are not, and `fixtures/` for reference material no tool reads.
 
 Every folder has an `index.ts` that only re-exports (`export *`). Import a unit

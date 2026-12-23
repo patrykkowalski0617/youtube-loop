@@ -11,7 +11,7 @@ import {
 } from "./statsDays";
 import { type DayStats, type SessionRecord, type VideoStats } from "./types";
 
-export interface TempoEdges {
+interface TempoEdges {
   day: string | null;
   first: number;
   last: number;

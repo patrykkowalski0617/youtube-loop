@@ -9,7 +9,7 @@ const CHIP_CLASS = "ytloop-tag";
 const LABEL_CLASS = "ytloop-tag-name";
 const UNKNOWN_HUE = 0;
 
-export const hueOf = (name: string): number => findTag(store.tags, name)?.hue ?? UNKNOWN_HUE;
+const hueOf = (name: string): number => findTag(store.tags, name)?.hue ?? UNKNOWN_HUE;
 
 export function paintHue(node: HTMLElement, hue: number): void {
   node.style.setProperty(HUE_PROPERTY, String(hue));
@@ -18,7 +18,7 @@ export function paintHue(node: HTMLElement, hue: number): void {
 export const tagLabel = (chip: HTMLElement): HTMLElement | null =>
   chip.querySelector(`.${LABEL_CLASS}`);
 
-export function tagChip(name: string, hue: number, extraClass?: string): HTMLElement {
+function tagChip(name: string, hue: number, extraClass?: string): HTMLElement {
   const chip = el("span", extraClass ? `${CHIP_CLASS} ${extraClass}` : CHIP_CLASS);
   paintHue(chip, hue);
   chip.appendChild(el("span", LABEL_CLASS, name));

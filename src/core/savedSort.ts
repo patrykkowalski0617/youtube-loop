@@ -1,6 +1,6 @@
 import { type SavedEntry } from "./types";
 
-export const SAVED_SORTS = ["saved", "played", "lastPlayed", "title"] as const;
+const SAVED_SORTS = ["saved", "played", "lastPlayed", "title"] as const;
 
 export type SavedSort = (typeof SAVED_SORTS)[number];
 

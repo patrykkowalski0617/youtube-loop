@@ -35,6 +35,7 @@ const drawerOf = (): HTMLElement | null => document.getElementById(DRAWER_ID);
 
 const bodyOf = (): HTMLElement | null => document.getElementById(DRAWER_BODY_ID);
 
+/** @internal */
 export const isSideDrawerOpen = (): boolean => drawerOf()?.classList.contains(OPEN_CLASS) ?? false;
 
 const tabChoices = () => [
@@ -67,6 +68,7 @@ export function renderSideDrawer(): void {
   renderBody();
 }
 
+/** @internal */
 export function setActiveTab(tab: TabId): void {
   closeLanguageMenu();
   active = tab;
@@ -143,6 +145,7 @@ export function mountSideDrawer(): void {
   renderSideDrawer();
 }
 
+/** @internal */
 export function unmountSideDrawer(): void {
   closeLanguageMenu();
   stopHistoryControls();

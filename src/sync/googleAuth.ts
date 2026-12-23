@@ -13,6 +13,7 @@ const randomNonce = (): string =>
     .map((b) => b.toString(HEX_RADIX).padStart(HEX_PAD, "0"))
     .join("");
 
+/** @internal */
 export function buildAuthUrl(redirectUri: string, nonce: string): string {
   const params = new URLSearchParams({
     client_id: googleOAuthClientId,
@@ -25,6 +26,7 @@ export function buildAuthUrl(redirectUri: string, nonce: string): string {
   return `${AUTH_ENDPOINT}?${params.toString()}`;
 }
 
+/** @internal */
 export function idTokenFromRedirect(redirectUrl: string): string | null {
   const fragment = redirectUrl.split("#")[1];
   if (!fragment) return null;

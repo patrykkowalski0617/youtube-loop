@@ -12,7 +12,7 @@ export interface VideoStatsEntry {
   stats: VideoStats;
 }
 
-export interface RankRow {
+interface RankRow {
   videoId: string;
   title: string;
   seconds: number;

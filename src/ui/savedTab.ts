@@ -26,6 +26,7 @@ let query = "";
 let sort: SavedSort = DEFAULT_SAVED_SORT;
 let unshieldSearch: (() => void) | null = null;
 
+/** @internal */
 export async function renderSavedList(): Promise<void> {
   const list = await loadSavedList();
   const ul = document.getElementById(DRAWER_LIST_ID);
@@ -89,6 +90,7 @@ export async function renderSavedTab(body: HTMLElement): Promise<void> {
   await renderSavedList();
 }
 
+/** @internal */
 export function resetSavedTab(): void {
   query = "";
   sort = DEFAULT_SAVED_SORT;

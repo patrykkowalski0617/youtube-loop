@@ -10,7 +10,7 @@
   },
   "overrides": [
     {
-      "files": ["src/styles/**/*.css"],
+      "files": ["src/**/*.css"],
       "rules": {
         "color-no-hex": true,
         "color-named": "never",

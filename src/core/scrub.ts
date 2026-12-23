@@ -1,3 +1,4 @@
+/** @internal */
 export const SCRUB_PIXELS_PER_STEP = 4;
 const SCRUB_COARSE_FACTOR = 10;
 const SCRUB_FINE_FACTOR = 0.1;
@@ -13,6 +14,7 @@ export interface ScrubRange {
   max?: number;
 }
 
+/** @internal */
 export function scrubStep(step: number, modifiers: ScrubModifiers): number {
   if (modifiers.shiftKey) return step * SCRUB_COARSE_FACTOR;
   if (modifiers.altKey) return step * SCRUB_FINE_FACTOR;
