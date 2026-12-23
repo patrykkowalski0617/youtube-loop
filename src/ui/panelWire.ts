@@ -11,9 +11,10 @@ import {
   TIME_SCRUB_STEP,
 } from "../core";
 import {
+  playFromStart,
+  resumePlayback,
   saveCurrent,
   setConstSpeed,
-  setEnabled,
   setEnd,
   setEndFromVideo,
   setSpeedMode,
@@ -23,12 +24,14 @@ import {
   setStart,
   setStartFromVideo,
   setTail,
-  toggleLoopPlayback,
+  stopPlayback,
+  toggleEnabled,
 } from "../player";
 
 import { byId, flashState, inputById, onCommit } from "./dom";
 import { enableDrag } from "./drag";
 import { wireFragmentList } from "./fragmentList";
+import { buildHistoryControls } from "./historyControls";
 import { ids, MODE_RADIO_NAME } from "./panelTemplate";
 import { setPanelVisible } from "./panelVisibility";
 import { revealPlayerControls } from "./playerControls";
@@ -36,13 +39,6 @@ import { makeScrubbable } from "./scrubbable";
 
 const FLASH_MS = 1200;
 const ADDED_CLASS = "is-added";
-
-function wireToggle(panel: HTMLElement, id: string, apply: (checked: boolean) => void): void {
-  const box = inputById(panel, id);
-  box.addEventListener("change", () => {
-    apply(box.checked);
-  });
-}
 
 function wireTimeInput(panel: HTMLElement, id: string, apply: (v: number | null) => void): void {
   const field = inputById(panel, id);
@@ -97,7 +93,6 @@ function wireSpeedMode(panel: HTMLElement): void {
 }
 
 export function wirePanel(panel: HTMLElement): void {
-  wireToggle(panel, ids.enable, setEnabled);
   wireSpeedMode(panel);
 
   wireTimeInput(panel, ids.start, setStart);
@@ -114,7 +109,10 @@ export function wirePanel(panel: HTMLElement): void {
 
   byId(panel, ids.setStart).addEventListener("click", setStartFromVideo);
   byId(panel, ids.setEnd).addEventListener("click", setEndFromVideo);
-  byId(panel, ids.gotoStart).addEventListener("click", toggleLoopPlayback);
+  byId(panel, ids.stop).addEventListener("click", stopPlayback);
+  byId(panel, ids.play).addEventListener("click", resumePlayback);
+  byId(panel, ids.fromStart).addEventListener("click", playFromStart);
+  byId(panel, ids.enable).addEventListener("click", toggleEnabled);
   byId(panel, ids.close).addEventListener("click", () => {
     setPanelVisible(false);
   });
@@ -124,6 +122,7 @@ export function wirePanel(panel: HTMLElement): void {
     flashState(add, ADDED_CLASS, FLASH_MS);
   });
 
+  byId(panel, ids.fragHistory).append(buildHistoryControls());
   wireFragmentList(panel);
   enableDrag(byId(panel, ids.drag), panel);
 }

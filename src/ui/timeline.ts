@@ -9,10 +9,11 @@ import {
   isSelected,
   keepSelectionWithin,
   selectedIds,
+  setHovered,
   watchSelection,
 } from "./fragmentState";
 import { closeNoteEditors, isEditorOpenIn } from "./noteEditor";
-import { buildBar } from "./timelineBar";
+import { buildBar, markBars } from "./timelineBar";
 
 const TIMELINE_ID = "ytloop-timeline";
 const DOCK_CLASS = "ytloop-timeline-dock";
@@ -94,14 +95,16 @@ export function updateTimeline(): void {
     const dock = selectionDock(duration);
     if (dock) strip.appendChild(dock);
   }
+  markBars(strip);
   position(strip, player);
 }
 
 export function removeTimeline(): void {
   closeNoteEditors();
+  clearSelection();
+  setHovered(null);
   getStrip()?.remove();
   renderedSignature = "";
-  clearSelection();
 }
 
 watchSelection(updateTimeline);

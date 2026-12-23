@@ -7,7 +7,6 @@ import {
   removeMarkers,
   store,
   subscribe,
-  toggleLoopPlayback,
   updateMarkers,
 } from "../player";
 import { isSyncConfigured, messaging, SYNC_MESSAGE, type SyncMessage } from "../sync";
@@ -16,8 +15,7 @@ import {
   applyStoredPanelPosition,
   autoOpenPanel,
   injectPlayerButton,
-  isEditableTarget,
-  isEditingNote,
+  listenForShortcuts,
   mountPanel,
   mountSideDrawer,
   PANEL_ID,
@@ -32,8 +30,6 @@ import "../styles/content.css";
 
 const NAVIGATION_SETTLE_MS = 300;
 const MARKER_TICK_MS = 500;
-const SPACE_CODE = "Space";
-const SPACE_KEY = " ";
 
 function leaveWatchPage(): void {
   unmountPanel();
@@ -60,16 +56,6 @@ async function init(): Promise<void> {
 
 function onNavigate(): void {
   setTimeout(() => void init(), NAVIGATION_SETTLE_MS);
-}
-
-function onKeydown(e: KeyboardEvent): void {
-  if (e.code !== SPACE_CODE && e.key !== SPACE_KEY) return;
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (!isWatchPage() || isEditingNote() || isEditableTarget(e.target)) return;
-  if (!store.video || !store.settings.enabled || store.settings.start == null) return;
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  toggleLoopPlayback();
 }
 
 function watchPulledData(): void {
@@ -100,7 +86,7 @@ function bootstrap(): void {
   });
   window.addEventListener(NAVIGATE_FINISH_EVENT, onNavigate);
   document.addEventListener(NAVIGATE_FINISH_EVENT, onNavigate);
-  window.addEventListener("keydown", onKeydown, true);
+  listenForShortcuts();
   window.addEventListener("resize", applyStoredPanelPosition);
   watchPulledData();
   onLanguageChange(applyLanguage);

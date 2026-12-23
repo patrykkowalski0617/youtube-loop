@@ -1,5 +1,4 @@
 import { formatTimePrecise, speedModeOf } from "../core";
-import { t } from "../i18n";
 import { isAtSpeedTarget, isVideoPlaying, store } from "../player";
 
 import { updateBurst } from "./burst";
@@ -7,10 +6,12 @@ import { byId, inputById, setIfNotFocused } from "./dom";
 import { ids, modeRadioId } from "./panelTemplate";
 
 const MAXED_CLASS = "is-maxed";
+const PLAYING_CLASS = "is-playing";
+const PRESSED_ATTRIBUTE = "aria-pressed";
 
 export function syncInputs(panel: HTMLElement): void {
   const { settings, global } = store;
-  inputById(panel, ids.enable).checked = settings.enabled;
+  byId(panel, ids.enable).setAttribute(PRESSED_ATTRIBUTE, String(settings.enabled));
   setIfNotFocused(
     inputById(panel, ids.start),
     settings.start != null ? formatTimePrecise(settings.start) : "",
@@ -32,9 +33,7 @@ export function syncInputs(panel: HTMLElement): void {
 }
 
 export function syncPlayButton(panel: HTMLElement): void {
-  byId(panel, ids.gotoStart).textContent = isVideoPlaying()
-    ? t.panel.stop
-    : t.panel.playFromBeginning;
+  byId(panel, ids.play).classList.toggle(PLAYING_CLASS, isVideoPlaying());
 }
 
 export function syncStatus(panel: HTMLElement): void {

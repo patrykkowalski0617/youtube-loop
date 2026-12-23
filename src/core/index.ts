@@ -9,6 +9,7 @@ export * from "./savedSearch";
 export * from "./savedSort";
 export * from "./scrub";
 export * from "./settings";
+export * from "./shortcuts";
 export * from "./speed";
 export * from "./speedMode";
 export * from "./statsBuckets";

@@ -3,6 +3,7 @@ import { type ChangeKind, subscribe } from "../player";
 import { resetBurst } from "./burst";
 import { PANEL_ID } from "./dom";
 import { syncFragmentList } from "./fragmentList";
+import { syncHistoryControls } from "./historyControls";
 import { closeNoteEditors } from "./noteEditor";
 import { syncInputs, syncPlayButton, syncStatus } from "./panelSync";
 import { buildPanel } from "./panelTemplate";
@@ -29,9 +30,11 @@ export function syncPanel(kind: ChangeKind): void {
       syncStatus(panel);
       syncPlayButton(panel);
       syncFragmentList(panel);
+      syncHistoryControls(panel);
       break;
     case "fragments":
       syncFragmentList(panel);
+      syncHistoryControls(panel);
       break;
     case "status":
       syncStatus(panel);

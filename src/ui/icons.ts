@@ -12,3 +12,9 @@ export const UNDO_SVG = svg(
 export const REDO_SVG = svg(
   "M18.4 10.6A10.5 10.5 0 0 0 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16a7.99 7.99 0 0 1 7.6-5.5c1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z",
 );
+
+export const STOP_SVG = svg("M6 6h12v12H6z");
+
+export const PLAY_SVG = svg("M8 5v14l11-7z");
+
+export const RESTART_SVG = svg("M6 6h2v12H6zm3.5 6 8.5 6V6z");

@@ -6,8 +6,8 @@ import { loadForVideo, loadGlobal, removeFragment, store } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
-import { DRAWER_REDO_ID, DRAWER_UNDO_ID } from "./dom";
-import { mountSideDrawer, unmountSideDrawer } from "./sideDrawer";
+import { REDO_ID, UNDO_ID } from "./dom";
+import { mountPanel, unmountPanel } from "./panel";
 
 const VIDEO_ID = "video";
 const FRAGMENTS = [
@@ -16,9 +16,9 @@ const FRAGMENTS = [
 ];
 
 const undoButton = (): HTMLButtonElement | null =>
-  document.getElementById(DRAWER_UNDO_ID) as HTMLButtonElement | null;
+  document.getElementById(UNDO_ID) as HTMLButtonElement | null;
 const redoButton = (): HTMLButtonElement | null =>
-  document.getElementById(DRAWER_REDO_ID) as HTMLButtonElement | null;
+  document.getElementById(REDO_ID) as HTMLButtonElement | null;
 const ids = (): string[] => store.settings.fragments.map((f) => f.id);
 
 describe("undo and redo controls", () => {
@@ -29,19 +29,13 @@ describe("undo and redo controls", () => {
     await loadForVideo(VIDEO_ID);
     store.fragmentHistory = emptyHistory();
     store.settings.fragments = normalizeFragments(FRAGMENTS);
-    mountSideDrawer();
+    mountPanel();
   });
 
   afterEach(async () => {
-    unmountSideDrawer();
+    unmountPanel();
     await flushAsync();
     uninstallChromeMock();
-  });
-
-  it("sits in the dock under the drawer handle", () => {
-    const dock = document.getElementById("ytloop-drawer-dock");
-    expect(dock?.children).toHaveLength(2);
-    expect(dock?.children[1]?.id).toBe("ytloop-history");
   });
 
   it("starts with both buttons disabled and labelled", () => {
@@ -72,10 +66,5 @@ describe("undo and redo controls", () => {
     removeFragment("a");
     await loadForVideo("another");
     expect(undoButton()?.disabled).toBe(true);
-  });
-
-  it("builds the controls once however often the drawer is mounted", () => {
-    mountSideDrawer();
-    expect(document.querySelectorAll("#ytloop-history")).toHaveLength(1);
   });
 });

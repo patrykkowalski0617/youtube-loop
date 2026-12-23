@@ -4,6 +4,7 @@ import { isCurrentFragment, removeFragment, store } from "../player";
 
 import { byId, el } from "./dom";
 import { bindFragmentGestures, buildSelectionDock } from "./fragmentGestures";
+import { bindFragmentHover, markHovered } from "./fragmentHover";
 import { draftOf, isSelected, watchSelection } from "./fragmentState";
 import { TRASH_SVG } from "./icons";
 import { isEditorOpenIn } from "./noteEditor";
@@ -20,9 +21,7 @@ const SELECTED_CLASS = "selected";
 const BEING_EDITED_CLASS = "being-edited";
 const DOCK_CLASS = "ytloop-aside-dock";
 const EMPTY_CLASS = "ytloop-empty";
-const OPEN_CLASS = "is-open";
 
-let listOpen = false;
 let stopWatching: (() => void) | null = null;
 let renderedSignature: string | null = null;
 
@@ -35,12 +34,14 @@ function markRow(row: HTMLElement, fragment: Fragment): void {
   row.classList.toggle(CURRENT_CLASS, isCurrentFragment(fragment));
   row.classList.toggle(SELECTED_CLASS, isSelected(fragment.id));
   row.classList.toggle(BEING_EDITED_CLASS, draftOf(fragment.id) !== null);
+  markHovered(row, fragment.id);
 }
 
 function fragmentRow(fragment: Fragment, refresh: () => void): HTMLElement {
   const row = el("li", ROW_CLASS);
   row.dataset.id = fragment.id;
   markRow(row, fragment);
+  bindFragmentHover(row, fragment.id);
   const load = el("div", LOAD_CLASS);
   load.role = "button";
   load.tabIndex = 0;
@@ -82,16 +83,8 @@ function renderRows(list: HTMLElement, fragments: Fragment[], refresh: () => voi
 
 export function syncFragmentList(panel: HTMLElement): void {
   const { fragments } = store.settings;
-  const toggle = byId(panel, ids.fragToggle);
-  toggle.textContent = t.fragments.listLabel(fragments.length);
-  toggle.setAttribute("aria-expanded", String(listOpen));
-  toggle.classList.toggle(OPEN_CLASS, listOpen);
+  byId(panel, ids.fragCount).textContent = String(fragments.length);
   const aside = byId(panel, ids.fragAside);
-  aside.hidden = !listOpen;
-  if (!listOpen) {
-    renderedSignature = null;
-    return;
-  }
   if (isEditorOpenIn(aside)) return;
   const refresh = (): void => {
     renderedSignature = null;
@@ -104,14 +97,9 @@ export function syncFragmentList(panel: HTMLElement): void {
 }
 
 export function wireFragmentList(panel: HTMLElement): void {
-  listOpen = false;
   renderedSignature = null;
   stopWatching?.();
   stopWatching = watchSelection(() => {
-    syncFragmentList(panel);
-  });
-  byId(panel, ids.fragToggle).addEventListener("click", () => {
-    listOpen = !listOpen;
     syncFragmentList(panel);
   });
 }

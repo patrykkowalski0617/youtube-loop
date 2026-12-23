@@ -8,10 +8,10 @@ export const DRAWER_BODY_ID = "ytloop-drawer-body";
 export const DRAWER_SEARCH_ID = "ytloop-drawer-search";
 export const DRAWER_TAGS_ID = "ytloop-drawer-tags";
 export const DRAWER_DOCK_ID = "ytloop-drawer-dock";
-export const DRAWER_HISTORY_ID = "ytloop-history";
-export const DRAWER_UNDO_ID = "ytloop-undo";
-export const DRAWER_REDO_ID = "ytloop-redo";
 export const DRAWER_SORT_ID = "ytloop-drawer-sort";
+export const HISTORY_ID = "ytloop-history";
+export const UNDO_ID = "ytloop-undo";
+export const REDO_ID = "ytloop-redo";
 export const ACCOUNT_ID = "ytloop-account";
 export const ACTIVE_BUTTON_CLASS = "ytloop-active";
 
@@ -54,13 +54,35 @@ export function flashState(el: HTMLElement, className: string, ms: number): void
   }, ms);
 }
 
-const EDITABLE_SELECTOR = "input, textarea, [contenteditable='true'], [contenteditable='']";
+const TEXT_ENTRY_SELECTOR = "textarea, select, [contenteditable]:not([contenteditable='false'])";
+const TEXT_INPUT_TYPES: ReadonlySet<string> = new Set([
+  "text",
+  "search",
+  "email",
+  "url",
+  "tel",
+  "password",
+  "number",
+  "date",
+  "datetime-local",
+  "month",
+  "time",
+  "week",
+]);
 
-const isEditable = (node: EventTarget | null): boolean =>
-  node instanceof HTMLElement && node.closest(EDITABLE_SELECTOR) !== null;
+function isEditable(node: EventTarget | null): boolean {
+  if (node instanceof HTMLInputElement) return TEXT_INPUT_TYPES.has(node.type);
+  return node instanceof HTMLElement && node.closest(TEXT_ENTRY_SELECTOR) !== null;
+}
+
+function deepActiveElement(): Element | null {
+  let active = document.activeElement;
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  return active;
+}
 
 export function isEditableTarget(target: EventTarget | null): boolean {
-  return isEditable(target) || isEditable(document.activeElement);
+  return isEditable(target) || isEditable(deepActiveElement());
 }
 
 const ENTER_KEY = "Enter";

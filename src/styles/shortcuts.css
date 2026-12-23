@@ -1,0 +1,52 @@
+#ytloop-drawer .ytloop-shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#ytloop-drawer .ytloop-shortcut-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height-lg);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: var(--text-body);
+  line-height: var(--leading);
+}
+
+#ytloop-drawer .ytloop-shortcut-keys {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+#ytloop-drawer .ytloop-shortcut-key {
+  min-width: var(--control-height-icon);
+  padding: var(--space-hair) var(--space-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: var(--text-micro);
+  font-weight: var(--weight-bold);
+  text-align: center;
+}
+
+#ytloop-drawer .ytloop-shortcut-join {
+  color: var(--fg-faint);
+  font-size: var(--text-micro);
+}
+
+#ytloop-drawer .ytloop-shortcut-action {
+  flex: 1;
+  color: var(--fg-muted);
+}

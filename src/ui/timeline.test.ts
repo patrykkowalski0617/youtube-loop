@@ -6,7 +6,7 @@ import { store } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
-import { clearSelection, selectedIds } from "./fragmentState";
+import { clearSelection, isHovered, selectedIds, setHovered } from "./fragmentState";
 import { isEditingNote } from "./noteEditor";
 import { removeTimeline, updateTimeline } from "./timeline";
 
@@ -219,6 +219,53 @@ describe("timeline strip", () => {
     store.video = { duration: DURATION } as HTMLVideoElement;
     store.settings.fragments = [];
     updateTimeline();
+    expect(strip()).toBeNull();
+  });
+});
+
+describe("timeline hover", () => {
+  beforeEach(() => {
+    installChromeMock();
+    mountPlayer();
+    store.videoId = "video";
+    store.video = { duration: DURATION } as HTMLVideoElement;
+    store.settings = {
+      ...defaultVideoSettings(),
+      fragments: normalizeFragments([PARENT, SUB, LATER]),
+    };
+    updateTimeline();
+  });
+
+  afterEach(() => {
+    removeTimeline();
+    store.video = null;
+    uninstallChromeMock();
+  });
+
+  const hoveredBars = (): (string | undefined)[] =>
+    bars()
+      .filter((b) => b.classList.contains("hovered"))
+      .map((b) => b.dataset.id);
+
+  it("shares the hover of a bar with the rest of the extension", () => {
+    bars()
+      .find((b) => b.dataset.id === SUB.id)
+      ?.dispatchEvent(new Event("pointerenter"));
+    expect(isHovered(SUB.id)).toBe(true);
+    expect(hoveredBars()).toEqual([SUB.id]);
+  });
+
+  it("marks the bar of a fragment hovered elsewhere without rebuilding the strip", () => {
+    const before = bars();
+    setHovered(LATER.id);
+    expect(hoveredBars()).toEqual([LATER.id]);
+    expect(bars()).toEqual(before);
+  });
+
+  it("drops the hover when the strip goes away", () => {
+    setHovered(LATER.id);
+    removeTimeline();
+    expect(isHovered(LATER.id)).toBe(false);
     expect(strip()).toBeNull();
   });
 });

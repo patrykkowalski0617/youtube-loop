@@ -3,6 +3,7 @@ import { store } from "../player";
 
 import { ACTIVE_BUTTON_CLASS, PANEL_ID, PLAYER_BUTTON_ID } from "./dom";
 import { placePanel } from "./drag";
+import { placeAside } from "./panelAside";
 import { boxOf, viewportBox } from "./viewport";
 
 export const getPanel = (): HTMLElement | null => document.getElementById(PANEL_ID);
@@ -16,7 +17,10 @@ export function setPanelVisible(visible: boolean): void {
   const panel = getPanel();
   if (!panel) return;
   panel.hidden = !visible;
-  if (visible) applyStoredPanelPosition();
+  if (visible) {
+    applyStoredPanelPosition();
+    placeAside(panel);
+  }
   document.getElementById(PLAYER_BUTTON_ID)?.classList.toggle(ACTIVE_BUTTON_CLASS, visible);
 }
 

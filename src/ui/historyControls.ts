@@ -1,21 +1,11 @@
 import { t } from "../i18n";
-import {
-  canRedoFragments,
-  canUndoFragments,
-  type ChangeKind,
-  redoFragments,
-  subscribe,
-  undoFragments,
-} from "../player";
+import { canRedoFragments, canUndoFragments, redoFragments, undoFragments } from "../player";
 
-import { DRAWER_HISTORY_ID, DRAWER_REDO_ID, DRAWER_UNDO_ID, el } from "./dom";
+import { el, HISTORY_ID, REDO_ID, UNDO_ID } from "./dom";
 import { REDO_SVG, UNDO_SVG } from "./icons";
 
 const HISTORY_CLASS = "ytloop-history";
 const BUTTON_CLASS = "ytloop-history-btn";
-const WATCHED_KINDS: ChangeKind[] = ["fragments", "settings"];
-
-let unsubscribe: (() => void) | null = null;
 
 function historyButton(id: string, icon: string, act: () => void): HTMLButtonElement {
   const button = el("button", BUTTON_CLASS);
@@ -25,30 +15,25 @@ function historyButton(id: string, icon: string, act: () => void): HTMLButtonEle
   return button;
 }
 
-export function syncHistoryControls(): void {
-  const undo = document.getElementById(DRAWER_UNDO_ID);
-  const redo = document.getElementById(DRAWER_REDO_ID);
-  if (!(undo instanceof HTMLButtonElement) || !(redo instanceof HTMLButtonElement)) return;
-  undo.title = t.history.undo;
-  undo.disabled = !canUndoFragments();
-  redo.title = t.history.redo;
-  redo.disabled = !canRedoFragments();
+function syncButton(root: ParentNode, id: string, label: string, enabled: boolean): void {
+  const button = root.querySelector(`#${id}`);
+  if (!(button instanceof HTMLButtonElement)) return;
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.disabled = !enabled;
+}
+
+export function syncHistoryControls(root: ParentNode): void {
+  syncButton(root, UNDO_ID, t.history.undo, canUndoFragments());
+  syncButton(root, REDO_ID, t.history.redo, canRedoFragments());
 }
 
 export function buildHistoryControls(): HTMLElement {
   const box = el("div", HISTORY_CLASS);
-  box.id = DRAWER_HISTORY_ID;
+  box.id = HISTORY_ID;
   box.append(
-    historyButton(DRAWER_UNDO_ID, UNDO_SVG, undoFragments),
-    historyButton(DRAWER_REDO_ID, REDO_SVG, redoFragments),
+    historyButton(UNDO_ID, UNDO_SVG, undoFragments),
+    historyButton(REDO_ID, REDO_SVG, redoFragments),
   );
-  unsubscribe ??= subscribe((kind) => {
-    if (WATCHED_KINDS.includes(kind)) syncHistoryControls();
-  });
   return box;
-}
-
-export function stopHistoryControls(): void {
-  unsubscribe?.();
-  unsubscribe = null;
 }

@@ -65,6 +65,7 @@ function applySpeedIfEnabled(): void {
   if (store.settings.enabled) applySpeed();
 }
 
+/** @internal */
 export function setEnabled(enabled: boolean): void {
   store.settings.enabled = enabled;
   if (!enabled) {
@@ -73,6 +74,10 @@ export function setEnabled(enabled: boolean): void {
     releaseSpeed();
   } else if (speedActive()) applySpeedIfEnabled();
   commit();
+}
+
+export function toggleEnabled(): void {
+  setEnabled(!store.settings.enabled);
 }
 
 const currentVideoTime = (): number | null => store.video?.currentTime ?? null;
