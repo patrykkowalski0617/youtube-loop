@@ -3,6 +3,7 @@ import { type Fragment } from "../core";
 const selected = new Set<string>();
 const listeners = new Set<() => void>();
 let editing: { id: string; draft: string } | null = null;
+let hovered: string | null = null;
 
 const announce = (): void => {
   for (const listener of listeners) listener();
@@ -41,9 +42,18 @@ export function stopEditing(): void {
   announce();
 }
 
+export const isHovered = (id: string): boolean => hovered === id;
+
+export function setHovered(id: string | null): void {
+  if (hovered === id) return;
+  hovered = id;
+  announce();
+}
+
 export function keepSelectionWithin(fragments: Fragment[]): void {
   const existing = new Set(fragments.map((f) => f.id));
   for (const id of selected) if (!existing.has(id)) selected.delete(id);
+  if (hovered !== null && !existing.has(hovered)) hovered = null;
 }
 
 export function clearSelection(): void {

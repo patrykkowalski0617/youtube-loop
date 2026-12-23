@@ -6,6 +6,7 @@ export * from "./dom";
 export * from "./drag";
 export * from "./drawerTags";
 export * from "./fragmentGestures";
+export * from "./fragmentHover";
 export * from "./fragmentList";
 export * from "./fragmentState";
 export * from "./historyControls";

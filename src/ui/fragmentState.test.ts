@@ -5,10 +5,12 @@ import { normalizeFragments } from "../core";
 import {
   clearSelection,
   draftOf,
+  isHovered,
   isSelected,
   keepSelectionWithin,
   selectedIds,
   setDraft,
+  setHovered,
   startEditing,
   stopEditing,
   toggleSelected,
@@ -23,6 +25,38 @@ const FRAGMENTS = normalizeFragments([
 afterEach(() => {
   clearSelection();
   stopEditing();
+  setHovered(null);
+});
+
+describe("hover", () => {
+  it("holds one hovered fragment at a time", () => {
+    setHovered("a");
+    setHovered("b");
+    expect(isHovered("a")).toBe(false);
+    expect(isHovered("b")).toBe(true);
+  });
+
+  it("announces a change of the hovered fragment and stays quiet on a repeat", () => {
+    const listener = vi.fn();
+    const stop = watchSelection(listener);
+    setHovered("a");
+    setHovered("a");
+    setHovered(null);
+    stop();
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  it("forgets a hovered fragment that no longer exists", () => {
+    setHovered("gone");
+    keepSelectionWithin(FRAGMENTS);
+    expect(isHovered("gone")).toBe(false);
+  });
+
+  it("keeps a hovered fragment that still exists", () => {
+    setHovered("a");
+    keepSelectionWithin(FRAGMENTS);
+    expect(isHovered("a")).toBe(true);
+  });
 });
 
 describe("selection", () => {

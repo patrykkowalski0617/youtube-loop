@@ -4,6 +4,7 @@ import { isCurrentFragment, removeFragment, store } from "../player";
 
 import { byId, el } from "./dom";
 import { bindFragmentGestures, buildSelectionDock } from "./fragmentGestures";
+import { bindFragmentHover, markHovered } from "./fragmentHover";
 import { draftOf, isSelected, watchSelection } from "./fragmentState";
 import { TRASH_SVG } from "./icons";
 import { isEditorOpenIn } from "./noteEditor";
@@ -33,12 +34,14 @@ function markRow(row: HTMLElement, fragment: Fragment): void {
   row.classList.toggle(CURRENT_CLASS, isCurrentFragment(fragment));
   row.classList.toggle(SELECTED_CLASS, isSelected(fragment.id));
   row.classList.toggle(BEING_EDITED_CLASS, draftOf(fragment.id) !== null);
+  markHovered(row, fragment.id);
 }
 
 function fragmentRow(fragment: Fragment, refresh: () => void): HTMLElement {
   const row = el("li", ROW_CLASS);
   row.dataset.id = fragment.id;
   markRow(row, fragment);
+  bindFragmentHover(row, fragment.id);
   const load = el("div", LOAD_CLASS);
   load.role = "button";
   load.tabIndex = 0;

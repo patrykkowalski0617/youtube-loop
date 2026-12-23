@@ -3,6 +3,7 @@ import { isCurrentFragment } from "../player";
 
 import { el } from "./dom";
 import { bindFragmentGestures } from "./fragmentGestures";
+import { bindFragmentHover, markHovered } from "./fragmentHover";
 import { draftOf, isSelected } from "./fragmentState";
 
 const BAR_CLASS = "ytloop-timeline-bar";
@@ -12,6 +13,11 @@ const BEING_EDITED_CLASS = "being-edited";
 const LABEL_CLASS = "ytloop-timeline-label";
 const LANE_PROPERTY = "--ytloop-lane";
 
+export function markBars(strip: HTMLElement): void {
+  for (const bar of strip.querySelectorAll<HTMLElement>(`.${BAR_CLASS}`))
+    if (bar.dataset.id) markHovered(bar, bar.dataset.id);
+}
+
 export function buildBar(
   placement: LanePlacement,
   duration: number,
@@ -19,6 +25,7 @@ export function buildBar(
 ): HTMLElement {
   const { fragment, lane } = placement;
   const bar = el("div", BAR_CLASS);
+  bar.dataset.id = fragment.id;
   bar.role = "button";
   bar.tabIndex = 0;
   bar.style.left = `${(fragment.start / duration) * PERCENT}%`;
@@ -30,5 +37,6 @@ export function buildBar(
   if (draft !== null) bar.classList.add(BEING_EDITED_CLASS);
   bar.appendChild(el("span", LABEL_CLASS, draft ?? fragment.comment));
   bindFragmentGestures(bar, fragment, refresh);
+  bindFragmentHover(bar, fragment.id);
   return bar;
 }

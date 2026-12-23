@@ -6,7 +6,7 @@ import { attachVideo, loadForVideo, loadGlobal, notify, store } from "../player"
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
-import { clearSelection, startEditing, stopEditing } from "./fragmentState";
+import { clearSelection, isHovered, setHovered, startEditing, stopEditing } from "./fragmentState";
 import { isEditingNote } from "./noteEditor";
 import { mountPanel, unmountPanel } from "./panel";
 
@@ -58,6 +58,7 @@ describe("fragment list", () => {
   afterEach(async () => {
     clearSelection();
     stopEditing();
+    setHovered(null);
     unmountPanel();
     await flushAsync();
     store.video = null;
@@ -68,6 +69,19 @@ describe("fragment list", () => {
     refreshList();
     expect(rows()[0]?.textContent).toContain("0:10.00 – 0:20.00");
     expect(rows()[0]?.textContent).toContain("intro");
+  });
+
+  it("shares the hover of a row with the bars above the progress bar", () => {
+    refreshList();
+    rows()[1]?.dispatchEvent(new Event("pointerenter"));
+    expect(isHovered("b")).toBe(true);
+    expect(rows().map((r) => r.classList.contains("hovered"))).toEqual([false, true, false]);
+  });
+
+  it("marks the row of a fragment hovered above the progress bar", () => {
+    refreshList();
+    setHovered("c");
+    expect(rows().map((r) => r.classList.contains("hovered"))).toEqual([false, false, true]);
   });
 
   it("says so when there are no fragments", () => {

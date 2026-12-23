@@ -468,8 +468,8 @@
   flex-direction: column;
   gap: var(--space-hair);
   max-height: var(--aside-max-height);
-  margin: 0;
-  padding: 0;
+  margin: calc(-1 * var(--fragment-hover-glow-blur));
+  padding: var(--fragment-hover-glow-blur);
   overflow-y: auto;
   list-style: none;
 }
@@ -488,7 +488,6 @@
 
 #ytloop-panel .ytloop-fragment-row.current {
   background: var(--accent-wash);
-  box-shadow: inset var(--current-bar) 0 0 var(--accent);
 }
 
 #ytloop-panel .ytloop-fragment-load {
@@ -538,7 +537,11 @@
 }
 
 @media (hover: hover) {
-  #ytloop-panel .ytloop-fragment-load:hover {
+  #ytloop-panel .ytloop-fragment-row.hovered {
+    box-shadow: 0 0 var(--fragment-hover-glow-blur) var(--fragment-list-glow);
+  }
+
+  #ytloop-panel .ytloop-fragment-row.hovered .ytloop-fragment-load {
     background: var(--state-hover);
   }
 
@@ -546,7 +549,7 @@
     opacity: 0;
   }
 
-  #ytloop-panel .ytloop-fragment-row:hover .ytloop-fragment-remove,
+  #ytloop-panel .ytloop-fragment-row.hovered .ytloop-fragment-remove,
   #ytloop-panel .ytloop-fragment-remove:focus-visible {
     opacity: 1;
   }

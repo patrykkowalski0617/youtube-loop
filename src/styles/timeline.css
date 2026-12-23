@@ -80,12 +80,13 @@
 }
 
 @media (hover: hover) {
-  #ytloop-timeline .ytloop-timeline-bar:hover {
+  #ytloop-timeline .ytloop-timeline-bar.hovered {
     background: var(--timeline-fill-hover);
+    box-shadow: 0 0 var(--fragment-hover-glow-blur) var(--fragment-hover-glow);
   }
 
-  #ytloop-timeline .ytloop-timeline-bar.current:hover {
-    background: var(--c-brand-light);
+  #ytloop-timeline .ytloop-timeline-bar.current.hovered {
+    background: var(--timeline-current-hover);
   }
 }
 
@@ -98,7 +99,7 @@
 }
 
 #ytloop-timeline .ytloop-timeline-bar.selected,
-#ytloop-timeline .ytloop-timeline-bar.selected:hover {
+#ytloop-timeline .ytloop-timeline-bar.selected.hovered {
   background: var(--selection-fill);
 }
 

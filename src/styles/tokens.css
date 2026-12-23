@@ -1,11 +1,10 @@
 :root {
   --c-brand: oklch(0.631 0.255 23.6);
-  --c-brand-light: oklch(0.647 0.24 19.8);
   --c-brand-dark: oklch(0.583 0.236 24.6);
   --c-brand-soft: oklch(0.694 0.199 15.4);
-  --c-ink-950: oklch(0.168 0 90);
-  --c-ink-850: oklch(0.239 0 90);
-  --c-ink-50: oklch(0.958 0 90);
+  --c-ink-950: oklch(0.168 0.005 60);
+  --c-ink-850: oklch(0.239 0.005 60);
+  --c-ink-50: oklch(0.958 0.004 60);
   --c-ink-0: oklch(1 0 90);
   --c-tempo: oklch(0.574 0.195 257.9);
   --c-tempo-light: oklch(0.766 0.108 259.8);
@@ -83,7 +82,6 @@
   --aside-max-height: 320px;
   --icon-size: 16px;
   --mark-swatch-size: 6px;
-  --current-bar: 2px;
   --disabled-opacity: 0.4;
   --thumb-width: 112px;
   --thumb-ratio: 16 / 9;
@@ -123,6 +121,10 @@
   --timeline-edit-width: 170px;
   --timeline-fill: color-mix(in oklab, var(--c-ink-0) 62%, transparent);
   --timeline-fill-hover: var(--c-ink-0);
+  --timeline-current-hover: color-mix(in oklab, var(--c-brand) 78%, var(--c-ink-0));
+  --fragment-hover-glow: color-mix(in oklab, var(--c-ink-0) 85%, transparent);
+  --fragment-hover-glow-blur: 5px;
+  --fragment-list-glow: color-mix(in oklab, var(--c-ink-0) 15%, transparent);
   --timeline-shade: color-mix(in oklab, var(--c-ink-950) 70%, transparent);
   --selection-fill: var(--c-amber-soft);
   --selection-ink: var(--c-ink-950);
