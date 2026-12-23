@@ -11,7 +11,7 @@ import {
   selectedIds,
   watchSelection,
 } from "./fragmentState";
-import { isEditorOpenIn } from "./noteEditor";
+import { closeNoteEditors, isEditorOpenIn } from "./noteEditor";
 import { buildBar } from "./timelineBar";
 
 const TIMELINE_ID = "ytloop-timeline";
@@ -98,6 +98,7 @@ export function updateTimeline(): void {
 }
 
 export function removeTimeline(): void {
+  closeNoteEditors();
   getStrip()?.remove();
   renderedSignature = "";
   clearSelection();

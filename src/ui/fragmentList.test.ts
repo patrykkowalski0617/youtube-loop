@@ -8,6 +8,7 @@ import { flushAsync } from "../testing/flush";
 
 import { byId } from "./dom";
 import { clearSelection, startEditing, stopEditing } from "./fragmentState";
+import { isEditingNote } from "./noteEditor";
 import { mountPanel, unmountPanel } from "./panel";
 import { ids } from "./panelTemplate";
 
@@ -57,7 +58,6 @@ describe("fragment list", () => {
   });
 
   afterEach(async () => {
-    panel.querySelector(".ytloop-note-input")?.dispatchEvent(new FocusEvent("blur"));
     clearSelection();
     stopEditing();
     unmountPanel();
@@ -169,5 +169,15 @@ describe("fragment list", () => {
     fire(loadArea(1), "dblclick");
     fire(loadArea(0), "contextmenu");
     expect(panel.querySelector(".ytloop-note-input")).not.toBeNull();
+  });
+
+  it("closes an open editor and keeps its text when the panel goes away", () => {
+    openList();
+    fire(loadArea(1), "dblclick");
+    typeInto("kept");
+    expect(isEditingNote()).toBe(true);
+    unmountPanel();
+    expect(isEditingNote()).toBe(false);
+    expect(store.settings.fragments[1]?.comment).toBe("kept");
   });
 });

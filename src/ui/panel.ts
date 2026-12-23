@@ -3,6 +3,7 @@ import { type ChangeKind, subscribe } from "../player";
 import { resetBurst } from "./burst";
 import { PANEL_ID } from "./dom";
 import { syncFragmentList } from "./fragmentList";
+import { closeNoteEditors } from "./noteEditor";
 import { syncInputs, syncPlayButton, syncStatus } from "./panelSync";
 import { buildPanel } from "./panelTemplate";
 import { getPanel } from "./panelVisibility";
@@ -56,6 +57,7 @@ export function mountPanel(): HTMLElement | null {
 }
 
 export function unmountPanel(): void {
+  closeNoteEditors();
   resetBurst(getPanel());
   getPanel()?.remove();
   unsubscribe?.();

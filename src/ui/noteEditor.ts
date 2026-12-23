@@ -10,9 +10,13 @@ const EDITING_CLASS = "is-editing";
 const ENTER_KEY = "Enter";
 const ESCAPE_KEY = "Escape";
 
-let openEditors = 0;
+const openEditors = new Set<() => void>();
 
-export const isEditingNote = (): boolean => openEditors > 0;
+export const isEditingNote = (): boolean => openEditors.size > 0;
+
+export function closeNoteEditors(): void {
+  for (const commitOpen of [...openEditors]) commitOpen();
+}
 
 export interface NoteEditorOptions {
   host: HTMLElement;
@@ -29,17 +33,20 @@ export function openNoteEditor({ host, fragment, close }: NoteEditorOptions): vo
   input.placeholder = t.fragments.notePlaceholder;
 
   let committed = false;
+  const commitOpen = (): void => {
+    commit(true);
+  };
   const commit = (save: boolean): void => {
     if (committed) return;
     committed = true;
-    openEditors -= 1;
+    openEditors.delete(commitOpen);
     unshield();
     if (save) setFragmentComment(fragment.id, input.value);
     stopEditing();
     close();
   };
 
-  openEditors += 1;
+  openEditors.add(commitOpen);
   const unshield = shieldKeys(input, (e) => {
     if (e.key === ENTER_KEY) commit(true);
     if (e.key === ESCAPE_KEY) commit(false);
