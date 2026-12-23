@@ -38,4 +38,3 @@ src/
 4. Entry point, manifest pointing at `src/content/index.ts` and `src/styles/content.css`. ✅
 5. README/CLAUDE.md/docs updated, version bumped to 2.0.0. ✅
 6. `npm run check` and `npm run build` green. ✅ Manual smoke test by the user (T1). ⏳
-7. Playground page for live layout work (`npm run dev:playground`). ✅

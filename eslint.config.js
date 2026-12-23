@@ -42,7 +42,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["vite.config.ts", "vite.playground.config.ts", "vitest.config.ts", "eslint.config.js"],
+    files: ["vite.config.ts", "vitest.config.ts", "eslint.config.js"],
     rules: { "no-restricted-syntax": "off" },
   },
   {

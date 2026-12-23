@@ -108,7 +108,6 @@ Requires Node 22 (`.nvmrc`).
 ```sh
 npm install
 npm run dev              # Vite + CRXJS: load dist/ unpacked once, then edits hot-reload on youtube.com
-npm run dev:playground   # standalone page with a mock player - tweak the layout without YouTube
 npm run check            # typecheck + lint + format check + tests
 npm run build            # dist/ + release/youtube-loop-<version>.zip
 ```
@@ -116,12 +115,6 @@ npm run build            # dist/ + release/youtube-loop-<version>.zip
 `npm run dev` writes a development build to `dist/`; load that folder as an
 unpacked extension and keep the dev server running — content-script and CSS
 changes are hot-reloaded on the YouTube tab.
-
-`npm run dev:playground` opens `http://localhost:5173/watch?v=playground`, a
-page with a fake YouTube player (`#movie_player`, progress bar, control bar) and
-a CC0 sample video. `chrome.storage` is mocked with `localStorage`, so saved
-videos, fragments and stats persist between reloads; the header has a dark-theme
-toggle and a reset button.
 
 ### Layout
 
@@ -137,7 +130,6 @@ src/
   background/ MV3 service worker: the only place the sync engine runs
   i18n/      every user-visible string
   styles/    tokens.css (all colours) + one CSS file per feature
-playground/  mock YouTube page for live layout work
 docs/        plan, open threads, things that look removable but are not
 ```
 

@@ -36,8 +36,7 @@ Check this list before every cleanup.
   importing the content-script chunk. Renaming it back breaks sync with no error
   in the build output.
 - `src/testing/chromeMock.ts` looks like production code but is only imported by
-  `*.test.ts`. It is excluded from coverage and never reaches a bundle; the
-  playground has its own separate storage mock because it runs in a real page.
+  `*.test.ts`. It is excluded from coverage and never reaches a bundle.
 - The panel and the practice chart are shown and hidden with the `hidden`
   attribute, never `style.display`. An inline `display` overrides the
   stylesheet's `display: flex`, which silently disables every `gap` in the
