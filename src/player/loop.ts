@@ -75,7 +75,7 @@ export function toggleLoopPlayback(): void {
   store.desiredPlayState = next;
   if (next === "play") {
     resetSpeed();
-    if (speedActive()) applySpeed();
+    if (store.settings.enabled && speedActive()) applySpeed();
     seekToStart();
   }
   enforceDesiredState();
