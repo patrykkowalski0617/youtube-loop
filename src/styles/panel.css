@@ -5,7 +5,7 @@
   z-index: var(--z-panel);
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--section-gap);
   width: var(--panel-width);
   max-width: calc(100vw - var(--space-6));
   padding: var(--space-3);
@@ -75,51 +75,6 @@
   color: var(--accent);
 }
 
-#ytloop-panel .ytloop-switch {
-  display: inline-flex;
-  cursor: pointer;
-}
-
-#ytloop-panel .ytloop-switch input,
-#ytloop-panel .ytloop-toggle input {
-  appearance: none;
-  position: relative;
-  flex: none;
-  width: 30px;
-  height: 17px;
-  margin: 0;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--surface-sunken);
-  cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out);
-}
-
-#ytloop-panel .ytloop-switch input::after,
-#ytloop-panel .ytloop-toggle input::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 11px;
-  height: 11px;
-  border-radius: var(--radius-pill);
-  background: var(--fg-muted);
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-#ytloop-panel .ytloop-switch input:checked,
-#ytloop-panel .ytloop-toggle input:checked {
-  border-color: transparent;
-  background: var(--accent-strong);
-}
-
-#ytloop-panel .ytloop-switch input:checked::after,
-#ytloop-panel .ytloop-toggle input:checked::after {
-  transform: translateX(13px);
-  background: var(--c-ink-0);
-}
-
 #ytloop-panel .ytloop-icon-btn {
   display: inline-flex;
   flex: none;
@@ -137,51 +92,65 @@
   cursor: pointer;
 }
 
-#ytloop-panel .ytloop-deck {
+#ytloop-panel .ytloop-section {
+  padding: var(--section-pad);
+  border-radius: var(--section-radius);
+  background: var(--section-bg);
+}
+
+#ytloop-panel .ytloop-stopwatch {
   display: grid;
-  grid-template-columns: 1fr var(--panel-aside);
-  align-items: center;
-  gap: var(--space-3);
+  grid-template-columns: 1fr var(--panel-edge-column);
 }
 
 #ytloop-panel .ytloop-marks {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 0;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  background: var(--control-bg);
+}
+
+#ytloop-panel .ytloop-mark {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
 }
 
 #ytloop-panel .ytloop-mark + .ytloop-mark {
   border-left: 1px solid var(--border);
 }
 
-#ytloop-panel .ytloop-mark {
+#ytloop-panel .ytloop-mark-label {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  min-width: 0;
-  padding: var(--space-2);
+  color: var(--fg-faint);
+  font-size: var(--text-micro);
 }
 
-#ytloop-panel .ytloop-deck-add {
-  width: var(--panel-aside);
-  height: var(--panel-aside);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--fg-muted);
-  font-family: inherit;
-  font-size: var(--text-title);
-  font-weight: var(--weight-bold);
-  cursor: pointer;
-  transition:
-    background var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+#ytloop-panel .ytloop-mark-label::before {
+  content: "";
+  width: var(--mark-swatch-size);
+  height: var(--mark-swatch-size);
+  border-radius: var(--radius-pill);
 }
 
-#ytloop-panel .ytloop-deck-add.is-added {
-  background: var(--accent-wash);
-  color: var(--accent);
+#ytloop-panel .ytloop-mark-start .ytloop-mark-label::before {
+  background: var(--c-mark-start);
+}
+
+#ytloop-panel .ytloop-mark-end .ytloop-mark-label::before {
+  background: var(--c-mark-end);
+}
+
+#ytloop-panel .ytloop-mark-value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--control-height);
 }
 
 #ytloop-panel .ytloop-readout {
@@ -229,46 +198,39 @@
   cursor: pointer;
 }
 
-#ytloop-panel .ytloop-transport {
-  display: grid;
-}
-
-#ytloop-panel .ytloop-play {
-  height: var(--control-height-lg);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--accent-wash);
+#ytloop-panel .ytloop-lap {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--control-bg);
   color: var(--accent);
   font-family: inherit;
-  font-size: var(--text-body);
+  font-size: var(--text-lap);
   font-weight: var(--weight-bold);
   cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+#ytloop-panel .ytloop-lap.is-added {
+  background: var(--accent-wash);
 }
 
 #ytloop-panel .ytloop-tempo {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-}
-
-#ytloop-panel .ytloop-mode-row {
-  display: grid;
-  grid-template-columns: 1fr var(--panel-aside);
-  align-items: center;
-  gap: var(--space-3);
-}
-
-#ytloop-panel .ytloop-mode-row .ytloop-switch {
-  justify-self: center;
+  gap: var(--section-pad);
 }
 
 #ytloop-panel .ytloop-segments {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  padding: 2px;
+  height: var(--control-height);
+  padding: var(--space-hair);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--control-bg);
 }
 
 #ytloop-panel .ytloop-segment input {
@@ -278,13 +240,14 @@
 }
 
 #ytloop-panel .ytloop-segment span {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
   padding: 0 var(--space-1);
   border-radius: var(--radius-sm);
   color: var(--fg-faint);
   font-size: var(--text-micro);
-  line-height: 22px;
-  text-align: center;
   cursor: pointer;
 }
 
@@ -300,8 +263,8 @@
 
 #ytloop-panel .ytloop-fields {
   display: grid;
-  grid-template-columns: var(--field-columns);
-  gap: var(--space-2);
+  grid-template-columns: var(--panel-columns);
+  gap: var(--panel-column-gap);
 }
 
 #ytloop-panel .ytloop-mode-group {
@@ -319,6 +282,10 @@
   min-width: 0;
 }
 
+#ytloop-panel .ytloop-field-edge {
+  grid-column: -2;
+}
+
 #ytloop-panel .ytloop-field span {
   color: var(--fg-faint);
   font-size: var(--text-micro);
@@ -330,7 +297,7 @@
   padding: 0 var(--space-1);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--control-bg);
   color: var(--fg);
   font-family: inherit;
   font-size: var(--text-body);
@@ -344,52 +311,98 @@
   outline: none;
 }
 
+#ytloop-panel .ytloop-transport {
+  display: grid;
+  grid-template-columns: var(--panel-columns);
+  gap: var(--panel-column-gap);
+}
+
+#ytloop-panel .ytloop-transport-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--control-bg);
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+#ytloop-panel .ytloop-transport-btn svg,
+#ytloop-panel .ytloop-history-btn svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+#ytloop-panel .ytloop-transport-btn.is-playing {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+#ytloop-panel .ytloop-loop-toggle {
+  position: relative;
+  border-style: dashed;
+  background: transparent;
+  color: var(--fg-faint);
+}
+
+#ytloop-panel .ytloop-loop-toggle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--panel-column-gap) / -2);
+  border-left: 1px solid var(--border);
+}
+
+#ytloop-panel .ytloop-loop-toggle[aria-pressed="true"] {
+  border: 1px solid transparent;
+  background: var(--accent-strong);
+  color: var(--c-ink-0);
+}
+
 @media (hover: hover) {
   #ytloop-panel .ytloop-icon-btn:hover,
-  #ytloop-panel .ytloop-now:hover {
+  #ytloop-panel .ytloop-now:hover,
+  #ytloop-panel .ytloop-transport-btn:hover,
+  #ytloop-panel .ytloop-lap:hover {
     background: var(--state-hover);
     color: var(--fg);
   }
 
-  #ytloop-panel .ytloop-play:hover {
-    background: color-mix(in oklab, var(--accent) 22%, transparent);
+  #ytloop-panel .ytloop-transport-btn.is-playing:hover {
+    background: var(--accent-ring);
+    color: var(--accent);
+  }
+
+  #ytloop-panel .ytloop-loop-toggle[aria-pressed="true"]:hover {
+    background: var(--accent);
+    color: var(--c-ink-0);
   }
 }
 
-#ytloop-panel .ytloop-play:active,
+#ytloop-panel .ytloop-transport-btn:active,
+#ytloop-panel .ytloop-lap:active,
 #ytloop-panel .ytloop-now:active,
 #ytloop-panel .ytloop-icon-btn:active {
   transform: translateY(1px);
-}
-
-#ytloop-panel .ytloop-fragments-toggle {
-  height: var(--control-height);
-  padding: 0 var(--space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--fg-muted);
-  font-family: inherit;
-  font-size: var(--text-body);
-  text-align: left;
-  cursor: pointer;
-}
-
-#ytloop-panel .ytloop-fragments-toggle.is-open {
-  border-color: var(--accent);
-  background: var(--accent-wash);
-  color: var(--accent);
 }
 
 #ytloop-panel .ytloop-aside {
   position: absolute;
   top: 0;
   left: calc(100% + var(--aside-gap));
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-pad);
   width: var(--aside-width);
-  padding: var(--space-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg);
   box-shadow: 0 6px 20px var(--shadow-cast);
 }
 
@@ -398,8 +411,56 @@
   left: auto;
 }
 
-#ytloop-panel .ytloop-aside[hidden] {
-  display: none;
+#ytloop-panel .ytloop-aside-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+}
+
+#ytloop-panel .ytloop-aside-title {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-weight: var(--weight-bold);
+}
+
+#ytloop-panel .ytloop-aside-count {
+  color: var(--fg-faint);
+  font-weight: var(--weight-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+#ytloop-panel .ytloop-history {
+  display: flex;
+  gap: var(--space-1);
+}
+
+#ytloop-panel .ytloop-history-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--control-bg);
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+#ytloop-panel .ytloop-history-btn:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  #ytloop-panel .ytloop-history-btn:enabled:hover {
+    background: var(--state-hover);
+    color: var(--fg);
+  }
 }
 
 #ytloop-panel .ytloop-fragment-list {
@@ -422,11 +483,12 @@
   display: flex;
   align-items: center;
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--control-bg);
 }
 
 #ytloop-panel .ytloop-fragment-row.current {
   background: var(--accent-wash);
+  box-shadow: inset var(--current-bar) 0 0 var(--accent);
 }
 
 #ytloop-panel .ytloop-fragment-load {
@@ -476,8 +538,7 @@
 }
 
 @media (hover: hover) {
-  #ytloop-panel .ytloop-fragment-load:hover,
-  #ytloop-panel .ytloop-fragments-toggle:hover {
+  #ytloop-panel .ytloop-fragment-load:hover {
     background: var(--state-hover);
   }
 
@@ -499,16 +560,12 @@
   display: none;
 }
 
-#ytloop-panel .ytloop-aside-dock-slot {
-  margin-bottom: var(--space-2);
-}
-
 #ytloop-panel .ytloop-aside-dock {
   display: flex;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--control-bg);
 }
 
 #ytloop-panel .ytloop-aside-dock .ytloop-dock-btn {

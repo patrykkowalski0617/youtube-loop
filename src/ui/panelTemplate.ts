@@ -2,6 +2,7 @@ import { SPEED_MODES } from "../core";
 import { t } from "../i18n";
 
 import { LOOP_SVG, PANEL_ID } from "./dom";
+import { PLAY_SVG, RESTART_SVG, STOP_SVG } from "./icons";
 import { markLanguage } from "./language";
 import { extensionVersion } from "./version";
 
@@ -20,10 +21,13 @@ export const ids = {
   speedStart: "ytloop-speed-start",
   speedTarget: "ytloop-speed-target",
   speedStep: "ytloop-speed-step",
-  gotoStart: "ytloop-goto-start",
+  stop: "ytloop-stop",
+  play: "ytloop-play",
+  fromStart: "ytloop-from-start",
   fragAdd: "ytloop-frag-add",
-  fragToggle: "ytloop-frag-toggle",
   fragAside: "ytloop-frag-aside",
+  fragCount: "ytloop-frag-count",
+  fragHistory: "ytloop-frag-history",
   fragDock: "ytloop-frag-dock",
   fragList: "ytloop-frag-list",
 } as const;
@@ -31,14 +35,19 @@ export const ids = {
 export const MODE_RADIO_NAME = "ytloop-speed-mode";
 export const modeRadioId = (mode: string): string => `ytloop-mode-${mode}`;
 
-const readout = (label: string, inputId: string, buttonId: string): string => `
-  <div class="ytloop-mark">
-    <input type="text" id="${inputId}" class="ytloop-readout" placeholder="${t.panel.timePlaceholder}" aria-label="${label}" title="${label}" autocomplete="off" spellcheck="false">
-    <button id="${buttonId}" class="ytloop-now" title="${t.panel.setToCurrentTime(label)}">${t.panel.now}</button>
+type MarkEdge = "start" | "end";
+
+const readout = (edge: MarkEdge, label: string, inputId: string, buttonId: string): string => `
+  <div class="ytloop-mark ytloop-mark-${edge}">
+    <span class="ytloop-mark-label">${label}</span>
+    <div class="ytloop-mark-value">
+      <input type="text" id="${inputId}" class="ytloop-readout" placeholder="${t.panel.timePlaceholder}" aria-label="${label}" title="${label}" autocomplete="off" spellcheck="false">
+      <button id="${buttonId}" class="ytloop-now" title="${t.panel.setToCurrentTime(label)}">${t.panel.now}</button>
+    </div>
   </div>`;
 
-const numberField = (label: string, inputId: string): string => `
-  <label class="ytloop-field">
+const numberField = (label: string, inputId: string, extraClass = ""): string => `
+  <label class="ytloop-field ${extraClass}">
     <span>${label}</span>
     <input type="text" id="${inputId}" autocomplete="off" inputmode="decimal" spellcheck="false">
   </label>`;
@@ -49,6 +58,9 @@ const modeOption = (mode: string, label: string): string => `
     <span>${label}</span>
   </label>`;
 
+const transportButton = (id: string, label: string, icon: string, extraClass = ""): string => `
+  <button id="${id}" class="ytloop-transport-btn ${extraClass}" title="${label}" aria-label="${label}">${icon}</button>`;
+
 const panelMarkup = (): string => {
   const p = t.panel;
   return `
@@ -57,44 +69,43 @@ const panelMarkup = (): string => {
     <button id="${ids.close}" class="ytloop-icon-btn" title="${p.hidePanel}">${t.common.close}</button>
   </header>
 
-  <div class="ytloop-deck">
+  <section class="ytloop-section ytloop-stopwatch">
     <div class="ytloop-marks">
-      ${readout(p.start, ids.start, ids.setStart)}
-      ${readout(p.end, ids.end, ids.setEnd)}
+      ${readout("start", p.start, ids.start, ids.setStart)}
+      ${readout("end", p.end, ids.end, ids.setEnd)}
     </div>
-    <button id="${ids.fragAdd}" class="ytloop-deck-add" title="${t.fragments.addTitle}">${t.fragments.add}</button>
-  </div>
-
-  <button id="${ids.fragToggle}" class="ytloop-fragments-toggle" aria-expanded="false"></button>
-
-  <section class="ytloop-tempo">
-      <div class="ytloop-mode-row">
-        <div class="ytloop-segments">
-          ${SPEED_MODES.map((mode) => modeOption(mode, p.speedMode[mode])).join("")}
-        </div>
-        <label class="ytloop-switch" title="${p.enable}">
-          <input type="checkbox" id="${ids.enable}">
-          <span class="ytloop-sr">${p.enable}</span>
-        </label>
-      </div>
-      <div class="ytloop-fields">
-        <div class="ytloop-mode-group" id="${ids.constFields}">
-          ${numberField(p.speed, ids.constSpeed)}
-        </div>
-        <div class="ytloop-mode-group" id="${ids.speedFields}">
-          ${numberField(p.startSpeed, ids.speedStart)}
-          ${numberField(p.targetSpeed, ids.speedTarget)}
-          ${numberField(p.step, ids.speedStep)}
-        </div>
-        ${numberField(p.gap, ids.tail)}
-      </div>
+    <button id="${ids.fragAdd}" class="ytloop-lap" title="${t.fragments.addTitle}" aria-label="${t.fragments.addTitle}">${t.fragments.add}</button>
   </section>
 
-  <div class="ytloop-transport">
-    <button id="${ids.gotoStart}" class="ytloop-play"></button>
-  </div>
+  <section class="ytloop-section ytloop-tempo">
+    <div class="ytloop-segments">
+      ${SPEED_MODES.map((mode) => modeOption(mode, p.speedMode[mode])).join("")}
+    </div>
+    <div class="ytloop-fields">
+      <div class="ytloop-mode-group" id="${ids.constFields}">
+        ${numberField(p.speed, ids.constSpeed)}
+      </div>
+      <div class="ytloop-mode-group" id="${ids.speedFields}">
+        ${numberField(p.startSpeed, ids.speedStart)}
+        ${numberField(p.targetSpeed, ids.speedTarget)}
+        ${numberField(p.step, ids.speedStep)}
+      </div>
+      ${numberField(p.gap, ids.tail, "ytloop-field-edge")}
+    </div>
+  </section>
 
-  <aside id="${ids.fragAside}" class="ytloop-aside" hidden>
+  <section class="ytloop-section ytloop-transport">
+    ${transportButton(ids.stop, p.stop, STOP_SVG)}
+    ${transportButton(ids.play, p.play, PLAY_SVG)}
+    ${transportButton(ids.fromStart, p.playFromBeginning, RESTART_SVG)}
+    ${transportButton(ids.enable, p.enable, LOOP_SVG, "ytloop-loop-toggle")}
+  </section>
+
+  <aside id="${ids.fragAside}" class="ytloop-section ytloop-aside">
+    <div class="ytloop-aside-head">
+      <span class="ytloop-aside-title">${t.fragments.heading}<span id="${ids.fragCount}" class="ytloop-aside-count"></span></span>
+      <div id="${ids.fragHistory}" class="ytloop-aside-history"></div>
+    </div>
     <div id="${ids.fragDock}" class="ytloop-aside-dock-slot"></div>
     <ul id="${ids.fragList}" class="ytloop-fragment-list"></ul>
   </aside>`;

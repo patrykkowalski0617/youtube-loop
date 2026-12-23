@@ -71,11 +71,9 @@ describe("panel", () => {
     expect(inputById(panel, ids.start).value).toBe("0:10.00");
     expect(inputById(panel, ids.end).value).toBe("0:20.00");
 
-    const enable = inputById(panel, ids.enable);
-    enable.checked = true;
-    enable.dispatchEvent(new Event("change"));
+    byId(panel, ids.enable).click();
     expect(store.settings.enabled).toBe(true);
-    expect(inputById(panel, ids.enable).checked).toBe(true);
+    expect(byId(panel, ids.enable).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("pauses for the gap at the end of the segment, then restarts from the start", () => {

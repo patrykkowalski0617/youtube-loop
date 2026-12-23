@@ -8,10 +8,10 @@ export const DRAWER_BODY_ID = "ytloop-drawer-body";
 export const DRAWER_SEARCH_ID = "ytloop-drawer-search";
 export const DRAWER_TAGS_ID = "ytloop-drawer-tags";
 export const DRAWER_DOCK_ID = "ytloop-drawer-dock";
-export const DRAWER_HISTORY_ID = "ytloop-history";
-export const DRAWER_UNDO_ID = "ytloop-undo";
-export const DRAWER_REDO_ID = "ytloop-redo";
 export const DRAWER_SORT_ID = "ytloop-drawer-sort";
+export const HISTORY_ID = "ytloop-history";
+export const UNDO_ID = "ytloop-undo";
+export const REDO_ID = "ytloop-redo";
 export const ACCOUNT_ID = "ytloop-account";
 export const ACTIVE_BUTTON_CLASS = "ytloop-active";
 

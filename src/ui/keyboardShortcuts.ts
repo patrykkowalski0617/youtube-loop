@@ -2,10 +2,10 @@ import { findShortcut, type KeyPress, type ShortcutAction } from "../core";
 import {
   redoFragments,
   saveCurrent,
-  setEnabled,
   setEndFromVideo,
   setStartFromVideo,
   store,
+  toggleEnabled,
   toggleLoopPlayback,
   undoFragments,
 } from "../player";
@@ -16,9 +16,7 @@ import { isEditingNote } from "./noteEditor";
 
 const SHORTCUT_HANDLERS: Record<ShortcutAction, () => void> = {
   playFromStart: toggleLoopPlayback,
-  toggleLoop: () => {
-    setEnabled(!store.settings.enabled);
-  },
+  toggleLoop: toggleEnabled,
   addFragment: saveCurrent,
   setStart: setStartFromVideo,
   setEnd: setEndFromVideo,

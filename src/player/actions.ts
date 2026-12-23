@@ -75,6 +75,10 @@ export function setEnabled(enabled: boolean): void {
   commit();
 }
 
+export function toggleEnabled(): void {
+  setEnabled(!store.settings.enabled);
+}
+
 const currentVideoTime = (): number | null => store.video?.currentTime ?? null;
 
 const atTimeStep = (value: number | null): number | null =>

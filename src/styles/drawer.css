@@ -23,50 +23,6 @@
   cursor: pointer;
 }
 
-.ytloop-history {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-right: 0;
-  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-  background: var(--bg);
-  box-shadow: -2px 0 8px var(--shadow-cast);
-}
-
-.ytloop-history .ytloop-history-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--control-height);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--fg-muted);
-  cursor: pointer;
-}
-
-.ytloop-history .ytloop-history-btn + .ytloop-history-btn {
-  border-top: 1px solid var(--border);
-}
-
-.ytloop-history .ytloop-history-btn svg {
-  width: var(--history-icon);
-  height: var(--history-icon);
-}
-
-.ytloop-history .ytloop-history-btn:disabled {
-  color: var(--fg-faint);
-  cursor: default;
-}
-
-@media (hover: hover) {
-  .ytloop-history .ytloop-history-btn:enabled:hover {
-    background: var(--state-hover);
-    color: var(--fg);
-  }
-}
-
 .ytloop-drawer {
   position: fixed;
   top: 0;

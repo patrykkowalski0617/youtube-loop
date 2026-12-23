@@ -20,9 +20,7 @@ const SELECTED_CLASS = "selected";
 const BEING_EDITED_CLASS = "being-edited";
 const DOCK_CLASS = "ytloop-aside-dock";
 const EMPTY_CLASS = "ytloop-empty";
-const OPEN_CLASS = "is-open";
 
-let listOpen = false;
 let stopWatching: (() => void) | null = null;
 let renderedSignature: string | null = null;
 
@@ -82,16 +80,8 @@ function renderRows(list: HTMLElement, fragments: Fragment[], refresh: () => voi
 
 export function syncFragmentList(panel: HTMLElement): void {
   const { fragments } = store.settings;
-  const toggle = byId(panel, ids.fragToggle);
-  toggle.textContent = t.fragments.listLabel(fragments.length);
-  toggle.setAttribute("aria-expanded", String(listOpen));
-  toggle.classList.toggle(OPEN_CLASS, listOpen);
+  byId(panel, ids.fragCount).textContent = String(fragments.length);
   const aside = byId(panel, ids.fragAside);
-  aside.hidden = !listOpen;
-  if (!listOpen) {
-    renderedSignature = null;
-    return;
-  }
   if (isEditorOpenIn(aside)) return;
   const refresh = (): void => {
     renderedSignature = null;
@@ -104,14 +94,9 @@ export function syncFragmentList(panel: HTMLElement): void {
 }
 
 export function wireFragmentList(panel: HTMLElement): void {
-  listOpen = false;
   renderedSignature = null;
   stopWatching?.();
   stopWatching = watchSelection(() => {
-    syncFragmentList(panel);
-  });
-  byId(panel, ids.fragToggle).addEventListener("click", () => {
-    listOpen = !listOpen;
     syncFragmentList(panel);
   });
 }

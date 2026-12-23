@@ -67,19 +67,44 @@ function enforceDesiredState(): void {
   enforce();
 }
 
-export function toggleLoopPlayback(): void {
+function requestPlayState(next: PlayState): void {
+  store.desiredPlayState = next;
+  enforceDesiredState();
+  notify("settings");
+}
+
+const atLoopEnd = (video: HTMLVideoElement): boolean =>
+  store.settings.end != null &&
+  video.currentTime >= store.settings.end - LOOP_END_TOLERANCE_SECONDS;
+
+export function stopPlayback(): void {
+  if (!store.video) return;
+  cancelTail();
+  requestPlayState("pause");
+}
+
+export function resumePlayback(): void {
   const { video } = store;
   if (!video) return;
   cancelTail();
-  const next: PlayState = video.paused ? "play" : "pause";
-  store.desiredPlayState = next;
-  if (next === "play") {
-    resetSpeed();
-    if (store.settings.enabled && speedActive()) applySpeed();
-    seekToStart();
-  }
-  enforceDesiredState();
-  notify("settings");
+  if (store.settings.enabled && atLoopEnd(video)) restartLoop();
+  requestPlayState("play");
+}
+
+export function playFromStart(): void {
+  if (!store.video) return;
+  cancelTail();
+  resetSpeed();
+  if (store.settings.enabled && speedActive()) applySpeed();
+  seekToStart();
+  requestPlayState("play");
+}
+
+export function toggleLoopPlayback(): void {
+  const { video } = store;
+  if (!video) return;
+  if (video.paused) playFromStart();
+  else stopPlayback();
 }
 
 function completeLoopPass(): void {
@@ -122,7 +147,7 @@ export function onTimeUpdate(): void {
   const { start, end } = settings;
   if (end == null) return;
   if (video.playbackRate > 0) store.loopRateMin = Math.min(store.loopRateMin, video.playbackRate);
-  if (video.currentTime >= end - LOOP_END_TOLERANCE_SECONDS) {
+  if (atLoopEnd(video)) {
     completeLoopPass();
     const tail = store.global.tail > 0 ? store.global.tail : 0;
     if (tail > 0) startTail(tail);

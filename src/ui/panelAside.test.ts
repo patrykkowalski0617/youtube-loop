@@ -42,8 +42,8 @@ describe("placeAside", () => {
     expect(panel.classList.contains(FLIPPED_CLASS)).toBe(false);
   });
 
-  it("leaves a closed list alone", () => {
-    aside.hidden = true;
+  it("leaves the list alone while the panel is hidden", () => {
+    panel.hidden = true;
     asideRightEdge(VIEWPORT_WIDTH + 1);
     placeAside(panel);
     expect(panel.classList.contains(FLIPPED_CLASS)).toBe(false);
