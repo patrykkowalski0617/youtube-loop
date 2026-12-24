@@ -6,9 +6,7 @@ import {
   loadForVideo,
   loadGlobal,
   playerState,
-  removeMarkers,
   subscribe,
-  updateMarkers,
 } from "../player";
 import { notePageChanged } from "../store";
 import { isSyncConfigured, messaging, SYNC_MESSAGE, type SyncMessage } from "../sync";
@@ -30,11 +28,10 @@ import { getVideoElement, getVideoId, isWatchPage, NAVIGATE_FINISH_EVENT } from 
 import "../styles/content.css";
 
 const NAVIGATION_SETTLE_MS = 300;
-const MARKER_TICK_MS = 500;
+const TIMELINE_TICK_MS = 500;
 
 function leaveWatchPage(): void {
   unmountPanel();
-  removeMarkers();
   removeTimeline();
 }
 
@@ -70,18 +67,14 @@ function watchPulledData(): void {
   });
 }
 
-function markerTick(): void {
-  if (isWatchPage()) {
-    if (playerState().settings.enabled && document.getElementById(PANEL_ID)) updateMarkers();
-    updateTimeline();
-  }
-  requestAnimationFrame(() => setTimeout(markerTick, MARKER_TICK_MS));
+function timelineTick(): void {
+  if (isWatchPage()) updateTimeline();
+  requestAnimationFrame(() => setTimeout(timelineTick, TIMELINE_TICK_MS));
 }
 
 function bootstrap(): void {
   subscribe((kind) => {
     if (kind !== "settings" && kind !== "fragments") return;
-    updateMarkers();
     updateTimeline();
   });
   window.addEventListener(NAVIGATE_FINISH_EVENT, onNavigate);
@@ -96,7 +89,7 @@ function bootstrap(): void {
     if (!getVideoElement() || !document.getElementById(PANEL_ID)) void init();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
-  markerTick();
+  timelineTick();
   mountApp();
   void init();
 }

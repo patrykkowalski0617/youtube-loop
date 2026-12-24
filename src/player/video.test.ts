@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultGlobalSettings, defaultVideoSettings, emptyStats } from "../core";
 
-import { removeMarkers } from "./markers";
 import { resetPractice } from "./practice";
 import { NEUTRAL_SPEED, runtime } from "./runtime";
 import { type ChangeKind, playerState, setPlayerState, subscribe } from "./store";
@@ -20,6 +19,10 @@ const videoElement = (): HTMLVideoElement => {
   const video = document.querySelector("video");
   if (!video) throw new Error("no video");
   return video;
+};
+
+const setDuration = (seconds: number): void => {
+  Object.defineProperty(videoElement(), "duration", { value: seconds, configurable: true });
 };
 
 const fire = (type: string): void => {
@@ -45,7 +48,7 @@ beforeEach(() => {
 
 afterEach(() => {
   unsubscribe();
-  removeMarkers();
+  setPlayerState({ duration: null });
   runtime.video = null;
 });
 
@@ -100,10 +103,27 @@ describe("attachVideo", () => {
     expect(runtime.appliedSpeed).toBeNull();
   });
 
-  it("draws the markers when a new video loads", () => {
+  it("records the duration when a new video loads", () => {
     attachVideo();
+    setDuration(LOOP_END);
     fire("loadedmetadata");
-    expect(document.getElementById("ytloop-markers")).not.toBeNull();
+    expect(playerState().duration).toBe(LOOP_END);
+  });
+
+  it("records the duration of a video that loaded before it was attached", () => {
+    setDuration(LOOP_END);
+    attachVideo();
+    expect(playerState().duration).toBe(LOOP_END);
+  });
+
+  it("follows a duration that changes while the video plays", () => {
+    attachVideo();
+    setDuration(LOOP_END);
+    fire("durationchange");
+    expect(playerState().duration).toBe(LOOP_END);
+    setDuration(Number.POSITIVE_INFINITY);
+    fire("durationchange");
+    expect(playerState().duration).toBeNull();
   });
 
   it("runs the loop on every time update", () => {

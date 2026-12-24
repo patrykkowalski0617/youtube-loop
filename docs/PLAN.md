@@ -24,7 +24,7 @@ src/
   core/                 pure: constants, types, time, speed, fragments, stats, snapshot
   storage/              chrome.storage wrappers: video settings, global settings, stats, saved list
   youtube/              DOM selectors, video id, title, navigation URL
-  player/               loop engine (timeupdate, tail, restart, Space toggle, ratechange), markers
+  player/               loop engine (timeupdate, tail, restart, Space toggle, ratechange)
   ui/                   panel (template, wiring, sync), drawer, chart, fragments list, player button, drag
   i18n/                 strings
   styles/               tokens.css + one file per feature

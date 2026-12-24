@@ -26,9 +26,10 @@ export interface PlayerState {
   tags: Tag[];
   stats: VideoStats;
   statsUndo: VideoStats | null;
+  duration: number | null;
 }
 
-const playerStore = createStore<PlayerState>()(() => ({
+export const playerStore = createStore<PlayerState>()(() => ({
   videoId: null,
   settings: defaultVideoSettings(),
   fragmentHistory: emptyHistory(),
@@ -36,6 +37,7 @@ const playerStore = createStore<PlayerState>()(() => ({
   tags: [],
   stats: emptyStats(),
   statsUndo: null,
+  duration: null,
 }));
 
 export const playerState = (): PlayerState => playerStore.getState();

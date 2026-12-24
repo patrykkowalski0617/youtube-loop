@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, normalizeFragments } from "../core";
-import { removeMarkers, runtime, setPlayerState, updateMarkers } from "../player";
+import { runtime, setPlayerState } from "../player";
 import { setHovered } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { normalizedTree } from "../testing/domTree";
@@ -53,15 +53,9 @@ describe("player surface snapshots", () => {
 
   afterEach(() => {
     setHovered(null);
-    removeMarkers();
     removeTimeline();
     runtime.video = null;
     uninstallChromeMock();
-  });
-
-  it("progress-bar markers around the loop range", async () => {
-    updateMarkers();
-    await expect(normalizedTree(player())).toMatchFileSnapshot(golden("progressMarkers"));
   });
 
   it("timeline strip with nested fragments, one hovered", async () => {

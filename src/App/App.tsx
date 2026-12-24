@@ -1,5 +1,10 @@
-import { PlayerButton } from "@/components";
+import { PlayerButton, ProgressMarkers } from "@/components";
 
 export function App() {
-  return <PlayerButton />;
+  return (
+    <>
+      <PlayerButton />
+      <ProgressMarkers />
+    </>
+  );
 }

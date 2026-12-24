@@ -21,7 +21,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `src/core/` — pure logic (time, speed, fragments, stats, state shape). No DOM, no `chrome.*`.
 - `src/storage/` — the only place that touches `chrome.storage`. Promise-based.
 - `src/youtube/` — the only place that knows YouTube's DOM (selectors, video id, title, navigation).
-- `src/player/` — loop engine driving the `<video>` element and the progress-bar markers. Player state lives in a vanilla Zustand store (`store.ts`), written only through `setPlayerState`/`updateSettings`/`updateGlobal` (immutable); engine-only mutable fields live in `runtime.ts`.
+- `src/player/` — loop engine driving the `<video>` element. Player state lives in a vanilla Zustand store (`store.ts`), written only through `setPlayerState`/`updateSettings`/`updateGlobal` (immutable); engine-only mutable fields live in `runtime.ts`.
 - `src/App/` — the one React root (`mountApp`, StrictMode); YouTube-owned places are reached with portals.
 - `src/components/` — React components, one folder each, with their own stylesheet next to them.
 - `src/hooks/` — React hooks shared by components (`useTranslation`, `useHostNode`, `useHostSlot`).

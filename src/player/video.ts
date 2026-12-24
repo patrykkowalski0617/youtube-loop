@@ -1,15 +1,19 @@
+import { knownDuration } from "../core";
 import { getVideoElement } from "../youtube";
 
 import { onTimeUpdate } from "./loop";
-import { updateMarkers } from "./markers";
 import { markPaused, markResumed } from "./practice";
 import { runtime } from "./runtime";
 import { adoptVideoSpeed, onRateChange } from "./speed";
-import { notify } from "./store";
+import { notify, setPlayerState } from "./store";
+
+const noteDuration = (): void => {
+  setPlayerState({ duration: knownDuration(runtime.video?.duration) });
+};
 
 const onMediaLoaded = (): void => {
   adoptVideoSpeed();
-  updateMarkers();
+  noteDuration();
 };
 
 const onPlay = (): void => {
@@ -27,8 +31,10 @@ export function attachVideo(): void {
   if (!video || video === runtime.video) return;
   runtime.video = video;
   adoptVideoSpeed();
+  noteDuration();
   video.addEventListener("timeupdate", onTimeUpdate);
   video.addEventListener("loadedmetadata", onMediaLoaded);
+  video.addEventListener("durationchange", noteDuration);
   video.addEventListener("play", onPlay);
   video.addEventListener("pause", onPause);
   video.addEventListener("ratechange", onRateChange);

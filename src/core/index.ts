@@ -4,6 +4,7 @@ export * from "./fragments";
 export * from "./history";
 export * from "./lanes";
 export * from "./listNavigation";
+export * from "./markerLayout";
 export * from "./panelPosition";
 export * from "./records";
 export * from "./savedSearch";
