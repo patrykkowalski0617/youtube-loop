@@ -5,27 +5,31 @@ interface AutoOpened {
   mount: number;
 }
 
-interface PanelState {
+export interface PanelState {
   visible: boolean;
   mount: number;
   autoOpened: AutoOpened | null;
 }
 
-const panel = createStore<PanelState>()(() => ({ visible: false, mount: 0, autoOpened: null }));
+export const panelStore = createStore<PanelState>()(() => ({
+  visible: false,
+  mount: 0,
+  autoOpened: null,
+}));
 
-export const panelState = (): PanelState => panel.getState();
+export const panelState = (): PanelState => panelStore.getState();
 
 export function setPanelShown(visible: boolean): void {
-  panel.setState({ visible });
+  panelStore.setState({ visible });
 }
 
 export function notePanelMounted(): void {
-  panel.setState((s) => ({ mount: s.mount + 1 }));
+  panelStore.setState((s) => ({ mount: s.mount + 1 }));
 }
 
 export function claimAutoOpen(videoId: string | null): boolean {
   const { autoOpened, mount } = panelState();
   if (autoOpened?.videoId === videoId && autoOpened.mount === mount) return false;
-  panel.setState({ autoOpened: { videoId, mount } });
+  panelStore.setState({ autoOpened: { videoId, mount } });
   return true;
 }

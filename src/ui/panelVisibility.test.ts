@@ -6,7 +6,7 @@ import { setPlayerState } from "../player";
 import { notePanelMounted } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
-import { PANEL_ID, PLAYER_BUTTON_ID } from "./dom";
+import { PANEL_ID } from "./dom";
 import {
   applyStoredPanelPosition,
   autoOpenPanel,
@@ -112,13 +112,5 @@ describe("autoOpenPanel", () => {
     panel();
     autoOpenPanel(VIDEO_ID, true);
     expect(isPanelVisible()).toBe(true);
-  });
-
-  it("marks the player button while the panel shows", () => {
-    const button = document.createElement("button");
-    button.id = PLAYER_BUTTON_ID;
-    document.body.appendChild(button);
-    autoOpenPanel(VIDEO_ID, true);
-    expect(button.classList.contains("ytloop-active")).toBe(true);
   });
 });

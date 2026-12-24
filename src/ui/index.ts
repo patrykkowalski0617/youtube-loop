@@ -24,7 +24,6 @@ export * from "./panelSync";
 export * from "./panelTemplate";
 export * from "./panelVisibility";
 export * from "./panelWire";
-export * from "./playerButton";
 export * from "./playerControls";
 export * from "./practiceCharts";
 export * from "./practiceStats";

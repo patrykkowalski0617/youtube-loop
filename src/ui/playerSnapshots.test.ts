@@ -7,9 +7,6 @@ import { setHovered } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { normalizedTree } from "../testing/domTree";
 
-import { PLAYER_BUTTON_ID } from "./dom";
-import { unmountPanel } from "./panel";
-import { injectPlayerButton } from "./playerButton";
 import { removeTimeline, updateTimeline } from "./timeline";
 
 const DURATION = 200;
@@ -30,12 +27,6 @@ function stubRect(el: Element, rect: Partial<DOMRect>): void {
 function player(): HTMLElement {
   const node = document.getElementById("movie_player");
   if (!node) throw new Error("no player");
-  return node;
-}
-
-function button(): HTMLElement {
-  const node = document.getElementById(PLAYER_BUTTON_ID);
-  if (!node) throw new Error("no player button");
   return node;
 }
 
@@ -64,20 +55,8 @@ describe("player surface snapshots", () => {
     setHovered(null);
     removeMarkers();
     removeTimeline();
-    unmountPanel();
     runtime.video = null;
     uninstallChromeMock();
-  });
-
-  it("player button, panel closed", async () => {
-    injectPlayerButton();
-    await expect(normalizedTree(button())).toMatchFileSnapshot(golden("playerButtonClosed"));
-  });
-
-  it("player button, panel open", async () => {
-    injectPlayerButton();
-    button().click();
-    await expect(normalizedTree(button())).toMatchFileSnapshot(golden("playerButtonOpen"));
   });
 
   it("progress-bar markers around the loop range", async () => {

@@ -23,3 +23,7 @@
   color: var(--c-brand);
   opacity: 1;
 }
+
+.ytloop-slot {
+  display: contents;
+}

@@ -1,3 +1,4 @@
+import { mountApp } from "../App";
 import { onLanguageChange } from "../i18n";
 import {
   attachVideo,
@@ -9,12 +10,12 @@ import {
   subscribe,
   updateMarkers,
 } from "../player";
+import { notePageChanged } from "../store";
 import { isSyncConfigured, messaging, SYNC_MESSAGE, type SyncMessage } from "../sync";
 import {
   applyLanguage,
   applyStoredPanelPosition,
   autoOpenPanel,
-  injectPlayerButton,
   listenForShortcuts,
   mountPanel,
   mountSideDrawer,
@@ -47,7 +48,6 @@ async function init(): Promise<void> {
   attachVideo();
   await loadGlobal();
   mountPanel();
-  injectPlayerButton();
   mountSideDrawer();
   await loadForVideo(getVideoId());
   autoOpenPanel(playerState().videoId, hasFragments());
@@ -91,11 +91,13 @@ function bootstrap(): void {
   watchPulledData();
   onLanguageChange(applyLanguage);
   const observer = new MutationObserver(() => {
+    notePageChanged();
     if (!isWatchPage()) return;
     if (!getVideoElement() || !document.getElementById(PANEL_ID)) void init();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
   markerTick();
+  mountApp();
   void init();
 }
 

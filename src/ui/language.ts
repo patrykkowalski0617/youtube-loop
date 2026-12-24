@@ -2,7 +2,6 @@ import { currentLanguage } from "../i18n";
 
 import { mountPanel, unmountPanel } from "./panel";
 import { isPanelVisible, setPanelVisible } from "./panelVisibility";
-import { relabelPlayerButton } from "./playerButton";
 import { renderSideDrawer } from "./sideDrawer";
 
 export function markLanguage(node: HTMLElement): void {
@@ -14,6 +13,5 @@ export function applyLanguage(): void {
   unmountPanel();
   mountPanel();
   setPanelVisible(wasVisible);
-  relabelPlayerButton();
   renderSideDrawer();
 }

@@ -1,7 +1,8 @@
 # YouTube Loop — working rules
 
 Browser extension (Manifest V3, content script only) that loops a segment of a
-YouTube video. Vanilla TypeScript, no UI framework. Build: Vite + CRXJS.
+YouTube video. TypeScript; the UI is being ported to React 19 (plan in
+`docs/REACT_MIGRATION.md`), surface by surface. Build: Vite + CRXJS.
 Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 
 ## Commands
@@ -11,6 +12,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `npm run check` — structure + typecheck + lint (JS and CSS) + format check + dead code (knip) + tests. Must pass before any commit.
 - `npm run structure` — `scripts/checkStructure.mjs`: file and folder naming, hooks only in `hooks/`, component folder shape.
 - `npm run deadcode` — knip in production mode: unused files, exports and dependencies. An export used only by its test is marked `/** @internal */`.
+- `npm run css:compare -- <before.css> <after.css>` — `scripts/compareCss.mjs`: fails if a build lost or gained a rule, or reordered two rules that compete for the same element and property. Run it on the built stylesheet whenever CSS moves.
 - `npm test` — Vitest once; `npm run test:watch` for watch mode.
 
 ## Layout
@@ -20,8 +22,11 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `src/storage/` — the only place that touches `chrome.storage`. Promise-based.
 - `src/youtube/` — the only place that knows YouTube's DOM (selectors, video id, title, navigation).
 - `src/player/` — loop engine driving the `<video>` element and the progress-bar markers. Player state lives in a vanilla Zustand store (`store.ts`), written only through `setPlayerState`/`updateSettings`/`updateGlobal` (immutable); engine-only mutable fields live in `runtime.ts`.
-- `src/store/` — UI state in vanilla Zustand stores (fragment selection, panel, drawer, pending removals, account). No DOM.
-- `src/ui/` — panel, drawer, chart, fragments list, player button, drag. Markup + calls into core/player.
+- `src/App/` — the one React root (`mountApp`, StrictMode); YouTube-owned places are reached with portals.
+- `src/components/` — React components, one folder each, with their own stylesheet next to them.
+- `src/hooks/` — React hooks shared by components (`useTranslation`, `useHostNode`, `useHostSlot`).
+- `src/store/` — UI state in vanilla Zustand stores (fragment selection, panel, drawer, pending removals, account, page changes), with `useXStore` hooks in their own folders. No DOM.
+- `src/ui/` — the old DOM UI not ported yet (panel, drawer, chart, fragment list, timeline, drag). Markup + calls into core/player. Shrinks with every port.
 - `src/sync/` — Google sign-in and the Firestore mirror. `index.ts` exports only the SDK-free modules (`config`, `messages`, `runtime`); everything that pulls the Firebase SDK is reached through `internal.ts` and must never be imported by `content/` or `ui/`.
 - `src/background/serviceWorker.ts` — the MV3 service worker: the only place that runs the sync engine. Every manifest entry point needs a distinct file name; two entries both called `index.ts` make the build wire one chunk into both loaders.
 - `src/i18n/` — every user-visible string.

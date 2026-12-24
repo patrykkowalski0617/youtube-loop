@@ -56,7 +56,6 @@ export function keepFilterTagsWithin(known: Tag[]): void {
   if (kept !== tags) drawer.setState({ tags: kept });
 }
 
-/** @internal */
 export function resetDrawer(): void {
   drawer.setState(initialDrawer());
 }
