@@ -1,3 +1,4 @@
+import { steppedIndex } from "../core";
 import { currentLanguage, type Language, LANGUAGE_LABELS, LANGUAGES, t } from "../i18n";
 import { setAppLanguage } from "../player";
 
@@ -53,7 +54,7 @@ function openMenu(target: Menu): void {
 function moveFocus(menu: HTMLElement, from: EventTarget | null, step: number): void {
   const list = options(menu);
   const index = list.findIndex((option) => option === from);
-  const next = list[(index + step + list.length) % list.length];
+  const next = list[steppedIndex(index, step, list.length)];
   next?.focus();
 }
 

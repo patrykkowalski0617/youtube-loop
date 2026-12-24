@@ -8,6 +8,7 @@ import {
   type SyncState,
 } from "../sync";
 
+import { accountLabel } from "./accountLabel";
 import { ACCOUNT_ID, el } from "./dom";
 
 const SIGNED_IN_CLASS = "signed-in";
@@ -21,12 +22,6 @@ const send = async (type: SyncMessage["type"]): Promise<SyncState | null> => {
     return null;
   }
 };
-
-function accountLabel(s: SyncState): string {
-  if (s.status === "signed-in") return s.account?.email ?? s.account?.displayName ?? t.account.on;
-  if (s.status === "loading") return t.account.checking;
-  return t.account.off;
-}
 
 export function renderAccount(panel: HTMLElement): void {
   const row = panel.querySelector<HTMLElement>(`#${ACCOUNT_ID}`);

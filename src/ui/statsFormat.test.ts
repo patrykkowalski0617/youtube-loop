@@ -5,6 +5,7 @@ import {
   dayText,
   durationText,
   percentText,
+  playedText,
   stampText,
   tempoText,
   timesText,
@@ -39,5 +40,19 @@ describe("statistics formatting", () => {
   it("writes a timestamp as a date and says when nothing was stored", () => {
     expect(stampText(new Date("2026-09-26T12:00:00").getTime())).toBe("Sep 26");
     expect(stampText(0)).toBe("Never");
+  });
+});
+
+describe("playedText", () => {
+  it("says a video was never played", () => {
+    expect(playedText({ seconds: 0, lastPlayedAt: 0 })).toBe("Never played");
+  });
+
+  it("gives the time played, and when it was last played if known", () => {
+    expect(playedText({ seconds: 90, lastPlayedAt: 0 })).toBe("▶ 1:30 played");
+    const stamp = new Date("2026-03-04T12:00:00").getTime();
+    expect(playedText({ seconds: 90, lastPlayedAt: stamp })).toBe(
+      `▶ 1:30 played - last ${stampText(stamp)}`,
+    );
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { MS_PER_DAY, WEEK_DAYS } from "./constants";
-import { statsReport } from "./statsReport";
+import { isEmptyReport, statsReport } from "./statsReport";
 import { emptyDay, emptyStats } from "./statsShape";
 import { dayKey } from "./time";
 import { type DayStats, type VideoStats } from "./types";
@@ -109,5 +109,14 @@ describe("statsReport", () => {
     expect(report.completion).toBe(0);
     expect(report.avgRep).toBe(0);
     expect(report.tempoEdges.day).toBeNull();
+  });
+});
+
+describe("isEmptyReport", () => {
+  it("is empty with no practice and no watching, and not once either happened", () => {
+    expect(isEmptyReport(statsReport(emptyStats(), WEEK_DAYS, NOW))).toBe(true);
+    expect(isEmptyReport(statsReport(stats(), WEEK_DAYS, NOW))).toBe(false);
+    const practisedOnly = { ...emptyStats(), seconds: 60 };
+    expect(isEmptyReport(statsReport(practisedOnly, WEEK_DAYS, NOW))).toBe(false);
   });
 });

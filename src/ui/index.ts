@@ -1,7 +1,9 @@
 export * from "./account";
+export * from "./accountLabel";
 export * from "./bars";
 export * from "./burst";
 export * from "./chart";
+export * from "./chartModel";
 export * from "./dom";
 export * from "./drag";
 export * from "./drawerTags";
@@ -17,6 +19,7 @@ export * from "./languageSelect";
 export * from "./noteEditor";
 export * from "./panel";
 export * from "./panelAside";
+export * from "./panelFields";
 export * from "./panelSync";
 export * from "./panelTemplate";
 export * from "./panelVisibility";

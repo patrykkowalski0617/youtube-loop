@@ -142,3 +142,6 @@ export function statsReport(
     ...trends(stats, now),
   };
 }
+
+export const isEmptyReport = (report: StatsReport): boolean =>
+  report.totalSeconds === 0 && report.watchSeconds === 0;

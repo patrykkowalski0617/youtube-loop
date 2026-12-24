@@ -1,4 +1,4 @@
-import { CHART_RANGES, globalReport, type StatsReport, statsReport } from "../core";
+import { CHART_RANGES, globalReport, isEmptyReport, statsReport } from "../core";
 import { t } from "../i18n";
 import { playerState, undoLastRecord } from "../player";
 import { loadAllVideoStats } from "../storage";
@@ -58,16 +58,13 @@ function undoButton(body: HTMLElement): HTMLElement | null {
   return button;
 }
 
-const isEmpty = (report: StatsReport): boolean =>
-  report.totalSeconds === 0 && report.watchSeconds === 0;
-
 const kept = (nodes: (HTMLElement | null)[]): HTMLElement[] =>
   nodes.filter((node): node is HTMLElement => node !== null);
 
 function videoSections(): HTMLElement[] {
   const { stats, settings } = playerState();
   const report = statsReport(stats, drawerState().range);
-  if (isEmpty(report)) return [el("p", EMPTY_CLASS, t.practice.empty)];
+  if (isEmptyReport(report)) return [el("p", EMPTY_CLASS, t.practice.empty)];
   return kept([
     chartSection(report),
     ...statTileSections(report),
@@ -79,7 +76,7 @@ function videoSections(): HTMLElement[] {
 
 async function allSections(): Promise<HTMLElement[]> {
   const global = globalReport(await loadAllVideoStats(), drawerState().range);
-  if (isEmpty(global.report)) return [el("p", EMPTY_CLASS, t.practice.empty)];
+  if (isEmptyReport(global.report)) return [el("p", EMPTY_CLASS, t.practice.empty)];
   return kept([
     chartSection(global.report),
     ...statTileSections(global.report),

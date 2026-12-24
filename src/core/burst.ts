@@ -18,3 +18,6 @@ export function burstGeometry(panel: Size, viewport: Size): BurstGeometry | null
   const durationMs = Math.round(travelPx / BURST_SPEED_PX_PER_MS);
   return { reach, durationMs: Math.min(BURST_MAX_MS, Math.max(BURST_MIN_MS, durationMs)) };
 }
+
+export const burstFires = (previous: boolean | null, current: boolean): boolean =>
+  previous === false && current;

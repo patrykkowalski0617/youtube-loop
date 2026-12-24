@@ -1,4 +1,10 @@
-import { assignLanes, laneCount, type LanePlacement, PERCENT } from "../core";
+import {
+  assignLanes,
+  earliestSelectedPercent,
+  laneCount,
+  type LanePlacement,
+  stripBox,
+} from "../core";
 import { playerState, runtime } from "../player";
 import {
   clearSelection,
@@ -52,22 +58,19 @@ function rerender(): void {
 function selectionDock(duration: number): HTMLElement | null {
   const dock = buildSelectionDock(DOCK_CLASS);
   if (!dock) return null;
-  const ids = selectedIds();
-  const selected = playerState().settings.fragments.filter((f) => ids.includes(f.id));
-  const earliest = Math.min(...selected.map((f) => f.start));
-  dock.style.left = `${(earliest / duration) * PERCENT}%`;
+  const left = earliestSelectedPercent(playerState().settings.fragments, selectedIds(), duration);
+  dock.style.left = `${left}%`;
   return dock;
 }
 
 function position(strip: HTMLElement, player: HTMLElement): void {
   const bar = document.querySelector(PROGRESS_BAR_SELECTOR);
   if (!bar) return;
-  const barRect = bar.getBoundingClientRect();
-  if (barRect.width === 0) return;
-  const playerRect = player.getBoundingClientRect();
-  strip.style.left = `${barRect.left - playerRect.left}px`;
-  strip.style.width = `${barRect.width}px`;
-  strip.style.bottom = `${playerRect.bottom - barRect.top}px`;
+  const box = stripBox(bar.getBoundingClientRect(), player.getBoundingClientRect());
+  if (!box) return;
+  strip.style.left = `${box.left}px`;
+  strip.style.width = `${box.width}px`;
+  strip.style.bottom = `${box.bottom}px`;
 }
 
 export function updateTimeline(): void {

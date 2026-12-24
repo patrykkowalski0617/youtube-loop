@@ -1,4 +1,4 @@
-import { burstGeometry } from "../core";
+import { burstFires, burstGeometry } from "../core";
 
 import { el } from "./dom";
 
@@ -34,7 +34,7 @@ function fireBurst(panel: HTMLElement): void {
 export function updateBurst(panel: HTMLElement, atTarget: boolean): void {
   const wasAtTarget = known;
   known = atTarget;
-  if (wasAtTarget === null || wasAtTarget || !atTarget) return;
+  if (!burstFires(wasAtTarget, atTarget)) return;
   if (prefersReducedMotion()) return;
   fireBurst(panel);
 }

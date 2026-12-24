@@ -1,5 +1,4 @@
 import {
-  formatTime,
   type Fragment,
   fragmentNotes,
   normalizeTagNames,
@@ -16,7 +15,7 @@ import { el } from "./dom";
 import { savedTagsRow } from "./savedTags";
 import { startRemoval, undoRow } from "./savedUndo";
 import { setSideDrawerOpen } from "./sideDrawer";
-import { stampText } from "./statsFormat";
+import { playedText } from "./statsFormat";
 
 const CURRENT_CLASS = "current";
 const PENDING_CLASS = "pending";
@@ -43,13 +42,6 @@ function notesRow(e: SavedEntry): HTMLElement | null {
   for (const note of notes) row.appendChild(noteButton(e, note));
   if (hidden) row.appendChild(el("span", "ytloop-saved-note-more", t.drawer.moreNotes(hidden)));
   return row;
-}
-
-function playedText(played: PlayedSummary): string {
-  if (!(played.seconds > 0)) return t.drawer.neverPlayed;
-  const time = t.drawer.played(formatTime(played.seconds));
-  if (!(played.lastPlayedAt > 0)) return time;
-  return `${time} - ${t.stats.lastPlayed(stampText(played.lastPlayedAt))}`;
 }
 
 function thumbnail(e: SavedEntry): HTMLImageElement {

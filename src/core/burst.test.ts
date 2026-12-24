@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { burstGeometry } from "./burst";
+import { burstFires, burstGeometry } from "./burst";
 import { BURST_MAX_MS, BURST_MIN_MS, BURST_OVERSHOOT, BURST_SPEED_PX_PER_MS } from "./constants";
 
 const PANEL = { width: 324, height: 400 };
@@ -55,5 +55,17 @@ describe("burstGeometry", () => {
   it("gives nothing for a panel that cannot be measured", () => {
     expect(burstGeometry({ width: 0, height: 400 }, LAPTOP)).toBeNull();
     expect(burstGeometry({ width: 324, height: 0 }, LAPTOP)).toBeNull();
+  });
+});
+
+describe("burstFires", () => {
+  it("fires only when the target is reached after being below it", () => {
+    expect(burstFires(false, true)).toBe(true);
+    expect(burstFires(true, true)).toBe(false);
+    expect(burstFires(false, false)).toBe(false);
+  });
+
+  it("stays quiet on the first reading, before anything is known", () => {
+    expect(burstFires(null, true)).toBe(false);
   });
 });

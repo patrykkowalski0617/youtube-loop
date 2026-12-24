@@ -1,4 +1,11 @@
-import { dateLabel, dayFromKey, formatTime, PERCENT, TEMPO_DECIMALS } from "../core";
+import {
+  dateLabel,
+  dayFromKey,
+  formatTime,
+  PERCENT,
+  type PlayedSummary,
+  TEMPO_DECIMALS,
+} from "../core";
 import { t } from "../i18n";
 
 export const tempoText = (value: number): string => value.toFixed(TEMPO_DECIMALS);
@@ -19,3 +26,10 @@ export const dayText = (key: string | null): string =>
 
 export const stampText = (stamp: number): string =>
   stamp > 0 ? dateLabel(new Date(stamp)) : t.stats.never;
+
+export function playedText(played: PlayedSummary): string {
+  if (!(played.seconds > 0)) return t.drawer.neverPlayed;
+  const time = t.drawer.played(formatTime(played.seconds));
+  if (!(played.lastPlayedAt > 0)) return time;
+  return `${time} - ${t.stats.lastPlayed(stampText(played.lastPlayedAt))}`;
+}
