@@ -95,16 +95,17 @@ Check this list before every cleanup.
   is attached. YouTube reuses the same `<video>` across navigations and resets
   its own speed to Normal, so without it the remembered "YouTube speed" survives
   from the previous video and is handed back on the next release.
-- `src/styles/tags.css` is the one place outside `tokens.css` that composes a
+- `src/components/SavedTab/SavedTab.css` (the tag rules) is the one place outside `tokens.css` that composes a
   colour: `--tag-color: oklch(var(--tag-lightness) var(--tag-chroma)
 var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   on the element it is declared on, so the composition cannot live in
   `tokens.css` - there the per-chip hue would always resolve to the `:root`
   default. Lightness and chroma stay tokens, and every other tag rule mixes
   `var(--tag-color)`.
-- `src/ui/savedTags.ts` reads Enter and Escape through `shieldKeys`, not through
-  its own `keydown` listener. The shield stops immediate propagation at the
-  window in capture, so a listener on the field itself never runs.
+- `TagEditor` and `RenameField` (under `src/components/SavedTab`) read Enter and
+  Escape through `useKeyShield`, not through an `onKeyDown` prop. The shield
+  stops immediate propagation at the window in capture, so neither a listener
+  on the field itself nor React's own listener on the portal root ever runs.
 - The tag field builds its own suggestion list instead of a native `datalist`.
   The browser renders a datalist popup in its own chrome - unstyled, wrongly
   placed against a fixed panel on a YouTube page, and with no colour swatch, so

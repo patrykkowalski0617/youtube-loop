@@ -7,6 +7,7 @@ import {
   currentRamp,
   hasFragments,
   isCurrentFragment,
+  noteSavedChanged,
   notify,
   playerState,
   setPlayerState,
@@ -54,6 +55,15 @@ describe("player state updates", () => {
     expect(playerState().global).not.toBe(before);
     expect(playerState().global.tail).toBe(TAIL);
     expect(before.tail).toBe(defaultGlobalSettings().tail);
+  });
+});
+
+describe("saved list changes", () => {
+  it("bumps the saved revision on every change", () => {
+    const before = playerState().savedRevision;
+    noteSavedChanged();
+    noteSavedChanged();
+    expect(playerState().savedRevision).toBe(before + 2);
   });
 });
 

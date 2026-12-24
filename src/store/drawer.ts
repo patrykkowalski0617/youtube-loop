@@ -17,6 +17,7 @@ export type StatsScope = "video" | "all";
 
 export interface DrawerState {
   open: boolean;
+  visited: boolean;
   tab: TabId;
   query: string;
   sort: SavedSort;
@@ -27,6 +28,7 @@ export interface DrawerState {
 
 const initialDrawer = (): DrawerState => ({
   open: false,
+  visited: false,
   tab: "saved",
   query: "",
   sort: DEFAULT_SAVED_SORT,
@@ -43,6 +45,10 @@ export function updateDrawer(patch: Partial<DrawerState>): void {
   drawerStore.setState(patch);
 }
 
+export function setDrawerOpen(open: boolean): void {
+  drawerStore.setState((s) => ({ open, visited: s.visited || open }));
+}
+
 export function toggleFilterTag(name: string): void {
   const { tags } = drawerState();
   drawerStore.setState({
@@ -56,6 +62,7 @@ export function keepFilterTagsWithin(known: Tag[]): void {
   if (kept !== tags) drawerStore.setState({ tags: kept });
 }
 
+/** @internal */
 export function resetDrawer(): void {
   drawerStore.setState(initialDrawer());
 }

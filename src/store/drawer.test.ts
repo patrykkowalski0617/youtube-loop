@@ -6,6 +6,7 @@ import {
   drawerState,
   keepFilterTagsWithin,
   resetDrawer,
+  setDrawerOpen,
   toggleFilterTag,
   updateDrawer,
 } from "./drawer";
@@ -22,6 +23,7 @@ describe("drawer state", () => {
   it("starts closed on the saved tab with no filter", () => {
     expect(drawerState()).toEqual({
       open: false,
+      visited: false,
       tab: "saved",
       query: "",
       sort: DEFAULT_SAVED_SORT,
@@ -34,6 +36,17 @@ describe("drawer state", () => {
   it("patches only what it is given", () => {
     updateDrawer({ open: true, query: "solo" });
     expect(drawerState()).toMatchObject({ open: true, query: "solo", tab: "saved" });
+  });
+
+  it("remembers that the drawer was opened once it closes again", () => {
+    setDrawerOpen(true);
+    setDrawerOpen(false);
+    expect(drawerState()).toMatchObject({ open: false, visited: true });
+  });
+
+  it("does not count a close as a visit", () => {
+    setDrawerOpen(false);
+    expect(drawerState().visited).toBe(false);
   });
 
   it("toggles a tag in and out of the filter", () => {

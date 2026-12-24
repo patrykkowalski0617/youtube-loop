@@ -9,8 +9,6 @@ import { normalizedTree } from "../testing/domTree";
 import { removeDrawer, renderDrawer, showDrawerTab } from "../testing/drawer";
 import { flushAsync } from "../testing/flush";
 
-import { resetSavedTab } from "./savedTab";
-
 const NOW = new Date("2026-06-15T12:00:00Z");
 const CURRENT_ID = "current-video";
 const OTHER_ID = "other-video";
@@ -70,7 +68,6 @@ describe("drawer snapshots", () => {
   });
 
   afterEach(() => {
-    resetSavedTab();
     removeDrawer();
     uninstallChromeMock();
     vi.useRealTimers();

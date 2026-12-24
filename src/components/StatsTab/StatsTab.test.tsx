@@ -14,7 +14,7 @@ import {
 } from "@/core";
 import { setPlayerState } from "@/player";
 import { SAVED_LIST_KEY, videoStatsKey } from "@/storage";
-import { resetDrawer, updateDrawer } from "@/store";
+import { resetDrawer, setDrawerOpen, updateDrawer } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { flushAsync } from "@/testing/flush";
 
@@ -99,6 +99,7 @@ describe("StatsTab", () => {
       statsUndo: null,
       settings: { ...defaultVideoSettings(), fragments: [PLAYED_FRAGMENT, NEGLECTED_FRAGMENT] },
     });
+    setDrawerOpen(true);
     render(<StatsTab />);
   });
 
@@ -173,6 +174,20 @@ describe("StatsTab", () => {
     click(document.querySelector(".ytloop-undo-record"));
     expect(document.querySelector(".ytloop-undo-record")).toBeNull();
     expect(document.querySelector(".ytloop-empty")).not.toBeNull();
+  });
+
+  it("waits for the drawer to open before reading every video's statistics", async () => {
+    act(() => {
+      setDrawerOpen(false);
+      updateDrawer({ scope: "all" });
+    });
+    await settle();
+    expect(headings()).toEqual([]);
+    act(() => {
+      setDrawerOpen(true);
+    });
+    await settle();
+    expect(headings()).toContain("Library");
   });
 
   it("reloads every video's statistics when practice moves on", async () => {

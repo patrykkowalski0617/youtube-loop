@@ -10,15 +10,10 @@ import { syncInputs, syncPlayButton, syncStatus } from "./panelSync";
 import { buildPanel } from "./panelTemplate";
 import { getPanel } from "./panelVisibility";
 import { wirePanel } from "./panelWire";
-import { refreshTab } from "./sideDrawer";
 
 let unsubscribe: (() => void) | null = null;
 
-export function syncPanel(kind: ChangeKind): void {
-  if (kind === "saved") {
-    refreshTab("saved");
-    return;
-  }
+function syncPanel(kind: ChangeKind): void {
   const panel = getPanel();
   if (!panel) return;
   switch (kind) {

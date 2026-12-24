@@ -106,12 +106,6 @@
   font-size: var(--text-micro);
 }
 
-#ytloop-drawer .ytloop-empty {
-  margin: 0;
-  color: var(--fg-faint);
-  font-size: var(--text-body);
-}
-
 #ytloop-drawer .ytloop-undo-record {
   align-self: flex-start;
   padding: 0 var(--space-2);

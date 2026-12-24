@@ -5,10 +5,10 @@ import { act } from "@testing-library/react";
 
 import { setLanguage } from "@/i18n";
 import { setPlayerState } from "@/player";
+import { drawerState, setDrawerOpen, updateDrawer } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { removeDrawer, renderDrawer, showDrawerTab } from "@/testing/drawer";
 import { flushAsync } from "@/testing/flush";
-import { isSideDrawerOpen, resetSavedTab, setActiveTab, setSideDrawerOpen } from "@/ui";
 
 const tabs = (): (string | null)[] =>
   [...document.querySelectorAll("#ytloop-drawer-tabs button")].map((b) => b.textContent);
@@ -45,7 +45,6 @@ describe("Drawer", () => {
   });
 
   afterEach(() => {
-    resetSavedTab();
     removeDrawer();
     setLanguage("en");
     uninstallChromeMock();
@@ -62,7 +61,7 @@ describe("Drawer", () => {
 
   it("opens on the saved videos", async () => {
     act(() => {
-      setSideDrawerOpen(true);
+      setDrawerOpen(true);
     });
     await flushAsync();
     expect(drawer().classList.contains("open")).toBe(true);
@@ -81,23 +80,27 @@ describe("Drawer", () => {
     expect(document.getElementById("ytloop-drawer-list")).toBeNull();
   });
 
-  it("leaves the saved videos alone while the drawer stays shut", () => {
+  it("renders no tab until the drawer is first opened, then keeps it through closing", () => {
     act(() => {
-      setActiveTab("stats");
-      setActiveTab("saved");
+      updateDrawer({ tab: "settings" });
     });
     expect(body()?.childElementCount).toBe(0);
+    showDrawerTab("settings");
+    act(() => {
+      setDrawerOpen(false);
+    });
+    expect(body()?.childElementCount).toBeGreaterThan(0);
   });
 
   it("opens and closes on the handle", () => {
     act(() => {
       handle().click();
     });
-    expect(isSideDrawerOpen()).toBe(true);
+    expect(drawerState().open).toBe(true);
     act(() => {
       handle().click();
     });
-    expect(isSideDrawerOpen()).toBe(false);
+    expect(drawerState().open).toBe(false);
   });
 
   it("closes on the close button and on a click outside itself", () => {
@@ -105,19 +108,19 @@ describe("Drawer", () => {
     act(() => {
       drawer().querySelector<HTMLElement>(".ytloop-icon-btn")?.click();
     });
-    expect(isSideDrawerOpen()).toBe(false);
+    expect(drawerState().open).toBe(false);
     expect(drawer().classList.contains("open")).toBe(false);
 
     showDrawerTab("saved");
     pointerDown(document);
-    expect(isSideDrawerOpen()).toBe(false);
+    expect(drawerState().open).toBe(false);
   });
 
   it("stays open when the click lands inside it or on the handle", () => {
     showDrawerTab("saved");
     pointerDown(drawer());
     pointerDown(handle());
-    expect(isSideDrawerOpen()).toBe(true);
+    expect(drawerState().open).toBe(true);
   });
 
   it("follows the language", () => {
@@ -146,7 +149,7 @@ describe("Drawer", () => {
     });
     expect(document.querySelector<HTMLElement>(".ytloop-lang-menu")?.hidden).toBe(false);
     act(() => {
-      setSideDrawerOpen(false);
+      setDrawerOpen(false);
     });
     expect(document.querySelector<HTMLElement>(".ytloop-lang-menu")?.hidden).toBe(true);
   });

@@ -55,6 +55,7 @@ export function scheduleRemoval(videoId: string, onExpire: (videoId: string) => 
   removals.setState({ [videoId]: UNDO_SECONDS });
 }
 
+/** @internal */
 export function clearPendingRemovals(): void {
   for (const videoId of [...timers.keys()]) cancelRemoval(videoId);
 }

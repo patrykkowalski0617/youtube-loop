@@ -14,7 +14,7 @@ import {
   type VideoStats,
 } from "../core";
 
-export type ChangeKind = "settings" | "status" | "fragments" | "saved" | "playState" | "account";
+export type ChangeKind = "settings" | "status" | "fragments" | "playState" | "account";
 
 export type ChangeListener = (kind: ChangeKind) => void;
 
@@ -27,6 +27,7 @@ export interface PlayerState {
   stats: VideoStats;
   statsUndo: VideoStats | null;
   duration: number | null;
+  savedRevision: number;
 }
 
 export const playerStore = createStore<PlayerState>()(() => ({
@@ -38,12 +39,17 @@ export const playerStore = createStore<PlayerState>()(() => ({
   stats: emptyStats(),
   statsUndo: null,
   duration: null,
+  savedRevision: 0,
 }));
 
 export const playerState = (): PlayerState => playerStore.getState();
 
 export function setPlayerState(patch: Partial<PlayerState>): void {
   playerStore.setState(patch);
+}
+
+export function noteSavedChanged(): void {
+  playerStore.setState((s) => ({ savedRevision: s.savedRevision + 1 }));
 }
 
 export function updateSettings(patch: Partial<VideoSettings>): void {

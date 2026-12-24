@@ -7,3 +7,4 @@ export * from "./savedRemovals";
 export * from "./useAccountStore";
 export * from "./useDrawerStore";
 export * from "./usePanelStore";
+export * from "./usePendingRemoval";

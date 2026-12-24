@@ -29,7 +29,7 @@
   </div>
   <div class="ytloop-drawer-body" id="ytloop-drawer-body">
     <div class="ytloop-drawer-filter">
-      <input class="ytloop-drawer-search" id="ytloop-drawer-search" placeholder="Search titles, tags and notes" type="search" .value="" />
+      <input class="ytloop-drawer-search" id="ytloop-drawer-search" placeholder="Search titles, tags and notes" type="search" value .value="" />
       <div class="ytloop-drawer-sort">
         <select aria-label="Sort by" id="ytloop-drawer-sort" title="Sort by" .value="saved">
           <option value="saved">
@@ -75,7 +75,7 @@
             "▶ 9:00 played - last Jun 15"
           </div>
         </div>
-        <img alt class="ytloop-saved-thumb" src="https://i.ytimg.com/vi/current-video/mqdefault.jpg" />
+        <img alt class="ytloop-saved-thumb" loading="lazy" src="https://i.ytimg.com/vi/current-video/mqdefault.jpg" />
         <button class="ytloop-saved-del" title="Remove">
           "✕"
         </button>
@@ -94,7 +94,7 @@
             "Never played"
           </div>
         </div>
-        <img alt class="ytloop-saved-thumb" src="https://i.ytimg.com/vi/other-video/mqdefault.jpg" />
+        <img alt class="ytloop-saved-thumb" loading="lazy" src="https://i.ytimg.com/vi/other-video/mqdefault.jpg" />
         <button class="ytloop-saved-del" title="Remove">
           "✕"
         </button>

@@ -5,6 +5,7 @@ import {
   hasFragments,
   loadForVideo,
   loadGlobal,
+  noteSavedChanged,
   playerState,
   subscribe,
 } from "../player";
@@ -18,7 +19,6 @@ import {
   mountPanel,
   PANEL_ID,
   removeTimeline,
-  syncPanel,
   unmountPanel,
   updateTimeline,
   watchAccount,
@@ -46,7 +46,7 @@ async function init(): Promise<void> {
   mountPanel();
   await loadForVideo(getVideoId());
   autoOpenPanel(playerState().videoId, hasFragments());
-  syncPanel("saved");
+  noteSavedChanged();
 }
 
 function onNavigate(): void {
@@ -60,7 +60,7 @@ function watchPulledData(): void {
     if ((message as SyncMessage | undefined)?.type !== SYNC_MESSAGE.pulled) return;
     if (!isWatchPage()) return;
     void loadForVideo(getVideoId()).then(() => {
-      syncPanel("saved");
+      noteSavedChanged();
     });
   });
 }

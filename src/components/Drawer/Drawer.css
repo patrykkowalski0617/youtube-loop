@@ -114,3 +114,9 @@
     background: var(--accent);
   }
 }
+
+#ytloop-drawer .ytloop-empty {
+  margin: 0;
+  color: var(--fg-faint);
+  font-size: var(--text-micro);
+}

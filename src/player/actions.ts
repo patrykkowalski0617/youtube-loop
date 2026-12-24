@@ -47,6 +47,7 @@ import { endPractice, undoLastRep } from "./practice";
 import { runtime } from "./runtime";
 import { applySpeed, applySpeedMode, releaseSpeed, resetSpeed } from "./speed";
 import {
+  noteSavedChanged,
   notify,
   playerState,
   setPlayerState,
@@ -193,7 +194,7 @@ async function pruneTags(): Promise<void> {
   if (kept === tags) return;
   setPlayerState({ tags: kept });
   await saveTags(kept);
-  notify("saved");
+  noteSavedChanged();
 }
 
 export async function removeSaved(videoId: string): Promise<void> {
@@ -203,7 +204,7 @@ export async function removeSaved(videoId: string): Promise<void> {
     setPlayerState({ stats: emptyStats(), statsUndo: null, fragmentHistory: emptyHistory() });
     notify("settings");
   }
-  notify("saved");
+  noteSavedChanged();
   await pruneTags();
 }
 
@@ -215,7 +216,7 @@ export async function persistToSaved(
   const { videoId } = playerState();
   if (!videoId) return;
   const changed = await mirrorToSaved(videoId, patch, createSaved ? currentSnapshot : null);
-  if (changed) notify("saved");
+  if (changed) noteSavedChanged();
 }
 
 async function applyEntryTags(videoId: string, tags: string[]): Promise<void> {
@@ -224,7 +225,7 @@ async function applyEntryTags(videoId: string, tags: string[]): Promise<void> {
     notify("settings");
   }
   await saveEntryTags(videoId, tags);
-  notify("saved");
+  noteSavedChanged();
 }
 
 export async function addTagTo(videoId: string, tags: string[], name: string): Promise<void> {
@@ -249,7 +250,7 @@ export async function renameTag(name: string, next: string): Promise<void> {
   await saveTags(tags);
   await renameTagEverywhere(name, clean);
   notify("settings");
-  notify("saved");
+  noteSavedChanged();
 }
 
 export async function removeTagFrom(videoId: string, tags: string[], name: string): Promise<void> {

@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef } from "react";
+import { type ComponentType, useRef } from "react";
 import { createPortal } from "react-dom";
 
 import { useLanguage, useOutsidePointerDown, useTranslation } from "@/hooks";
-import { drawerState, type TabId, useDrawerStore } from "@/store";
+import { drawerState, setDrawerOpen, type TabId, updateDrawer, useDrawerStore } from "@/store";
 import {
   type Choice,
   DRAWER_BODY_ID,
@@ -10,10 +10,8 @@ import {
   DRAWER_HANDLE_ID,
   DRAWER_ID,
   DRAWER_TABS_ID,
-  renderDrawerBody,
-  setActiveTab,
-  setSideDrawerOpen,
 } from "@/ui";
+import { SavedTab } from "../SavedTab";
 import { Segmented } from "../Segmented";
 import { SettingsTab } from "../SettingsTab";
 import { StatsTab } from "../StatsTab";
@@ -23,37 +21,43 @@ import "./Drawer.css";
 const DRAWER_CLASS = "ytloop-drawer";
 const OPEN_DRAWER_CLASS = `${DRAWER_CLASS} open`;
 
-const bodyKey = (tab: TabId, open: boolean): string =>
-  tab === "saved" ? tab : `${tab}-${String(open)}`;
+const TAB_BODIES: Record<TabId, ComponentType> = {
+  saved: SavedTab,
+  stats: StatsTab,
+  settings: SettingsTab,
+};
 
 const closeDrawer = (): void => {
-  setSideDrawerOpen(false);
+  setDrawerOpen(false);
 };
 
 const toggleDrawer = (): void => {
-  setSideDrawerOpen(!drawerState().open);
+  setDrawerOpen(!drawerState().open);
 };
 
 const closeOpenDrawer = (): void => {
   if (drawerState().open) closeDrawer();
 };
 
+const pickTab = (tab: TabId): void => {
+  updateDrawer({ tab });
+};
+
 export function Drawer() {
   const t = useTranslation();
   const language = useLanguage();
   const open = useDrawerStore((s) => s.open);
+  const visited = useDrawerStore((s) => s.visited);
   const tab = useDrawerStore((s) => s.tab);
   const drawerRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<HTMLButtonElement>(null);
   useOutsidePointerDown([drawerRef, handleRef], closeOpenDrawer);
-  useLayoutEffect(() => {
-    renderDrawerBody();
-  }, [open, tab, language]);
   const tabs: Choice<TabId>[] = [
     { value: "saved", label: t.side.tabSaved },
     { value: "stats", label: t.side.tabStats },
     { value: "settings", label: t.side.tabSettings },
   ];
+  const Body = TAB_BODIES[tab];
   return (
     <>
       {createPortal(
@@ -84,11 +88,10 @@ export function Drawer() {
             </button>
           </div>
           <div id={DRAWER_TABS_ID}>
-            <Segmented choices={tabs} current={tab} onPick={setActiveTab} className="ytloop-tabs" />
+            <Segmented choices={tabs} current={tab} onPick={pickTab} className="ytloop-tabs" />
           </div>
-          <div key={bodyKey(tab, open)} id={DRAWER_BODY_ID} className="ytloop-drawer-body">
-            {tab === "settings" ? <SettingsTab /> : null}
-            {tab === "stats" ? <StatsTab /> : null}
+          <div id={DRAWER_BODY_ID} className="ytloop-drawer-body">
+            {visited ? <Body /> : null}
           </div>
         </div>,
         document.body,
