@@ -12,7 +12,7 @@ const THUMBNAIL_URL = "https://i.ytimg.com/vi/";
 const THUMBNAIL_FILE = "/mqdefault.jpg";
 
 export const PROGRESS_BAR_SELECTOR = ".ytp-progress-bar";
-const PLAYER_SELECTOR = "#movie_player, .html5-video-player";
+export const PLAYER_SELECTOR = "#movie_player, .html5-video-player";
 export const RIGHT_CONTROLS_SELECTOR = ".ytp-right-controls";
 export const NAVIGATE_FINISH_EVENT = "yt-navigate-finish";
 

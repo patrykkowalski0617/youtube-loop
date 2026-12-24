@@ -129,7 +129,7 @@
     </div>
     <ul class="ytloop-fragment-list" id="ytloop-frag-list">
       <li class="selected ytloop-fragment-row" data-id="first">
-        <div class="ytloop-fragment-load" role="button" tabindex="0" title="Double-click to add a note · Right-click to select for merging">
+        <div class="ytloop-fragment-load" role="button" tabindex="0" title="Double-click to add a note · Right-click to deselect">
           <span class="ytloop-fragment-range">
             "0:12.00 – 0:20.00"
           </span>

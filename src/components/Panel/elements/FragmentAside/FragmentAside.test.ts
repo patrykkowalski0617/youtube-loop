@@ -1,23 +1,29 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { emptyHistory, normalizeFragments } from "../core";
+import { act, fireEvent } from "@testing-library/react";
+
+import { emptyHistory, normalizeFragments } from "@/core";
 import {
   attachVideo,
   loadForVideo,
   loadGlobal,
-  notify,
   playerState,
   runtime,
   setPlayerState,
   updateSettings,
-} from "../player";
-import { clearSelection, isHovered, setHovered, startEditing, stopEditing } from "../store";
-import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
-import { flushAsync } from "../testing/flush";
-import { closePanel, removePanel, renderPanel } from "../testing/panel";
-
-import { isEditingNote } from "./noteEditor";
+} from "@/player";
+import {
+  clearSelection,
+  isEditingNote,
+  isHovered,
+  setHovered,
+  startEditing,
+  stopEditing,
+} from "@/store";
+import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
+import { flushAsync } from "@/testing/flush";
+import { closePanel, removePanel, renderPanel } from "@/testing/panel";
 
 const VIDEO_ID = "video";
 const FRAGMENTS = [
@@ -29,23 +35,28 @@ const FRAGMENTS = [
 let panel: HTMLElement;
 
 const rows = (): HTMLElement[] => [...panel.querySelectorAll<HTMLElement>(".ytloop-fragment-row")];
+const row = (n: number): HTMLElement => {
+  const found = rows()[n];
+  if (!found) throw new Error(`no row ${n}`);
+  return found;
+};
 const loadArea = (n: number): HTMLElement => {
   const area = panel.querySelectorAll<HTMLElement>(".ytloop-fragment-load")[n];
   if (!area) throw new Error(`no row ${n}`);
   return area;
 };
-const refreshList = (): void => {
-  notify("fragments");
-};
-const fire = (target: HTMLElement, type: string): void => {
-  target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true }));
-};
-const typeInto = (value: string): HTMLInputElement => {
+const editor = (): HTMLInputElement => {
   const input = panel.querySelector<HTMLInputElement>(".ytloop-note-input");
   if (!input) throw new Error("no editor");
-  input.value = value;
-  input.dispatchEvent(new Event("input", { bubbles: true }));
   return input;
+};
+const typeInto = (value: string): HTMLInputElement => {
+  const input = editor();
+  fireEvent.change(input, { target: { value } });
+  return input;
+};
+const inAct = (change: () => void): void => {
+  act(change);
 };
 
 describe("fragment list", () => {
@@ -59,13 +70,14 @@ describe("fragment list", () => {
     setPlayerState({ fragmentHistory: emptyHistory() });
     updateSettings({ fragments: normalizeFragments(FRAGMENTS) });
     panel = renderPanel();
-    notify("settings");
   });
 
   afterEach(async () => {
-    clearSelection();
-    stopEditing();
-    setHovered(null);
+    inAct(() => {
+      clearSelection();
+      stopEditing();
+      setHovered(null);
+    });
     removePanel();
     await flushAsync();
     runtime.video = null;
@@ -73,74 +85,68 @@ describe("fragment list", () => {
   });
 
   it("lists every fragment with its range and note", () => {
-    refreshList();
     expect(rows()[0]?.textContent).toContain("0:10.00 – 0:20.00");
     expect(rows()[0]?.textContent).toContain("intro");
   });
 
   it("shares the hover of a row with the bars above the progress bar", () => {
-    refreshList();
-    rows()[1]?.dispatchEvent(new Event("pointerenter"));
+    fireEvent.pointerEnter(row(1));
     expect(isHovered("b")).toBe(true);
     expect(rows().map((r) => r.classList.contains("hovered"))).toEqual([false, true, false]);
   });
 
   it("marks the row of a fragment hovered above the progress bar", () => {
-    refreshList();
-    setHovered("c");
+    inAct(() => {
+      setHovered("c");
+    });
     expect(rows().map((r) => r.classList.contains("hovered"))).toEqual([false, false, true]);
   });
 
   it("says so when there are no fragments", () => {
-    updateSettings({ fragments: [] });
-    refreshList();
+    inAct(() => {
+      updateSettings({ fragments: [] });
+    });
     expect(panel.querySelector(".ytloop-aside")?.textContent).toContain("No fragments yet.");
   });
 
   it("loads a fragment on a click and keeps the same rows so a double click can follow", () => {
-    refreshList();
     const before = rows();
-    fire(loadArea(1), "click");
+    fireEvent.click(loadArea(1));
     expect(playerState().settings.start).toBe(30);
     expect(rows()).toEqual(before);
-    fire(loadArea(1), "dblclick");
+    fireEvent.doubleClick(loadArea(1));
     expect(panel.querySelector(".ytloop-note-input")).not.toBeNull();
   });
 
   it("marks the fragment that is the current loop", () => {
-    refreshList();
-    fire(loadArea(1), "click");
+    fireEvent.click(loadArea(1));
     expect(rows().map((r) => r.classList.contains("current"))).toEqual([false, true, false]);
   });
 
   it("removes a fragment from the trash button", () => {
-    refreshList();
-    rows()[0]?.querySelector<HTMLElement>(".ytloop-fragment-remove")?.click();
+    fireEvent.click(row(0).querySelector(".ytloop-fragment-remove") ?? row(0));
     expect(playerState().settings.fragments.map((f) => f.id)).toEqual(["b", "c"]);
     expect(rows()).toHaveLength(2);
   });
 
   it("selects a row on a right click and shows the selection dock", () => {
-    refreshList();
-    fire(loadArea(0), "contextmenu");
+    fireEvent.contextMenu(loadArea(0));
     expect(rows()[0]?.classList.contains("selected")).toBe(true);
     expect(panel.querySelector(".ytloop-aside-dock")).not.toBeNull();
-    fire(loadArea(2), "contextmenu");
+    fireEvent.contextMenu(loadArea(2));
     expect(panel.querySelector(".ytloop-aside-dock button")?.textContent).toBe("Merge (2)");
   });
 
   it("drops the dock when the selection is cleared", () => {
-    refreshList();
-    fire(loadArea(0), "contextmenu");
-    panel.querySelectorAll<HTMLElement>(".ytloop-aside-dock button")[1]?.click();
+    fireEvent.contextMenu(loadArea(0));
+    fireEvent.click(panel.querySelectorAll(".ytloop-aside-dock button")[1] ?? panel);
     expect(panel.querySelector(".ytloop-aside-dock")).toBeNull();
     expect(rows()[0]?.classList.contains("selected")).toBe(false);
   });
 
   it("saves the note on Enter and leaves the editor", async () => {
-    refreshList();
-    fire(loadArea(1), "dblclick");
-    typeInto("chorus").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    fireEvent.doubleClick(loadArea(1));
+    fireEvent.keyDown(typeInto("chorus"), { key: "Enter" });
     await flushAsync();
     expect(panel.querySelector(".ytloop-note-input")).toBeNull();
     expect(playerState().settings.fragments[1]?.comment).toBe("chorus");
@@ -149,40 +155,37 @@ describe("fragment list", () => {
   });
 
   it("leaves the editor on blur and keeps what was typed", async () => {
-    refreshList();
-    fire(loadArea(1), "dblclick");
-    typeInto("bridge").dispatchEvent(new FocusEvent("blur"));
+    fireEvent.doubleClick(loadArea(1));
+    fireEvent.blur(typeInto("bridge"));
     await flushAsync();
     expect(panel.querySelector(".ytloop-note-input")).toBeNull();
     expect(playerState().settings.fragments[1]?.comment).toBe("bridge");
   });
 
   it("shows what is being typed, live, on the row of the fragment", () => {
-    refreshList();
-    fire(loadArea(1), "dblclick");
+    fireEvent.doubleClick(loadArea(1));
     typeInto("typing");
-    expect(panel.querySelector(".ytloop-note-input")).not.toBeNull();
+    expect(editor().value).toBe("typing");
     expect(playerState().settings.fragments[1]?.comment).toBe("");
   });
 
   it("shows a draft typed elsewhere without opening a second editor", () => {
-    refreshList();
-    startEditing("c", "typed on the bar");
+    inAct(() => {
+      startEditing("c", "typed on the bar", "timeline");
+    });
     expect(rows()[2]?.classList.contains("being-edited")).toBe(true);
     expect(rows()[2]?.textContent).toContain("typed on the bar");
     expect(panel.querySelector(".ytloop-note-input")).toBeNull();
   });
 
   it("keeps its own editor alive while the selection changes", () => {
-    refreshList();
-    fire(loadArea(1), "dblclick");
-    fire(loadArea(0), "contextmenu");
+    fireEvent.doubleClick(loadArea(1));
+    fireEvent.contextMenu(loadArea(0));
     expect(panel.querySelector(".ytloop-note-input")).not.toBeNull();
   });
 
   it("closes an open editor and keeps its text when the panel goes away", () => {
-    refreshList();
-    fire(loadArea(1), "dblclick");
+    fireEvent.doubleClick(loadArea(1));
     typeInto("kept");
     expect(isEditingNote()).toBe(true);
     closePanel();

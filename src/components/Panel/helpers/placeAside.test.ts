@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { FRAGMENT_ASIDE_ID } from "./dom";
-import { placeAside } from "./panelAside";
+import { panelIds } from "./panelIds";
+import { placeAside } from "./placeAside";
 
 const VIEWPORT_WIDTH = 1000;
 const FLIPPED_CLASS = "aside-left";
@@ -17,9 +17,9 @@ const asideRightEdge = (right: number): void => {
 describe("placeAside", () => {
   beforeEach(() => {
     window.innerWidth = VIEWPORT_WIDTH;
-    document.body.innerHTML = `<div id="panel"><aside id="${FRAGMENT_ASIDE_ID}"></aside></div>`;
+    document.body.innerHTML = `<div id="panel"><aside id="${panelIds.fragAside}"></aside></div>`;
     panel = document.getElementById("panel") ?? document.body;
-    aside = document.getElementById(FRAGMENT_ASIDE_ID) ?? document.body;
+    aside = document.getElementById(panelIds.fragAside) ?? document.body;
   });
 
   it("keeps the list on the right while it fits on screen", () => {

@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { defaultGlobalSettings } from "@/core";
 import { playerState, setPlayerState } from "@/player";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
-import { FRAGMENT_ASIDE_ID } from "@/ui";
 
 import { beginPanelDrag, isDragHandle } from "./drag";
 import { panelIds } from "./panelIds";
@@ -31,13 +30,13 @@ const mouse = (type: string, x: number, y: number): void => {
 
 describe("isDragHandle", () => {
   beforeEach(() => {
-    document.body.innerHTML = `<div id="${panelIds.drag}"><span id="title"></span><button id="close"></button></div><div id="${FRAGMENT_ASIDE_ID}"><ul><li id="row"></li></ul></div><section id="elsewhere"></section>`;
+    document.body.innerHTML = `<div id="${panelIds.drag}"><span id="title"></span><button id="close"></button></div><div id="${panelIds.fragAside}"><ul><li id="row"></li></ul></div><section id="elsewhere"></section>`;
   });
 
   it("takes the header and the fragment aside, whatever sits inside them", () => {
     expect(isDragHandle(byId(panelIds.drag))).toBe(true);
     expect(isDragHandle(byId("title"))).toBe(true);
-    expect(isDragHandle(byId(FRAGMENT_ASIDE_ID))).toBe(true);
+    expect(isDragHandle(byId(panelIds.fragAside))).toBe(true);
   });
 
   it("refuses controls, the list and anything outside the handles", () => {

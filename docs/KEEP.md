@@ -52,12 +52,18 @@ Check this list before every cleanup.
   loop icon sits at the wrong size and offset among the native controls. The
   icon is 24x24 and inherits white, turning brand red only while the panel is
   open - it has to read as one of YouTube's buttons, not as ours.
-- `src/player/timeline.ts` appends its strip to the player element, not to
+- `src/components/Timeline` appends its strip to the player element, not to
   `.ytp-chrome-bottom`, and measures the progress bar to align itself. Moving
   it inside the chrome would be tidier and would make it vanish every time
   YouTube autohides the controls, which is the one thing it must not do. It
   also skips repositioning when the measured bar has zero width, because a
   collapsed rect would otherwise slam the strip into the corner.
+- The timeline strip is a node of its own (`#ytloop-timeline`, made by
+  `useAppendedNode`) that React portals into, not a portal straight into
+  `#movie_player`. React listens on the portal container, so with the player as
+  the container YouTube's own listeners on it would see every click, double
+  click and right click before the bars could stop them, and a click on a bar
+  would also pause the video.
 - Timeline bars are `div[role="button"]`, not `<button>`. A button may not
   contain an input, so the note field could not take focus and keystrokes were
   reported against the bar - which made the extension's own space shortcut
@@ -65,7 +71,7 @@ Check this list before every cleanup.
 - `isEditableTarget` checks `document.activeElement` as well as the event
   target. Some hosts report a key event against an ancestor, and the space
   shortcut must never fire while a field has focus.
-- The note editor shields `keydown`, `keyup` and `keypress`, not just
+- The note editor (`src/components/NoteEditor`) shields `keydown`, `keyup` and `keypress`, not just
   `keydown`. YouTube toggles playback from `keyup`, so shielding one event
   type let a typed space start the video. `isEditingNote()` additionally stands
   the extension's own space shortcut down while a note is open, so the fix does
@@ -144,13 +150,12 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   the panel, because YouTube re-renders its own chrome but never strips an unknown class.
 - The panel root (`#ytloop-panel`) gets no `className` from React. `is-maxed` and
   `ytloop-flash` are toggled with `classList` by `useClassToggle` and
-  `usePanelFlash`, because `placeAside` in `src/ui/panelAside.ts` still toggles
-  `aside-left` on the same element from the old fragment list, and React writing
-  `className` would wipe it on the next render. This holds until the fragment
-  list is a component.
-- `watchTimelineSelection` is called once from `src/content/index.ts` instead of
-  running when `src/ui/timeline.ts` is imported. As an import side effect it
-  fired for every importer of the `ui` barrel: once the panel imported that
-  barrel, any selection or hover change on a page without a timeline (a video
-  with no fragments, or a test without a duration) went through
-  `removeTimeline`, which clears the selection and the hover.
+  `usePanelFlash`, because `placeAside` (`src/components/Panel/helpers/placeAside.ts`)
+  toggles `aside-left` on the same element while the panel is dragged or placed,
+  outside any render, and React writing `className` would wipe it on the next
+  render.
+- An open note editor is saved, not dropped, when its surface goes away
+  (`finishNote(true, surface)` on unmount of the fragment list and of the
+  timeline strip). Closing the panel or leaving the video mid-edit used to keep
+  what was typed; the editor's own blur never fires once React has removed the
+  field.

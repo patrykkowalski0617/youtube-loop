@@ -13,33 +13,12 @@ export const HISTORY_ID = "ytloop-history";
 export const UNDO_ID = "ytloop-undo";
 export const REDO_ID = "ytloop-redo";
 export const ACCOUNT_ID = "ytloop-account";
-export const FRAGMENT_ASIDE_ID = "ytloop-frag-aside";
-export const FRAGMENT_COUNT_ID = "ytloop-frag-count";
-export const FRAGMENT_LIST_ID = "ytloop-frag-list";
-export const FRAGMENT_DOCK_ID = "ytloop-frag-dock";
 export const ACTIVE_BUTTON_CLASS = "ytloop-active";
 
 export const LOOP_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
   '<path fill="currentColor" d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>' +
   "</svg>";
-
-export function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className?: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text != null) node.textContent = text;
-  return node;
-}
-
-export function byId(root: ParentNode, id: string): HTMLElement {
-  const node = root.querySelector(`#${id}`);
-  if (!(node instanceof HTMLElement)) throw new Error(`Missing element: #${id}`);
-  return node;
-}
 
 const TEXT_ENTRY_SELECTOR = "textarea, select, [contenteditable]:not([contenteditable='false'])";
 const TEXT_INPUT_TYPES: ReadonlySet<string> = new Set([

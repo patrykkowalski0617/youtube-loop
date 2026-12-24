@@ -17,6 +17,10 @@ export const panelIds = {
   play: "ytloop-play",
   fromStart: "ytloop-from-start",
   enable: "ytloop-enable",
+  fragAside: "ytloop-frag-aside",
+  fragCount: "ytloop-frag-count",
+  fragList: "ytloop-frag-list",
+  fragDock: "ytloop-frag-dock",
 } as const;
 
 export const MODE_RADIO_NAME = "ytloop-speed-mode";

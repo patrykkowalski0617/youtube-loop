@@ -2,34 +2,35 @@ import { createStore } from "zustand/vanilla";
 
 import { type Fragment } from "../core";
 
-interface Draft {
+export type NoteSurface = "list" | "timeline";
+
+export interface NoteDraft {
   id: string;
   draft: string;
+  surface: NoteSurface;
 }
 
-interface FragmentSelection {
+export interface FragmentSelection {
   selected: string[];
-  editing: Draft | null;
+  editing: NoteDraft | null;
   hovered: string | null;
 }
 
-const selection = createStore<FragmentSelection>()(() => ({
+export const fragmentSelectionStore = createStore<FragmentSelection>()(() => ({
   selected: [],
   editing: null,
   hovered: null,
 }));
 
+const selection = fragmentSelectionStore;
+
 const current = (): FragmentSelection => selection.getState();
 
+/** @internal */
 export const isSelected = (id: string): boolean => current().selected.includes(id);
 
+/** @internal */
 export const selectedIds = (): string[] => current().selected;
-
-export function watchSelection(listener: () => void): () => void {
-  return selection.subscribe(() => {
-    listener();
-  });
-}
 
 export function toggleSelected(id: string): void {
   const { selected } = current();
@@ -38,13 +39,12 @@ export function toggleSelected(id: string): void {
   });
 }
 
-export const draftOf = (id: string): string | null => {
-  const { editing } = current();
-  return editing?.id === id ? editing.draft : null;
-};
+export const editingNote = (): NoteDraft | null => current().editing;
 
-export function startEditing(id: string, draft: string): void {
-  selection.setState({ editing: { id, draft } });
+export const isEditingNote = (): boolean => current().editing !== null;
+
+export function startEditing(id: string, draft: string, surface: NoteSurface): void {
+  selection.setState({ editing: { id, draft, surface } });
 }
 
 export function setDraft(draft: string): void {

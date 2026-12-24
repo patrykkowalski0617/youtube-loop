@@ -4,16 +4,13 @@ import { defaultGlobalSettings, defaultVideoSettings, type Fragment } from "../c
 
 import {
   atSpeedTarget,
-  type ChangeKind,
   currentRamp,
   hasFragments,
-  isCurrentFragment,
+  isCurrentRange,
   noteSavedChanged,
-  notify,
   playerState,
   setPlayerState,
   speedActive,
-  subscribe,
   updateGlobal,
   updateSettings,
 } from "./store";
@@ -68,17 +65,6 @@ describe("saved list changes", () => {
   });
 });
 
-describe("change notifications", () => {
-  it("reaches every listener until it unsubscribes", () => {
-    const heard: ChangeKind[] = [];
-    const stop = subscribe((kind) => heard.push(kind));
-    notify("settings");
-    stop();
-    notify("fragments");
-    expect(heard).toEqual(["settings"]);
-  });
-});
-
 describe("derived reads", () => {
   it("treats fixed and ramp speed as active, plain playback as not", () => {
     expect(speedActive()).toBe(false);
@@ -104,11 +90,11 @@ describe("derived reads", () => {
   });
 
   it("matches the fragment whose range is the marked one", () => {
-    expect(isCurrentFragment(FRAGMENT)).toBe(false);
+    expect(isCurrentRange(playerState().settings, FRAGMENT)).toBe(false);
     updateSettings({ start: START, end: END });
-    expect(isCurrentFragment(FRAGMENT)).toBe(true);
+    expect(isCurrentRange(playerState().settings, FRAGMENT)).toBe(true);
     updateSettings({ end: END + 1 });
-    expect(isCurrentFragment(FRAGMENT)).toBe(false);
+    expect(isCurrentRange(playerState().settings, FRAGMENT)).toBe(false);
   });
 });
 

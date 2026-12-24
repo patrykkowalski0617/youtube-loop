@@ -1,6 +1,7 @@
 import { type Box, fromPanelSpot } from "@/core";
 import { playerState } from "@/player";
-import { placeAside } from "@/ui";
+
+import { placeAside } from "./placeAside";
 
 export const boxOf = (node: HTMLElement): Box => ({
   width: node.offsetWidth,

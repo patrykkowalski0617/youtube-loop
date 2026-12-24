@@ -4,7 +4,9 @@ import { normalizeFragments } from "../core";
 
 import {
   clearSelection,
-  draftOf,
+  editingNote,
+  fragmentSelectionStore,
+  isEditingNote,
   isHovered,
   isSelected,
   keepSelectionWithin,
@@ -14,7 +16,6 @@ import {
   startEditing,
   stopEditing,
   toggleSelected,
-  watchSelection,
 } from "./fragmentSelection";
 
 const FRAGMENTS = normalizeFragments([
@@ -38,7 +39,7 @@ describe("hover", () => {
 
   it("announces a change of the hovered fragment and stays quiet on a repeat", () => {
     const listener = vi.fn();
-    const stop = watchSelection(listener);
+    const stop = fragmentSelectionStore.subscribe(listener);
     setHovered("a");
     setHovered("a");
     setHovered(null);
@@ -84,7 +85,7 @@ describe("selection", () => {
     toggleSelected("a");
     toggleSelected("gone");
     const watcher = vi.fn();
-    const stop = watchSelection(watcher);
+    const stop = fragmentSelectionStore.subscribe(watcher);
     keepSelectionWithin(FRAGMENTS);
     keepSelectionWithin(FRAGMENTS);
     stop();
@@ -102,7 +103,7 @@ describe("selection", () => {
 describe("watching", () => {
   it("tells watchers about every change to the selection", () => {
     const watcher = vi.fn();
-    const stop = watchSelection(watcher);
+    const stop = fragmentSelectionStore.subscribe(watcher);
     toggleSelected("a");
     toggleSelected("b");
     clearSelection();
@@ -112,7 +113,7 @@ describe("watching", () => {
 
   it("stays quiet when clearing an empty selection", () => {
     const watcher = vi.fn();
-    const stop = watchSelection(watcher);
+    const stop = fragmentSelectionStore.subscribe(watcher);
     clearSelection();
     stop();
     expect(watcher).not.toHaveBeenCalled();
@@ -120,40 +121,46 @@ describe("watching", () => {
 
   it("stops telling a watcher that has unsubscribed", () => {
     const watcher = vi.fn();
-    watchSelection(watcher)();
+    fragmentSelectionStore.subscribe(watcher)();
     toggleSelected("a");
     expect(watcher).not.toHaveBeenCalled();
   });
 });
 
 describe("editing draft", () => {
-  it("shows the draft only for the fragment being edited", () => {
-    startEditing("a", "first words");
-    expect(draftOf("a")).toBe("first words");
-    expect(draftOf("b")).toBeNull();
+  it("holds the draft of the fragment being edited", () => {
+    startEditing("a", "first words", "list");
+    expect(editingNote()).toEqual({ id: "a", draft: "first words", surface: "list" });
   });
 
   it("follows what is typed", () => {
-    startEditing("a", "");
+    startEditing("a", "", "list");
     setDraft("typed");
-    expect(draftOf("a")).toBe("typed");
+    expect(editingNote()?.draft).toBe("typed");
   });
 
   it("forgets the draft when editing stops", () => {
-    startEditing("a", "x");
+    startEditing("a", "x", "list");
     stopEditing();
-    expect(draftOf("a")).toBeNull();
+    expect(editingNote()).toBeNull();
   });
 
   it("ignores a draft when nothing is being edited", () => {
     setDraft("orphan");
-    expect(draftOf("a")).toBeNull();
+    expect(editingNote()).toBeNull();
+  });
+
+  it("knows which surface the note is open on and whether any is open", () => {
+    expect(isEditingNote()).toBe(false);
+    startEditing("a", "", "timeline");
+    expect(editingNote()).toEqual({ id: "a", draft: "", surface: "timeline" });
+    expect(isEditingNote()).toBe(true);
   });
 
   it("tells watchers when editing starts, changes and stops", () => {
     const watcher = vi.fn();
-    const stop = watchSelection(watcher);
-    startEditing("a", "");
+    const stop = fragmentSelectionStore.subscribe(watcher);
+    startEditing("a", "", "list");
     setDraft("x");
     stopEditing();
     stop();

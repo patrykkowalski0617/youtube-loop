@@ -17,10 +17,6 @@ import {
 
 import { NEUTRAL_SPEED } from "./runtime";
 
-export type ChangeKind = "settings" | "fragments" | "account";
-
-export type ChangeListener = (kind: ChangeKind) => void;
-
 export interface PlayerState {
   videoId: string | null;
   settings: VideoSettings;
@@ -67,17 +63,6 @@ export function updateGlobal(patch: Partial<GlobalSettings>): void {
   playerStore.setState((s) => ({ global: { ...s.global, ...patch } }));
 }
 
-const listeners = new Set<ChangeListener>();
-
-export function subscribe(listener: ChangeListener): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-export function notify(kind: ChangeKind): void {
-  for (const l of listeners) l(kind);
-}
-
 export const speedActive = (): boolean => {
   const { settings } = playerState();
   return settings.constEnabled || settings.speedEnabled;
@@ -96,7 +81,5 @@ export const currentRamp = () => rampOf(playerState().settings);
 export const atSpeedTarget = ({ settings, currentSpeed }: PlayerState): boolean =>
   settings.enabled && settings.speedEnabled && isRampAtTarget(currentSpeed, rampOf(settings));
 
-export const isCurrentFragment = (f: Fragment): boolean => {
-  const { start, end } = playerState().settings;
-  return start != null && end != null && isSameRange(f, start, end);
-};
+export const isCurrentRange = ({ start, end }: VideoSettings, f: Fragment): boolean =>
+  start != null && end != null && isSameRange(f, start, end);

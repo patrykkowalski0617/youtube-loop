@@ -49,7 +49,7 @@ import {
 } from "./actions";
 import { NEUTRAL_SPEED, runtime } from "./runtime";
 import { applySpeedMode } from "./speed";
-import { type ChangeKind, playerState, setPlayerState, subscribe, updateSettings } from "./store";
+import { playerState, playerStore, setPlayerState, updateSettings } from "./store";
 
 const YOUTUBE_SPEED = 2;
 const LOOPER_SPEED = 0.5;
@@ -197,7 +197,7 @@ const RENAMED_TAG = "Soul";
 
 describe("settings setters", () => {
   let mock: ChromeMock;
-  let changes: ChangeKind[];
+  let writes: number;
   let unsubscribe: () => void;
 
   beforeEach(() => {
@@ -208,8 +208,10 @@ describe("settings setters", () => {
       global: defaultGlobalSettings(),
     });
     runtime.video = null;
-    changes = [];
-    unsubscribe = subscribe((kind) => changes.push(kind));
+    writes = 0;
+    unsubscribe = playerStore.subscribe(() => {
+      writes += 1;
+    });
   });
 
   afterEach(() => {
@@ -234,11 +236,10 @@ describe("settings setters", () => {
     expect(playerState().settings.end).toBeNull();
   });
 
-  it("persists the video settings and reports a settings change", async () => {
+  it("persists the video settings", async () => {
     setStart(UNROUNDED_TIME);
     await flushAsync();
     expect(mock.store[videoSettingsKey(SETTER_VIDEO_ID)]).toMatchObject({ start: ROUNDED_TIME });
-    expect(changes).toEqual(["settings"]);
   });
 
   it("persists nothing for a page without a video id", async () => {
@@ -259,7 +260,7 @@ describe("settings setters", () => {
   it("takes nothing from the playhead without a video", () => {
     setStartFromVideo();
     expect(playerState().settings.start).toBeNull();
-    expect(changes).toEqual([]);
+    expect(writes).toBe(0);
   });
 
   it("keeps a valid gap and falls back to the default for a negative one", async () => {
@@ -401,15 +402,17 @@ describe("loading", () => {
   });
 
   it("drops a load that a newer navigation overtook", async () => {
-    const applied: ChangeKind[] = [];
-    const stop = subscribe((kind) => applied.push(kind));
     const first = loadForVideo(VIDEO_ID);
     const second = loadForVideo(OTHER_VIDEO_ID);
+    let statsWrites = 0;
+    const stop = playerStore.subscribe((state, previous) => {
+      if (state.stats !== previous.stats) statsWrites += 1;
+    });
     await Promise.all([first, second]);
     stop();
     expect(playerState().videoId).toBe(OTHER_VIDEO_ID);
     expect(playerState().stats.seconds).toBe(0);
-    expect(applied).toEqual(["settings"]);
+    expect(statsWrites).toBe(1);
   });
 
   it("loads the global settings and the tag registry", async () => {

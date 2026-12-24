@@ -7,7 +7,6 @@ import { PANEL_ID } from "@/ui";
 import {
   useBurst,
   useClassToggle,
-  useFragmentListBridge,
   usePanelDrag,
   usePanelFlash,
   usePanelPosition,
@@ -31,7 +30,6 @@ export function PanelFrame() {
   useBurst(ref, atTarget);
   usePanelFlash(ref, flashes);
   usePanelPosition(ref, visible);
-  useFragmentListBridge(ref, language);
   return (
     <div id={PANEL_ID} ref={ref} lang={language} hidden={!visible} onMouseDown={startDrag}>
       <PanelHead />

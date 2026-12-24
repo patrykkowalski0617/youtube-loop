@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { byId } from "./dom";
 import { shieldKeys } from "./keyShield";
 
 const KEY_EVENTS = ["keydown", "keyup", "keypress"];
@@ -10,6 +9,12 @@ let field: HTMLElement;
 let other: HTMLElement;
 let reached: string[];
 let detachSpies: (() => void)[];
+
+const byId = (id: string): HTMLElement => {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`no #${id}`);
+  return node;
+};
 
 const press = (target: HTMLElement): void => {
   for (const type of KEY_EVENTS) {
@@ -20,8 +25,8 @@ const press = (target: HTMLElement): void => {
 describe("shieldKeys", () => {
   beforeEach(() => {
     document.body.innerHTML = '<input id="field"><input id="other">';
-    field = byId(document, "field");
-    other = byId(document, "other");
+    field = byId("field");
+    other = byId("other");
     reached = [];
     detachSpies = KEY_EVENTS.map((type) => {
       const spy = (e: Event): void => {

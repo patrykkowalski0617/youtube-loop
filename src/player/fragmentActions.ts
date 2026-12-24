@@ -12,12 +12,11 @@ import {
 } from "../core";
 
 import { persistToSaved } from "./actions";
-import { notify, playerState, setPlayerState, updateSettings } from "./store";
+import { playerState, setPlayerState, updateSettings } from "./store";
 
 function setFragments(next: Fragment[], createSaved: boolean): void {
   updateSettings({ fragments: next });
   void persistToSaved({ fragments: next }, createSaved);
-  notify("fragments");
 }
 
 function remember(previous: Fragment[]): void {

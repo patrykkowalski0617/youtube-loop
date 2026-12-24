@@ -1,7 +1,6 @@
 import { type RefObject, useEffect, useLayoutEffect } from "react";
 
-import { placeAside } from "@/ui";
-import { applyStoredPosition } from "../helpers";
+import { applyStoredPosition, placeAside } from "../helpers";
 
 export function usePanelPosition(ref: RefObject<HTMLElement | null>, visible: boolean): void {
   useLayoutEffect(() => {

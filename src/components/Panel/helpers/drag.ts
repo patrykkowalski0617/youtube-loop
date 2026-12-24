@@ -1,11 +1,10 @@
 import { clampToBox, toPanelSpot } from "@/core";
 import { persistPanelPosition, setPanelSpot } from "@/player";
-import { FRAGMENT_ASIDE_ID } from "@/ui";
 
 import { panelIds } from "./panelIds";
 import { boxOf, placePanel, viewportBox } from "./position";
 
-const HANDLE_SELECTOR = `#${panelIds.drag}, #${FRAGMENT_ASIDE_ID}`;
+const HANDLE_SELECTOR = `#${panelIds.drag}, #${panelIds.fragAside}`;
 const NOT_A_HANDLE_SELECTOR = "input, button, label, ul";
 
 interface Grab {

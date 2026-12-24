@@ -8,7 +8,7 @@ import {
 import { abandonPass, addGap, completeRep, practiceTick } from "./practice";
 import { NEUTRAL_SPEED, type PlayState, runtime } from "./runtime";
 import { applySpeed, resetSpeed, stepSpeed } from "./speed";
-import { notify, playerState, speedActive } from "./store";
+import { playerState, speedActive } from "./store";
 
 const ENFORCE_PLAY_STATE_TRIES = 6;
 const ENFORCE_PLAY_STATE_INTERVAL_MS = 40;
@@ -72,7 +72,6 @@ function enforceDesiredState(): void {
 function requestPlayState(next: PlayState): void {
   runtime.desiredPlayState = next;
   enforceDesiredState();
-  notify("settings");
 }
 
 const atLoopEnd = (video: HTMLVideoElement): boolean => {

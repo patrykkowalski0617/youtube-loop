@@ -48,7 +48,6 @@ import { runtime } from "./runtime";
 import { applySpeed, applySpeedMode, releaseSpeed, resetSpeed } from "./speed";
 import {
   noteSavedChanged,
-  notify,
   playerState,
   setPlayerState,
   speedActive,
@@ -67,7 +66,6 @@ function persistGlobal(): void {
 
 function commit(): void {
   persistSettings();
-  notify("settings");
 }
 
 function applySpeedIfEnabled(): void {
@@ -120,14 +118,12 @@ export function setEndFromVideo(): void {
 export function setTail(value: number): void {
   updateGlobal({ tail: Number.isFinite(value) && value >= 0 ? value : DEFAULT_TAIL_SECONDS });
   persistGlobal();
-  notify("settings");
 }
 
 export function setSpeedMode(mode: SpeedMode): void {
   updateSettings(speedModeFlags(mode));
   persistSettings();
   applySpeedMode();
-  notify("settings");
 }
 
 export function setConstSpeed(value: number): void {
@@ -202,7 +198,6 @@ export async function removeSaved(videoId: string): Promise<void> {
   if (videoId === playerState().videoId) {
     applySettings(normalizeVideoSettings(null), false);
     setPlayerState({ stats: emptyStats(), statsUndo: null, fragmentHistory: emptyHistory() });
-    notify("settings");
   }
   noteSavedChanged();
   await pruneTags();
@@ -222,7 +217,6 @@ export async function persistToSaved(
 async function applyEntryTags(videoId: string, tags: string[]): Promise<void> {
   if (videoId === playerState().videoId) {
     updateSettings({ tags });
-    notify("settings");
   }
   await saveEntryTags(videoId, tags);
   noteSavedChanged();
@@ -249,7 +243,6 @@ export async function renameTag(name: string, next: string): Promise<void> {
   persistSettings();
   await saveTags(tags);
   await renameTagEverywhere(name, clean);
-  notify("settings");
   noteSavedChanged();
 }
 
@@ -312,7 +305,6 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
   cancelTail();
   resetLoopRate();
   if (!videoId) {
-    notify("settings");
     return;
   }
   const [stats, settings] = await Promise.all([
@@ -322,12 +314,10 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
   if (playerState().videoId !== videoId) return;
   setPlayerState({ stats });
   applySettings(settings, false);
-  notify("settings");
 }
 
 export async function loadGlobal(): Promise<void> {
   const [global, tags] = await Promise.all([loadGlobalSettings(), loadTags()]);
   setPlayerState({ global, tags });
   applyStoredLanguage();
-  notify("settings");
 }
