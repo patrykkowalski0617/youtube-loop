@@ -6,10 +6,10 @@ import { setPlayerState } from "../player";
 import { SAVED_LIST_KEY, videoStatsKey } from "../storage";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { normalizedTree } from "../testing/domTree";
+import { removeDrawer, renderDrawer, showDrawerTab } from "../testing/drawer";
 import { flushAsync } from "../testing/flush";
 
 import { resetSavedTab } from "./savedTab";
-import { mountSideDrawer, setActiveTab, setSideDrawerOpen, unmountSideDrawer } from "./sideDrawer";
 
 const NOW = new Date("2026-06-15T12:00:00Z");
 const CURRENT_ID = "current-video";
@@ -47,8 +47,7 @@ function drawerTree(): string {
 }
 
 async function openTab(tab: "saved" | "stats" | "settings"): Promise<string> {
-  setSideDrawerOpen(true);
-  setActiveTab(tab);
+  showDrawerTab(tab);
   await flushAsync();
   await flushAsync();
   return drawerTree();
@@ -67,13 +66,12 @@ describe("drawer snapshots", () => {
       [videoStatsKey(CURRENT_ID)]: practisedToday(),
     });
     setPlayerState({ videoId: CURRENT_ID, tags: [], stats: practisedToday() });
-    mountSideDrawer();
+    renderDrawer();
   });
 
   afterEach(() => {
     resetSavedTab();
-    setActiveTab("saved");
-    unmountSideDrawer();
+    removeDrawer();
     uninstallChromeMock();
     vi.useRealTimers();
   });

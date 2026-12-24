@@ -16,12 +16,13 @@ import {
   autoOpenPanel,
   listenForShortcuts,
   mountPanel,
-  mountSideDrawer,
   PANEL_ID,
+  refreshTab,
   removeTimeline,
   syncPanel,
   unmountPanel,
   updateTimeline,
+  watchAccount,
 } from "../ui";
 import { getVideoElement, getVideoId, isWatchPage, NAVIGATE_FINISH_EVENT } from "../youtube";
 
@@ -39,13 +40,11 @@ async function init(): Promise<void> {
   if (!isWatchPage()) {
     leaveWatchPage();
     await loadGlobal();
-    mountSideDrawer();
     return;
   }
   attachVideo();
   await loadGlobal();
   mountPanel();
-  mountSideDrawer();
   await loadForVideo(getVideoId());
   autoOpenPanel(playerState().videoId, hasFragments());
   syncPanel("saved");
@@ -82,6 +81,9 @@ function bootstrap(): void {
   listenForShortcuts();
   window.addEventListener("resize", applyStoredPanelPosition);
   watchPulledData();
+  watchAccount(() => {
+    refreshTab("settings");
+  });
   onLanguageChange(applyLanguage);
   const observer = new MutationObserver(() => {
     notePageChanged();

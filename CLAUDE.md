@@ -24,7 +24,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `src/player/` — loop engine driving the `<video>` element. Player state lives in a vanilla Zustand store (`store.ts`), written only through `setPlayerState`/`updateSettings`/`updateGlobal` (immutable); engine-only mutable fields live in `runtime.ts`.
 - `src/App/` — the one React root (`mountApp`, StrictMode); YouTube-owned places are reached with portals.
 - `src/components/` — React components, one folder each, with their own stylesheet next to them.
-- `src/hooks/` — React hooks shared by components (`useTranslation`, `useHostNode`, `useHostSlot`).
+- `src/hooks/` — React hooks shared by components (language, YouTube host nodes, player store, watch page, outside clicks).
 - `src/store/` — UI state in vanilla Zustand stores (fragment selection, panel, drawer, pending removals, account, page changes), with `useXStore` hooks in their own folders. No DOM.
 - `src/ui/` — the old DOM UI not ported yet (panel, drawer, chart, fragment list, timeline, drag). Markup + calls into core/player. Shrinks with every port.
 - `src/sync/` — Google sign-in and the Firestore mirror. `index.ts` exports only the SDK-free modules (`config`, `messages`, `runtime`); everything that pulls the Firebase SDK is reached through `internal.ts` and must never be imported by `content/` or `ui/`.

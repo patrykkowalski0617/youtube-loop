@@ -5,17 +5,12 @@ import { defaultVideoSettings, type SavedEntry } from "../core";
 import { playerState, setPlayerState } from "../player";
 import { SAVED_LIST_KEY, videoStatsKey } from "../storage";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
+import { removeDrawer, renderDrawer, showDrawerTab } from "../testing/drawer";
 import { flushAsync } from "../testing/flush";
 
 import { byId } from "./dom";
 import { renderSavedList, resetSavedTab } from "./savedTab";
-import {
-  isSideDrawerOpen,
-  mountSideDrawer,
-  setActiveTab,
-  setSideDrawerOpen,
-  unmountSideDrawer,
-} from "./sideDrawer";
+import { isSideDrawerOpen } from "./sideDrawer";
 
 const CURRENT_ID = "current-video";
 const OTHER_ID = "other-video";
@@ -48,21 +43,14 @@ describe("saved tab", () => {
       [videoStatsKey(CURRENT_ID)]: { seconds: PLAYED_SECONDS },
     });
     setPlayerState({ videoId: CURRENT_ID, tags: [] });
-    mountSideDrawer();
-    setSideDrawerOpen(true);
-    setActiveTab("saved");
+    renderDrawer();
+    showDrawerTab("saved");
   });
 
   afterEach(() => {
     resetSavedTab();
-    unmountSideDrawer();
+    removeDrawer();
     uninstallChromeMock();
-  });
-
-  it("mounts once, handle included", () => {
-    mountSideDrawer();
-    expect(document.querySelectorAll("#ytloop-drawer")).toHaveLength(1);
-    expect(document.getElementById("ytloop-drawer-handle")).not.toBeNull();
   });
 
   it("puts search and sort in one row and names the sort for screen readers", async () => {
@@ -174,7 +162,6 @@ describe("saved tab", () => {
   });
 
   it("opens and closes", () => {
-    setSideDrawerOpen(true);
     expect(isSideDrawerOpen()).toBe(true);
     byId(document, "ytloop-drawer").querySelector<HTMLElement>(".ytloop-icon-btn")?.click();
     expect(isSideDrawerOpen()).toBe(false);

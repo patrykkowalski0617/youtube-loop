@@ -1,8 +1,8 @@
-import { useSyncExternalStore } from "react";
+import { type Dictionary, t } from "@/i18n";
 
-import { currentLanguage, type Dictionary, onLanguageChange, t } from "@/i18n";
+import { useLanguage } from "./useLanguage";
 
 export function useTranslation(): Dictionary {
-  useSyncExternalStore(onLanguageChange, currentLanguage);
+  useLanguage();
   return t;
 }

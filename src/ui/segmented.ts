@@ -8,7 +8,7 @@ export interface Choice<T extends string | number> {
 
 export const SEGMENTED_CLASS = "ytloop-segmented";
 export const SEGMENTED_OPTION_CLASS = "ytloop-segmented-btn";
-const SELECTED_CLASS = "selected";
+export const SEGMENTED_SELECTED_CLASS = "selected";
 
 export function segmented<T extends string | number>(
   choices: Choice<T>[],
@@ -20,7 +20,7 @@ export function segmented<T extends string | number>(
   for (const choice of choices) {
     const button = el("button", SEGMENTED_OPTION_CLASS, choice.label);
     if (choice.title) button.title = choice.title;
-    if (choice.value === current) button.classList.add(SELECTED_CLASS);
+    if (choice.value === current) button.classList.add(SEGMENTED_SELECTED_CLASS);
     button.addEventListener("click", () => {
       pick(choice.value);
     });

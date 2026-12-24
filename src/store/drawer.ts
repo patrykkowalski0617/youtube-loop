@@ -15,7 +15,7 @@ export type TabId = "saved" | "stats" | "settings";
 
 export type StatsScope = "video" | "all";
 
-interface DrawerState {
+export interface DrawerState {
   open: boolean;
   tab: TabId;
   query: string;
@@ -35,17 +35,17 @@ const initialDrawer = (): DrawerState => ({
   range: CHART_DAYS,
 });
 
-const drawer = createStore<DrawerState>()(initialDrawer);
+export const drawerStore = createStore<DrawerState>()(initialDrawer);
 
-export const drawerState = (): DrawerState => drawer.getState();
+export const drawerState = (): DrawerState => drawerStore.getState();
 
 export function updateDrawer(patch: Partial<DrawerState>): void {
-  drawer.setState(patch);
+  drawerStore.setState(patch);
 }
 
 export function toggleFilterTag(name: string): void {
   const { tags } = drawerState();
-  drawer.setState({
+  drawerStore.setState({
     tags: hasTagName(tags, name) ? withoutTagName(tags, name) : withTagName(tags, name),
   });
 }
@@ -53,9 +53,9 @@ export function toggleFilterTag(name: string): void {
 export function keepFilterTagsWithin(known: Tag[]): void {
   const { tags } = drawerState();
   const kept = keptTagNames(tags, known);
-  if (kept !== tags) drawer.setState({ tags: kept });
+  if (kept !== tags) drawerStore.setState({ tags: kept });
 }
 
 export function resetDrawer(): void {
-  drawer.setState(initialDrawer());
+  drawerStore.setState(initialDrawer());
 }
