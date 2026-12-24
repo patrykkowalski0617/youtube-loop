@@ -1,12 +1,17 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { SYNC_MESSAGE, type SyncState, unconfiguredState } from "../sync";
-import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
-import { flushAsync } from "../testing/flush";
+import { StrictMode } from "react";
 
-import { renderAccount, watchAccount } from "./account";
-import { ACCOUNT_ID, byId } from "./dom";
+import { act, cleanup, render } from "@testing-library/react";
+
+import { setAccountState } from "@/store";
+import { SYNC_MESSAGE, type SyncState, unconfiguredState } from "@/sync";
+import { type ChromeMock, installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
+import { flushAsync } from "@/testing/flush";
+import { ACCOUNT_ID, watchAccount } from "@/ui";
+
+import { AccountRow } from "./AccountRow";
 
 const EMAIL = "someone@example.com";
 const ERROR_TEXT = "Missing or insufficient permissions";
@@ -27,31 +32,46 @@ const signedOut = (): SyncState => ({
 });
 
 let mock: ChromeMock;
-let panel: HTMLElement;
 
-const row = (): HTMLElement => byId(document, ACCOUNT_ID);
+const row = (): HTMLElement => {
+  const node = document.getElementById(ACCOUNT_ID);
+  if (!node) throw new Error("no account row");
+  return node;
+};
 const button = (): HTMLButtonElement | null => row().querySelector("button");
 const label = (): string => row().querySelector(".ytloop-account-label")?.textContent ?? "";
 
 async function arrive(state: SyncState): Promise<void> {
   mock.respondWith.value = state;
-  watchAccount(() => {
-    renderAccount(panel);
+  await act(async () => {
+    watchAccount();
+    await flushAsync();
   });
-  await flushAsync();
 }
 
-describe("account row", () => {
+async function settle(): Promise<void> {
+  await act(async () => {
+    await flushAsync();
+  });
+}
+
+describe("AccountRow", () => {
   beforeEach(() => {
     mock = installChromeMock();
-    document.body.innerHTML = `<div id="panel"><div id="${ACCOUNT_ID}" hidden></div></div>`;
-    panel = byId(document, "panel");
+    render(
+      <StrictMode>
+        <AccountRow />
+      </StrictMode>,
+    );
   });
 
-  afterEach(uninstallChromeMock);
+  afterEach(() => {
+    cleanup();
+    setAccountState(unconfiguredState());
+    uninstallChromeMock();
+  });
 
   it("stays hidden until the worker answers", () => {
-    renderAccount(panel);
     expect(row().hidden).toBe(true);
   });
 
@@ -77,20 +97,30 @@ describe("account row", () => {
   it("asks the worker to sign in, and disables the button while it waits", async () => {
     await arrive(signedOut());
     mock.respondWith.value = signedIn();
-    button()?.click();
+    act(() => {
+      button()?.click();
+    });
     expect(button()?.disabled).toBe(true);
-    await flushAsync();
+    await settle();
     expect(mock.sent.map((m) => m.type)).toContain(SYNC_MESSAGE.signIn);
     expect(button()?.textContent).toBe("Sign out");
+    expect(button()?.disabled).toBe(false);
   });
 
   it("asks the worker to sign out", async () => {
     await arrive(signedIn());
     mock.respondWith.value = signedOut();
-    button()?.click();
-    await flushAsync();
+    act(() => {
+      button()?.click();
+    });
+    await settle();
     expect(mock.sent.map((m) => m.type)).toContain(SYNC_MESSAGE.signOut);
     expect(button()?.textContent).toBe("Sign in with Google");
+  });
+
+  it("disables the button while the worker is still checking", async () => {
+    await arrive({ ...signedOut(), status: "loading" });
+    expect(button()?.disabled).toBe(true);
   });
 
   it("surfaces a sync failure with the message in the tooltip", async () => {
@@ -102,13 +132,17 @@ describe("account row", () => {
 
   it("follows state the worker pushes on its own", async () => {
     await arrive(signedOut());
-    mock.emit({ type: SYNC_MESSAGE.stateChanged, state: signedIn() });
+    act(() => {
+      mock.emit({ type: SYNC_MESSAGE.stateChanged, state: signedIn() });
+    });
     expect(button()?.textContent).toBe("Sign out");
   });
 
   it("ignores unrelated messages", async () => {
     await arrive(signedIn());
-    mock.emit({ type: SYNC_MESSAGE.pulled });
+    act(() => {
+      mock.emit({ type: SYNC_MESSAGE.pulled });
+    });
     expect(button()?.textContent).toBe("Sign out");
   });
 });

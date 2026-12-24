@@ -10,18 +10,18 @@ export interface Tile {
   value: string;
 }
 
-const SECTION_CLASS = "ytloop-stat-section";
-const HEADING_CLASS = "ytloop-stat-heading";
-const HINT_CLASS = "ytloop-stat-hint";
+export const STAT_SECTION_CLASS = "ytloop-stat-section";
+export const STAT_HEADING_CLASS = "ytloop-stat-heading";
+export const STAT_HINT_CLASS = "ytloop-stat-hint";
 const GRID_CLASS = "ytloop-stat-grid";
 const TILE_CLASS = "ytloop-stat-tile";
 const LABEL_CLASS = "ytloop-stat-label";
 const VALUE_CLASS = "ytloop-stat-value";
 
 export function statSection(heading: string, body: HTMLElement, hint?: string): HTMLElement {
-  const section = el("section", SECTION_CLASS);
-  section.append(el("h4", HEADING_CLASS, heading));
-  if (hint) section.append(el("p", HINT_CLASS, hint));
+  const section = el("section", STAT_SECTION_CLASS);
+  section.append(el("h4", STAT_HEADING_CLASS, heading));
+  if (hint) section.append(el("p", STAT_HINT_CLASS, hint));
   section.append(body);
   return section;
 }
@@ -31,7 +31,7 @@ function tileNode(tile: Tile): HTMLElement {
   node.append(
     el("span", LABEL_CLASS, tile.text.label),
     el("strong", VALUE_CLASS, tile.value),
-    el("span", HINT_CLASS, tile.text.hint),
+    el("span", STAT_HINT_CLASS, tile.text.hint),
   );
   return node;
 }

@@ -15,11 +15,15 @@ import {
   setSideDrawerOpen,
 } from "@/ui";
 import { Segmented } from "../Segmented";
+import { SettingsTab } from "../SettingsTab";
 
 import "./Drawer.css";
 
 const DRAWER_CLASS = "ytloop-drawer";
 const OPEN_DRAWER_CLASS = `${DRAWER_CLASS} open`;
+
+const bodyKey = (tab: TabId, open: boolean): string =>
+  tab === "settings" ? `${tab}-${String(open)}` : "legacy";
 
 const closeDrawer = (): void => {
   setSideDrawerOpen(false);
@@ -81,7 +85,9 @@ export function Drawer() {
           <div id={DRAWER_TABS_ID}>
             <Segmented choices={tabs} current={tab} onPick={setActiveTab} className="ytloop-tabs" />
           </div>
-          <div id={DRAWER_BODY_ID} className="ytloop-drawer-body" />
+          <div key={bodyKey(tab, open)} id={DRAWER_BODY_ID} className="ytloop-drawer-body">
+            {tab === "settings" ? <SettingsTab /> : null}
+          </div>
         </div>,
         document.body,
       )}

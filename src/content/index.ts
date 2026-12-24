@@ -17,7 +17,6 @@ import {
   listenForShortcuts,
   mountPanel,
   PANEL_ID,
-  refreshTab,
   removeTimeline,
   syncPanel,
   unmountPanel,
@@ -81,9 +80,7 @@ function bootstrap(): void {
   listenForShortcuts();
   window.addEventListener("resize", applyStoredPanelPosition);
   watchPulledData();
-  watchAccount(() => {
-    refreshTab("settings");
-  });
+  watchAccount();
   onLanguageChange(applyLanguage);
   const observer = new MutationObserver(() => {
     notePageChanged();

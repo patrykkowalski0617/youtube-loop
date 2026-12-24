@@ -81,9 +81,9 @@ describe("Drawer", () => {
     expect(document.getElementById("ytloop-drawer-list")).toBeNull();
   });
 
-  it("leaves the body alone while the drawer stays shut", () => {
+  it("leaves the old tab bodies alone while the drawer stays shut", () => {
     act(() => {
-      setActiveTab("settings");
+      setActiveTab("stats");
     });
     expect(body()?.childElementCount).toBe(0);
   });
@@ -136,6 +136,18 @@ describe("Drawer", () => {
     });
     await flushAsync();
     expect(body()?.textContent).not.toBe(english);
+  });
+
+  it("shuts the language list when the drawer closes", () => {
+    showDrawerTab("settings");
+    act(() => {
+      document.querySelector<HTMLElement>(".ytloop-setting-row")?.click();
+    });
+    expect(document.querySelector<HTMLElement>(".ytloop-lang-menu")?.hidden).toBe(false);
+    act(() => {
+      setSideDrawerOpen(false);
+    });
+    expect(document.querySelector<HTMLElement>(".ytloop-lang-menu")?.hidden).toBe(true);
   });
 
   it("takes the handle and the drawer away when unmounted", () => {

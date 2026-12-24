@@ -4,5 +4,6 @@ export * from "./fragmentSelection";
 export * from "./page";
 export * from "./panel";
 export * from "./savedRemovals";
+export * from "./useAccountStore";
 export * from "./useDrawerStore";
 export * from "./usePanelStore";

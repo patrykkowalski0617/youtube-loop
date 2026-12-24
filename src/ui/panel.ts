@@ -21,7 +21,6 @@ export function syncPanel(kind: ChangeKind): void {
     refreshTab("saved");
     return;
   }
-  if (kind === "account") refreshTab("settings");
   if (STATS_KINDS.includes(kind)) refreshTab("stats");
   const panel = getPanel();
   if (!panel) return;

@@ -1,4 +1,4 @@
-#ytloop-practice .ytloop-account {
+#ytloop-drawer .ytloop-account {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -7,18 +7,18 @@
   font-size: var(--text-micro);
 }
 
-#ytloop-practice .ytloop-account-label {
+#ytloop-drawer .ytloop-account-label {
   flex: 1;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-#ytloop-practice .ytloop-account.signed-in .ytloop-account-label {
+#ytloop-drawer .ytloop-account.signed-in .ytloop-account-label {
   color: var(--fg-muted);
 }
 
-#ytloop-practice .ytloop-account-btn {
+#ytloop-drawer .ytloop-account-btn {
   flex: none;
   padding: 0 var(--space-2);
   border: 1px solid var(--border);
@@ -31,18 +31,18 @@
   cursor: pointer;
 }
 
-#ytloop-practice .ytloop-account-btn:disabled {
+#ytloop-drawer .ytloop-account-btn:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
-#ytloop-practice .ytloop-account-error {
+#ytloop-drawer .ytloop-account-error {
   flex: none;
   color: var(--accent);
 }
 
 @media (hover: hover) {
-  #ytloop-practice .ytloop-account-btn:hover:not(:disabled) {
+  #ytloop-drawer .ytloop-account-btn:hover:not(:disabled) {
     background: var(--state-hover);
     color: var(--fg);
   }
