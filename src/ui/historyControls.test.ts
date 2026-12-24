@@ -2,7 +2,14 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { emptyHistory, normalizeFragments } from "../core";
-import { loadForVideo, loadGlobal, removeFragment, store } from "../player";
+import {
+  loadForVideo,
+  loadGlobal,
+  playerState,
+  removeFragment,
+  setPlayerState,
+  updateSettings,
+} from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
@@ -19,7 +26,7 @@ const undoButton = (): HTMLButtonElement | null =>
   document.getElementById(UNDO_ID) as HTMLButtonElement | null;
 const redoButton = (): HTMLButtonElement | null =>
   document.getElementById(REDO_ID) as HTMLButtonElement | null;
-const ids = (): string[] => store.settings.fragments.map((f) => f.id);
+const ids = (): string[] => playerState().settings.fragments.map((f) => f.id);
 
 describe("undo and redo controls", () => {
   beforeEach(async () => {
@@ -27,8 +34,8 @@ describe("undo and redo controls", () => {
     document.body.innerHTML = "";
     await loadGlobal();
     await loadForVideo(VIDEO_ID);
-    store.fragmentHistory = emptyHistory();
-    store.settings.fragments = normalizeFragments(FRAGMENTS);
+    setPlayerState({ fragmentHistory: emptyHistory() });
+    updateSettings({ fragments: normalizeFragments(FRAGMENTS) });
     mountPanel();
   });
 

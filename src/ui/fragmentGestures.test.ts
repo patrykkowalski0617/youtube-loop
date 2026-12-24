@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, emptyHistory, normalizeFragments } from "../core";
-import { store } from "../player";
+import { playerState, setPlayerState } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
@@ -33,9 +33,11 @@ describe("fragment gestures", () => {
   beforeEach(() => {
     installChromeMock();
     document.body.innerHTML = "";
-    store.videoId = "video";
-    store.fragmentHistory = emptyHistory();
-    store.settings = { ...defaultVideoSettings(), fragments: FRAGMENTS };
+    setPlayerState({
+      videoId: "video",
+      fragmentHistory: emptyHistory(),
+      settings: { ...defaultVideoSettings(), fragments: FRAGMENTS },
+    });
   });
 
   afterEach(async () => {
@@ -44,7 +46,7 @@ describe("fragment gestures", () => {
     }
     clearSelection();
     await flushAsync();
-    store.videoId = null;
+    setPlayerState({ videoId: null });
     uninstallChromeMock();
   });
 
@@ -59,9 +61,9 @@ describe("fragment gestures", () => {
 
   it("loads the fragment as the loop on a click", () => {
     node(SECOND).dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    expect(store.settings.start).toBe(SECOND?.start);
-    expect(store.settings.end).toBe(SECOND?.end);
-    expect(store.settings.enabled).toBe(true);
+    expect(playerState().settings.start).toBe(SECOND?.start);
+    expect(playerState().settings.end).toBe(SECOND?.end);
+    expect(playerState().settings.enabled).toBe(true);
   });
 
   it("selects and deselects on a right click and keeps the browser menu away", () => {
@@ -85,15 +87,17 @@ describe("fragment gestures", () => {
 describe("selection dock", () => {
   beforeEach(() => {
     installChromeMock();
-    store.videoId = "video";
-    store.fragmentHistory = emptyHistory();
-    store.settings = { ...defaultVideoSettings(), fragments: FRAGMENTS };
+    setPlayerState({
+      videoId: "video",
+      fragmentHistory: emptyHistory(),
+      settings: { ...defaultVideoSettings(), fragments: FRAGMENTS },
+    });
   });
 
   afterEach(async () => {
     clearSelection();
     await flushAsync();
-    store.videoId = null;
+    setPlayerState({ videoId: null });
     uninstallChromeMock();
   });
 
@@ -128,7 +132,7 @@ describe("selection dock", () => {
     toggleSelected("b");
     const [merge] = buttons(buildSelectionDock(DOCK_CLASS) ?? document.body);
     merge?.click();
-    expect(store.settings.fragments.map((f) => [f.start, f.end])).toEqual([
+    expect(playerState().settings.fragments.map((f) => [f.start, f.end])).toEqual([
       [10, 40],
       [50, 60],
     ]);
@@ -141,6 +145,6 @@ describe("selection dock", () => {
     const [, clear] = buttons(buildSelectionDock(DOCK_CLASS) ?? document.body);
     clear?.click();
     expect(selectedIds()).toEqual([]);
-    expect(store.settings.fragments).toHaveLength(FRAGMENTS.length);
+    expect(playerState().settings.fragments).toHaveLength(FRAGMENTS.length);
   });
 });

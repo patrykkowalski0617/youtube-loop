@@ -1,6 +1,7 @@
 import { PROGRESS_BAR_SELECTOR } from "../youtube";
 
-import { store } from "./store";
+import { runtime } from "./runtime";
+import { playerState } from "./store";
 
 const MARKERS_ID = "ytloop-markers";
 const START_CLASS = "ytloop-marker-start";
@@ -34,7 +35,8 @@ export function updateMarkers(): void {
   const bar = document.querySelector(PROGRESS_BAR_SELECTOR);
   if (!bar) return;
   const layer = ensureLayer(bar);
-  const { settings, video } = store;
+  const { video } = runtime;
+  const { settings } = playerState();
   layer.style.display = settings.enabled ? "block" : "none";
   const duration = video?.duration;
   if (!duration || !Number.isFinite(duration)) return;

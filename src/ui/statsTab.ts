@@ -1,6 +1,6 @@
 import { CHART_DAYS, CHART_RANGES, globalReport, type StatsReport, statsReport } from "../core";
 import { t } from "../i18n";
-import { store, undoLastRecord } from "../player";
+import { playerState, undoLastRecord } from "../player";
 import { loadAllVideoStats } from "../storage";
 
 import { chartSection } from "./chart";
@@ -51,7 +51,7 @@ function controls(body: HTMLElement): HTMLElement {
 }
 
 function undoButton(body: HTMLElement): HTMLElement | null {
-  if (!store.statsUndo) return null;
+  if (!playerState().statsUndo) return null;
   const button = el("button", UNDO_CLASS, t.practice.undoRep);
   button.title = t.practice.undoRepTitle;
   button.addEventListener("click", () => {
@@ -68,14 +68,15 @@ const kept = (nodes: (HTMLElement | null)[]): HTMLElement[] =>
   nodes.filter((node): node is HTMLElement => node !== null);
 
 function videoSections(): HTMLElement[] {
-  const report = statsReport(store.stats, range);
+  const { stats, settings } = playerState();
+  const report = statsReport(stats, range);
   if (isEmpty(report)) return [el("p", EMPTY_CLASS, t.practice.empty)];
   return kept([
     chartSection(report),
     ...statTileSections(report),
     tempoSection(report),
     hoursSection(report),
-    fragmentSection(store.settings.fragments, store.stats),
+    fragmentSection(settings.fragments, stats),
   ]);
 }
 

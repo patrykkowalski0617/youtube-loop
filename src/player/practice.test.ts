@@ -17,7 +17,7 @@ import {
   resetPractice,
   undoLastRep,
 } from "./practice";
-import { store } from "./store";
+import { playerState, setPlayerState } from "./store";
 
 const VIDEO_ID = "video";
 const START = new Date("2026-09-26T10:00:00").getTime();
@@ -45,10 +45,12 @@ describe("practice accounting", () => {
     vi.setSystemTime(START);
     installChromeMock();
     resetPractice();
-    store.videoId = VIDEO_ID;
-    store.stats = emptyStats();
-    store.statsUndo = null;
-    store.settings = { ...defaultVideoSettings(), start: 0, end: 8 };
+    setPlayerState({
+      videoId: VIDEO_ID,
+      stats: emptyStats(),
+      statsUndo: null,
+      settings: { ...defaultVideoSettings(), start: 0, end: 8 },
+    });
   });
 
   afterEach(() => {
@@ -59,68 +61,68 @@ describe("practice accounting", () => {
   it("counts the time the video actually played inside the pass", () => {
     tickFor(1, true);
     completeRep(outcome());
-    expect(store.stats.seconds).toBe(1);
-    expect(store.stats.reps).toBe(1);
+    expect(playerState().stats.seconds).toBe(1);
+    expect(playerState().stats.reps).toBe(1);
   });
 
   it("falls back on the expected length when no tick was seen", () => {
     completeRep(outcome());
-    expect(store.stats.seconds).toBe(10);
+    expect(playerState().stats.seconds).toBe(10);
   });
 
   it("refuses to credit a gap longer than one tick can cover", () => {
     tickFor(PRACTICE_TICK_MAX_SECONDS + 30, true);
     completeRep(outcome());
-    expect(store.stats.seconds).toBe(PRACTICE_TICK_MAX_SECONDS);
+    expect(playerState().stats.seconds).toBe(PRACTICE_TICK_MAX_SECONDS);
   });
 
   it("books time outside a pass as watching, not as practice", () => {
-    store.stats = { ...emptyStats(), seconds: 5 };
+    setPlayerState({ stats: { ...emptyStats(), seconds: 5 } });
     tickFor(1, false);
     flushPractice();
-    expect(store.stats.days[TODAY]?.watchSeconds).toBe(1);
-    expect(store.stats.days[TODAY]?.seconds).toBe(0);
+    expect(playerState().stats.days[TODAY]?.watchSeconds).toBe(1);
+    expect(playerState().stats.days[TODAY]?.seconds).toBe(0);
   });
 
   it("ignores watching a video that carries no marks and no history", () => {
-    store.settings = defaultVideoSettings();
+    setPlayerState({ settings: defaultVideoSettings() });
     tickFor(1, false);
     flushPractice();
-    expect(store.stats.days[TODAY]).toBeUndefined();
+    expect(playerState().stats.days[TODAY]).toBeUndefined();
   });
 
   it("books an unfinished pass as abandoned and forgets its time", () => {
     tickFor(1, true);
     abandonPass();
-    expect(store.stats.days[TODAY]?.aborted).toBe(1);
-    expect(store.stats.days[TODAY]?.partialSeconds).toBe(1);
+    expect(playerState().stats.days[TODAY]?.aborted).toBe(1);
+    expect(playerState().stats.days[TODAY]?.partialSeconds).toBe(1);
     completeRep(outcome());
-    expect(store.stats.seconds).toBe(10);
+    expect(playerState().stats.seconds).toBe(10);
   });
 
   it("books the gap between repetitions as idle time", () => {
     addGap(2);
     flushPractice();
-    expect(store.stats.days[TODAY]?.idleSeconds).toBe(2);
+    expect(playerState().stats.days[TODAY]?.idleSeconds).toBe(2);
   });
 
   it("puts the statistics back as they were before the last repetition", () => {
     completeRep(outcome());
     completeRep(outcome());
-    expect(store.stats.reps).toBe(2);
+    expect(playerState().stats.reps).toBe(2);
     undoLastRep();
-    expect(store.stats.reps).toBe(1);
-    expect(store.statsUndo).toBeNull();
+    expect(playerState().stats.reps).toBe(1);
+    expect(playerState().statsUndo).toBeNull();
   });
 
   it("has nothing to undo before a repetition is counted", () => {
-    const before = store.stats;
+    const before = playerState().stats;
     undoLastRep();
-    expect(store.stats).toBe(before);
+    expect(playerState().stats).toBe(before);
   });
 
   it("writes the record under the video being watched", () => {
     completeRep(outcome());
-    expect(store.stats.days[TODAY]?.reps).toBe(1);
+    expect(playerState().stats.days[TODAY]?.reps).toBe(1);
   });
 });

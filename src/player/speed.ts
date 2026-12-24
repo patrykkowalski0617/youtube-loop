@@ -1,52 +1,54 @@
 import { clampSpeed, isRampAtTarget, nextRampSpeed, sameSpeed } from "../core";
 
-import { currentRamp, NEUTRAL_SPEED, notify, speedActive, store } from "./store";
+import { NEUTRAL_SPEED, runtime } from "./runtime";
+import { currentRamp, notify, playerState, speedActive } from "./store";
 
 function isOwnRate(rate: number): boolean {
-  return store.appliedSpeed != null && sameSpeed(rate, store.appliedSpeed);
+  return runtime.appliedSpeed != null && sameSpeed(rate, runtime.appliedSpeed);
 }
 
 function setVideoRate(rate: number): void {
-  if (!store.video) return;
-  store.appliedSpeed = rate;
+  if (!runtime.video) return;
+  runtime.appliedSpeed = rate;
   try {
-    store.video.playbackRate = rate;
+    runtime.video.playbackRate = rate;
   } catch {}
 }
 
 export function resetSpeed(): void {
-  const { settings } = store;
-  store.currentSpeed = clampSpeed(
+  const { settings } = playerState();
+  runtime.currentSpeed = clampSpeed(
     settings.constEnabled ? settings.constSpeed : settings.speedStart,
   );
 }
 
 export function applySpeed(): void {
-  setVideoRate(store.currentSpeed);
+  setVideoRate(runtime.currentSpeed);
   notify("status");
 }
 
 export function stepSpeed(): void {
-  store.currentSpeed = nextRampSpeed(store.currentSpeed, currentRamp());
+  runtime.currentSpeed = nextRampSpeed(runtime.currentSpeed, currentRamp());
 }
 
 export function isAtSpeedTarget(): boolean {
-  if (!store.settings.enabled || !store.settings.speedEnabled) return false;
-  return isRampAtTarget(store.currentSpeed, currentRamp());
+  const { enabled, speedEnabled } = playerState().settings;
+  if (!enabled || !speedEnabled) return false;
+  return isRampAtTarget(runtime.currentSpeed, currentRamp());
 }
 
 export function adoptVideoSpeed(): void {
-  const rate = store.video?.playbackRate ?? 0;
-  store.externalSpeed = rate > 0 && !isOwnRate(rate) ? rate : NEUTRAL_SPEED;
-  store.appliedSpeed = null;
+  const rate = runtime.video?.playbackRate ?? 0;
+  runtime.externalSpeed = rate > 0 && !isOwnRate(rate) ? rate : NEUTRAL_SPEED;
+  runtime.appliedSpeed = null;
 }
 
 export function releaseSpeed(): void {
-  setVideoRate(store.externalSpeed);
+  setVideoRate(runtime.externalSpeed);
 }
 
 export function applySpeedMode(): void {
-  if (!store.settings.enabled) {
+  if (!playerState().settings.enabled) {
     resetSpeed();
     return;
   }
@@ -59,9 +61,9 @@ export function applySpeedMode(): void {
 }
 
 export function onRateChange(): void {
-  const { video } = store;
+  const { video } = runtime;
   if (!video || video.playbackRate <= 0 || isOwnRate(video.playbackRate)) return;
-  store.externalSpeed = video.playbackRate;
-  if (!store.settings.enabled || !speedActive()) return;
-  if (!sameSpeed(video.playbackRate, store.currentSpeed)) applySpeed();
+  runtime.externalSpeed = video.playbackRate;
+  if (!playerState().settings.enabled || !speedActive()) return;
+  if (!sameSpeed(video.playbackRate, runtime.currentSpeed)) applySpeed();
 }

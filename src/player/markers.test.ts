@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { defaultVideoSettings } from "../core";
 
 import { removeMarkers, updateMarkers } from "./markers";
-import { store } from "./store";
+import { runtime } from "./runtime";
+import { setPlayerState, updateSettings } from "./store";
 
 const DURATION = 200;
 const START = 50;
@@ -17,13 +18,15 @@ const marker = (cls: string): HTMLElement | null =>
 describe("updateMarkers", () => {
   beforeEach(() => {
     document.body.innerHTML = '<div class="ytp-progress-bar"></div>';
-    store.settings = { ...defaultVideoSettings(), enabled: true, start: START, end: END };
-    store.video = { duration: DURATION } as HTMLVideoElement;
+    setPlayerState({
+      settings: { ...defaultVideoSettings(), enabled: true, start: START, end: END },
+    });
+    runtime.video = { duration: DURATION } as HTMLVideoElement;
   });
 
   afterEach(() => {
     removeMarkers();
-    store.video = null;
+    runtime.video = null;
   });
 
   it("places both markers and the range as a percentage of the duration", () => {
@@ -42,20 +45,20 @@ describe("updateMarkers", () => {
   });
 
   it("hides the layer when the loop is off", () => {
-    store.settings.enabled = false;
+    updateSettings({ enabled: false });
     updateMarkers();
     expect(layer()?.style.display).toBe("none");
   });
 
   it("hides the range while only one end is set", () => {
-    store.settings.end = null;
+    updateSettings({ end: null });
     updateMarkers();
     expect(marker("ytloop-marker-end")?.style.display).toBe("none");
     expect(marker("ytloop-range")?.style.display).toBe("none");
   });
 
   it("leaves positions alone for a live stream with no duration", () => {
-    store.video = { duration: Number.POSITIVE_INFINITY } as HTMLVideoElement;
+    runtime.video = { duration: Number.POSITIVE_INFINITY } as HTMLVideoElement;
     updateMarkers();
     expect(marker("ytloop-marker-start")?.style.left).toBe("");
   });
@@ -70,7 +73,7 @@ describe("updateMarkers", () => {
 describe("removeMarkers", () => {
   it("takes the layer out of the page", () => {
     document.body.innerHTML = '<div class="ytp-progress-bar"></div>';
-    store.video = { duration: DURATION } as HTMLVideoElement;
+    runtime.video = { duration: DURATION } as HTMLVideoElement;
     updateMarkers();
     removeMarkers();
     expect(layer()).toBeNull();

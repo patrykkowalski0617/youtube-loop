@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultGlobalSettings } from "../core";
-import { store } from "../player";
+import { playerState, setPlayerState } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
 import { byId } from "./dom";
@@ -51,7 +51,7 @@ describe("enableDrag", () => {
     installChromeMock();
     window.innerWidth = VIEWPORT_WIDTH;
     window.innerHeight = VIEWPORT_HEIGHT;
-    store.global = defaultGlobalSettings();
+    setPlayerState({ global: defaultGlobalSettings() });
   });
 
   afterEach(uninstallChromeMock);
@@ -62,8 +62,8 @@ describe("enableDrag", () => {
     mouse(window, "mousemove", GRAB_X + 100, GRAB_Y + 60);
     expect(panel.style.left).toBe("100px");
     expect(panel.style.top).toBe("60px");
-    expect(store.global.panelX).toBeCloseTo(100 / (VIEWPORT_WIDTH - PANEL_WIDTH));
-    expect(store.global.panelY).toBeCloseTo(60 / (VIEWPORT_HEIGHT - PANEL_HEIGHT));
+    expect(playerState().global.panelX).toBeCloseTo(100 / (VIEWPORT_WIDTH - PANEL_WIDTH));
+    expect(playerState().global.panelY).toBeCloseTo(60 / (VIEWPORT_HEIGHT - PANEL_HEIGHT));
   });
 
   it("never lets the panel leave the viewport", () => {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { store } from "../player";
+import { setPlayerState } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
@@ -26,8 +26,7 @@ describe("the side drawer", () => {
   beforeEach(() => {
     document.body.innerHTML = "";
     installChromeMock();
-    store.videoId = null;
-    store.tags = [];
+    setPlayerState({ videoId: null, tags: [] });
     mountSideDrawer();
   });
 

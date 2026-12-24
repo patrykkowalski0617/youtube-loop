@@ -8,7 +8,7 @@ import {
   type SavedEntry,
 } from "../core";
 import { t } from "../i18n";
-import { loadEntry, loadEntryFragment, store } from "../player";
+import { loadEntry, loadEntryFragment, playerState } from "../player";
 import { thumbnailUrl } from "../youtube";
 
 import { el } from "./dom";
@@ -61,7 +61,7 @@ function thumbnail(e: SavedEntry): HTMLImageElement {
 
 function card(e: SavedEntry): HTMLElement {
   const li = el("li", "ytloop-saved-item");
-  if (e.videoId === store.videoId) li.classList.add(CURRENT_CLASS);
+  if (e.videoId === playerState().videoId) li.classList.add(CURRENT_CLASS);
   return li;
 }
 

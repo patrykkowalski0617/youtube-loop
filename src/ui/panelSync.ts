@@ -1,6 +1,6 @@
 import { formatTimePrecise, speedModeOf } from "../core";
 import { t } from "../i18n";
-import { isAtSpeedTarget, isVideoPlaying, store } from "../player";
+import { isAtSpeedTarget, isVideoPlaying, playerState } from "../player";
 
 import { updateBurst } from "./burst";
 import { byId, inputById, setIfNotFocused } from "./dom";
@@ -11,7 +11,7 @@ const MAXED_CLASS = "is-maxed";
 const PRESSED_ATTRIBUTE = "aria-pressed";
 
 export function syncInputs(panel: HTMLElement): void {
-  const { settings, global } = store;
+  const { settings, global } = playerState();
   byId(panel, ids.enable).setAttribute(PRESSED_ATTRIBUTE, String(settings.enabled));
   setIfNotFocused(
     inputById(panel, ids.start),

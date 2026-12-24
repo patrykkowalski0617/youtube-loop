@@ -47,38 +47,41 @@ import {
   setTail,
   toggleEnabled,
 } from "./actions";
+import { NEUTRAL_SPEED, runtime } from "./runtime";
 import { applySpeedMode } from "./speed";
-import { type ChangeKind, NEUTRAL_SPEED, store, subscribe } from "./store";
+import { type ChangeKind, playerState, setPlayerState, subscribe, updateSettings } from "./store";
 
 const YOUTUBE_SPEED = 2;
 const LOOPER_SPEED = 0.5;
 
 describe("setEnabled", () => {
   beforeEach(() => {
-    store.videoId = null;
-    store.settings = { ...defaultVideoSettings(), enabled: true, constEnabled: true };
-    store.settings.constSpeed = LOOPER_SPEED;
-    store.externalSpeed = YOUTUBE_SPEED;
-    store.appliedSpeed = null;
-    store.video = { playbackRate: YOUTUBE_SPEED } as HTMLVideoElement;
+    setPlayerState({
+      videoId: null,
+      settings: { ...defaultVideoSettings(), enabled: true, constEnabled: true },
+    });
+    updateSettings({ constSpeed: LOOPER_SPEED });
+    runtime.externalSpeed = YOUTUBE_SPEED;
+    runtime.appliedSpeed = null;
+    runtime.video = { playbackRate: YOUTUBE_SPEED } as HTMLVideoElement;
     applySpeedMode();
   });
 
   afterEach(() => {
-    store.video = null;
-    store.externalSpeed = NEUTRAL_SPEED;
+    runtime.video = null;
+    runtime.externalSpeed = NEUTRAL_SPEED;
   });
 
   it("hands the rate back to YouTube when switched off", () => {
-    expect(store.video?.playbackRate).toBe(LOOPER_SPEED);
+    expect(runtime.video?.playbackRate).toBe(LOOPER_SPEED);
     setEnabled(false);
-    expect(store.video?.playbackRate).toBe(YOUTUBE_SPEED);
+    expect(runtime.video?.playbackRate).toBe(YOUTUBE_SPEED);
   });
 
   it("takes the rate over again when switched back on", () => {
     setEnabled(false);
     setEnabled(true);
-    expect(store.video?.playbackRate).toBe(LOOPER_SPEED);
+    expect(runtime.video?.playbackRate).toBe(LOOPER_SPEED);
   });
 });
 
@@ -94,27 +97,29 @@ describe("removeSaved", () => {
       [videoSettingsKey(VIDEO_ID)]: { ...defaultVideoSettings(), fragments: [FRAGMENT] },
       [videoStatsKey(VIDEO_ID)]: { seconds: PLAYED_SECONDS },
     });
-    store.videoId = VIDEO_ID;
-    store.settings = { ...defaultVideoSettings(), start: 1, end: 2, fragments: [FRAGMENT] };
-    store.stats = { ...emptyStats(), seconds: PLAYED_SECONDS };
+    setPlayerState({ videoId: VIDEO_ID });
+    setPlayerState({
+      settings: { ...defaultVideoSettings(), start: 1, end: 2, fragments: [FRAGMENT] },
+    });
+    setPlayerState({ stats: { ...emptyStats(), seconds: PLAYED_SECONDS } });
   });
 
   afterEach(() => {
-    store.videoId = null;
+    setPlayerState({ videoId: null });
     uninstallChromeMock();
   });
 
   it("clears what is on screen for the video that was open", async () => {
     await removeSaved(VIDEO_ID);
-    expect(store.settings.fragments).toEqual([]);
-    expect(store.settings.start).toBeNull();
-    expect(store.stats.seconds).toBe(0);
+    expect(playerState().settings.fragments).toEqual([]);
+    expect(playerState().settings.start).toBeNull();
+    expect(playerState().stats.seconds).toBe(0);
   });
 
   it("leaves the open video untouched when another one goes", async () => {
     await removeSaved(OTHER_VIDEO_ID);
-    expect(store.settings.fragments).toEqual([FRAGMENT]);
-    expect(store.stats.seconds).toBe(PLAYED_SECONDS);
+    expect(playerState().settings.fragments).toEqual([FRAGMENT]);
+    expect(playerState().stats.seconds).toBe(PLAYED_SECONDS);
   });
 });
 
@@ -134,33 +139,35 @@ describe("loading a fragment", () => {
 
   beforeEach(() => {
     mock = installChromeMock({ [SAVED_LIST_KEY]: [] });
-    store.videoId = VIDEO_ID;
-    store.settings = { ...defaultVideoSettings(), fragments: [FRAGMENT, NOTED] };
-    store.video = { currentTime: SEEK_FROM, playbackRate: NEUTRAL_SPEED } as HTMLVideoElement;
+    setPlayerState({
+      videoId: VIDEO_ID,
+      settings: { ...defaultVideoSettings(), fragments: [FRAGMENT, NOTED] },
+    });
+    runtime.video = { currentTime: SEEK_FROM, playbackRate: NEUTRAL_SPEED } as HTMLVideoElement;
     vi.stubGlobal("location", { href: "" });
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
-    store.video = null;
-    store.videoId = null;
+    runtime.video = null;
+    setPlayerState({ videoId: null });
     uninstallChromeMock();
   });
 
   it("switches the looper on and jumps to the fragment's start", () => {
     loadFragment(NOTED);
-    expect(store.settings.enabled).toBe(true);
-    expect(store.settings.start).toBe(NOTED.start);
-    expect(store.settings.end).toBe(NOTED.end);
-    expect(store.video?.currentTime).toBe(NOTED.start);
+    expect(playerState().settings.enabled).toBe(true);
+    expect(playerState().settings.start).toBe(NOTED.start);
+    expect(playerState().settings.end).toBe(NOTED.end);
+    expect(runtime.video?.currentTime).toBe(NOTED.start);
   });
 
   it("loops a note's fragment on the video already open", async () => {
     const applied = await loadEntryFragment(savedEntry(VIDEO_ID), NOTED);
     expect(applied).toBe(true);
-    expect(store.settings.enabled).toBe(true);
-    expect(store.settings.start).toBe(NOTED.start);
-    expect(store.video?.currentTime).toBe(NOTED.start);
+    expect(playerState().settings.enabled).toBe(true);
+    expect(playerState().settings.start).toBe(NOTED.start);
+    expect(runtime.video?.currentTime).toBe(NOTED.start);
   });
 
   it("stages the fragment switched on and opens another video at its start", async () => {
@@ -195,34 +202,36 @@ describe("settings setters", () => {
 
   beforeEach(() => {
     mock = installChromeMock({});
-    store.videoId = SETTER_VIDEO_ID;
-    store.settings = defaultVideoSettings();
-    store.global = defaultGlobalSettings();
-    store.video = null;
+    setPlayerState({
+      videoId: SETTER_VIDEO_ID,
+      settings: defaultVideoSettings(),
+      global: defaultGlobalSettings(),
+    });
+    runtime.video = null;
     changes = [];
     unsubscribe = subscribe((kind) => changes.push(kind));
   });
 
   afterEach(() => {
     unsubscribe();
-    store.videoId = null;
-    store.video = null;
+    setPlayerState({ videoId: null });
+    runtime.video = null;
     uninstallChromeMock();
   });
 
   it("rounds a start and an end to the time step", () => {
     setStart(UNROUNDED_TIME);
     setEnd(UNROUNDED_TIME);
-    expect(store.settings.start).toBe(ROUNDED_TIME);
-    expect(store.settings.end).toBe(ROUNDED_TIME);
+    expect(playerState().settings.start).toBe(ROUNDED_TIME);
+    expect(playerState().settings.end).toBe(ROUNDED_TIME);
   });
 
   it("clears a start or an end that is not a number", () => {
-    store.settings.start = 1;
+    updateSettings({ start: 1 });
     setStart(Number.NaN);
     setEnd(null);
-    expect(store.settings.start).toBeNull();
-    expect(store.settings.end).toBeNull();
+    expect(playerState().settings.start).toBeNull();
+    expect(playerState().settings.end).toBeNull();
   });
 
   it("persists the video settings and reports a settings change", async () => {
@@ -233,31 +242,31 @@ describe("settings setters", () => {
   });
 
   it("persists nothing for a page without a video id", async () => {
-    store.videoId = null;
+    setPlayerState({ videoId: null });
     setStart(UNROUNDED_TIME);
     await flushAsync();
     expect(Object.keys(mock.store)).toEqual([]);
   });
 
   it("takes the start and the end from the playhead", () => {
-    store.video = { currentTime: PLAYHEAD } as HTMLVideoElement;
+    runtime.video = { currentTime: PLAYHEAD } as HTMLVideoElement;
     setStartFromVideo();
     setEndFromVideo();
-    expect(store.settings.start).toBe(PLAYHEAD);
-    expect(store.settings.end).toBe(PLAYHEAD);
+    expect(playerState().settings.start).toBe(PLAYHEAD);
+    expect(playerState().settings.end).toBe(PLAYHEAD);
   });
 
   it("takes nothing from the playhead without a video", () => {
     setStartFromVideo();
-    expect(store.settings.start).toBeNull();
+    expect(playerState().settings.start).toBeNull();
     expect(changes).toEqual([]);
   });
 
   it("keeps a valid gap and falls back to the default for a negative one", async () => {
     setTail(TAIL);
-    expect(store.global.tail).toBe(TAIL);
+    expect(playerState().global.tail).toBe(TAIL);
     setTail(NEGATIVE);
-    expect(store.global.tail).toBe(DEFAULT_TAIL_SECONDS);
+    expect(playerState().global.tail).toBe(DEFAULT_TAIL_SECONDS);
     await flushAsync();
     expect(mock.store[GLOBAL_SETTINGS_KEY]).toMatchObject({ tail: DEFAULT_TAIL_SECONDS });
   });
@@ -266,9 +275,9 @@ describe("settings setters", () => {
     setConstSpeed(TOO_FAST);
     setSpeedStart(TOO_SLOW);
     setSpeedTarget(TOO_FAST);
-    expect(store.settings.constSpeed).toBe(SPEED_MAX);
-    expect(store.settings.speedStart).toBe(SPEED_MIN);
-    expect(store.settings.speedTarget).toBe(SPEED_MAX);
+    expect(playerState().settings.constSpeed).toBe(SPEED_MAX);
+    expect(playerState().settings.speedStart).toBe(SPEED_MIN);
+    expect(playerState().settings.speedTarget).toBe(SPEED_MAX);
   });
 
   it("falls back to the defaults for speeds that are not numbers", () => {
@@ -276,38 +285,38 @@ describe("settings setters", () => {
     setSpeedStart(Number.NaN);
     setSpeedTarget(Number.NaN);
     setSpeedStep(Number.NaN);
-    expect(store.settings.constSpeed).toBe(DEFAULT_CONST_SPEED);
-    expect(store.settings.speedStart).toBe(DEFAULT_SPEED_START);
-    expect(store.settings.speedTarget).toBe(DEFAULT_SPEED_TARGET);
-    expect(store.settings.speedStep).toBe(DEFAULT_SPEED_STEP);
+    expect(playerState().settings.constSpeed).toBe(DEFAULT_CONST_SPEED);
+    expect(playerState().settings.speedStart).toBe(DEFAULT_SPEED_START);
+    expect(playerState().settings.speedTarget).toBe(DEFAULT_SPEED_TARGET);
+    expect(playerState().settings.speedStep).toBe(DEFAULT_SPEED_STEP);
   });
 
   it("refuses a step that is not positive", () => {
     setSpeedStep(0);
-    expect(store.settings.speedStep).toBe(DEFAULT_SPEED_STEP);
+    expect(playerState().settings.speedStep).toBe(DEFAULT_SPEED_STEP);
   });
 
   it("switches between the speed modes", () => {
     setSpeedMode("fixed");
-    expect(store.settings).toMatchObject({ constEnabled: true, speedEnabled: false });
+    expect(playerState().settings).toMatchObject({ constEnabled: true, speedEnabled: false });
     setSpeedMode("ramp");
-    expect(store.settings).toMatchObject({ constEnabled: false, speedEnabled: true });
+    expect(playerState().settings).toMatchObject({ constEnabled: false, speedEnabled: true });
     setSpeedMode("off");
-    expect(store.settings).toMatchObject({ constEnabled: false, speedEnabled: false });
+    expect(playerState().settings).toMatchObject({ constEnabled: false, speedEnabled: false });
   });
 
   it("applies a new fixed speed to the video while the loop runs", () => {
-    store.settings = { ...store.settings, enabled: true, constEnabled: true };
-    store.video = { playbackRate: NEUTRAL_SPEED } as HTMLVideoElement;
+    updateSettings({ enabled: true, constEnabled: true });
+    runtime.video = { playbackRate: NEUTRAL_SPEED } as HTMLVideoElement;
     setConstSpeed(MID_SPEED);
-    expect(store.video.playbackRate).toBe(MID_SPEED);
+    expect(runtime.video.playbackRate).toBe(MID_SPEED);
   });
 
   it("flips the loop with toggleEnabled", () => {
     toggleEnabled();
-    expect(store.settings.enabled).toBe(true);
+    expect(playerState().settings.enabled).toBe(true);
     toggleEnabled();
-    expect(store.settings.enabled).toBe(false);
+    expect(playerState().settings.enabled).toBe(false);
   });
 });
 
@@ -318,41 +327,38 @@ describe("tags", () => {
     mock = installChromeMock({
       [SAVED_LIST_KEY]: [{ ...savedEntry(VIDEO_ID), tags: [] }],
     });
-    store.videoId = VIDEO_ID;
-    store.settings = defaultVideoSettings();
-    store.tags = [];
+    setPlayerState({ videoId: VIDEO_ID, settings: defaultVideoSettings(), tags: [] });
   });
 
   afterEach(() => {
-    store.videoId = null;
-    store.tags = [];
+    setPlayerState({ videoId: null, tags: [] });
     uninstallChromeMock();
   });
 
   it("adds a trimmed tag to the registry and to the open video", async () => {
     await addTagTo(VIDEO_ID, [], NEW_TAG);
-    expect(store.tags.map((tag) => tag.name)).toEqual([CLEAN_TAG]);
-    expect(store.settings.tags).toEqual([CLEAN_TAG]);
-    expect(mock.store[TAGS_KEY]).toEqual(store.tags);
+    expect(playerState().tags.map((tag) => tag.name)).toEqual([CLEAN_TAG]);
+    expect(playerState().settings.tags).toEqual([CLEAN_TAG]);
+    expect(mock.store[TAGS_KEY]).toEqual(playerState().tags);
   });
 
   it("ignores an empty tag", async () => {
     await addTagTo(VIDEO_ID, [], "   ");
-    expect(store.tags).toEqual([]);
+    expect(playerState().tags).toEqual([]);
   });
 
   it("renames a tag in the registry and on the open video", async () => {
     await addTagTo(VIDEO_ID, [], CLEAN_TAG);
     await renameTag(CLEAN_TAG, RENAMED_TAG);
-    expect(store.tags.map((tag) => tag.name)).toEqual([RENAMED_TAG]);
-    expect(store.settings.tags).toEqual([RENAMED_TAG]);
+    expect(playerState().tags.map((tag) => tag.name)).toEqual([RENAMED_TAG]);
+    expect(playerState().settings.tags).toEqual([RENAMED_TAG]);
   });
 
   it("drops a tag from the registry once no video uses it", async () => {
     await addTagTo(VIDEO_ID, [], CLEAN_TAG);
     await removeTagFrom(VIDEO_ID, [CLEAN_TAG], CLEAN_TAG);
-    expect(store.settings.tags).toEqual([]);
-    expect(store.tags).toEqual([]);
+    expect(playerState().settings.tags).toEqual([]);
+    expect(playerState().tags).toEqual([]);
   });
 });
 
@@ -364,34 +370,34 @@ describe("loading", () => {
       [GLOBAL_SETTINGS_KEY]: { ...defaultGlobalSettings(), tail: TAIL },
       [TAGS_KEY]: [{ name: CLEAN_TAG, hue: 0 }],
     });
-    store.videoId = null;
-    store.video = null;
-    store.settings = defaultVideoSettings();
+    setPlayerState({ videoId: null });
+    runtime.video = null;
+    setPlayerState({ settings: defaultVideoSettings() });
   });
 
   afterEach(() => {
-    store.videoId = null;
-    store.tags = [];
-    store.global = defaultGlobalSettings();
+    setPlayerState({ videoId: null, tags: [], global: defaultGlobalSettings() });
     uninstallChromeMock();
   });
 
   it("loads the settings and the stats of a video and resets its history", async () => {
-    store.statsUndo = emptyStats();
-    store.fragmentHistory = { ...emptyHistory(), past: [[FRAGMENT]] };
+    setPlayerState({
+      statsUndo: emptyStats(),
+      fragmentHistory: { ...emptyHistory(), past: [[FRAGMENT]] },
+    });
     await loadForVideo(VIDEO_ID);
-    expect(store.videoId).toBe(VIDEO_ID);
-    expect(store.settings).toMatchObject({ start: 1, end: 2 });
-    expect(store.stats.seconds).toBe(PLAYED_SECONDS);
-    expect(store.statsUndo).toBeNull();
-    expect(store.fragmentHistory).toEqual(emptyHistory());
+    expect(playerState().videoId).toBe(VIDEO_ID);
+    expect(playerState().settings).toMatchObject({ start: 1, end: 2 });
+    expect(playerState().stats.seconds).toBe(PLAYED_SECONDS);
+    expect(playerState().statsUndo).toBeNull();
+    expect(playerState().fragmentHistory).toEqual(emptyHistory());
   });
 
   it("resets to defaults for a page without a video", async () => {
-    store.settings = { ...defaultVideoSettings(), start: 5 };
+    setPlayerState({ settings: { ...defaultVideoSettings(), start: 5 } });
     await loadForVideo(null);
-    expect(store.videoId).toBeNull();
-    expect(store.settings.start).toBeNull();
+    expect(playerState().videoId).toBeNull();
+    expect(playerState().settings.start).toBeNull();
   });
 
   it("drops a load that a newer navigation overtook", async () => {
@@ -401,23 +407,25 @@ describe("loading", () => {
     const second = loadForVideo(OTHER_VIDEO_ID);
     await Promise.all([first, second]);
     stop();
-    expect(store.videoId).toBe(OTHER_VIDEO_ID);
-    expect(store.stats.seconds).toBe(0);
+    expect(playerState().videoId).toBe(OTHER_VIDEO_ID);
+    expect(playerState().stats.seconds).toBe(0);
     expect(applied).toEqual(["settings"]);
   });
 
   it("loads the global settings and the tag registry", async () => {
     await loadGlobal();
-    expect(store.global.tail).toBe(TAIL);
-    expect(store.tags.map((tag) => tag.name)).toEqual([CLEAN_TAG]);
+    expect(playerState().global.tail).toBe(TAIL);
+    expect(playerState().tags.map((tag) => tag.name)).toEqual([CLEAN_TAG]);
   });
 
   it("applies a saved entry of the open video in place, keeping its fragments", async () => {
-    store.videoId = VIDEO_ID;
-    store.settings = { ...defaultVideoSettings(), fragments: [NOTED] };
+    setPlayerState({
+      videoId: VIDEO_ID,
+      settings: { ...defaultVideoSettings(), fragments: [NOTED] },
+    });
     const applied = await loadEntry({ ...savedEntry(VIDEO_ID), start: 3, end: 4, fragments: [] });
     expect(applied).toBe(true);
-    expect(store.settings).toMatchObject({ start: 3, end: 4 });
-    expect(store.settings.fragments).toEqual([NOTED]);
+    expect(playerState().settings).toMatchObject({ start: 3, end: 4 });
+    expect(playerState().settings.fragments).toEqual([NOTED]);
   });
 });

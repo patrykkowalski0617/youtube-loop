@@ -1,3 +1,5 @@
+import { createStore } from "zustand/vanilla";
+
 import {
   defaultGlobalSettings,
   defaultVideoSettings,
@@ -12,15 +14,11 @@ import {
   type VideoStats,
 } from "../core";
 
-export const NEUTRAL_SPEED = 1;
-
-export type PlayState = "play" | "pause";
-
 export type ChangeKind = "settings" | "status" | "fragments" | "saved" | "playState" | "account";
 
 export type ChangeListener = (kind: ChangeKind) => void;
 
-export interface Store {
+export interface PlayerState {
   videoId: string | null;
   settings: VideoSettings;
   fragmentHistory: History<Fragment[]>;
@@ -28,17 +26,9 @@ export interface Store {
   tags: Tag[];
   stats: VideoStats;
   statsUndo: VideoStats | null;
-  video: HTMLVideoElement | null;
-  currentSpeed: number;
-  externalSpeed: number;
-  appliedSpeed: number | null;
-  inTail: boolean;
-  tailTimer: ReturnType<typeof setTimeout> | null;
-  desiredPlayState: PlayState | null;
-  loopRateMin: number;
 }
 
-export const store: Store = {
+const playerStore = createStore<PlayerState>()(() => ({
   videoId: null,
   settings: defaultVideoSettings(),
   fragmentHistory: emptyHistory(),
@@ -46,15 +36,21 @@ export const store: Store = {
   tags: [],
   stats: emptyStats(),
   statsUndo: null,
-  video: null,
-  currentSpeed: NEUTRAL_SPEED,
-  externalSpeed: NEUTRAL_SPEED,
-  appliedSpeed: null,
-  inTail: false,
-  tailTimer: null,
-  desiredPlayState: null,
-  loopRateMin: Number.POSITIVE_INFINITY,
-};
+}));
+
+export const playerState = (): PlayerState => playerStore.getState();
+
+export function setPlayerState(patch: Partial<PlayerState>): void {
+  playerStore.setState(patch);
+}
+
+export function updateSettings(patch: Partial<VideoSettings>): void {
+  playerStore.setState((s) => ({ settings: { ...s.settings, ...patch } }));
+}
+
+export function updateGlobal(patch: Partial<GlobalSettings>): void {
+  playerStore.setState((s) => ({ global: { ...s.global, ...patch } }));
+}
 
 const listeners = new Set<ChangeListener>();
 
@@ -67,18 +63,19 @@ export function notify(kind: ChangeKind): void {
   for (const l of listeners) l(kind);
 }
 
-export const speedActive = (): boolean =>
-  store.settings.constEnabled || store.settings.speedEnabled;
+export const speedActive = (): boolean => {
+  const { settings } = playerState();
+  return settings.constEnabled || settings.speedEnabled;
+};
 
-export const hasFragments = (): boolean => store.settings.fragments.length > 0;
+export const hasFragments = (): boolean => playerState().settings.fragments.length > 0;
 
-export const currentRamp = () => ({
-  start: store.settings.speedStart,
-  target: store.settings.speedTarget,
-  step: store.settings.speedStep,
-});
+export const currentRamp = () => {
+  const { settings } = playerState();
+  return { start: settings.speedStart, target: settings.speedTarget, step: settings.speedStep };
+};
 
 export const isCurrentFragment = (f: Fragment): boolean => {
-  const { start, end } = store.settings;
+  const { start, end } = playerState().settings;
   return start != null && end != null && isSameRange(f, start, end);
 };

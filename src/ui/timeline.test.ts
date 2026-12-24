@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, normalizeFragments } from "../core";
-import { store } from "../player";
+import { playerState, runtime, setPlayerState, updateSettings } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
@@ -40,12 +40,14 @@ describe("timeline strip", () => {
   beforeEach(() => {
     installChromeMock();
     mountPlayer();
-    store.videoId = "video";
-    store.video = { duration: DURATION } as HTMLVideoElement;
-    store.settings = {
-      ...defaultVideoSettings(),
-      fragments: normalizeFragments([PARENT, SUB, LATER]),
-    };
+    setPlayerState({ videoId: "video" });
+    runtime.video = { duration: DURATION } as HTMLVideoElement;
+    setPlayerState({
+      settings: {
+        ...defaultVideoSettings(),
+        fragments: normalizeFragments([PARENT, SUB, LATER]),
+      },
+    });
   });
 
   afterEach(() => {
@@ -53,7 +55,7 @@ describe("timeline strip", () => {
       input.dispatchEvent(new FocusEvent("blur"));
     }
     removeTimeline();
-    store.video = null;
+    runtime.video = null;
     uninstallChromeMock();
   });
 
@@ -85,8 +87,8 @@ describe("timeline strip", () => {
   });
 
   it("marks the fragment currently loaded", () => {
-    store.settings.start = SUB.start;
-    store.settings.end = SUB.end;
+    updateSettings({ start: SUB.start });
+    updateSettings({ end: SUB.end });
     updateTimeline();
     const current = bars().filter((b) => b.classList.contains("current"));
     expect(current).toHaveLength(1);
@@ -121,7 +123,7 @@ describe("timeline strip", () => {
     input.value = "the bend";
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await flushAsync();
-    expect(store.settings.fragments.find((f) => f.id === SUB.id)?.comment).toBe("the bend");
+    expect(playerState().settings.fragments.find((f) => f.id === SUB.id)?.comment).toBe("the bend");
   });
 
   it("empties the field from the clear button and keeps the editor open", async () => {
@@ -135,10 +137,10 @@ describe("timeline strip", () => {
     expect(input?.value).toBe("");
     expect(document.activeElement).toBe(input);
     expect(isEditingNote()).toBe(true);
-    expect(store.settings.fragments[0]?.comment).toBe("chorus");
+    expect(playerState().settings.fragments[0]?.comment).toBe("chorus");
     input?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await flushAsync();
-    expect(store.settings.fragments[0]?.comment).toBe("");
+    expect(playerState().settings.fragments[0]?.comment).toBe("");
   });
 
   it("keeps every kind of key event from reaching the player", () => {
@@ -190,8 +192,8 @@ describe("timeline strip", () => {
   it("loads the fragment when its bar is clicked", () => {
     updateTimeline();
     bars()[1]?.click();
-    expect(store.settings.start).toBe(SUB.start);
-    expect(store.settings.end).toBe(SUB.end);
+    expect(playerState().settings.start).toBe(SUB.start);
+    expect(playerState().settings.end).toBe(SUB.end);
   });
 
   it("rebuilds only when something it draws changed", () => {
@@ -199,7 +201,7 @@ describe("timeline strip", () => {
     const first = bars()[0];
     updateTimeline();
     expect(bars()[0]).toBe(first);
-    store.settings.fragments = normalizeFragments([PARENT]);
+    updateSettings({ fragments: normalizeFragments([PARENT]) });
     updateTimeline();
     expect(bars()).toHaveLength(1);
   });
@@ -213,11 +215,11 @@ describe("timeline strip", () => {
   });
 
   it("stays away when the video has no duration or no fragments", () => {
-    store.video = { duration: Number.POSITIVE_INFINITY } as HTMLVideoElement;
+    runtime.video = { duration: Number.POSITIVE_INFINITY } as HTMLVideoElement;
     updateTimeline();
     expect(strip()).toBeNull();
-    store.video = { duration: DURATION } as HTMLVideoElement;
-    store.settings.fragments = [];
+    runtime.video = { duration: DURATION } as HTMLVideoElement;
+    updateSettings({ fragments: [] });
     updateTimeline();
     expect(strip()).toBeNull();
   });
@@ -227,18 +229,20 @@ describe("timeline hover", () => {
   beforeEach(() => {
     installChromeMock();
     mountPlayer();
-    store.videoId = "video";
-    store.video = { duration: DURATION } as HTMLVideoElement;
-    store.settings = {
-      ...defaultVideoSettings(),
-      fragments: normalizeFragments([PARENT, SUB, LATER]),
-    };
+    setPlayerState({ videoId: "video" });
+    runtime.video = { duration: DURATION } as HTMLVideoElement;
+    setPlayerState({
+      settings: {
+        ...defaultVideoSettings(),
+        fragments: normalizeFragments([PARENT, SUB, LATER]),
+      },
+    });
     updateTimeline();
   });
 
   afterEach(() => {
     removeTimeline();
-    store.video = null;
+    runtime.video = null;
     uninstallChromeMock();
   });
 
@@ -278,19 +282,21 @@ describe("timeline selection", () => {
   beforeEach(() => {
     installChromeMock();
     mountPlayer();
-    store.videoId = "video";
-    store.video = { duration: DURATION } as HTMLVideoElement;
-    store.settings = {
-      ...defaultVideoSettings(),
-      fragments: normalizeFragments([PARENT, SUB, LATER]),
-    };
+    setPlayerState({ videoId: "video" });
+    runtime.video = { duration: DURATION } as HTMLVideoElement;
+    setPlayerState({
+      settings: {
+        ...defaultVideoSettings(),
+        fragments: normalizeFragments([PARENT, SUB, LATER]),
+      },
+    });
     updateTimeline();
   });
 
   afterEach(() => {
     clearSelection();
     removeTimeline();
-    store.video = null;
+    runtime.video = null;
     uninstallChromeMock();
   });
 
@@ -309,7 +315,7 @@ describe("timeline selection", () => {
     const merge = document.querySelector<HTMLButtonElement>(".ytloop-dock-merge");
     expect(merge?.disabled).toBe(false);
     merge?.click();
-    expect(store.settings.fragments.map((f) => [f.start, f.end])).toEqual([
+    expect(playerState().settings.fragments.map((f) => [f.start, f.end])).toEqual([
       [0, 140],
       [20, 30],
     ]);

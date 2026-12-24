@@ -1,10 +1,10 @@
 import { findShortcut, type KeyPress, type ShortcutAction } from "../core";
 import {
   redoFragments,
+  runtime,
   saveCurrent,
   setEndFromVideo,
   setStartFromVideo,
-  store,
   toggleEnabled,
   toggleLoopPlayback,
   undoFragments,
@@ -42,7 +42,7 @@ function swallow(e: KeyboardEvent): void {
 }
 
 function onKeydown(e: KeyboardEvent): void {
-  if (!isWatchPage() || !store.video || typingIn(e)) return;
+  if (!isWatchPage() || !runtime.video || typingIn(e)) return;
   const action = findShortcut(pressOf(e));
   if (!action) return;
   swallow(e);

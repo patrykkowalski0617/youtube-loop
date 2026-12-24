@@ -6,12 +6,12 @@ import {
   attachVideo,
   loadForVideo,
   loadGlobal,
+  runtime,
   setConstSpeed,
   setEnabled,
   setEnd,
   setSpeedMode,
   setStart,
-  store,
 } from "../player";
 import { videoSettingsKey } from "../storage";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
@@ -76,7 +76,7 @@ describe("panel snapshots", () => {
     clearSelection();
     setHovered(null);
     unmountPanel();
-    store.video = null;
+    runtime.video = null;
     uninstallChromeMock();
   });
 
@@ -87,7 +87,7 @@ describe("panel snapshots", () => {
   it("range marked, loop on, playing", async () => {
     markRange(FIRST);
     setEnabled(true);
-    await store.video?.play();
+    await runtime.video?.play();
     await expect(panelTree()).toMatchFileSnapshot(golden("panelLooping"));
   });
 

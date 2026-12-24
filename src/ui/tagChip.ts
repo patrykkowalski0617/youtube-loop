@@ -1,6 +1,6 @@
 import { findTag, type Tag } from "../core";
 import { t } from "../i18n";
-import { store } from "../player";
+import { playerState } from "../player";
 
 import { el } from "./dom";
 
@@ -9,7 +9,7 @@ const CHIP_CLASS = "ytloop-tag";
 const LABEL_CLASS = "ytloop-tag-name";
 const UNKNOWN_HUE = 0;
 
-const hueOf = (name: string): number => findTag(store.tags, name)?.hue ?? UNKNOWN_HUE;
+const hueOf = (name: string): number => findTag(playerState().tags, name)?.hue ?? UNKNOWN_HUE;
 
 export function paintHue(node: HTMLElement, hue: number): void {
   node.style.setProperty(HUE_PROPERTY, String(hue));

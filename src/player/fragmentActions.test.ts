@@ -22,7 +22,7 @@ import {
   setFragmentComment,
   undoFragments,
 } from "./fragmentActions";
-import { store } from "./store";
+import { playerState, setPlayerState, updateSettings } from "./store";
 
 const VIDEO_ID = "video";
 const OTHER_VIDEO_ID = "another";
@@ -32,23 +32,24 @@ const FIRST = { id: "a", start: 10, end: 20, comment: "intro" };
 const SECOND = { id: "b", start: 30, end: 40, comment: "" };
 const NEW_RANGE = { start: 50, end: 60 };
 
-const ids = (): string[] => store.settings.fragments.map((f) => f.id);
+const ids = (): string[] => playerState().settings.fragments.map((f) => f.id);
 
 const seed = (fragments: Partial<Fragment>[]): void => {
-  store.settings = { ...defaultVideoSettings(), fragments: normalizeFragments(fragments) };
+  setPlayerState({
+    settings: { ...defaultVideoSettings(), fragments: normalizeFragments(fragments) },
+  });
 };
 
 describe("fragment actions", () => {
   beforeEach(() => {
     installChromeMock();
-    store.videoId = VIDEO_ID;
-    store.fragmentHistory = emptyHistory();
+    setPlayerState({ videoId: VIDEO_ID, fragmentHistory: emptyHistory() });
     seed([FIRST, SECOND]);
   });
 
   afterEach(async () => {
     await flushAsync();
-    store.videoId = null;
+    setPlayerState({ videoId: null });
     uninstallChromeMock();
   });
 
@@ -68,9 +69,9 @@ describe("fragment actions", () => {
 
   it("restores the old note after a note change is undone", () => {
     setFragmentComment(FIRST.id, "verse");
-    expect(store.settings.fragments[0]?.comment).toBe("verse");
+    expect(playerState().settings.fragments[0]?.comment).toBe("verse");
     undoFragments();
-    expect(store.settings.fragments[0]?.comment).toBe(FIRST.comment);
+    expect(playerState().settings.fragments[0]?.comment).toBe(FIRST.comment);
   });
 
   it("records nothing when the note stays the same", () => {
@@ -85,15 +86,15 @@ describe("fragment actions", () => {
 
   it("merges fragments into one and undoes the merge", () => {
     mergeFragments([FIRST.id, SECOND.id]);
-    expect(store.settings.fragments).toHaveLength(1);
-    expect(store.settings.fragments[0]).toMatchObject({
+    expect(playerState().settings.fragments).toHaveLength(1);
+    expect(playerState().settings.fragments[0]).toMatchObject({
       start: FIRST.start,
       end: SECOND.end,
       comment: "",
     });
     undoFragments();
     expect(ids()).toEqual([FIRST.id, SECOND.id]);
-    expect(store.settings.fragments[0]?.comment).toBe(FIRST.comment);
+    expect(playerState().settings.fragments[0]?.comment).toBe(FIRST.comment);
   });
 
   it("records nothing for a merge of fewer than two fragments", () => {
@@ -102,19 +103,19 @@ describe("fragment actions", () => {
   });
 
   it("saves the marked range as a fragment and undoes that", () => {
-    store.settings.start = NEW_RANGE.start;
-    store.settings.end = NEW_RANGE.end;
+    updateSettings({ start: NEW_RANGE.start });
+    updateSettings({ end: NEW_RANGE.end });
     saveCurrent();
-    expect(store.settings.fragments).toHaveLength(3);
+    expect(playerState().settings.fragments).toHaveLength(3);
     undoFragments();
-    expect(store.settings.fragments).toHaveLength(2);
+    expect(playerState().settings.fragments).toHaveLength(2);
   });
 
   it("records nothing when the marked range is already saved", () => {
-    store.settings.start = FIRST.start;
-    store.settings.end = FIRST.end;
+    updateSettings({ start: FIRST.start });
+    updateSettings({ end: FIRST.end });
     saveCurrent();
-    expect(store.settings.fragments).toHaveLength(2);
+    expect(playerState().settings.fragments).toHaveLength(2);
     expect(canUndoFragments()).toBe(false);
   });
 

@@ -1,5 +1,5 @@
 import { suggestTags } from "../core";
-import { store } from "../player";
+import { playerState } from "../player";
 
 import { el } from "./dom";
 import { paintHue } from "./tagChip";
@@ -14,7 +14,7 @@ export function renderSuggestions(
   onPick: (name: string) => void,
 ): void {
   host.innerHTML = "";
-  const matches = suggestTags(store.tags, query, taken);
+  const matches = suggestTags(playerState().tags, query, taken);
   host.hidden = !matches.length;
   for (const tag of matches) {
     const option = el("button", OPTION_CLASS);

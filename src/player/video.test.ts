@@ -5,7 +5,8 @@ import { defaultGlobalSettings, defaultVideoSettings, emptyStats } from "../core
 
 import { removeMarkers } from "./markers";
 import { resetPractice } from "./practice";
-import { type ChangeKind, NEUTRAL_SPEED, store, subscribe } from "./store";
+import { NEUTRAL_SPEED, runtime } from "./runtime";
+import { type ChangeKind, playerState, setPlayerState, subscribe } from "./store";
 import { attachVideo, isVideoPlaying } from "./video";
 
 const LOOP_START = 12;
@@ -30,12 +31,13 @@ let unsubscribe: () => void = () => undefined;
 
 beforeEach(() => {
   document.body.innerHTML = PLAYER_MARKUP;
-  store.video = null;
-  store.settings = { ...defaultVideoSettings(), enabled: true, start: LOOP_START, end: LOOP_END };
-  store.global = { ...defaultGlobalSettings(), tail: 0 };
-  store.stats = emptyStats();
-  store.appliedSpeed = null;
-  store.externalSpeed = NEUTRAL_SPEED;
+  runtime.video = null;
+  setPlayerState({
+    settings: { ...defaultVideoSettings(), enabled: true, start: LOOP_START, end: LOOP_END },
+  });
+  setPlayerState({ global: { ...defaultGlobalSettings(), tail: 0 }, stats: emptyStats() });
+  runtime.appliedSpeed = null;
+  runtime.externalSpeed = NEUTRAL_SPEED;
   resetPractice();
   changes = [];
   unsubscribe = subscribe((kind) => changes.push(kind));
@@ -44,26 +46,26 @@ beforeEach(() => {
 afterEach(() => {
   unsubscribe();
   removeMarkers();
-  store.video = null;
+  runtime.video = null;
 });
 
 describe("attachVideo", () => {
   it("adopts the page's main video", () => {
     attachVideo();
-    expect(store.video).toBe(videoElement());
+    expect(runtime.video).toBe(videoElement());
   });
 
   it("does nothing without a video on the page", () => {
     document.body.innerHTML = "";
     attachVideo();
-    expect(store.video).toBeNull();
+    expect(runtime.video).toBeNull();
   });
 
   it("leaves the speed handover alone when the same element is attached again", () => {
     attachVideo();
-    store.appliedSpeed = OWN_SPEED;
+    runtime.appliedSpeed = OWN_SPEED;
     attachVideo();
-    expect(store.appliedSpeed).toBe(OWN_SPEED);
+    expect(runtime.appliedSpeed).toBe(OWN_SPEED);
   });
 
   it("reports play and pause as a play-state change", () => {
@@ -77,25 +79,25 @@ describe("attachVideo", () => {
     attachVideo();
     videoElement().playbackRate = VIEWER_SPEED;
     fire("ratechange");
-    expect(store.externalSpeed).toBe(VIEWER_SPEED);
+    expect(runtime.externalSpeed).toBe(VIEWER_SPEED);
   });
 
   it("does not mistake its own rate for the viewer's", () => {
     attachVideo();
-    store.appliedSpeed = OWN_SPEED;
+    runtime.appliedSpeed = OWN_SPEED;
     videoElement().playbackRate = OWN_SPEED;
     fire("ratechange");
-    expect(store.externalSpeed).toBe(NEUTRAL_SPEED);
+    expect(runtime.externalSpeed).toBe(NEUTRAL_SPEED);
   });
 
   it("re-reads YouTube's speed when a new video loads into the same element", () => {
     attachVideo();
-    store.externalSpeed = VIEWER_SPEED;
-    store.appliedSpeed = OWN_SPEED;
+    runtime.externalSpeed = VIEWER_SPEED;
+    runtime.appliedSpeed = OWN_SPEED;
     videoElement().playbackRate = NEUTRAL_SPEED;
     fire("loadedmetadata");
-    expect(store.externalSpeed).toBe(NEUTRAL_SPEED);
-    expect(store.appliedSpeed).toBeNull();
+    expect(runtime.externalSpeed).toBe(NEUTRAL_SPEED);
+    expect(runtime.appliedSpeed).toBeNull();
   });
 
   it("draws the markers when a new video loads", () => {
@@ -109,7 +111,7 @@ describe("attachVideo", () => {
     videoElement().play = () => Promise.resolve();
     videoElement().currentTime = LOOP_END;
     fire("timeupdate");
-    expect(store.stats.reps).toBe(1);
+    expect(playerState().stats.reps).toBe(1);
   });
 });
 

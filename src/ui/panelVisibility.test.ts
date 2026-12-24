@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultGlobalSettings } from "../core";
-import { store } from "../player";
+import { setPlayerState } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
 import { PANEL_ID, PLAYER_BUTTON_ID } from "./dom";
@@ -37,7 +37,9 @@ describe("applyStoredPanelPosition", () => {
   beforeEach(() => {
     installChromeMock();
     resize(WIDE, TALL);
-    store.global = { ...defaultGlobalSettings(), panelX: FAR_CORNER, panelY: FAR_CORNER };
+    setPlayerState({
+      global: { ...defaultGlobalSettings(), panelX: FAR_CORNER, panelY: FAR_CORNER },
+    });
   });
 
   afterEach(() => {
@@ -66,7 +68,7 @@ describe("applyStoredPanelPosition", () => {
 
   it("leaves a panel that was never dragged to the stylesheet", () => {
     const node = panel();
-    store.global = defaultGlobalSettings();
+    setPlayerState({ global: defaultGlobalSettings() });
     applyStoredPanelPosition();
     expect(node.style.left).toBe("");
   });
@@ -78,7 +80,7 @@ const OTHER_VIDEO_ID = "other-video";
 describe("autoOpenPanel", () => {
   beforeEach(() => {
     installChromeMock();
-    store.global = defaultGlobalSettings();
+    setPlayerState({ global: defaultGlobalSettings() });
     panel();
   });
 

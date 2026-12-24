@@ -1,5 +1,5 @@
 import { assignLanes, laneCount, type LanePlacement, PERCENT } from "../core";
-import { store } from "../player";
+import { playerState, runtime } from "../player";
 import { getPlayerElement, PROGRESS_BAR_SELECTOR } from "../youtube";
 
 import { buildSelectionDock } from "./fragmentGestures";
@@ -34,7 +34,7 @@ function ensureStrip(player: HTMLElement): HTMLElement {
 }
 
 function signatureOf(placements: LanePlacement[], duration: number): string {
-  const { start, end } = store.settings;
+  const { start, end } = playerState().settings;
   const bars = placements
     .map(
       (p) =>
@@ -53,9 +53,8 @@ function selectionDock(duration: number): HTMLElement | null {
   const dock = buildSelectionDock(DOCK_CLASS);
   if (!dock) return null;
   const ids = selectedIds();
-  const earliest = Math.min(
-    ...store.settings.fragments.filter((f) => ids.includes(f.id)).map((f) => f.start),
-  );
+  const selected = playerState().settings.fragments.filter((f) => ids.includes(f.id));
+  const earliest = Math.min(...selected.map((f) => f.start));
   dock.style.left = `${(earliest / duration) * PERCENT}%`;
   return dock;
 }
@@ -73,8 +72,8 @@ function position(strip: HTMLElement, player: HTMLElement): void {
 
 export function updateTimeline(): void {
   const player = getPlayerElement();
-  const duration = store.video?.duration;
-  const { fragments } = store.settings;
+  const duration = runtime.video?.duration;
+  const { fragments } = playerState().settings;
   if (!player || !duration || !Number.isFinite(duration) || !fragments.length) {
     removeTimeline();
     return;

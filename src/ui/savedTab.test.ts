@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, type SavedEntry } from "../core";
-import { store } from "../player";
+import { playerState, setPlayerState } from "../player";
 import { SAVED_LIST_KEY, videoStatsKey } from "../storage";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
@@ -47,8 +47,7 @@ describe("saved tab", () => {
       ],
       [videoStatsKey(CURRENT_ID)]: { seconds: PLAYED_SECONDS },
     });
-    store.videoId = CURRENT_ID;
-    store.tags = [];
+    setPlayerState({ videoId: CURRENT_ID, tags: [] });
     mountSideDrawer();
     setSideDrawerOpen(true);
     setActiveTab("saved");
@@ -163,13 +162,13 @@ describe("saved tab", () => {
 
   it("lets go of a filter whose tag no longer exists", async () => {
     mock.store[SAVED_LIST_KEY] = [entry({ tags: [TAG] }), entry({ videoId: OTHER_ID })];
-    store.tags = [{ name: TAG, hue: TAG_HUE }];
+    setPlayerState({ tags: [{ name: TAG, hue: TAG_HUE }] });
     await renderSavedList();
     byId(document, "ytloop-drawer-tags").querySelector<HTMLElement>(".ytloop-tag")?.click();
     await flushAsync();
     expect(items()).toHaveLength(1);
 
-    store.tags = [];
+    setPlayerState({ tags: [] });
     await renderSavedList();
     expect(items()).toHaveLength(2);
   });
@@ -185,9 +184,9 @@ describe("saved tab", () => {
     await renderSavedList();
     items()[0]?.querySelector<HTMLElement>(".ytloop-saved-main")?.click();
     await flushAsync();
-    expect(store.settings.start).toBe(10);
-    expect(store.settings.end).toBe(20);
-    expect(store.settings.constSpeed).toBe(0.8);
+    expect(playerState().settings.start).toBe(10);
+    expect(playerState().settings.end).toBe(20);
+    expect(playerState().settings.constSpeed).toBe(0.8);
   });
 
   it("shows the video's thumbnail on its card", async () => {
@@ -203,9 +202,9 @@ describe("saved tab", () => {
     await renderSavedList();
     items()[0]?.querySelector<HTMLElement>(".ytloop-saved-note")?.click();
     await flushAsync();
-    expect(store.settings.enabled).toBe(true);
-    expect(store.settings.start).toBe(3);
-    expect(store.settings.end).toBe(7);
+    expect(playerState().settings.enabled).toBe(true);
+    expect(playerState().settings.start).toBe(3);
+    expect(playerState().settings.end).toBe(7);
     expect(isSideDrawerOpen()).toBe(false);
   });
 });

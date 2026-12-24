@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { attachVideo, loadForVideo, loadGlobal, store } from "../player";
+import {
+  attachVideo,
+  loadForVideo,
+  loadGlobal,
+  playerState,
+  runtime,
+  updateSettings,
+} from "../player";
 import { SAVED_LIST_KEY } from "../storage";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
@@ -67,27 +74,27 @@ describe("panel", () => {
     byId(panel, ids.setStart).click();
     video.currentTime = END;
     byId(panel, ids.setEnd).click();
-    expect(store.settings).toMatchObject({ start: START, end: END });
+    expect(playerState().settings).toMatchObject({ start: START, end: END });
     expect(inputById(panel, ids.start).value).toBe("0:10.00");
     expect(inputById(panel, ids.end).value).toBe("0:20.00");
 
     byId(panel, ids.enable).click();
-    expect(store.settings.enabled).toBe(true);
+    expect(playerState().settings.enabled).toBe(true);
     expect(byId(panel, ids.enable).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("pauses for the gap at the end of the segment, then restarts from the start", () => {
-    store.settings.start = START;
-    store.settings.end = END;
-    store.settings.enabled = true;
+    updateSettings({ start: START });
+    updateSettings({ end: END });
+    updateSettings({ enabled: true });
     video.currentTime = END;
     video.dispatchEvent(new Event("timeupdate"));
     expect(calls.pause).toBe(1);
-    expect(store.inTail).toBe(true);
-    expect(store.stats.seconds).toBe(END - START);
+    expect(runtime.inTail).toBe(true);
+    expect(playerState().stats.seconds).toBe(END - START);
 
     vi.advanceTimersByTime(TAIL_MS);
-    expect(store.inTail).toBe(false);
+    expect(runtime.inTail).toBe(false);
     expect(video.currentTime).toBe(START);
     expect(calls.play).toBe(1);
   });
@@ -98,7 +105,7 @@ describe("panel", () => {
     video.currentTime = END;
     byId(panel, ids.setEnd).click();
     byId(panel, ids.fragAdd).click();
-    expect(store.settings.fragments).toEqual([
+    expect(playerState().settings.fragments).toEqual([
       expect.objectContaining({ start: START, end: END, comment: "" }),
     ]);
   });
@@ -107,7 +114,7 @@ describe("panel", () => {
     const mock = installChromeMock({ [SAVED_LIST_KEY]: [] });
     try {
       byId(panel, ids.fragAdd).click();
-      expect(store.settings.fragments).toEqual([]);
+      expect(playerState().settings.fragments).toEqual([]);
       await vi.waitFor(() => {
         expect(mock.store[SAVED_LIST_KEY]).toEqual([
           expect.objectContaining({ videoId: VIDEO_ID, fragments: [] }),

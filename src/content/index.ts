@@ -4,8 +4,8 @@ import {
   hasFragments,
   loadForVideo,
   loadGlobal,
+  playerState,
   removeMarkers,
-  store,
   subscribe,
   updateMarkers,
 } from "../player";
@@ -50,7 +50,7 @@ async function init(): Promise<void> {
   injectPlayerButton();
   mountSideDrawer();
   await loadForVideo(getVideoId());
-  autoOpenPanel(store.videoId, hasFragments());
+  autoOpenPanel(playerState().videoId, hasFragments());
   syncPanel("saved");
 }
 
@@ -72,7 +72,7 @@ function watchPulledData(): void {
 
 function markerTick(): void {
   if (isWatchPage()) {
-    if (store.settings.enabled && document.getElementById(PANEL_ID)) updateMarkers();
+    if (playerState().settings.enabled && document.getElementById(PANEL_ID)) updateMarkers();
     updateTimeline();
   }
   requestAnimationFrame(() => setTimeout(markerTick, MARKER_TICK_MS));

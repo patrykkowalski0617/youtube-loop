@@ -1,5 +1,5 @@
 import { fromPanelSpot } from "../core";
-import { store } from "../player";
+import { playerState } from "../player";
 
 import { ACTIVE_BUTTON_CLASS, PANEL_ID, PLAYER_BUTTON_ID } from "./dom";
 import { placePanel } from "./drag";
@@ -35,7 +35,7 @@ export function autoOpenPanel(videoId: string | null, open: boolean): void {
 
 export function applyStoredPanelPosition(): void {
   const panel = getPanel();
-  const { panelX, panelY } = store.global;
+  const { panelX, panelY } = playerState().global;
   if (!panel || panel.hidden || panelX == null || panelY == null) return;
   const point = fromPanelSpot({ x: panelX, y: panelY }, boxOf(panel), viewportBox());
   placePanel(panel, point.left, point.top);

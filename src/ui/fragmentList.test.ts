@@ -2,7 +2,16 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { emptyHistory, normalizeFragments } from "../core";
-import { attachVideo, loadForVideo, loadGlobal, notify, store } from "../player";
+import {
+  attachVideo,
+  loadForVideo,
+  loadGlobal,
+  notify,
+  playerState,
+  runtime,
+  setPlayerState,
+  updateSettings,
+} from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
@@ -47,8 +56,8 @@ describe("fragment list", () => {
     attachVideo();
     await loadGlobal();
     await loadForVideo(VIDEO_ID);
-    store.fragmentHistory = emptyHistory();
-    store.settings.fragments = normalizeFragments(FRAGMENTS);
+    setPlayerState({ fragmentHistory: emptyHistory() });
+    updateSettings({ fragments: normalizeFragments(FRAGMENTS) });
     const mounted = mountPanel();
     if (!mounted) throw new Error("panel did not mount");
     panel = mounted;
@@ -61,7 +70,7 @@ describe("fragment list", () => {
     setHovered(null);
     unmountPanel();
     await flushAsync();
-    store.video = null;
+    runtime.video = null;
     uninstallChromeMock();
   });
 
@@ -85,7 +94,7 @@ describe("fragment list", () => {
   });
 
   it("says so when there are no fragments", () => {
-    store.settings.fragments = [];
+    updateSettings({ fragments: [] });
     refreshList();
     expect(panel.querySelector(".ytloop-aside")?.textContent).toContain("No fragments yet.");
   });
@@ -94,7 +103,7 @@ describe("fragment list", () => {
     refreshList();
     const before = rows();
     fire(loadArea(1), "click");
-    expect(store.settings.start).toBe(30);
+    expect(playerState().settings.start).toBe(30);
     expect(rows()).toEqual(before);
     fire(loadArea(1), "dblclick");
     expect(panel.querySelector(".ytloop-note-input")).not.toBeNull();
@@ -109,7 +118,7 @@ describe("fragment list", () => {
   it("removes a fragment from the trash button", () => {
     refreshList();
     rows()[0]?.querySelector<HTMLElement>(".ytloop-fragment-remove")?.click();
-    expect(store.settings.fragments.map((f) => f.id)).toEqual(["b", "c"]);
+    expect(playerState().settings.fragments.map((f) => f.id)).toEqual(["b", "c"]);
     expect(rows()).toHaveLength(2);
   });
 
@@ -136,7 +145,7 @@ describe("fragment list", () => {
     typeInto("chorus").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await flushAsync();
     expect(panel.querySelector(".ytloop-note-input")).toBeNull();
-    expect(store.settings.fragments[1]?.comment).toBe("chorus");
+    expect(playerState().settings.fragments[1]?.comment).toBe("chorus");
     expect(rows()[1]?.textContent).toContain("chorus");
     expect(panel.querySelector(".being-edited")).toBeNull();
   });
@@ -147,7 +156,7 @@ describe("fragment list", () => {
     typeInto("bridge").dispatchEvent(new FocusEvent("blur"));
     await flushAsync();
     expect(panel.querySelector(".ytloop-note-input")).toBeNull();
-    expect(store.settings.fragments[1]?.comment).toBe("bridge");
+    expect(playerState().settings.fragments[1]?.comment).toBe("bridge");
   });
 
   it("shows what is being typed, live, on the row of the fragment", () => {
@@ -155,7 +164,7 @@ describe("fragment list", () => {
     fire(loadArea(1), "dblclick");
     typeInto("typing");
     expect(panel.querySelector(".ytloop-note-input")).not.toBeNull();
-    expect(store.settings.fragments[1]?.comment).toBe("");
+    expect(playerState().settings.fragments[1]?.comment).toBe("");
   });
 
   it("shows a draft typed elsewhere without opening a second editor", () => {
@@ -180,6 +189,6 @@ describe("fragment list", () => {
     expect(isEditingNote()).toBe(true);
     unmountPanel();
     expect(isEditingNote()).toBe(false);
-    expect(store.settings.fragments[1]?.comment).toBe("kept");
+    expect(playerState().settings.fragments[1]?.comment).toBe("kept");
   });
 });

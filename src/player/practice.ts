@@ -11,7 +11,7 @@ import {
 } from "../core";
 import { saveVideoStats } from "../storage";
 
-import { notify, store } from "./store";
+import { notify, playerState, setPlayerState } from "./store";
 
 export interface RepOutcome {
   segmentSeconds: number;
@@ -38,7 +38,8 @@ export function resetPractice(): void {
 }
 
 function persist(): void {
-  if (store.videoId) void saveVideoStats(store.videoId, store.stats);
+  const { videoId, stats } = playerState();
+  if (videoId) void saveVideoStats(videoId, stats);
   notify("status");
 }
 
@@ -52,17 +53,21 @@ function sinceLastTick(now: number): number {
 /** @internal */
 export function flushPractice(): void {
   const at = Date.now();
-  let next = store.stats;
+  const { stats } = playerState();
+  let next = stats;
   if (watchSeconds > 0) next = recordWatch(next, { seconds: watchSeconds, at });
   if (idleSeconds > 0) next = recordIdle(next, { seconds: idleSeconds, at });
   watchSeconds = 0;
   idleSeconds = 0;
-  if (next === store.stats) return;
-  store.stats = next;
+  if (next === stats) return;
+  setPlayerState({ stats: next });
   persist();
 }
 
-const isTracked = (): boolean => store.stats.seconds > 0 || store.settings.start != null;
+const isTracked = (): boolean => {
+  const { stats, settings } = playerState();
+  return stats.seconds > 0 || settings.start != null;
+};
 
 export function practiceTick(inPass: boolean): void {
   const delta = sinceLastTick(Date.now());
@@ -74,22 +79,27 @@ export function practiceTick(inPass: boolean): void {
 export function completeRep(outcome: RepOutcome): void {
   const elapsedSeconds = passSeconds > 0 ? passSeconds : outcome.expectedSeconds;
   passSeconds = 0;
-  store.statsUndo = store.stats;
-  store.stats = recordRep(store.stats, {
-    segmentSeconds: outcome.segmentSeconds,
-    elapsedSeconds,
-    tempo: outcome.tempo,
-    trackTempo: outcome.trackTempo,
-    targetTempo: outcome.targetTempo,
-    fragmentId: outcome.fragmentId,
-    at: Date.now(),
+  const { stats } = playerState();
+  setPlayerState({
+    statsUndo: stats,
+    stats: recordRep(stats, {
+      segmentSeconds: outcome.segmentSeconds,
+      elapsedSeconds,
+      tempo: outcome.tempo,
+      trackTempo: outcome.trackTempo,
+      targetTempo: outcome.targetTempo,
+      fragmentId: outcome.fragmentId,
+      at: Date.now(),
+    }),
   });
   persist();
 }
 
 export function abandonPass(): void {
   if (!(passSeconds > 0)) return;
-  store.stats = recordAbandoned(store.stats, { seconds: passSeconds, at: Date.now() });
+  setPlayerState({
+    stats: recordAbandoned(playerState().stats, { seconds: passSeconds, at: Date.now() }),
+  });
   passSeconds = 0;
   persist();
 }
@@ -109,7 +119,7 @@ export function markResumed(): void {
   const seconds = Math.min((Date.now() - pausedAt) / MS_PER_SECOND, limit);
   pausedAt = null;
   lastTickAt = null;
-  if (store.settings.enabled) idleSeconds += seconds;
+  if (playerState().settings.enabled) idleSeconds += seconds;
 }
 
 export function endPractice(): void {
@@ -119,8 +129,8 @@ export function endPractice(): void {
 }
 
 export function undoLastRep(): void {
-  if (!store.statsUndo) return;
-  store.stats = store.statsUndo;
-  store.statsUndo = null;
+  const { statsUndo } = playerState();
+  if (!statsUndo) return;
+  setPlayerState({ stats: statsUndo, statsUndo: null });
   persist();
 }

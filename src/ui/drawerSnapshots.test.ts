@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { dayKey, defaultVideoSettings, emptyDay, emptyStats, type SavedEntry } from "../core";
-import { store } from "../player";
+import { setPlayerState } from "../player";
 import { SAVED_LIST_KEY, videoStatsKey } from "../storage";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { normalizedTree } from "../testing/domTree";
@@ -66,9 +66,7 @@ describe("drawer snapshots", () => {
       ],
       [videoStatsKey(CURRENT_ID)]: practisedToday(),
     });
-    store.videoId = CURRENT_ID;
-    store.tags = [];
-    store.stats = practisedToday();
+    setPlayerState({ videoId: CURRENT_ID, tags: [], stats: practisedToday() });
     mountSideDrawer();
   });
 

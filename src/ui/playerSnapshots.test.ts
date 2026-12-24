@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, normalizeFragments } from "../core";
-import { removeMarkers, store, updateMarkers } from "../player";
+import { removeMarkers, runtime, setPlayerState, updateMarkers } from "../player";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { normalizedTree } from "../testing/domTree";
 
@@ -47,15 +47,17 @@ describe("player surface snapshots", () => {
     stubRect(player(), PLAYER_RECT);
     const bar = player().querySelector(".ytp-progress-bar");
     if (bar) stubRect(bar, BAR_RECT);
-    store.videoId = "video";
-    store.video = { duration: DURATION } as HTMLVideoElement;
-    store.settings = {
-      ...defaultVideoSettings(),
-      enabled: true,
-      start: START,
-      end: END,
-      fragments: normalizeFragments([PARENT, SUB, LATER]),
-    };
+    setPlayerState({ videoId: "video" });
+    runtime.video = { duration: DURATION } as HTMLVideoElement;
+    setPlayerState({
+      settings: {
+        ...defaultVideoSettings(),
+        enabled: true,
+        start: START,
+        end: END,
+        fragments: normalizeFragments([PARENT, SUB, LATER]),
+      },
+    });
   });
 
   afterEach(() => {
@@ -63,7 +65,7 @@ describe("player surface snapshots", () => {
     removeMarkers();
     removeTimeline();
     unmountPanel();
-    store.video = null;
+    runtime.video = null;
     uninstallChromeMock();
   });
 

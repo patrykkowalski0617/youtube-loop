@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, type SavedEntry } from "../core";
-import { store } from "../player";
+import { playerState, setPlayerState, updateSettings } from "../player";
 import { SAVED_LIST_KEY, TAGS_KEY, videoSettingsKey } from "../storage";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
@@ -56,9 +56,11 @@ describe("tags on a saved card", () => {
       [SAVED_LIST_KEY]: [entry(VIDEO_ID, []), entry(OTHER_ID, [])],
       [TAGS_KEY]: [{ name: KNOWN_TAG, hue: KNOWN_HUE }],
     });
-    store.videoId = OTHER_ID;
-    store.tags = [{ name: KNOWN_TAG, hue: KNOWN_HUE }];
-    store.settings = defaultVideoSettings();
+    setPlayerState({
+      videoId: OTHER_ID,
+      tags: [{ name: KNOWN_TAG, hue: KNOWN_HUE }],
+      settings: defaultVideoSettings(),
+    });
   });
 
   afterEach(() => {
@@ -81,7 +83,7 @@ describe("tags on a saved card", () => {
 
     expect(savedTags(mock, VIDEO_ID)).toEqual([TAG]);
     expect(savedTags(mock, OTHER_ID)).toEqual([]);
-    expect(store.settings.tags).toEqual([]);
+    expect(playerState().settings.tags).toEqual([]);
     expect((mock.store[videoSettingsKey(VIDEO_ID)] as { tags: string[] }).tags).toEqual([TAG]);
   });
 
@@ -97,7 +99,7 @@ describe("tags on a saved card", () => {
   });
 
   it("offers a tag the watched video already carries", () => {
-    store.settings.tags = [KNOWN_TAG];
+    updateSettings({ tags: [KNOWN_TAG] });
     const node = row(VIDEO_ID, []);
     openEditor(node);
 
@@ -126,7 +128,7 @@ describe("tags on a saved card", () => {
     node.querySelector<HTMLElement>(".ytloop-tag-remove")?.click();
     await flushAsync();
 
-    expect(store.tags).toEqual([]);
+    expect(playerState().tags).toEqual([]);
     expect(mock.store[TAGS_KEY]).toEqual([]);
   });
 
@@ -136,7 +138,7 @@ describe("tags on a saved card", () => {
     node.querySelector<HTMLElement>(".ytloop-tag-remove")?.click();
     await flushAsync();
 
-    expect(store.tags.map((tag) => tag.name)).toEqual([KNOWN_TAG]);
+    expect(playerState().tags.map((tag) => tag.name)).toEqual([KNOWN_TAG]);
   });
 
   it("keeps a click inside the tag row from loading the video", () => {

@@ -1,6 +1,6 @@
 import { hasTagName, keptTagNames, withoutTagName, withTagName } from "../core";
 import { t } from "../i18n";
-import { store } from "../player";
+import { playerState } from "../player";
 
 import { el } from "./dom";
 import { toggleTagChip } from "./tagChip";
@@ -15,8 +15,9 @@ export function clearTagFilter(): void {
 
 export function renderTagFilter(row: HTMLElement, onChange: () => void): void {
   row.innerHTML = "";
-  selected = keptTagNames(selected, store.tags);
-  if (!store.tags.length) {
+  const { tags } = playerState();
+  selected = keptTagNames(selected, tags);
+  if (!tags.length) {
     row.appendChild(el("span", "ytloop-tag-empty", t.tags.none));
     return;
   }
@@ -26,7 +27,7 @@ export function renderTagFilter(row: HTMLElement, onChange: () => void): void {
       : withTagName(selected, name);
     onChange();
   };
-  for (const tag of store.tags) {
+  for (const tag of tags) {
     const isSelected = hasTagName(selected, tag.name);
     row.appendChild(toggleTagChip(tag, isSelected, toggle));
   }

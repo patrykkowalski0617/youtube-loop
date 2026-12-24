@@ -44,15 +44,24 @@ import { getVideoTitle, watchUrl } from "../youtube";
 
 import { cancelTail, resetLoopRate, seekToStart, stopPass } from "./loop";
 import { endPractice, undoLastRep } from "./practice";
+import { runtime } from "./runtime";
 import { applySpeed, applySpeedMode, releaseSpeed, resetSpeed } from "./speed";
-import { notify, speedActive, store } from "./store";
+import {
+  notify,
+  playerState,
+  setPlayerState,
+  speedActive,
+  updateGlobal,
+  updateSettings,
+} from "./store";
 
 function persistSettings(): void {
-  if (store.videoId) void saveVideoSettings(store.videoId, store.settings);
+  const { videoId, settings } = playerState();
+  if (videoId) void saveVideoSettings(videoId, settings);
 }
 
 function persistGlobal(): void {
-  void saveGlobalSettings(store.global);
+  void saveGlobalSettings(playerState().global);
 }
 
 function commit(): void {
@@ -62,12 +71,12 @@ function commit(): void {
 
 function applySpeedIfEnabled(): void {
   resetSpeed();
-  if (store.settings.enabled) applySpeed();
+  if (playerState().settings.enabled) applySpeed();
 }
 
 /** @internal */
 export function setEnabled(enabled: boolean): void {
-  store.settings.enabled = enabled;
+  updateSettings({ enabled });
   if (!enabled) {
     stopPass();
     cancelTail();
@@ -77,21 +86,21 @@ export function setEnabled(enabled: boolean): void {
 }
 
 export function toggleEnabled(): void {
-  setEnabled(!store.settings.enabled);
+  setEnabled(!playerState().settings.enabled);
 }
 
-const currentVideoTime = (): number | null => store.video?.currentTime ?? null;
+const currentVideoTime = (): number | null => runtime.video?.currentTime ?? null;
 
 const atTimeStep = (value: number | null): number | null =>
   value == null || !Number.isFinite(value) ? null : roundToStep(value);
 
 export function setStart(value: number | null): void {
-  store.settings.start = atTimeStep(value);
+  updateSettings({ start: atTimeStep(value) });
   commit();
 }
 
 export function setEnd(value: number | null): void {
-  store.settings.end = atTimeStep(value);
+  updateSettings({ end: atTimeStep(value) });
   commit();
 }
 
@@ -108,54 +117,55 @@ export function setEndFromVideo(): void {
 }
 
 export function setTail(value: number): void {
-  store.global.tail = Number.isFinite(value) && value >= 0 ? value : DEFAULT_TAIL_SECONDS;
+  updateGlobal({ tail: Number.isFinite(value) && value >= 0 ? value : DEFAULT_TAIL_SECONDS });
   persistGlobal();
   notify("settings");
 }
 
 export function setSpeedMode(mode: SpeedMode): void {
-  Object.assign(store.settings, speedModeFlags(mode));
+  updateSettings(speedModeFlags(mode));
   persistSettings();
   applySpeedMode();
   notify("settings");
 }
 
 export function setConstSpeed(value: number): void {
-  store.settings.constSpeed = Number.isFinite(value) ? clampSpeed(value) : DEFAULT_CONST_SPEED;
-  if (store.settings.constEnabled) applySpeedIfEnabled();
+  updateSettings({ constSpeed: Number.isFinite(value) ? clampSpeed(value) : DEFAULT_CONST_SPEED });
+  if (playerState().settings.constEnabled) applySpeedIfEnabled();
   commit();
 }
 
 export function setSpeedStart(value: number): void {
-  store.settings.speedStart = Number.isFinite(value) ? clampSpeed(value) : DEFAULT_SPEED_START;
-  if (store.settings.speedEnabled) applySpeedIfEnabled();
+  updateSettings({ speedStart: Number.isFinite(value) ? clampSpeed(value) : DEFAULT_SPEED_START });
+  if (playerState().settings.speedEnabled) applySpeedIfEnabled();
   commit();
 }
 
 export function setSpeedTarget(value: number): void {
-  store.settings.speedTarget = Number.isFinite(value) ? clampSpeed(value) : DEFAULT_SPEED_TARGET;
+  updateSettings({
+    speedTarget: Number.isFinite(value) ? clampSpeed(value) : DEFAULT_SPEED_TARGET,
+  });
   commit();
 }
 
 export function setSpeedStep(value: number): void {
-  store.settings.speedStep = Number.isFinite(value) && value > 0 ? value : DEFAULT_SPEED_STEP;
+  updateSettings({ speedStep: Number.isFinite(value) && value > 0 ? value : DEFAULT_SPEED_STEP });
   commit();
 }
 
 export function setAppLanguage(lang: Language): void {
-  store.global.lang = lang;
+  updateGlobal({ lang });
   persistGlobal();
   setLanguage(lang);
 }
 
 function applyStoredLanguage(): void {
-  const stored = store.global.lang;
+  const stored = playerState().global.lang;
   setLanguage(isLanguage(stored) ? stored : detectLanguage(navigator.languages));
 }
 
 export function setPanelSpot(spot: PanelSpot): void {
-  store.global.panelX = spot.x;
-  store.global.panelY = spot.y;
+  updateGlobal({ panelX: spot.x, panelY: spot.y });
 }
 
 export function persistPanelPosition(): void {
@@ -167,30 +177,30 @@ export function undoLastRecord(): void {
 }
 
 function currentSnapshot(): SavedEntry | null {
-  if (!store.videoId) return null;
+  const { videoId, settings } = playerState();
+  if (!videoId) return null;
   return {
-    ...pickVideoSettings(store.settings),
-    videoId: store.videoId,
-    title: getVideoTitle(store.videoId || t.common.noTitle),
+    ...pickVideoSettings(settings),
+    videoId,
+    title: getVideoTitle(videoId || t.common.noTitle),
     savedAt: Date.now(),
   };
 }
 
 async function pruneTags(): Promise<void> {
-  const kept = keptTags(store.tags, await loadUsedTagNames());
-  if (kept === store.tags) return;
-  store.tags = kept;
+  const { tags } = playerState();
+  const kept = keptTags(tags, await loadUsedTagNames());
+  if (kept === tags) return;
+  setPlayerState({ tags: kept });
   await saveTags(kept);
   notify("saved");
 }
 
 export async function removeSaved(videoId: string): Promise<void> {
   await removeSavedEntry(videoId);
-  if (videoId === store.videoId) {
+  if (videoId === playerState().videoId) {
     applySettings(normalizeVideoSettings(null), false);
-    store.stats = emptyStats();
-    store.statsUndo = null;
-    store.fragmentHistory = emptyHistory();
+    setPlayerState({ stats: emptyStats(), statsUndo: null, fragmentHistory: emptyHistory() });
     notify("settings");
   }
   notify("saved");
@@ -202,14 +212,15 @@ export async function persistToSaved(
   createSaved: boolean,
 ): Promise<void> {
   persistSettings();
-  if (!store.videoId) return;
-  const changed = await mirrorToSaved(store.videoId, patch, createSaved ? currentSnapshot : null);
+  const { videoId } = playerState();
+  if (!videoId) return;
+  const changed = await mirrorToSaved(videoId, patch, createSaved ? currentSnapshot : null);
   if (changed) notify("saved");
 }
 
 async function applyEntryTags(videoId: string, tags: string[]): Promise<void> {
-  if (videoId === store.videoId) {
-    store.settings.tags = tags;
+  if (videoId === playerState().videoId) {
+    updateSettings({ tags });
     notify("settings");
   }
   await saveEntryTags(videoId, tags);
@@ -219,19 +230,23 @@ async function applyEntryTags(videoId: string, tags: string[]): Promise<void> {
 export async function addTagTo(videoId: string, tags: string[], name: string): Promise<void> {
   const clean = normalizeTagName(name);
   if (!clean) return;
-  store.tags = withTag(store.tags, clean);
-  await saveTags(store.tags);
+  const known = withTag(playerState().tags, clean);
+  setPlayerState({ tags: known });
+  await saveTags(known);
   await applyEntryTags(videoId, withTagName(tags, clean));
 }
 
 export async function renameTag(name: string, next: string): Promise<void> {
   const clean = normalizeTagName(next);
-  const tags = renamedTags(store.tags, name, clean);
-  if (tags === store.tags) return;
-  store.tags = tags;
-  store.settings.tags = renamedTagNames(store.settings.tags, name, clean);
+  const { tags: known, settings } = playerState();
+  const tags = renamedTags(known, name, clean);
+  if (tags === known) return;
+  setPlayerState({
+    tags,
+    settings: { ...settings, tags: renamedTagNames(settings.tags, name, clean) },
+  });
   persistSettings();
-  await saveTags(store.tags);
+  await saveTags(tags);
   await renameTagEverywhere(name, clean);
   notify("settings");
   notify("saved");
@@ -244,11 +259,9 @@ export async function removeTagFrom(videoId: string, tags: string[], name: strin
 
 export function loadFragment(f: Fragment): void {
   stopPass();
-  store.settings.start = f.start;
-  store.settings.end = f.end;
-  store.settings.enabled = true;
+  updateSettings({ start: f.start, end: f.end, enabled: true });
   cancelTail();
-  if (store.video) {
+  if (runtime.video) {
     seekToStart();
     if (speedActive()) {
       resetSpeed();
@@ -260,19 +273,17 @@ export function loadFragment(f: Fragment): void {
 
 function applySettings(next: VideoSettings, keepFragmentsIfPresent: boolean): void {
   stopPass();
-  const fragments =
-    keepFragmentsIfPresent && store.settings.fragments.length
-      ? store.settings.fragments
-      : next.fragments;
-  store.settings = { ...next, fragments };
+  const current = playerState().settings.fragments;
+  const fragments = keepFragmentsIfPresent && current.length ? current : next.fragments;
+  setPlayerState({ settings: { ...next, fragments } });
   cancelTail();
   resetSpeed();
-  if (store.settings.enabled && speedActive()) applySpeed();
+  if (next.enabled && speedActive()) applySpeed();
   else releaseSpeed();
 }
 
 export async function loadEntry(e: SavedEntry, startSeconds?: number): Promise<boolean> {
-  if (e.videoId === store.videoId) {
+  if (e.videoId === playerState().videoId) {
     applySettings(normalizeVideoSettings(e), true);
     commit();
     return true;
@@ -290,13 +301,15 @@ export async function loadEntryFragment(e: SavedEntry, f: Fragment): Promise<boo
 
 export async function loadForVideo(videoId: string | null): Promise<void> {
   endPractice();
-  store.videoId = videoId;
-  store.statsUndo = null;
-  store.fragmentHistory = emptyHistory();
+  setPlayerState({
+    videoId,
+    statsUndo: null,
+    fragmentHistory: emptyHistory(),
+    settings: normalizeVideoSettings(null),
+    stats: emptyStats(),
+  });
   cancelTail();
   resetLoopRate();
-  store.settings = normalizeVideoSettings(null);
-  store.stats = emptyStats();
   if (!videoId) {
     notify("settings");
     return;
@@ -305,16 +318,15 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
     loadVideoStats(videoId),
     loadVideoSettings(videoId),
   ]);
-  if (store.videoId !== videoId) return;
-  store.stats = stats;
+  if (playerState().videoId !== videoId) return;
+  setPlayerState({ stats });
   applySettings(settings, false);
   notify("settings");
 }
 
 export async function loadGlobal(): Promise<void> {
   const [global, tags] = await Promise.all([loadGlobalSettings(), loadTags()]);
-  store.global = global;
-  store.tags = tags;
+  setPlayerState({ global, tags });
   applyStoredLanguage();
   notify("settings");
 }

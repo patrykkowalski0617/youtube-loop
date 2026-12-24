@@ -3,8 +3,9 @@ import { getVideoElement } from "../youtube";
 import { onTimeUpdate } from "./loop";
 import { updateMarkers } from "./markers";
 import { markPaused, markResumed } from "./practice";
+import { runtime } from "./runtime";
 import { adoptVideoSpeed, onRateChange } from "./speed";
-import { notify, store } from "./store";
+import { notify } from "./store";
 
 const onMediaLoaded = (): void => {
   adoptVideoSpeed();
@@ -23,8 +24,8 @@ const onPause = (): void => {
 
 export function attachVideo(): void {
   const video = getVideoElement();
-  if (!video || video === store.video) return;
-  store.video = video;
+  if (!video || video === runtime.video) return;
+  runtime.video = video;
   adoptVideoSpeed();
   video.addEventListener("timeupdate", onTimeUpdate);
   video.addEventListener("loadedmetadata", onMediaLoaded);
@@ -33,4 +34,4 @@ export function attachVideo(): void {
   video.addEventListener("ratechange", onRateChange);
 }
 
-export const isVideoPlaying = (): boolean => store.video != null && !store.video.paused;
+export const isVideoPlaying = (): boolean => runtime.video != null && !runtime.video.paused;

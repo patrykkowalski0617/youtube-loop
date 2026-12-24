@@ -1,6 +1,6 @@
 import { formatTimePrecise, type Fragment } from "../core";
 import { t } from "../i18n";
-import { isCurrentFragment, removeFragment, store } from "../player";
+import { isCurrentFragment, playerState, removeFragment } from "../player";
 
 import { byId, el } from "./dom";
 import { bindFragmentGestures, buildSelectionDock } from "./fragmentGestures";
@@ -82,7 +82,7 @@ function renderRows(list: HTMLElement, fragments: Fragment[], refresh: () => voi
 }
 
 export function syncFragmentList(panel: HTMLElement): void {
-  const { fragments } = store.settings;
+  const { fragments } = playerState().settings;
   byId(panel, ids.fragCount).textContent = String(fragments.length);
   const aside = byId(panel, ids.fragAside);
   if (isEditorOpenIn(aside)) return;

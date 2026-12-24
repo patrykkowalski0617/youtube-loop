@@ -1,4 +1,4 @@
-import { NEUTRAL_SPEED, store } from "../player";
+import { NEUTRAL_SPEED, runtime } from "../player";
 
 const DEFAULT_DURATION = 300;
 
@@ -37,6 +37,6 @@ export function fakeVideo(state: FakeVideoState = {}): FakeVideo {
 
 export function useFakeVideo(state: FakeVideoState = {}): FakeVideo {
   const video = fakeVideo(state);
-  store.video = video as unknown as HTMLVideoElement;
+  runtime.video = video as unknown as HTMLVideoElement;
   return video;
 }
