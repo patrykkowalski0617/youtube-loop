@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { defaultGlobalSettings, defaultVideoSettings, type Fragment } from "../core";
 
 import {
+  atSpeedTarget,
   type ChangeKind,
   currentRamp,
   hasFragments,
@@ -73,7 +74,7 @@ describe("change notifications", () => {
     const stop = subscribe((kind) => heard.push(kind));
     notify("settings");
     stop();
-    notify("status");
+    notify("fragments");
     expect(heard).toEqual(["settings"]);
   });
 });
@@ -108,5 +109,28 @@ describe("derived reads", () => {
     expect(isCurrentFragment(FRAGMENT)).toBe(true);
     updateSettings({ end: END + 1 });
     expect(isCurrentFragment(FRAGMENT)).toBe(false);
+  });
+});
+
+describe("speed target", () => {
+  const atTarget = (patch: object, currentSpeed: number): boolean =>
+    atSpeedTarget({
+      ...playerState(),
+      settings: { ...defaultVideoSettings(), ...RAMP, enabled: true, speedEnabled: true, ...patch },
+      currentSpeed,
+    });
+
+  it("holds once the ramp has climbed to its target", () => {
+    expect(atTarget({}, RAMP.speedTarget)).toBe(true);
+    expect(atTarget({}, RAMP.speedStart)).toBe(false);
+  });
+
+  it("never holds while the loop or the ramp is off", () => {
+    expect(atTarget({ enabled: false }, RAMP.speedTarget)).toBe(false);
+    expect(atTarget({ speedEnabled: false }, RAMP.speedTarget)).toBe(false);
+  });
+
+  it("never holds for a ramp that starts at its target", () => {
+    expect(atTarget({ speedStart: RAMP.speedTarget }, RAMP.speedTarget)).toBe(false);
   });
 });

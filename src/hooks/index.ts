@@ -1,3 +1,4 @@
+export * from "./useFlash";
 export * from "./useHostNode";
 export * from "./useHostSlot";
 export * from "./useKeyShield";

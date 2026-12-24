@@ -50,8 +50,10 @@ export const mergeFragments = (ids: string[]): void => {
   change(withMergedFragments(playerState().settings.fragments, ids));
 };
 
+/** @internal */
 export const canUndoFragments = (): boolean => canUndo(playerState().fragmentHistory);
 
+/** @internal */
 export const canRedoFragments = (): boolean => canRedo(playerState().fragmentHistory);
 
 export function undoFragments(): void {

@@ -109,4 +109,4 @@ export function removeTimeline(): void {
   renderedSignature = "";
 }
 
-watchSelection(updateTimeline);
+export const watchTimelineSelection = (): (() => void) => watchSelection(updateTimeline);

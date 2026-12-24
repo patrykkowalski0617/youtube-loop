@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, normalizeFragments } from "../core";
 import { playerState, runtime, setPlayerState, updateSettings } from "../player";
@@ -8,7 +8,7 @@ import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
 import { isEditingNote } from "./noteEditor";
-import { removeTimeline, updateTimeline } from "./timeline";
+import { removeTimeline, updateTimeline, watchTimelineSelection } from "./timeline";
 
 const DURATION = 200;
 const PARENT = { id: "p", start: 0, end: 100, comment: "chorus" };
@@ -35,6 +35,16 @@ const strip = (): HTMLElement | null => document.getElementById("ytloop-timeline
 const bars = (): HTMLElement[] => [
   ...document.querySelectorAll<HTMLElement>(".ytloop-timeline-bar"),
 ];
+
+let stopWatching: () => void = () => undefined;
+
+beforeAll(() => {
+  stopWatching = watchTimelineSelection();
+});
+
+afterAll(() => {
+  stopWatching();
+});
 
 describe("timeline strip", () => {
   beforeEach(() => {

@@ -8,13 +8,16 @@ import {
   type Fragment,
   type GlobalSettings,
   type History,
+  isRampAtTarget,
   isSameRange,
   type Tag,
   type VideoSettings,
   type VideoStats,
 } from "../core";
 
-export type ChangeKind = "settings" | "status" | "fragments" | "playState" | "account";
+import { NEUTRAL_SPEED } from "./runtime";
+
+export type ChangeKind = "settings" | "fragments" | "account";
 
 export type ChangeListener = (kind: ChangeKind) => void;
 
@@ -28,6 +31,8 @@ export interface PlayerState {
   statsUndo: VideoStats | null;
   duration: number | null;
   savedRevision: number;
+  playing: boolean;
+  currentSpeed: number;
 }
 
 export const playerStore = createStore<PlayerState>()(() => ({
@@ -40,6 +45,8 @@ export const playerStore = createStore<PlayerState>()(() => ({
   statsUndo: null,
   duration: null,
   savedRevision: 0,
+  playing: false,
+  currentSpeed: NEUTRAL_SPEED,
 }));
 
 export const playerState = (): PlayerState => playerStore.getState();
@@ -78,10 +85,16 @@ export const speedActive = (): boolean => {
 
 export const hasFragments = (): boolean => playerState().settings.fragments.length > 0;
 
-export const currentRamp = () => {
-  const { settings } = playerState();
-  return { start: settings.speedStart, target: settings.speedTarget, step: settings.speedStep };
-};
+const rampOf = (settings: VideoSettings) => ({
+  start: settings.speedStart,
+  target: settings.speedTarget,
+  step: settings.speedStep,
+});
+
+export const currentRamp = () => rampOf(playerState().settings);
+
+export const atSpeedTarget = ({ settings, currentSpeed }: PlayerState): boolean =>
+  settings.enabled && settings.speedEnabled && isRampAtTarget(currentSpeed, rampOf(settings));
 
 export const isCurrentFragment = (f: Fragment): boolean => {
   const { start, end } = playerState().settings;

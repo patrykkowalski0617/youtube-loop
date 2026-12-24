@@ -1,0 +1,120 @@
+import {
+  parseDecimal,
+  SPEED_MAX,
+  SPEED_MIN,
+  SPEED_MODES,
+  SPEED_SCRUB_STEP,
+  speedModeOf,
+  TAIL_MIN,
+  TAIL_SCRUB_STEP,
+} from "@/core";
+import { usePlayerStore, useTranslation } from "@/hooks";
+import {
+  setConstSpeed,
+  setSpeedMode,
+  setSpeedStart,
+  setSpeedStep,
+  setSpeedTarget,
+  setTail,
+} from "@/player";
+import { SEGMENTED_CLASS, SEGMENTED_OPTION_CLASS } from "@/ui";
+import { MODE_RADIO_NAME, modeRadioId, panelFieldValues, panelIds } from "../../helpers";
+import { NumberField, type NumberFieldSpec } from "../NumberField";
+
+interface DecimalRange {
+  step: number;
+  min: number;
+  max?: number;
+}
+
+const decimalField = (apply: (value: number) => void, range: DecimalRange): NumberFieldSpec => ({
+  commit: (text) => {
+    apply(parseDecimal(text));
+  },
+  scrub: {
+    step: range.step,
+    range: range.max != null ? { min: range.min, max: range.max } : { min: range.min },
+    read: (text) => parseDecimal(text) || 0,
+    format: String,
+    commit: apply,
+  },
+});
+
+const SPEED_RANGE: DecimalRange = { step: SPEED_SCRUB_STEP, min: SPEED_MIN, max: SPEED_MAX };
+
+const FIELDS = {
+  constSpeed: decimalField(setConstSpeed, SPEED_RANGE),
+  speedStart: decimalField(setSpeedStart, SPEED_RANGE),
+  speedTarget: decimalField(setSpeedTarget, SPEED_RANGE),
+  speedStep: decimalField(setSpeedStep, {
+    step: SPEED_SCRUB_STEP,
+    min: SPEED_SCRUB_STEP,
+    max: SPEED_MAX,
+  }),
+  tail: decimalField(setTail, { step: TAIL_SCRUB_STEP, min: TAIL_MIN }),
+};
+
+export function Tempo() {
+  const t = useTranslation();
+  const settings = usePlayerStore((s) => s.settings);
+  const global = usePlayerStore((s) => s.global);
+  const mode = speedModeOf(settings);
+  const values = panelFieldValues(settings, global);
+  return (
+    <section className="ytloop-section ytloop-tempo">
+      <div className={SEGMENTED_CLASS}>
+        {SPEED_MODES.map((option) => (
+          <label key={option} className={SEGMENTED_OPTION_CLASS}>
+            <input
+              type="radio"
+              name={MODE_RADIO_NAME}
+              id={modeRadioId(option)}
+              value={option}
+              checked={mode === option}
+              onChange={() => {
+                setSpeedMode(option);
+              }}
+            />
+            <span>{t.panel.speedMode[option]}</span>
+          </label>
+        ))}
+      </div>
+      <div className="ytloop-fields">
+        <div className="ytloop-mode-group" id={panelIds.constFields} hidden={mode !== "fixed"}>
+          <NumberField
+            id={panelIds.constSpeed}
+            label={t.panel.speed}
+            value={values.constSpeed}
+            spec={FIELDS.constSpeed}
+          />
+        </div>
+        <div className="ytloop-mode-group" id={panelIds.speedFields} hidden={mode !== "ramp"}>
+          <NumberField
+            id={panelIds.speedStart}
+            label={t.panel.startSpeed}
+            value={values.speedStart}
+            spec={FIELDS.speedStart}
+          />
+          <NumberField
+            id={panelIds.speedTarget}
+            label={t.panel.targetSpeed}
+            value={values.speedTarget}
+            spec={FIELDS.speedTarget}
+          />
+          <NumberField
+            id={panelIds.speedStep}
+            label={t.panel.step}
+            value={values.speedStep}
+            spec={FIELDS.speedStep}
+          />
+        </div>
+        <NumberField
+          id={panelIds.tail}
+          label={t.panel.gap}
+          value={values.tail}
+          spec={FIELDS.tail}
+        />
+      </div>
+    </section>
+  );
+}

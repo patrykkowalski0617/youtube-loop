@@ -5,7 +5,10 @@ import { onTimeUpdate } from "./loop";
 import { markPaused, markResumed } from "./practice";
 import { runtime } from "./runtime";
 import { adoptVideoSpeed, onRateChange } from "./speed";
-import { notify, setPlayerState } from "./store";
+import { setPlayerState } from "./store";
+
+/** @internal */
+export const isVideoPlaying = (): boolean => runtime.video != null && !runtime.video.paused;
 
 const noteDuration = (): void => {
   setPlayerState({ duration: knownDuration(runtime.video?.duration) });
@@ -16,14 +19,18 @@ const onMediaLoaded = (): void => {
   noteDuration();
 };
 
+const notePlaying = (): void => {
+  setPlayerState({ playing: isVideoPlaying() });
+};
+
 const onPlay = (): void => {
   markResumed();
-  notify("playState");
+  notePlaying();
 };
 
 const onPause = (): void => {
   markPaused();
-  notify("playState");
+  notePlaying();
 };
 
 export function attachVideo(): void {
@@ -32,6 +39,7 @@ export function attachVideo(): void {
   runtime.video = video;
   adoptVideoSpeed();
   noteDuration();
+  notePlaying();
   video.addEventListener("timeupdate", onTimeUpdate);
   video.addEventListener("loadedmetadata", onMediaLoaded);
   video.addEventListener("durationchange", noteDuration);
@@ -39,5 +47,3 @@ export function attachVideo(): void {
   video.addEventListener("pause", onPause);
   video.addEventListener("ratechange", onRateChange);
 }
-
-export const isVideoPlaying = (): boolean => runtime.video != null && !runtime.video.paused;

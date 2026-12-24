@@ -1,0 +1,38 @@
+import { createElement, StrictMode } from "react";
+
+import { act, cleanup, render } from "@testing-library/react";
+
+import { Panel } from "@/components";
+import { mountPanel, resetPanel, setPanelShown, unmountPanel } from "@/store";
+import { PANEL_ID } from "@/ui";
+
+export function panelNode(): HTMLElement {
+  const panel = document.getElementById(PANEL_ID);
+  if (!panel) throw new Error("panel did not mount");
+  return panel;
+}
+
+export function renderPanel(): HTMLElement {
+  render(createElement(StrictMode, null, createElement(Panel)));
+  act(() => {
+    mountPanel();
+  });
+  return panelNode();
+}
+
+export function showPanel(visible: boolean): void {
+  act(() => {
+    setPanelShown(visible);
+  });
+}
+
+export function closePanel(): void {
+  act(() => {
+    unmountPanel();
+  });
+}
+
+export function removePanel(): void {
+  cleanup();
+  resetPanel();
+}

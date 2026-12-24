@@ -3,6 +3,7 @@ export * from "./BarList";
 export * from "./Chart";
 export * from "./Drawer";
 export * from "./LanguageSelect";
+export * from "./Panel";
 export * from "./PlayerButton";
 export * from "./ProgressMarkers";
 export * from "./SavedTab";

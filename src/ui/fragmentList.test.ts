@@ -15,9 +15,9 @@ import {
 import { clearSelection, isHovered, setHovered, startEditing, stopEditing } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
+import { closePanel, removePanel, renderPanel } from "../testing/panel";
 
 import { isEditingNote } from "./noteEditor";
-import { mountPanel, unmountPanel } from "./panel";
 
 const VIDEO_ID = "video";
 const FRAGMENTS = [
@@ -58,9 +58,7 @@ describe("fragment list", () => {
     await loadForVideo(VIDEO_ID);
     setPlayerState({ fragmentHistory: emptyHistory() });
     updateSettings({ fragments: normalizeFragments(FRAGMENTS) });
-    const mounted = mountPanel();
-    if (!mounted) throw new Error("panel did not mount");
-    panel = mounted;
+    panel = renderPanel();
     notify("settings");
   });
 
@@ -68,7 +66,7 @@ describe("fragment list", () => {
     clearSelection();
     stopEditing();
     setHovered(null);
-    unmountPanel();
+    removePanel();
     await flushAsync();
     runtime.video = null;
     uninstallChromeMock();
@@ -187,7 +185,7 @@ describe("fragment list", () => {
     fire(loadArea(1), "dblclick");
     typeInto("kept");
     expect(isEditingNote()).toBe(true);
-    unmountPanel();
+    closePanel();
     expect(isEditingNote()).toBe(false);
     expect(playerState().settings.fragments[1]?.comment).toBe("kept");
   });

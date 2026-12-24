@@ -3,13 +3,19 @@ import { t } from "../i18n";
 import { isCurrentFragment, playerState, removeFragment } from "../player";
 import { draftOf, isSelected, watchSelection } from "../store";
 
-import { byId, el } from "./dom";
+import {
+  byId,
+  el,
+  FRAGMENT_ASIDE_ID,
+  FRAGMENT_COUNT_ID,
+  FRAGMENT_DOCK_ID,
+  FRAGMENT_LIST_ID,
+} from "./dom";
 import { bindFragmentGestures, buildSelectionDock } from "./fragmentGestures";
 import { bindFragmentHover, markHovered } from "./fragmentHover";
 import { TRASH_SVG } from "./icons";
 import { isEditorOpenIn } from "./noteEditor";
 import { placeAside } from "./panelAside";
-import { ids } from "./panelTemplate";
 
 const ROW_CLASS = "ytloop-fragment-row";
 const LOAD_CLASS = "ytloop-fragment-load";
@@ -83,23 +89,28 @@ function renderRows(list: HTMLElement, fragments: Fragment[], refresh: () => voi
 
 export function syncFragmentList(panel: HTMLElement): void {
   const { fragments } = playerState().settings;
-  byId(panel, ids.fragCount).textContent = String(fragments.length);
-  const aside = byId(panel, ids.fragAside);
+  byId(panel, FRAGMENT_COUNT_ID).textContent = String(fragments.length);
+  const aside = byId(panel, FRAGMENT_ASIDE_ID);
   if (isEditorOpenIn(aside)) return;
   const refresh = (): void => {
     renderedSignature = null;
     syncFragmentList(panel);
   };
   const dock = buildSelectionDock(DOCK_CLASS);
-  byId(panel, ids.fragDock).replaceChildren(...(dock ? [dock] : []));
-  renderRows(byId(panel, ids.fragList), fragments, refresh);
+  byId(panel, FRAGMENT_DOCK_ID).replaceChildren(...(dock ? [dock] : []));
+  renderRows(byId(panel, FRAGMENT_LIST_ID), fragments, refresh);
   placeAside(panel);
 }
 
 export function wireFragmentList(panel: HTMLElement): void {
-  renderedSignature = null;
-  stopWatching?.();
+  unwireFragmentList();
   stopWatching = watchSelection(() => {
     syncFragmentList(panel);
   });
+}
+
+export function unwireFragmentList(): void {
+  renderedSignature = null;
+  stopWatching?.();
+  stopWatching = null;
 }

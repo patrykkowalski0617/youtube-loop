@@ -15,7 +15,7 @@ describe("speed handover", () => {
   beforeEach(() => {
     setPlayerState({ settings: { ...defaultVideoSettings(), enabled: true, constEnabled: true } });
     updateSettings({ constSpeed: LOOPER_SPEED });
-    runtime.currentSpeed = LOOPER_SPEED;
+    setPlayerState({ currentSpeed: LOOPER_SPEED });
     runtime.externalSpeed = NEUTRAL_SPEED;
     runtime.appliedSpeed = null;
     runtime.video = fakeVideo(NEUTRAL_SPEED);

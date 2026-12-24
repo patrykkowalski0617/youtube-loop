@@ -11,7 +11,7 @@ import {
 } from "../core";
 import { saveVideoStats } from "../storage";
 
-import { notify, playerState, setPlayerState } from "./store";
+import { playerState, setPlayerState } from "./store";
 
 export interface RepOutcome {
   segmentSeconds: number;
@@ -40,7 +40,6 @@ export function resetPractice(): void {
 function persist(): void {
   const { videoId, stats } = playerState();
   if (videoId) void saveVideoStats(videoId, stats);
-  notify("status");
 }
 
 function sinceLastTick(now: number): number {

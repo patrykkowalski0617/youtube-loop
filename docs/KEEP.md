@@ -70,7 +70,8 @@ Check this list before every cleanup.
   type let a typed space start the video. `isEditingNote()` additionally stands
   the extension's own space shortcut down while a note is open, so the fix does
   not rest on listener ordering alone.
-- The target burst fires on a false-to-true transition held in `src/ui/burst.ts`,
+- The target burst fires on a false-to-true transition held in a ref by
+  `useBurst` (`src/components/Panel/hooks`),
   and the first call only records the state. Firing on the value itself would
   repeat the burst on every status refresh, and firing on the first call would
   set one off just for opening the panel on a video already at its target.
@@ -119,7 +120,7 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   when the window changes. `panelLeft`/`panelTop` from before the change
   normalise into that range, so an old value lands at an edge instead of off
   screen.
-- `applyStoredPanelPosition` skips a hidden panel: `offsetWidth` reads 0 while
+- `applyStoredPosition` (`src/components/Panel/helpers/position.ts`) skips a hidden panel: `offsetWidth` reads 0 while
   the `hidden` attribute is set, so the placement would be computed against a
   panel of no size. Showing the panel applies the position again.
 - Removing a saved video deletes `ytloop:<id>` and `ytloop:stat:<id>` and records
@@ -139,5 +140,17 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   autohides the bar by writing `opacity` and `visibility` from its own rules, and the
   point of the class is that the progress bar and the timeline strip stay on screen
   during the drag. `src/ui/playerControls.ts` adds the class to the player element and
-  `scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
+  `src/components/Panel/helpers/scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
   the panel, because YouTube re-renders its own chrome but never strips an unknown class.
+- The panel root (`#ytloop-panel`) gets no `className` from React. `is-maxed` and
+  `ytloop-flash` are toggled with `classList` by `useClassToggle` and
+  `usePanelFlash`, because `placeAside` in `src/ui/panelAside.ts` still toggles
+  `aside-left` on the same element from the old fragment list, and React writing
+  `className` would wipe it on the next render. This holds until the fragment
+  list is a component.
+- `watchTimelineSelection` is called once from `src/content/index.ts` instead of
+  running when `src/ui/timeline.ts` is imported. As an import side effect it
+  fired for every importer of the `ui` barrel: once the panel imported that
+  barrel, any selection or hover change on a page without a timeline (a video
+  with no fragments, or a test without a duration) went through
+  `removeTimeline`, which clears the selection and the hover.

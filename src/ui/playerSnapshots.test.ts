@@ -7,7 +7,7 @@ import { setHovered } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { normalizedTree } from "../testing/domTree";
 
-import { removeTimeline, updateTimeline } from "./timeline";
+import { removeTimeline, updateTimeline, watchTimelineSelection } from "./timeline";
 
 const DURATION = 200;
 const START = 50;
@@ -30,8 +30,11 @@ function player(): HTMLElement {
   return node;
 }
 
+let stopWatching: () => void = () => undefined;
+
 describe("player surface snapshots", () => {
   beforeEach(() => {
+    stopWatching = watchTimelineSelection();
     installChromeMock();
     document.body.innerHTML =
       '<div id="movie_player"><div class="ytp-progress-bar"></div><div class="ytp-right-controls"></div></div>';
@@ -52,6 +55,7 @@ describe("player surface snapshots", () => {
   });
 
   afterEach(() => {
+    stopWatching();
     setHovered(null);
     removeTimeline();
     runtime.video = null;

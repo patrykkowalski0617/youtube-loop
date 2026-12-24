@@ -1,0 +1,127 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { act } from "@testing-library/react";
+
+import { defaultVideoSettings } from "@/core";
+import {
+  attachVideo,
+  loadForVideo,
+  loadGlobal,
+  runtime,
+  setConstSpeed,
+  setEnabled,
+  setEnd,
+  setSpeedMode,
+  setStart,
+} from "@/player";
+import { videoSettingsKey } from "@/storage";
+import { clearSelection, setHovered, toggleSelected } from "@/store";
+import { type ChromeMock, installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
+import { normalizedTree } from "@/testing/domTree";
+import { panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
+
+const VIDEO_ID = "snapshot-video";
+const DURATION = 240;
+const FIRST = { id: "first", start: 12, end: 20, comment: "" };
+const SECOND = { id: "second", start: 64.5, end: 80.25, comment: "verse two" };
+const FIXED_SPEED = 0.75;
+
+const golden = (name: string): string => `../../testing/golden/${name}.tree`;
+
+function mountVideo(): void {
+  document.body.innerHTML = '<div id="movie_player"><video class="html5-main-video"></video></div>';
+  const video = document.querySelector("video");
+  if (!video) throw new Error("no video");
+  let paused = true;
+  Object.defineProperty(video, "duration", { value: DURATION, configurable: true });
+  Object.defineProperty(video, "paused", { get: () => paused, configurable: true });
+  video.play = () => {
+    paused = false;
+    video.dispatchEvent(new Event("play"));
+    return Promise.resolve();
+  };
+  video.pause = () => {
+    paused = true;
+    video.dispatchEvent(new Event("pause"));
+  };
+}
+
+const panelTree = (): string => normalizedTree(panelNode());
+
+let mock: ChromeMock;
+
+describe("panel snapshots", () => {
+  beforeEach(async () => {
+    mock = installChromeMock();
+    mountVideo();
+    attachVideo();
+    await loadGlobal();
+    await loadForVideo(VIDEO_ID);
+    renderPanel();
+    showPanel(true);
+  });
+
+  afterEach(() => {
+    act(() => {
+      clearSelection();
+      setHovered(null);
+    });
+    removePanel();
+    runtime.video = null;
+    uninstallChromeMock();
+  });
+
+  it("idle, nothing marked", async () => {
+    await expect(panelTree()).toMatchFileSnapshot(golden("panelIdle"));
+  });
+
+  it("range marked, loop on, playing", async () => {
+    act(() => {
+      setStart(FIRST.start);
+      setEnd(FIRST.end);
+      setEnabled(true);
+    });
+    await act(async () => {
+      await runtime.video?.play();
+    });
+    await expect(panelTree()).toMatchFileSnapshot(golden("panelLooping"));
+  });
+
+  it("fixed speed", async () => {
+    act(() => {
+      setSpeedMode("fixed");
+      setConstSpeed(FIXED_SPEED);
+    });
+    await expect(panelTree()).toMatchFileSnapshot(golden("panelFixedSpeed"));
+  });
+
+  it("ramp speed", async () => {
+    act(() => {
+      setSpeedMode("ramp");
+    });
+    await expect(panelTree()).toMatchFileSnapshot(golden("panelRampSpeed"));
+  });
+
+  it("two fragments, one selected, one hovered", async () => {
+    mock.store[videoSettingsKey(VIDEO_ID)] = {
+      ...defaultVideoSettings(),
+      start: SECOND.start,
+      end: SECOND.end,
+      fragments: [FIRST, SECOND],
+    };
+    await act(async () => {
+      await loadForVideo(VIDEO_ID);
+    });
+    act(() => {
+      toggleSelected(FIRST.id);
+      setHovered(SECOND.id);
+    });
+    await expect(panelTree()).toMatchFileSnapshot(golden("panelFragments"));
+  });
+
+  it("hidden", async () => {
+    showPanel(false);
+    await expect(panelTree()).toMatchFileSnapshot(golden("panelHidden"));
+  });
+});

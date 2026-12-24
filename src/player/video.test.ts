@@ -5,7 +5,7 @@ import { defaultGlobalSettings, defaultVideoSettings, emptyStats } from "../core
 
 import { resetPractice } from "./practice";
 import { NEUTRAL_SPEED, runtime } from "./runtime";
-import { type ChangeKind, playerState, setPlayerState, subscribe } from "./store";
+import { playerState, setPlayerState } from "./store";
 import { attachVideo, isVideoPlaying } from "./video";
 
 const LOOP_START = 12;
@@ -29,9 +29,6 @@ const fire = (type: string): void => {
   videoElement().dispatchEvent(new Event(type));
 };
 
-let changes: ChangeKind[] = [];
-let unsubscribe: () => void = () => undefined;
-
 beforeEach(() => {
   document.body.innerHTML = PLAYER_MARKUP;
   runtime.video = null;
@@ -42,13 +39,10 @@ beforeEach(() => {
   runtime.appliedSpeed = null;
   runtime.externalSpeed = NEUTRAL_SPEED;
   resetPractice();
-  changes = [];
-  unsubscribe = subscribe((kind) => changes.push(kind));
 });
 
 afterEach(() => {
-  unsubscribe();
-  setPlayerState({ duration: null });
+  setPlayerState({ duration: null, playing: false });
   runtime.video = null;
 });
 
@@ -71,11 +65,17 @@ describe("attachVideo", () => {
     expect(runtime.appliedSpeed).toBe(OWN_SPEED);
   });
 
-  it("reports play and pause as a play-state change", () => {
+  it("writes the play state to the store on play and pause", () => {
+    let paused = false;
+    Object.defineProperty(videoElement(), "paused", { get: () => paused, configurable: true });
     attachVideo();
-    fire("play");
+    expect(playerState().playing).toBe(true);
+    paused = true;
     fire("pause");
-    expect(changes).toEqual(["playState", "playState"]);
+    expect(playerState().playing).toBe(false);
+    paused = false;
+    fire("play");
+    expect(playerState().playing).toBe(true);
   });
 
   it("remembers a rate the viewer chose as YouTube's speed", () => {

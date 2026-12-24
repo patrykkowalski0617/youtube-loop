@@ -6,10 +6,10 @@ import { StrictMode } from "react";
 import { act, cleanup, render } from "@testing-library/react";
 
 import { setLanguage } from "@/i18n";
-import { notePageChanged } from "@/store";
+import { notePageChanged, panelState, resetPanel } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { normalizedTree } from "@/testing/domTree";
-import { PLAYER_BUTTON_ID, unmountPanel } from "@/ui";
+import { PLAYER_BUTTON_ID } from "@/ui";
 
 import { PlayerButton } from "./PlayerButton";
 
@@ -48,7 +48,7 @@ describe("PlayerButton", () => {
 
   afterEach(() => {
     cleanup();
-    unmountPanel();
+    resetPanel();
     setLanguage("en");
     uninstallChromeMock();
   });
@@ -64,7 +64,7 @@ describe("PlayerButton", () => {
       button().click();
     });
     await expect(normalizedTree(button())).toMatchFileSnapshot(golden("playerButtonOpen"));
-    expect(document.getElementById("ytloop-panel")?.hidden).toBe(false);
+    expect(panelState().visible).toBe(true);
   });
 
   it("sits first among the controls, once, in StrictMode", () => {

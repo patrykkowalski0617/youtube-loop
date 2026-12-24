@@ -46,7 +46,7 @@
   <section class="ytloop-section ytloop-tempo">
     <div class="ytloop-segmented">
       <label class="ytloop-segmented-btn">
-        <input id="ytloop-mode-off" name="ytloop-speed-mode" type="radio" value="off" .value="off" .checked=false />
+        <input checked id="ytloop-mode-off" name="ytloop-speed-mode" type="radio" value="off" .value="off" .checked=false />
         <span>
           "Full speed"
         </span>

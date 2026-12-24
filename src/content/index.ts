@@ -1,5 +1,4 @@
 import { mountApp } from "../App";
-import { onLanguageChange } from "../i18n";
 import {
   attachVideo,
   hasFragments,
@@ -9,19 +8,14 @@ import {
   playerState,
   subscribe,
 } from "../player";
-import { notePageChanged } from "../store";
+import { autoOpenPanel, mountPanel, notePageChanged, panelState, unmountPanel } from "../store";
 import { isSyncConfigured, messaging, SYNC_MESSAGE, type SyncMessage } from "../sync";
 import {
-  applyLanguage,
-  applyStoredPanelPosition,
-  autoOpenPanel,
   listenForShortcuts,
-  mountPanel,
-  PANEL_ID,
   removeTimeline,
-  unmountPanel,
   updateTimeline,
   watchAccount,
+  watchTimelineSelection,
 } from "../ui";
 import { getVideoElement, getVideoId, isWatchPage, NAVIGATE_FINISH_EVENT } from "../youtube";
 
@@ -78,14 +72,13 @@ function bootstrap(): void {
   window.addEventListener(NAVIGATE_FINISH_EVENT, onNavigate);
   document.addEventListener(NAVIGATE_FINISH_EVENT, onNavigate);
   listenForShortcuts();
-  window.addEventListener("resize", applyStoredPanelPosition);
+  watchTimelineSelection();
   watchPulledData();
   watchAccount();
-  onLanguageChange(applyLanguage);
   const observer = new MutationObserver(() => {
     notePageChanged();
     if (!isWatchPage()) return;
-    if (!getVideoElement() || !document.getElementById(PANEL_ID)) void init();
+    if (!getVideoElement() || !panelState().mounted) void init();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
   timelineTick();

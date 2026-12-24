@@ -4,7 +4,6 @@ export const NEUTRAL_SPEED = 1;
 
 export interface Runtime {
   video: HTMLVideoElement | null;
-  currentSpeed: number;
   externalSpeed: number;
   appliedSpeed: number | null;
   inTail: boolean;
@@ -15,7 +14,6 @@ export interface Runtime {
 
 export const runtime: Runtime = {
   video: null,
-  currentSpeed: NEUTRAL_SPEED,
   externalSpeed: NEUTRAL_SPEED,
   appliedSpeed: null,
   inTail: false,

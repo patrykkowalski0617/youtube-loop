@@ -17,6 +17,3 @@ export function speedModeFlags(
 ): Pick<VideoSettings, "constEnabled" | "speedEnabled"> {
   return { constEnabled: mode === "fixed", speedEnabled: mode === "ramp" };
 }
-
-export const isSpeedMode = (value: string): value is SpeedMode =>
-  (SPEED_MODES as readonly string[]).includes(value);

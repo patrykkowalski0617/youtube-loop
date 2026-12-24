@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isSpeedMode, speedModeFlags, speedModeOf } from "./speedMode";
+import { speedModeFlags, speedModeOf } from "./speedMode";
 
 describe("speedModeOf", () => {
   it("reads the mode out of the stored flags", () => {
@@ -25,12 +25,5 @@ describe("speedModeFlags", () => {
     for (const mode of ["off", "fixed", "ramp"] as const) {
       expect(speedModeOf(speedModeFlags(mode))).toBe(mode);
     }
-  });
-});
-
-describe("isSpeedMode", () => {
-  it("guards values coming out of the DOM", () => {
-    expect(isSpeedMode("ramp")).toBe(true);
-    expect(isSpeedMode("nonsense")).toBe(false);
   });
 });

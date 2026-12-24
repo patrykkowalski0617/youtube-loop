@@ -1,7 +1,7 @@
-import { clampSpeed, isRampAtTarget, nextRampSpeed, sameSpeed } from "../core";
+import { clampSpeed, nextRampSpeed, sameSpeed } from "../core";
 
 import { NEUTRAL_SPEED, runtime } from "./runtime";
-import { currentRamp, notify, playerState, speedActive } from "./store";
+import { currentRamp, playerState, setPlayerState, speedActive } from "./store";
 
 function isOwnRate(rate: number): boolean {
   return runtime.appliedSpeed != null && sameSpeed(rate, runtime.appliedSpeed);
@@ -17,24 +17,17 @@ function setVideoRate(rate: number): void {
 
 export function resetSpeed(): void {
   const { settings } = playerState();
-  runtime.currentSpeed = clampSpeed(
-    settings.constEnabled ? settings.constSpeed : settings.speedStart,
-  );
+  setPlayerState({
+    currentSpeed: clampSpeed(settings.constEnabled ? settings.constSpeed : settings.speedStart),
+  });
 }
 
 export function applySpeed(): void {
-  setVideoRate(runtime.currentSpeed);
-  notify("status");
+  setVideoRate(playerState().currentSpeed);
 }
 
 export function stepSpeed(): void {
-  runtime.currentSpeed = nextRampSpeed(runtime.currentSpeed, currentRamp());
-}
-
-export function isAtSpeedTarget(): boolean {
-  const { enabled, speedEnabled } = playerState().settings;
-  if (!enabled || !speedEnabled) return false;
-  return isRampAtTarget(runtime.currentSpeed, currentRamp());
+  setPlayerState({ currentSpeed: nextRampSpeed(playerState().currentSpeed, currentRamp()) });
 }
 
 export function adoptVideoSpeed(): void {
@@ -65,5 +58,5 @@ export function onRateChange(): void {
   if (!video || video.playbackRate <= 0 || isOwnRate(video.playbackRate)) return;
   runtime.externalSpeed = video.playbackRate;
   if (!playerState().settings.enabled || !speedActive()) return;
-  if (!sameSpeed(video.playbackRate, runtime.currentSpeed)) applySpeed();
+  if (!sameSpeed(video.playbackRate, playerState().currentSpeed)) applySpeed();
 }
