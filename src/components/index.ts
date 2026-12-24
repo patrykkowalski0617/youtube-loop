@@ -1,4 +1,6 @@
 export * from "./AccountRow";
+export * from "./BarList";
+export * from "./Chart";
 export * from "./Drawer";
 export * from "./LanguageSelect";
 export * from "./PlayerButton";
@@ -7,3 +9,5 @@ export * from "./Segmented";
 export * from "./SettingsTab";
 export * from "./ShortcutList";
 export * from "./StatSection";
+export * from "./StatsTab";
+export * from "./TileGrid";

@@ -81,9 +81,10 @@ describe("Drawer", () => {
     expect(document.getElementById("ytloop-drawer-list")).toBeNull();
   });
 
-  it("leaves the old tab bodies alone while the drawer stays shut", () => {
+  it("leaves the saved videos alone while the drawer stays shut", () => {
     act(() => {
       setActiveTab("stats");
+      setActiveTab("saved");
     });
     expect(body()?.childElementCount).toBe(0);
   });

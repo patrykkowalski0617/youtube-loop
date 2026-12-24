@@ -14,14 +14,11 @@ import { refreshTab } from "./sideDrawer";
 
 let unsubscribe: (() => void) | null = null;
 
-const STATS_KINDS: ChangeKind[] = ["settings", "status"];
-
 export function syncPanel(kind: ChangeKind): void {
   if (kind === "saved") {
     refreshTab("saved");
     return;
   }
-  if (STATS_KINDS.includes(kind)) refreshTab("stats");
   const panel = getPanel();
   if (!panel) return;
   switch (kind) {
