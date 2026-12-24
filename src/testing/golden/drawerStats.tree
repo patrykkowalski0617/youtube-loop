@@ -1,0 +1,501 @@
+<div id="ytloop-drawer-dock">
+  <button class="ytloop-drawer-handle" id="ytloop-drawer-handle" title="◴ Loop">
+    <span>
+      "◴ Loop"
+    </span>
+  </button>
+</div>
+<div class="open ytloop-drawer" id="ytloop-drawer" lang="en">
+  <div class="ytloop-drawer-head">
+    <span>
+      "Loop Fragments"
+    </span>
+    <button class="ytloop-icon-btn" title="Close">
+      "✕"
+    </button>
+  </div>
+  <div id="ytloop-drawer-tabs">
+    <div class="ytloop-segmented ytloop-tabs">
+      <button class="ytloop-segmented-btn">
+        "Saved videos"
+      </button>
+      <button class="selected ytloop-segmented-btn">
+        "Statistics"
+      </button>
+      <button class="ytloop-segmented-btn">
+        "Settings"
+      </button>
+    </div>
+  </div>
+  <div class="ytloop-drawer-body" id="ytloop-drawer-body">
+    <div class="ytloop-tab-controls">
+      <div class="ytloop-segmented">
+        <button class="selected ytloop-segmented-btn">
+          "This video"
+        </button>
+        <button class="ytloop-segmented-btn">
+          "All videos"
+        </button>
+      </div>
+      <div class="ytloop-segmented">
+        <button class="selected ytloop-segmented-btn" title="Show the last 7 days">
+          "7d"
+        </button>
+        <button class="ytloop-segmented-btn" title="Show the last 30 days">
+          "30d"
+        </button>
+        <button class="ytloop-segmented-btn" title="Show the last 90 days">
+          "90d"
+        </button>
+      </div>
+    </div>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
+        "Practice per day"
+      </h4>
+      <p class="ytloop-stat-hint">
+        "Bar height is practice time. The number above each bar is the fastest tempo held for a whole repetition that day."
+      </p>
+      <div>
+        <div class="ytloop-chart-bars" style="--ytloop-chart-columns: 7">
+          <div class="ytloop-chart-col" title="Tue, Jun 9 - 0:00 in 0 repetitions">
+            <div class="ytloop-chart-tempo" />
+            <div class="ytloop-chart-track">
+              <div class="ytloop-chart-bar" style="height: 0px" />
+            </div>
+            <div class="ytloop-chart-value" />
+            <div class="ytloop-chart-label">
+              "Tue"
+            </div>
+          </div>
+          <div class="ytloop-chart-col" title="Wed, Jun 10 - 0:00 in 0 repetitions">
+            <div class="ytloop-chart-tempo" />
+            <div class="ytloop-chart-track">
+              <div class="ytloop-chart-bar" style="height: 0px" />
+            </div>
+            <div class="ytloop-chart-value" />
+            <div class="ytloop-chart-label">
+              "Wed"
+            </div>
+          </div>
+          <div class="ytloop-chart-col" title="Thu, Jun 11 - 0:00 in 0 repetitions">
+            <div class="ytloop-chart-tempo" />
+            <div class="ytloop-chart-track">
+              <div class="ytloop-chart-bar" style="height: 0px" />
+            </div>
+            <div class="ytloop-chart-value" />
+            <div class="ytloop-chart-label">
+              "Thu"
+            </div>
+          </div>
+          <div class="ytloop-chart-col" title="Fri, Jun 12 - 0:00 in 0 repetitions">
+            <div class="ytloop-chart-tempo" />
+            <div class="ytloop-chart-track">
+              <div class="ytloop-chart-bar" style="height: 0px" />
+            </div>
+            <div class="ytloop-chart-value" />
+            <div class="ytloop-chart-label">
+              "Fri"
+            </div>
+          </div>
+          <div class="ytloop-chart-col" title="Sat, Jun 13 - 0:00 in 0 repetitions">
+            <div class="ytloop-chart-tempo" />
+            <div class="ytloop-chart-track">
+              <div class="ytloop-chart-bar" style="height: 0px" />
+            </div>
+            <div class="ytloop-chart-value" />
+            <div class="ytloop-chart-label">
+              "Sat"
+            </div>
+          </div>
+          <div class="ytloop-chart-col" title="Sun, Jun 14 - 0:00 in 0 repetitions">
+            <div class="ytloop-chart-tempo" />
+            <div class="ytloop-chart-track">
+              <div class="ytloop-chart-bar" style="height: 0px" />
+            </div>
+            <div class="ytloop-chart-value" />
+            <div class="ytloop-chart-label">
+              "Sun"
+            </div>
+          </div>
+          <div class="today ytloop-chart-col" title="Mon, Jun 15 - 9:00 in 12 repetitions">
+            <div class="ytloop-chart-tempo" />
+            <div class="ytloop-chart-track">
+              <div class="ytloop-chart-bar" style="height: 100%" />
+            </div>
+            <div class="ytloop-chart-value">
+              "9:00"
+            </div>
+            <div class="ytloop-chart-label">
+              "Mon"
+            </div>
+          </div>
+        </div>
+        <div class="ytloop-chart-legend">
+          <span class="ytloop-chart-legend-item">
+            <span class="ytloop-chart-swatch" />
+            <span>
+              "Practice time"
+            </span>
+          </span>
+          <span class="ytloop-chart-legend-item">
+            <span class="tempo ytloop-chart-swatch" />
+            <span>
+              "Best tempo of the day"
+            </span>
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
+        "Practice time"
+      </h4>
+      <div class="ytloop-stat-grid">
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Total practice"
+          </span>
+          <strong class="ytloop-stat-value">
+            "9:00"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Every finished repetition ever counted, all time."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "In this range"
+          </span>
+          <strong class="ytloop-stat-value">
+            "9:00"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Practice time inside the selected number of days."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Today"
+          </span>
+          <strong class="ytloop-stat-value">
+            "9:00"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Practice time counted since midnight."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Per active day"
+          </span>
+          <strong class="ytloop-stat-value">
+            "9:00"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Average practice time on the days you actually played."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Active days"
+          </span>
+          <strong class="ytloop-stat-value">
+            "1"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Days in this range with at least one finished repetition."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Current streak"
+          </span>
+          <strong class="ytloop-stat-value">
+            "1"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Days in a row with practice, counting back from today."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Longest streak"
+          </span>
+          <strong class="ytloop-stat-value">
+            "1"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "The longest run of consecutive practice days on record."
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
+        "Repetitions"
+      </h4>
+      <div class="ytloop-stat-grid">
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Repetitions"
+          </span>
+          <strong class="ytloop-stat-value">
+            "12"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Loop passes that reached the end of the segment in this range."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Repetitions ever"
+          </span>
+          <strong class="ytloop-stat-value">
+            "12"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Finished passes counted since the first day, all time."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Finished"
+          </span>
+          <strong class="ytloop-stat-value">
+            "100%"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Share of started passes that reached the end instead of being cut short."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Cut short"
+          </span>
+          <strong class="ytloop-stat-value">
+            "0"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Passes abandoned before the end - stopped, scrubbed or re-marked."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Per repetition"
+          </span>
+          <strong class="ytloop-stat-value">
+            "0:45"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Measured length of one finished pass on average, slow tempo included."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Segment length"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Average distance between the start and end marks you looped."
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
+        "Sessions"
+      </h4>
+      <div class="ytloop-stat-grid">
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Sessions"
+          </span>
+          <strong class="ytloop-stat-value">
+            "0"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Blocks of practice separated by a break longer than 10 minutes."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Average session"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Practice time per session in this range."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Longest session"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "The most practice time in a single uninterrupted block."
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
+        "Tempo"
+      </h4>
+      <div class="ytloop-stat-grid">
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Best tempo ever"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Highest tempo held for a whole repetition. Never expires."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Best in range"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Highest tempo held for a whole repetition inside the selected days."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Target tempo"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "The tempo the ramp is aiming at."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "To target"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "How close your best tempo is to that target."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Target reached"
+          </span>
+          <strong class="ytloop-stat-value">
+            "Never"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "The day the target tempo was first held for a whole repetition."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Warm-up to end"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "First and last tempo held on the most recent day you practised."
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
+        "Other time"
+      </h4>
+      <div class="ytloop-stat-grid">
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Watched, not looped"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Time the video played with the loop switched off."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Paused and gaps"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Time paused while looping, plus the gap between repetitions."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Abandoned"
+          </span>
+          <strong class="ytloop-stat-value">
+            "-"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Time spent in passes that never reached the end."
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
+        "Last 7 days vs the 7 before"
+      </h4>
+      <div class="ytloop-stat-grid">
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Practice time"
+          </span>
+          <strong class="ytloop-stat-value">
+            "9:00 vs -"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Last 7 days against the 7 days before them."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Repetitions"
+          </span>
+          <strong class="ytloop-stat-value">
+            "12 vs 0"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Finished repetitions this week against last week."
+          </span>
+        </div>
+        <div class="ytloop-stat-tile">
+          <span class="ytloop-stat-label">
+            "Best tempo"
+          </span>
+          <strong class="ytloop-stat-value">
+            "- vs -"
+          </strong>
+          <span class="ytloop-stat-hint">
+            "Best tempo this week against last week."
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,137 @@
+<div hidden id="ytloop-panel" lang="en">
+  <header class="ytloop-head" id="ytloop-drag">
+    <span class="ytloop-brand">
+      "Loop Fragments"
+      <small class="ytloop-version">
+        "v0.0.0"
+      </small>
+    </span>
+    <div class="ytloop-head-history" id="ytloop-head-history">
+      <div class="ytloop-history" id="ytloop-history">
+        <button aria-label="Undo" class="ytloop-history-btn" disabled id="ytloop-undo" title="Undo">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A7.96 7.96 0 0 1 12.5 10.5c3.54 0 6.55 2.31 7.6 5.5l2.37-.78A10.5 10.5 0 0 0 12.5 8z" fill="currentColor" />
+          </svg>
+        </button>
+        <button aria-label="Redo" class="ytloop-history-btn" disabled id="ytloop-redo" title="Redo">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M18.4 10.6A10.5 10.5 0 0 0 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16a7.99 7.99 0 0 1 7.6-5.5c1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <button class="ytloop-icon-btn" id="ytloop-close" title="Hide panel">
+      "✕"
+    </button>
+  </header>
+  <section class="ytloop-section ytloop-stopwatch">
+    <div class="ytloop-marks">
+      <div class="ytloop-mark ytloop-mark-start">
+        <input aria-label="Start" autocomplete="off" class="ytloop-readout" id="ytloop-start" placeholder="0:00.00" spellcheck="false" title="Start" type="text" .value="" />
+        <button class="ytloop-now" id="ytloop-set-start" title="Set start to the current time">
+          "⏱"
+        </button>
+      </div>
+      <div class="ytloop-mark ytloop-mark-end">
+        <input aria-label="End" autocomplete="off" class="ytloop-readout" id="ytloop-end" placeholder="0:00.00" spellcheck="false" title="End" type="text" .value="" />
+        <button class="ytloop-now" id="ytloop-set-end" title="Set end to the current time">
+          "⏱"
+        </button>
+      </div>
+    </div>
+    <button aria-label="Save the video, with the marked fragment if there is one" class="ytloop-lap" id="ytloop-frag-add" title="Save the video, with the marked fragment if there is one">
+      "+"
+    </button>
+  </section>
+  <section class="ytloop-section ytloop-tempo">
+    <div class="ytloop-segmented">
+      <label class="ytloop-segmented-btn">
+        <input id="ytloop-mode-off" name="ytloop-speed-mode" type="radio" value="off" .value="off" .checked=true />
+        <span>
+          "Full speed"
+        </span>
+      </label>
+      <label class="ytloop-segmented-btn">
+        <input id="ytloop-mode-fixed" name="ytloop-speed-mode" type="radio" value="fixed" .value="fixed" .checked=false />
+        <span>
+          "Fixed"
+        </span>
+      </label>
+      <label class="ytloop-segmented-btn">
+        <input id="ytloop-mode-ramp" name="ytloop-speed-mode" type="radio" value="ramp" .value="ramp" .checked=false />
+        <span>
+          "Ramp"
+        </span>
+      </label>
+    </div>
+    <div class="ytloop-fields">
+      <div class="ytloop-mode-group" hidden id="ytloop-const-fields">
+        <label class="ytloop-field">
+          <span>
+            "Speed"
+          </span>
+          <input autocomplete="off" id="ytloop-const-speed" inputmode="decimal" spellcheck="false" type="text" .value="1" />
+        </label>
+      </div>
+      <div class="ytloop-mode-group" hidden id="ytloop-speed-fields">
+        <label class="ytloop-field">
+          <span>
+            "From"
+          </span>
+          <input autocomplete="off" id="ytloop-speed-start" inputmode="decimal" spellcheck="false" type="text" .value="0.65" />
+        </label>
+        <label class="ytloop-field">
+          <span>
+            "To"
+          </span>
+          <input autocomplete="off" id="ytloop-speed-target" inputmode="decimal" spellcheck="false" type="text" .value="1" />
+        </label>
+        <label class="ytloop-field">
+          <span>
+            "Step"
+          </span>
+          <input autocomplete="off" id="ytloop-speed-step" inputmode="decimal" spellcheck="false" type="text" .value="0.05" />
+        </label>
+      </div>
+      <label class="ytloop-field">
+        <span>
+          "Gap (s)"
+        </span>
+        <input autocomplete="off" id="ytloop-tail" inputmode="decimal" spellcheck="false" type="text" .value="1" />
+      </label>
+    </div>
+  </section>
+  <section class="ytloop-section ytloop-transport">
+    <button aria-label="Play" class="ytloop-transport-btn" data-playing="false" id="ytloop-play" title="Play">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" fill="currentColor" />
+      </svg>
+    </button>
+    <button aria-label="Play from start" class="ytloop-transport-btn" id="ytloop-from-start" title="Play from start">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M5 5h2v14H5zm4 0v14l11-7z" fill="currentColor" />
+      </svg>
+    </button>
+    <button aria-label="Loop the segment" aria-pressed="false" class="ytloop-loop-toggle ytloop-transport-btn" id="ytloop-enable" title="Loop the segment">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" fill="currentColor" />
+      </svg>
+    </button>
+  </section>
+  <aside class="ytloop-aside ytloop-section" id="ytloop-frag-aside">
+    <div class="ytloop-aside-head">
+      <span class="ytloop-aside-title">
+        "Fragments"
+        <span class="ytloop-aside-count" id="ytloop-frag-count">
+          "0"
+        </span>
+      </span>
+    </div>
+    <ul class="ytloop-fragment-list" id="ytloop-frag-list">
+      <li class="ytloop-empty">
+        "No fragments yet. Mark a start and an end, then press +."
+      </li>
+    </ul>
+    <div class="ytloop-aside-dock-slot" id="ytloop-frag-dock" />
+  </aside>
+</div>

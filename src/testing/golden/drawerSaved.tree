@@ -1,0 +1,104 @@
+<div id="ytloop-drawer-dock">
+  <button class="ytloop-drawer-handle" id="ytloop-drawer-handle" title="◴ Loop">
+    <span>
+      "◴ Loop"
+    </span>
+  </button>
+</div>
+<div class="open ytloop-drawer" id="ytloop-drawer" lang="en">
+  <div class="ytloop-drawer-head">
+    <span>
+      "Loop Fragments"
+    </span>
+    <button class="ytloop-icon-btn" title="Close">
+      "✕"
+    </button>
+  </div>
+  <div id="ytloop-drawer-tabs">
+    <div class="ytloop-segmented ytloop-tabs">
+      <button class="selected ytloop-segmented-btn">
+        "Saved videos"
+      </button>
+      <button class="ytloop-segmented-btn">
+        "Statistics"
+      </button>
+      <button class="ytloop-segmented-btn">
+        "Settings"
+      </button>
+    </div>
+  </div>
+  <div class="ytloop-drawer-body" id="ytloop-drawer-body">
+    <div class="ytloop-drawer-filter">
+      <input class="ytloop-drawer-search" id="ytloop-drawer-search" placeholder="Search titles, tags and notes" type="search" .value="" />
+      <div class="ytloop-drawer-sort">
+        <select aria-label="Sort by" id="ytloop-drawer-sort" title="Sort by" .value="saved">
+          <option value="saved">
+            "Recently saved"
+          </option>
+          <option value="played">
+            "Most played"
+          </option>
+          <option value="lastPlayed">
+            "Recently played"
+          </option>
+          <option value="title">
+            "Title A-Z"
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="ytloop-tag-filter" id="ytloop-drawer-tags">
+      <span class="ytloop-tag-empty">
+        "No tags yet"
+      </span>
+    </div>
+    <ul id="ytloop-drawer-list">
+      <li class="current ytloop-saved-item">
+        <div class="ytloop-saved-main">
+          <div class="ytloop-saved-title">
+            "A song"
+          </div>
+          <div class="ytloop-saved-tags">
+            <span class="ytloop-tag" style="--ytloop-tag-hue: 0">
+              <span class="ytloop-tag-name" title="Rename jazz">
+                "jazz"
+              </span>
+              <button class="ytloop-tag-remove" title="Remove jazz">
+                "✕"
+              </button>
+            </span>
+            <button class="ytloop-tag ytloop-tag-add" title="Add a tag to this video">
+              "+ Tag"
+            </button>
+          </div>
+          <div class="ytloop-saved-stat">
+            "▶ 9:00 played - last Jun 15"
+          </div>
+        </div>
+        <img alt class="ytloop-saved-thumb" src="https://i.ytimg.com/vi/current-video/mqdefault.jpg" />
+        <button class="ytloop-saved-del" title="Remove">
+          "✕"
+        </button>
+      </li>
+      <li class="ytloop-saved-item">
+        <div class="ytloop-saved-main">
+          <div class="ytloop-saved-title">
+            "Another"
+          </div>
+          <div class="ytloop-saved-tags">
+            <button class="ytloop-tag ytloop-tag-add" title="Add a tag to this video">
+              "+ Tag"
+            </button>
+          </div>
+          <div class="ytloop-saved-stat">
+            "Never played"
+          </div>
+        </div>
+        <img alt class="ytloop-saved-thumb" src="https://i.ytimg.com/vi/other-video/mqdefault.jpg" />
+        <button class="ytloop-saved-del" title="Remove">
+          "✕"
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>

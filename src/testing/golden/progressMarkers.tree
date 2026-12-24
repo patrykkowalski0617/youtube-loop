@@ -1,0 +1,10 @@
+<div id="movie_player">
+  <div class="ytp-progress-bar">
+    <div id="ytloop-markers" style="display: block">
+      <div class="ytloop-marker ytloop-marker-start" style="display: block; left: 25%" />
+      <div class="ytloop-marker ytloop-marker-end" style="display: block; left: 75%" />
+      <div class="ytloop-range" style="display: block; left: 25%; width: 50%" />
+    </div>
+  </div>
+  <div class="ytp-right-controls" />
+</div>
