@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { isSavedSort, type SavedSort } from "@/core";
 import { useKeyShield, useTranslation } from "@/hooks";
 import { updateDrawer, useDrawerStore } from "@/store";
-import { DRAWER_SEARCH_ID, DRAWER_SORT_ID } from "@/ui";
+import { DRAWER_SEARCH_ID, DRAWER_SORT_ID } from "../../helpers";
 
 const SORTS: SavedSort[] = ["saved", "played", "lastPlayed", "title"];
 

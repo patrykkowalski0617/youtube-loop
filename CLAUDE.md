@@ -23,13 +23,13 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `src/youtube/` — the only place that knows YouTube's DOM (selectors, video id, title, navigation).
 - `src/player/` — loop engine driving the `<video>` element. Player state lives in a vanilla Zustand store (`store.ts`), written only through `setPlayerState`/`updateSettings`/`updateGlobal` (immutable); engine-only mutable fields live in `runtime.ts`.
 - `src/App/` — the one React root (`mountApp`, StrictMode); YouTube-owned places are reached with portals.
-- `src/components/` — React components, one folder each, with their own stylesheet next to them.
-- `src/hooks/` — React hooks shared by components (language, YouTube host nodes, player store, watch page, outside clicks).
-- `src/store/` — UI state in vanilla Zustand stores (fragment selection, panel, drawer, pending removals, account, page changes), with `useXStore` hooks in their own folders. No DOM.
-- `src/ui/` — the old DOM UI not ported yet (panel, drawer, chart, fragment list, timeline, drag). Markup + calls into core/player. Shrinks with every port.
-- `src/sync/` — Google sign-in and the Firestore mirror. `index.ts` exports only the SDK-free modules (`config`, `messages`, `runtime`); everything that pulls the Firebase SDK is reached through `internal.ts` and must never be imported by `content/` or `ui/`.
+- `src/components/` — React components, one folder each, with their own stylesheet next to them. `components/ui/` holds the shared pieces that are not components (icons).
+- `src/hooks/` — React hooks shared by components (language, YouTube host nodes, player store, watch page, outside clicks, key shield).
+- `src/store/` — UI state in vanilla Zustand stores (fragment selection, panel, drawer, pending removals, account and its messages to the service worker, page changes), with `useXStore` hooks in their own folders. No DOM.
+- `src/shortcuts/` — the keyboard shortcuts on the watch page and the check that keeps them out of text fields.
+- `src/sync/` — Google sign-in and the Firestore mirror. `index.ts` exports only the SDK-free modules (`config`, `messages`, `runtime`); everything that pulls the Firebase SDK is reached through `internal.ts` and must never be imported by anything the content script loads.
 - `src/background/serviceWorker.ts` — the MV3 service worker: the only place that runs the sync engine. Every manifest entry point needs a distinct file name; two entries both called `index.ts` make the build wire one chunk into both loaders.
-- `src/i18n/` — every user-visible string.
+- `src/i18n/` — every user-visible string, and the formatters that turn statistics into text.
 - `src/styles/` — CSS. `tokens.css` holds every colour and shared measure; other files use `var(--…)` only.
 - `src/testing/` — helpers used only by tests (a `chrome.*` mock). Never imported by production modules.
 - `scripts/` — the structure check, the knip wrapper and the local ESLint rule (`no-comments`).
@@ -69,7 +69,7 @@ through its folder (`../core`), never through a deep path.
 ## Verification
 
 - `npm run check` covers all of `src`; confirm `tsconfig.json` includes still match after moving files.
-- After touching `src/sync`, `src/ui` or any barrel, rebuild and confirm the Firebase SDK is still absent from the content-script chunk: `npm run build`, then grep the chunk named in `dist/manifest.json` under `content_scripts` for `firestore`. A barrel that re-exports `sync/firebase` drags ~160 KB of SDK onto every YouTube page.
+- After touching `src/sync`, `src/store` or any barrel, rebuild and confirm the Firebase SDK is still absent from the content-script chunk: `npm run build`, then grep the chunk named in `dist/manifest.json` under `content_scripts` for `firestore`. A barrel that re-exports `sync/firebase` drags ~160 KB of SDK onto every YouTube page.
 - Report faithfully: failed tests are shown, skipped steps are named, done means verified.
 
 ## Git

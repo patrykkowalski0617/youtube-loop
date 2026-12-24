@@ -1,4 +1,5 @@
 export * from "./account";
+export * from "./accountSync";
 export * from "./drawer";
 export * from "./fragmentSelection";
 export * from "./page";

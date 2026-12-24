@@ -1,8 +1,8 @@
+import { REDO_SVG, UNDO_SVG } from "@/components/ui";
 import { canRedo, canUndo } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { redoFragments, undoFragments } from "@/player";
-import { HISTORY_ID, REDO_ID, REDO_SVG, UNDO_ID, UNDO_SVG } from "@/ui";
-import { panelIds } from "../../helpers";
+import { HISTORY_ID, panelIds, REDO_ID, UNDO_ID } from "../../helpers";
 
 const BUTTON_CLASS = "ytloop-history-btn";
 const UNDO_ICON = { __html: UNDO_SVG };

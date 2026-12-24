@@ -1,7 +1,7 @@
 import { formatTimePrecise, parseTime, TIME_SCRUB_STEP } from "@/core";
 import { useFlash, usePlayerStore, useTranslation } from "@/hooks";
 import { saveCurrent, setEnd, setEndFromVideo, setStart, setStartFromVideo } from "@/player";
-import { revealPlayerControls } from "@/ui";
+import { revealPlayerControls } from "@/youtube";
 import { panelFieldValues, panelIds, type ScrubbableOptions } from "../../helpers";
 import { Mark } from "../Mark";
 

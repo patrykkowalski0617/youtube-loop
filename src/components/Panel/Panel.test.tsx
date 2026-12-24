@@ -25,7 +25,8 @@ import { SAVED_LIST_KEY } from "@/storage";
 import { autoOpenPanel, togglePanel } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
-import { REDO_ID, UNDO_ID } from "@/ui";
+
+import { REDO_ID, UNDO_ID } from "./helpers";
 
 const VIDEO_ID = "test-video";
 const START = 10;

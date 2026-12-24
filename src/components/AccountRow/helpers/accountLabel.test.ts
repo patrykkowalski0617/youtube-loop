@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { type SyncState } from "../sync";
+import { type SyncState } from "@/sync";
 
 import { accountLabel } from "./accountLabel";
 

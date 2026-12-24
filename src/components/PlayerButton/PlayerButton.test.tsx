@@ -9,8 +9,8 @@ import { setLanguage } from "@/i18n";
 import { notePageChanged, panelState, resetPanel } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { normalizedTree } from "@/testing/domTree";
-import { PLAYER_BUTTON_ID } from "@/ui";
 
+import { PLAYER_BUTTON_ID } from "./helpers";
 import { PlayerButton } from "./PlayerButton";
 
 const golden = (name: string): string => `../../testing/golden/${name}.tree`;

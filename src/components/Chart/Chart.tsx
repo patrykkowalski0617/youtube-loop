@@ -2,8 +2,9 @@ import { type CSSProperties } from "react";
 
 import { type StatsReport } from "@/core";
 import { useTranslation } from "@/hooks";
-import { chartColumns } from "@/ui";
 import { StatSection } from "../StatSection";
+
+import { chartColumns } from "./helpers";
 
 import "./Chart.css";
 

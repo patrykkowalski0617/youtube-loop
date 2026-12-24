@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { dayKey, defaultVideoSettings, emptyDay, emptyStats, type SavedEntry } from "../core";
-import { setPlayerState } from "../player";
-import { SAVED_LIST_KEY, videoStatsKey } from "../storage";
-import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
-import { normalizedTree } from "../testing/domTree";
-import { removeDrawer, renderDrawer, showDrawerTab } from "../testing/drawer";
-import { flushAsync } from "../testing/flush";
+import { dayKey, defaultVideoSettings, emptyDay, emptyStats, type SavedEntry } from "@/core";
+import { setPlayerState } from "@/player";
+import { SAVED_LIST_KEY, videoStatsKey } from "@/storage";
+import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
+import { normalizedTree } from "@/testing/domTree";
+import { removeDrawer, renderDrawer, showDrawerTab } from "@/testing/drawer";
+import { flushAsync } from "@/testing/flush";
 
 const NOW = new Date("2026-06-15T12:00:00Z");
 const CURRENT_ID = "current-video";
@@ -16,7 +16,7 @@ const PLAYED_SECONDS = 540;
 const REPS = 12;
 const TAG = "jazz";
 
-const golden = (name: string): string => `../testing/golden/${name}.tree`;
+const golden = (name: string): string => `../../testing/golden/${name}.tree`;
 
 const entry = (over: Partial<SavedEntry>): SavedEntry => ({
   ...defaultVideoSettings(),

@@ -1,4 +1,4 @@
-import { getPlayerElement } from "../youtube";
+import { getPlayerElement } from "./dom";
 
 const REVEAL_CLASS = "ytloop-reveal-controls";
 

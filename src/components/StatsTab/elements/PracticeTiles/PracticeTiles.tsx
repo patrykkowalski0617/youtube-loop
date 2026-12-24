@@ -2,8 +2,15 @@ import { StatSection } from "@/components/StatSection";
 import { tile, TileGrid } from "@/components/TileGrid";
 import { type StatsReport, type Trend } from "@/core";
 import { useTranslation } from "@/hooks";
-import { type Dictionary } from "@/i18n";
-import { countText, dayText, durationText, percentText, tempoText, timesText } from "@/ui";
+import {
+  countText,
+  dayText,
+  type Dictionary,
+  durationText,
+  percentText,
+  tempoText,
+  timesText,
+} from "@/i18n";
 
 const trendText = (t: Dictionary, trend: Trend, format: (value: number) => string): string =>
   t.stats.trend(format(trend.current), format(trend.previous));

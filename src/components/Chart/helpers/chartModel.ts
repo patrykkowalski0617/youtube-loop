@@ -6,10 +6,8 @@ import {
   PERCENT,
   type StatsReport,
   WEEK_DAYS,
-} from "../core";
-import { t } from "../i18n";
-
-import { durationText, tempoText } from "./statsFormat";
+} from "@/core";
+import { durationText, t, tempoText } from "@/i18n";
 
 export interface ChartColumn {
   isToday: boolean;

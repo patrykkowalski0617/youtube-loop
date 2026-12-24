@@ -12,7 +12,7 @@ import {
 import { isEditingNote } from "../store";
 import { isWatchPage } from "../youtube";
 
-import { isEditableTarget } from "./dom";
+import { isEditableTarget } from "./editableTarget";
 
 const SHORTCUT_HANDLERS: Record<ShortcutAction, () => void> = {
   playFromStart: toggleLoopPlayback,

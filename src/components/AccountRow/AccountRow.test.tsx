@@ -5,13 +5,13 @@ import { StrictMode } from "react";
 
 import { act, cleanup, render } from "@testing-library/react";
 
-import { setAccountState } from "@/store";
+import { setAccountState, watchAccount } from "@/store";
 import { SYNC_MESSAGE, type SyncState, unconfiguredState } from "@/sync";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { flushAsync } from "@/testing/flush";
-import { ACCOUNT_ID, watchAccount } from "@/ui";
 
 import { AccountRow } from "./AccountRow";
+import { ACCOUNT_ID } from "./helpers";
 
 const EMAIL = "someone@example.com";
 const ERROR_TEXT = "Missing or insufficient permissions";

@@ -1,20 +1,21 @@
 import { type ComponentType, useRef } from "react";
 import { createPortal } from "react-dom";
 
+import { type Choice } from "@/components/Segmented";
 import { useLanguage, useOutsidePointerDown, useTranslation } from "@/hooks";
 import { drawerState, setDrawerOpen, type TabId, updateDrawer, useDrawerStore } from "@/store";
+import { SavedTab } from "../SavedTab";
+import { Segmented } from "../Segmented";
+import { SettingsTab } from "../SettingsTab";
+import { StatsTab } from "../StatsTab";
+
 import {
-  type Choice,
   DRAWER_BODY_ID,
   DRAWER_DOCK_ID,
   DRAWER_HANDLE_ID,
   DRAWER_ID,
   DRAWER_TABS_ID,
-} from "@/ui";
-import { SavedTab } from "../SavedTab";
-import { Segmented } from "../Segmented";
-import { SettingsTab } from "../SettingsTab";
-import { StatsTab } from "../StatsTab";
+} from "./helpers";
 
 import "./Drawer.css";
 

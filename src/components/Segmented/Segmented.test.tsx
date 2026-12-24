@@ -3,8 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { act, cleanup, render } from "@testing-library/react";
 
-import { SEGMENTED_CLASS, SEGMENTED_OPTION_CLASS } from "@/ui";
-
+import { SEGMENTED_CLASS, SEGMENTED_OPTION_CLASS } from "./helpers";
 import { Segmented } from "./Segmented";
 
 const EXTRA_CLASS = "ytloop-tabs";

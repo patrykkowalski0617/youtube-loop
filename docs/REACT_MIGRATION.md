@@ -15,8 +15,8 @@ of every finished step**. The user tests every step live on YouTube from `dist/`
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0     | R1–R10 confirmed; M1, M2 closed; `main` (P1–P3, v2.32.0) merged in v2.32.1; UI batch U1–U17 in v2.33.0; M3 closed (characterisation and golden DOM files) |
 | 1     | M4, M5, M6 closed (Zustand player and UI stores, engine runtime split, last UI logic in tested helpers)                                                   |
-| 2     | M7–M16 closed; M17 next                                                                                                                                   |
-| 3     | not started                                                                                                                                               |
+| 2     | M7–M16 closed                                                                                                                                             |
+| 3     | M17 closed; M18 waits for the user (manual pass on YouTube)                                                                                               |
 
 ## Decisions
 
@@ -240,10 +240,10 @@ Each step: old module deleted in the same step, gate green (`npm run check` + kn
 
 ### Phase 3 — removal and verification
 
-| id  | thread                                                                                                                                                                                                             | state |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
-| M17 | Remove the bridge: `src/ui/`, unused ids in `dom.ts`; slim `content/index.ts`. (`notify`/`ChangeKind`/`subscribe` went with M15.)                                                                                  | open  |
-| M18 | With the user's go-ahead: build, Firebase still absent from the content chunk, size before/after, full manual pass on YouTube. Update `CLAUDE.md`, `KEEP.md`, the `ui-tokens` skill, `README`. Major version bump. | open  |
+| id  | thread                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | state |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| M17 | Remove the bridge. Done (v2.33.13): `notify`/`ChangeKind`/`subscribe` went with M15; `src/ui/` is gone. Each id moved to the component that renders it (`panelIds`, `playerButtonIds`, `drawerIds`, `savedIds`, `accountIds`), the icons to `components/ui`, `chartModel` to `Chart`, `accountLabel` to `AccountRow`, `segmented` to `Segmented`, `version` to the panel, the statistics formatters to `i18n`, the account messages to `store/accountSync`, `revealPlayerControls` to `youtube`, the key shield into `useKeyShield`, and the keyboard shortcuts with `isEditableTarget` to a new `src/shortcuts`. `content/index.ts` only bootstraps. | done  |
+| M18 | With the user's go-ahead: build, Firebase still absent from the content chunk, size before/after, full manual pass on YouTube. Update `CLAUDE.md`, `KEEP.md`, the `ui-tokens` skill, `README`. Major version bump.                                                                                                                                                                                                                                                                                                                                                                                                                                    | open  |
 
 ## Deferred
 

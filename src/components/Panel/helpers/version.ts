@@ -1,4 +1,4 @@
-import { messaging } from "../sync";
+import { messaging } from "@/sync";
 
 const UNKNOWN_VERSION = "";
 

@@ -3,7 +3,7 @@ import {
   SEGMENTED_CLASS,
   SEGMENTED_OPTION_CLASS,
   SEGMENTED_SELECTED_CLASS,
-} from "@/ui";
+} from "./helpers";
 
 interface SegmentedProps<T extends string | number> {
   choices: Choice<T>[];

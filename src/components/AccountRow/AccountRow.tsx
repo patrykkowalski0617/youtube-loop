@@ -1,9 +1,10 @@
 import { useState } from "react";
 
 import { useTranslation } from "@/hooks";
-import { useAccountStore } from "@/store";
+import { switchAccount, useAccountStore } from "@/store";
 import { isSyncConfigured } from "@/sync";
-import { ACCOUNT_ID, accountLabel, switchAccount } from "@/ui";
+
+import { ACCOUNT_ID, accountLabel } from "./helpers";
 
 import "./AccountRow.css";
 

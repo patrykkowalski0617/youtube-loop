@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
+import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 
 import { extensionVersion } from "./version";
 

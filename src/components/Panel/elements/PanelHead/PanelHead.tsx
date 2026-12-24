@@ -1,7 +1,6 @@
 import { useTranslation } from "@/hooks";
 import { setPanelShown } from "@/store";
-import { extensionVersion } from "@/ui";
-import { panelIds } from "../../helpers";
+import { extensionVersion, panelIds } from "../../helpers";
 import { HistoryControls } from "../HistoryControls";
 
 const hidePanel = (): void => {

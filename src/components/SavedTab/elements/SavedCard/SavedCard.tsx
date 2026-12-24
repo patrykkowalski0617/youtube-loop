@@ -1,8 +1,8 @@
 import { normalizeTagNames, type PlayedSummary, type SavedEntry } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
+import { playedText } from "@/i18n";
 import { loadEntry, removeSaved } from "@/player";
 import { scheduleRemoval, setDrawerOpen, usePendingRemoval } from "@/store";
-import { playedText } from "@/ui";
 import { thumbnailUrl } from "@/youtube";
 
 import { SavedNotes } from "./elements/SavedNotes";

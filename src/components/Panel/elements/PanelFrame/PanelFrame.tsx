@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useLanguage, usePlayerStore } from "@/hooks";
 import { atSpeedTarget } from "@/player";
 import { usePanelStore } from "@/store";
-import { PANEL_ID } from "@/ui";
+import { PANEL_ID } from "../../helpers";
 import {
   useBurst,
   useClassToggle,

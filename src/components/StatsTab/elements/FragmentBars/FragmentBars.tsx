@@ -2,8 +2,7 @@ import { BarList, type BarRow } from "@/components/BarList";
 import { StatSection } from "@/components/StatSection";
 import { formatTime, type Fragment, type FragmentRow, fragmentRows, type VideoStats } from "@/core";
 import { useTranslation } from "@/hooks";
-import { type Dictionary } from "@/i18n";
-import { durationText, stampText } from "@/ui";
+import { type Dictionary, durationText, stampText } from "@/i18n";
 
 const fragmentRow = (t: Dictionary, row: FragmentRow): BarRow => ({
   label: row.comment || t.stats.unnamedFragment(formatTime(row.start), formatTime(row.end)),

@@ -1,6 +1,6 @@
+import { LOOP_SVG, PAUSE_SVG, PLAY_FROM_START_SVG, PLAY_SVG } from "@/components/ui";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { playFromStart, toggleEnabled, togglePlayback } from "@/player";
-import { LOOP_SVG, PAUSE_SVG, PLAY_FROM_START_SVG, PLAY_SVG } from "@/ui";
 import { panelIds } from "../../helpers";
 
 const BUTTON_CLASS = "ytloop-transport-btn";

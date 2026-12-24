@@ -4,7 +4,7 @@ import { TagChip } from "@/components/TagChip";
 import { hasTagName } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { keepFilterTagsWithin, toggleFilterTag, useDrawerStore } from "@/store";
-import { DRAWER_TAGS_ID } from "@/ui";
+import { DRAWER_TAGS_ID } from "../../helpers";
 
 export function TagFilter() {
   const t = useTranslation();

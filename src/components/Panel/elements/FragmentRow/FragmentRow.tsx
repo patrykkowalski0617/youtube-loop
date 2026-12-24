@@ -4,10 +4,10 @@ import {
   useFragmentGestures,
   useFragmentMarks,
 } from "@/components/NoteEditor";
+import { TRASH_SVG } from "@/components/ui";
 import { formatTimePrecise, type Fragment } from "@/core";
 import { useTranslation } from "@/hooks";
 import { removeFragment } from "@/player";
-import { TRASH_SVG } from "@/ui";
 
 const ROW_CLASS = "ytloop-fragment-row";
 const LOAD_CLASS = "ytloop-fragment-load";

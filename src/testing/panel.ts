@@ -3,8 +3,8 @@ import { createElement, StrictMode } from "react";
 import { act, cleanup, render } from "@testing-library/react";
 
 import { Panel } from "@/components";
+import { PANEL_ID } from "@/components/Panel";
 import { mountPanel, resetPanel, setPanelShown, unmountPanel } from "@/store";
-import { PANEL_ID } from "@/ui";
 
 export function panelNode(): HTMLElement {
   const panel = document.getElementById(PANEL_ID);

@@ -1,3 +1,8 @@
+export const PANEL_ID = "ytloop-panel";
+export const HISTORY_ID = "ytloop-history";
+export const UNDO_ID = "ytloop-undo";
+export const REDO_ID = "ytloop-redo";
+
 export const panelIds = {
   drag: "ytloop-drag",
   history: "ytloop-head-history",

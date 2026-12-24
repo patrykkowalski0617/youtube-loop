@@ -10,11 +10,11 @@ import {
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { loadPlayedSummaries, loadSavedList } from "@/storage";
 import { useDrawerStore } from "@/store";
-import { DRAWER_LIST_ID } from "@/ui";
 
 import { SavedCard } from "./elements/SavedCard";
 import { SavedFilter } from "./elements/SavedFilter";
 import { TagFilter } from "./elements/TagFilter";
+import { DRAWER_LIST_ID } from "./helpers";
 
 import "./SavedTab.css";
 

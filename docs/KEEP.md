@@ -90,7 +90,7 @@ Check this list before every cleanup.
   nothing - a burst effect once shipped with no border, no blur and no scale
   because three tokens were missing, and both the build and the tests passed.
 - Text fields that live on a YouTube page shield their own keystrokes through
-  `src/ui/keyShield.ts` and detach the shield when they go away. Skipping the
+  `useKeyShield` (`src/hooks/useKeyShield.ts`) and detach the shield when they go away. Skipping the
   detach leaks a window listener on every drawer remount, and skipping the
   shield lets a typed space reach YouTube's player controls.
 - `src/player/speed.ts` compares an incoming rate against `store.appliedSpeed`
@@ -137,7 +137,7 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   for any id whose local record is gone. Dropping the tombstone makes deletion
   look complete until the next sign-in.
 
-- `src/i18n/index.ts` exports `languages`, `runtime` and `types`, not `en.ts` and
+- `src/i18n/index.ts` exports `languages`, `runtime`, `statsFormat` and `types`, not `en.ts` and
   `pl.ts`. The dictionaries are reached through `DICTIONARIES` in `languages.ts`,
   so the active language is the only way to read a string and no module can pin
   itself to one language by importing its dictionary directly.
@@ -145,7 +145,7 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   `!important` declarations while a start or end readout is being scrubbed. YouTube
   autohides the bar by writing `opacity` and `visibility` from its own rules, and the
   point of the class is that the progress bar and the timeline strip stay on screen
-  during the drag. `src/ui/playerControls.ts` adds the class to the player element and
+  during the drag. `src/youtube/playerControls.ts` adds the class to the player element and
   `src/components/Panel/helpers/scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
   the panel, because YouTube re-renders its own chrome but never strips an unknown class.
 - The panel root (`#ytloop-panel`) gets no `className` from React. `is-maxed` and

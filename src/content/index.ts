@@ -7,9 +7,16 @@ import {
   noteSavedChanged,
   playerState,
 } from "../player";
-import { autoOpenPanel, mountPanel, notePageChanged, panelState, unmountPanel } from "../store";
+import { listenForShortcuts } from "../shortcuts";
+import {
+  autoOpenPanel,
+  mountPanel,
+  notePageChanged,
+  panelState,
+  unmountPanel,
+  watchAccount,
+} from "../store";
 import { isSyncConfigured, messaging, SYNC_MESSAGE, type SyncMessage } from "../sync";
-import { listenForShortcuts, watchAccount } from "../ui";
 import { getVideoElement, getVideoId, isWatchPage, NAVIGATE_FINISH_EVENT } from "../youtube";
 
 import "../styles/content.css";

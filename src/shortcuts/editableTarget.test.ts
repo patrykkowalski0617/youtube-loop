@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { isEditableTarget } from "./dom";
+import { isEditableTarget } from "./editableTarget";
 
 describe("isEditableTarget", () => {
   beforeEach(() => {

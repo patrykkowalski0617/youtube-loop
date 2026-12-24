@@ -6,7 +6,8 @@ import {
   type PlayedSummary,
   TEMPO_DECIMALS,
 } from "../core";
-import { t } from "../i18n";
+
+import { t } from "./runtime";
 
 export const tempoText = (value: number): string => value.toFixed(TEMPO_DECIMALS);
 

@@ -2,7 +2,7 @@ import { BarList, type BarRow } from "@/components/BarList";
 import { StatSection } from "@/components/StatSection";
 import { type Bucket, type StatsReport } from "@/core";
 import { useTranslation } from "@/hooks";
-import { durationText } from "@/ui";
+import { durationText } from "@/i18n";
 
 export const bucketRows = (buckets: Bucket[], format: (value: number) => string): BarRow[] =>
   buckets.map((bucket) => ({

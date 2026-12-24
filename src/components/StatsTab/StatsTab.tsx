@@ -1,8 +1,8 @@
+import { type Choice } from "@/components/Segmented";
 import { CHART_RANGES } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { undoLastRecord } from "@/player";
 import { type StatsScope, updateDrawer, useDrawerStore } from "@/store";
-import { type Choice } from "@/ui";
 import { Segmented } from "../Segmented";
 
 import { LibraryStats } from "./elements/LibraryStats";

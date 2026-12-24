@@ -1,3 +1,4 @@
+import { SEGMENTED_CLASS, SEGMENTED_OPTION_CLASS } from "@/components/Segmented";
 import {
   parseDecimal,
   SPEED_MAX,
@@ -17,7 +18,6 @@ import {
   setSpeedTarget,
   setTail,
 } from "@/player";
-import { SEGMENTED_CLASS, SEGMENTED_OPTION_CLASS } from "@/ui";
 import { MODE_RADIO_NAME, modeRadioId, panelFieldValues, panelIds } from "../../helpers";
 import { NumberField, type NumberFieldSpec } from "../NumberField";
 

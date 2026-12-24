@@ -3,7 +3,7 @@ import { StatSection } from "@/components/StatSection";
 import { tile, TileGrid } from "@/components/TileGrid";
 import { type GlobalReport } from "@/core";
 import { useTranslation } from "@/hooks";
-import { countText, durationText } from "@/ui";
+import { countText, durationText } from "@/i18n";
 import { bucketRows } from "../PracticeBars";
 
 export function LibrarySections({ global }: { global: GlobalReport }) {

@@ -1,4 +1,3 @@
-import { setAccountState } from "../store";
 import {
   isSyncConfigured,
   messaging,
@@ -6,6 +5,8 @@ import {
   type SyncMessage,
   type SyncState,
 } from "../sync";
+
+import { setAccountState } from "./account";
 
 const send = async (type: SyncMessage["type"]): Promise<SyncState | null> => {
   const runtime = messaging();

@@ -8,7 +8,7 @@ import {
   MS_PER_DAY,
   statsReport,
   WEEK_DAYS,
-} from "../core";
+} from "@/core";
 
 import { chartColumns } from "./chartModel";
 

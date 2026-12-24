@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { shieldKeys } from "./keyShield";
+import { shieldKeys } from "./useKeyShield";
 
 const KEY_EVENTS = ["keydown", "keyup", "keypress"];
 

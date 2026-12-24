@@ -1,9 +1,11 @@
 import { createPortal } from "react-dom";
 
+import { LOOP_SVG } from "@/components/ui";
 import { useHostNode, useHostSlot, useTranslation } from "@/hooks";
 import { togglePanel, usePanelStore } from "@/store";
-import { ACTIVE_BUTTON_CLASS, LOOP_SVG, PLAYER_BUTTON_ID } from "@/ui";
 import { RIGHT_CONTROLS_SELECTOR } from "@/youtube";
+
+import { ACTIVE_BUTTON_CLASS, PLAYER_BUTTON_ID } from "./helpers";
 
 import "./PlayerButton.css";
 
