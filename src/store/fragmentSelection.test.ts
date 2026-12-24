@@ -15,7 +15,7 @@ import {
   stopEditing,
   toggleSelected,
   watchSelection,
-} from "./fragmentState";
+} from "./fragmentSelection";
 
 const FRAGMENTS = normalizeFragments([
   { id: "a", start: 1, end: 2 },
@@ -78,6 +78,17 @@ describe("selection", () => {
     toggleSelected("b");
     clearSelection();
     expect(selectedIds()).toEqual([]);
+  });
+
+  it("tells watchers when pruning drops something, and only then", () => {
+    toggleSelected("a");
+    toggleSelected("gone");
+    const watcher = vi.fn();
+    const stop = watchSelection(watcher);
+    keepSelectionWithin(FRAGMENTS);
+    keepSelectionWithin(FRAGMENTS);
+    stop();
+    expect(watcher).toHaveBeenCalledOnce();
   });
 
   it("forgets fragments that no longer exist", () => {

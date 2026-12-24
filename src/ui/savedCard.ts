@@ -9,11 +9,12 @@ import {
 } from "../core";
 import { t } from "../i18n";
 import { loadEntry, loadEntryFragment, playerState } from "../player";
+import { isPendingRemoval } from "../store";
 import { thumbnailUrl } from "../youtube";
 
 import { el } from "./dom";
 import { savedTagsRow } from "./savedTags";
-import { isPendingRemoval, startRemoval, undoRow } from "./savedUndo";
+import { startRemoval, undoRow } from "./savedUndo";
 import { setSideDrawerOpen } from "./sideDrawer";
 import { stampText } from "./statsFormat";
 

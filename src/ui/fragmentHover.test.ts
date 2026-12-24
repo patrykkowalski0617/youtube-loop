@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 
+import { isHovered, setHovered } from "../store";
+
 import { bindFragmentHover, HOVERED_CLASS, markHovered } from "./fragmentHover";
-import { isHovered, setHovered } from "./fragmentState";
 
 const fire = (target: HTMLElement, type: string): void => {
   target.dispatchEvent(new Event(type));

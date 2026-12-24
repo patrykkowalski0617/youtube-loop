@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, emptyHistory, normalizeFragments } from "../core";
 import { playerState, setPlayerState } from "../player";
+import { clearSelection, isSelected, selectedIds, toggleSelected } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
 import { bindFragmentGestures, buildSelectionDock } from "./fragmentGestures";
-import { clearSelection, isSelected, selectedIds, toggleSelected } from "./fragmentState";
 import { isEditingNote } from "./noteEditor";
 
 const FRAGMENTS = normalizeFragments([

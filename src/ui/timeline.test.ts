@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, normalizeFragments } from "../core";
 import { playerState, runtime, setPlayerState, updateSettings } from "../player";
+import { clearSelection, isHovered, selectedIds, setHovered } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
-import { clearSelection, isHovered, selectedIds, setHovered } from "./fragmentState";
 import { isEditingNote } from "./noteEditor";
 import { removeTimeline, updateTimeline } from "./timeline";
 

@@ -3,10 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { defaultVideoSettings, type SavedEntry } from "../core";
 import { SAVED_LIST_KEY } from "../storage";
+import { clearPendingRemovals, isPendingRemoval } from "../store";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
-import { clearPendingRemovals, isPendingRemoval, startRemoval, undoRow } from "./savedUndo";
+import { startRemoval, undoRow } from "./savedUndo";
 
 const VIDEO_ID = "doomed-video";
 const UNDONE_ID = "undone-video";

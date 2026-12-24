@@ -12,10 +12,10 @@ import {
   setPlayerState,
   updateSettings,
 } from "../player";
+import { clearSelection, isHovered, setHovered, startEditing, stopEditing } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
-import { clearSelection, isHovered, setHovered, startEditing, stopEditing } from "./fragmentState";
 import { isEditingNote } from "./noteEditor";
 import { mountPanel, unmountPanel } from "./panel";
 

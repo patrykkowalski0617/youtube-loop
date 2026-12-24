@@ -1,5 +1,4 @@
 import {
-  DEFAULT_SAVED_SORT,
   emptyPlayedSummary,
   filterSavedEntries,
   isSavedSort,
@@ -8,12 +7,12 @@ import {
 } from "../core";
 import { t } from "../i18n";
 import { loadPlayedSummaries, loadSavedList } from "../storage";
+import { clearPendingRemovals, drawerState, resetDrawer, updateDrawer } from "../store";
 
 import { DRAWER_LIST_ID, DRAWER_SEARCH_ID, DRAWER_SORT_ID, DRAWER_TAGS_ID, el } from "./dom";
-import { clearTagFilter, renderTagFilter, selectedTags } from "./drawerTags";
+import { renderTagFilter } from "./drawerTags";
 import { shieldKeys } from "./keyShield";
 import { savedCard } from "./savedCard";
-import { clearPendingRemovals } from "./savedUndo";
 
 const sortLabels = (): Record<SavedSort, string> => ({
   saved: t.drawer.sortSaved,
@@ -25,8 +24,6 @@ const sortLabels = (): Record<SavedSort, string> => ({
 const FILTER_CLASS = "ytloop-drawer-filter";
 const SORT_CLASS = "ytloop-drawer-sort";
 
-let query = "";
-let sort: SavedSort = DEFAULT_SAVED_SORT;
 let unshieldSearch: (() => void) | null = null;
 
 /** @internal */
@@ -36,7 +33,8 @@ export async function renderSavedList(): Promise<void> {
   if (!ul) return;
   const filter = document.getElementById(DRAWER_TAGS_ID);
   if (filter) renderTagFilter(filter, () => void renderSavedList());
-  const shown = filterSavedEntries(list, query, selectedTags());
+  const { query, sort, tags } = drawerState();
+  const shown = filterSavedEntries(list, query, tags);
   ul.innerHTML = "";
   if (!shown.length) {
     ul.appendChild(el("li", "ytloop-empty", list.length ? t.drawer.noMatches : t.drawer.empty));
@@ -53,11 +51,11 @@ function searchField(): HTMLInputElement {
   search.id = DRAWER_SEARCH_ID;
   search.type = "search";
   search.placeholder = t.drawer.searchPlaceholder;
-  search.value = query;
+  search.value = drawerState().query;
   unshieldSearch?.();
   unshieldSearch = shieldKeys(search);
   search.addEventListener("input", () => {
-    query = search.value;
+    updateDrawer({ query: search.value });
     void renderSavedList();
   });
   return search;
@@ -72,11 +70,11 @@ function sortField(): HTMLElement {
   for (const [value, label] of Object.entries(sortLabels())) {
     const option = el("option", undefined, label);
     option.value = value;
-    option.selected = value === sort;
+    option.selected = value === drawerState().sort;
     select.appendChild(option);
   }
   select.addEventListener("change", () => {
-    if (isSavedSort(select.value)) sort = select.value;
+    if (isSavedSort(select.value)) updateDrawer({ sort: select.value });
     void renderSavedList();
   });
   box.append(select);
@@ -99,10 +97,8 @@ export async function renderSavedTab(body: HTMLElement): Promise<void> {
 
 /** @internal */
 export function resetSavedTab(): void {
-  query = "";
-  sort = DEFAULT_SAVED_SORT;
+  resetDrawer();
   clearPendingRemovals();
-  clearTagFilter();
   unshieldSearch?.();
   unshieldSearch = null;
 }

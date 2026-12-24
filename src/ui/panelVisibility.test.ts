@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultGlobalSettings } from "../core";
 import { setPlayerState } from "../player";
+import { notePanelMounted } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
 import { PANEL_ID, PLAYER_BUTTON_ID } from "./dom";
@@ -30,6 +31,7 @@ function panel(): HTMLElement {
   Object.defineProperty(node, "offsetWidth", { value: PANEL_WIDTH, configurable: true });
   Object.defineProperty(node, "offsetHeight", { value: PANEL_HEIGHT, configurable: true });
   document.body.appendChild(node);
+  notePanelMounted();
   return node;
 }
 

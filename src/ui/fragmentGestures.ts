@@ -1,9 +1,9 @@
 import { type Fragment, MERGE_MIN_FRAGMENTS } from "../core";
 import { t } from "../i18n";
 import { loadFragment, mergeFragments } from "../player";
+import { clearSelection, isSelected, selectedIds, toggleSelected } from "../store";
 
 import { el } from "./dom";
-import { clearSelection, isSelected, selectedIds, toggleSelected } from "./fragmentState";
 import { noteGestureTitle, openNoteEditor } from "./noteEditor";
 
 const DOCK_CLASS = "ytloop-selection-dock";

@@ -1,7 +1,8 @@
-import { CHART_DAYS, CHART_RANGES, globalReport, type StatsReport, statsReport } from "../core";
+import { CHART_RANGES, globalReport, type StatsReport, statsReport } from "../core";
 import { t } from "../i18n";
 import { playerState, undoLastRecord } from "../player";
 import { loadAllVideoStats } from "../storage";
+import { drawerState, type StatsScope, updateDrawer } from "../store";
 
 import { chartSection } from "./chart";
 import { el } from "./dom";
@@ -9,13 +10,11 @@ import { fragmentSection, hoursSection, librarySections, tempoSection } from "./
 import { statTileSections } from "./practiceStats";
 import { type Choice, segmented } from "./segmented";
 
-type Scope = "video" | "all";
-
 const CONTROLS_CLASS = "ytloop-tab-controls";
 const EMPTY_CLASS = "ytloop-empty";
 const UNDO_CLASS = "ytloop-undo-record";
 
-const scopeChoices = (): Choice<Scope>[] => [
+const scopeChoices = (): Choice<StatsScope>[] => [
   { value: "video", label: t.practice.scopeVideo },
   { value: "all", label: t.practice.scopeAll },
 ];
@@ -27,8 +26,6 @@ const rangeChoices = (): Choice<number>[] =>
     title: t.practice.rangeTitle(days),
   }));
 
-let scope: Scope = "video";
-let range: number = CHART_DAYS;
 let renderToken = 0;
 
 const rerender = (body: HTMLElement): void => {
@@ -38,12 +35,12 @@ const rerender = (body: HTMLElement): void => {
 function controls(body: HTMLElement): HTMLElement {
   const row = el("div", CONTROLS_CLASS);
   row.append(
-    segmented(scopeChoices(), scope, (value) => {
-      scope = value;
+    segmented(scopeChoices(), drawerState().scope, (value) => {
+      updateDrawer({ scope: value });
       rerender(body);
     }),
-    segmented(rangeChoices(), range, (value) => {
-      range = value;
+    segmented(rangeChoices(), drawerState().range, (value) => {
+      updateDrawer({ range: value });
       rerender(body);
     }),
   );
@@ -69,7 +66,7 @@ const kept = (nodes: (HTMLElement | null)[]): HTMLElement[] =>
 
 function videoSections(): HTMLElement[] {
   const { stats, settings } = playerState();
-  const report = statsReport(stats, range);
+  const report = statsReport(stats, drawerState().range);
   if (isEmpty(report)) return [el("p", EMPTY_CLASS, t.practice.empty)];
   return kept([
     chartSection(report),
@@ -81,7 +78,7 @@ function videoSections(): HTMLElement[] {
 }
 
 async function allSections(): Promise<HTMLElement[]> {
-  const global = globalReport(await loadAllVideoStats(), range);
+  const global = globalReport(await loadAllVideoStats(), drawerState().range);
   if (isEmpty(global.report)) return [el("p", EMPTY_CLASS, t.practice.empty)];
   return kept([
     chartSection(global.report),
@@ -94,7 +91,7 @@ async function allSections(): Promise<HTMLElement[]> {
 
 export async function renderStatsTab(body: HTMLElement): Promise<void> {
   const token = ++renderToken;
-  const sections = scope === "video" ? videoSections() : await allSections();
+  const sections = drawerState().scope === "video" ? videoSections() : await allSections();
   if (token !== renderToken || !body.isConnected) return;
   body.innerHTML = "";
   body.append(controls(body), ...sections);

@@ -1,4 +1,4 @@
-import { isHovered, setHovered } from "./fragmentState";
+import { isHovered, setHovered } from "../store";
 
 /** @internal */
 export const HOVERED_CLASS = "hovered";

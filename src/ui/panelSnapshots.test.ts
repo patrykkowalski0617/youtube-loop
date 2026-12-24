@@ -14,10 +14,10 @@ import {
   setStart,
 } from "../player";
 import { videoSettingsKey } from "../storage";
+import { clearSelection, setHovered, toggleSelected } from "../store";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { normalizedTree } from "../testing/domTree";
 
-import { clearSelection, setHovered, toggleSelected } from "./fragmentState";
 import { mountPanel, unmountPanel } from "./panel";
 import { setPanelVisible } from "./panelVisibility";
 

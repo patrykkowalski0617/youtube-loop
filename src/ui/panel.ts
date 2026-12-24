@@ -1,4 +1,5 @@
 import { type ChangeKind, subscribe } from "../player";
+import { notePanelMounted, setPanelShown } from "../store";
 
 import { resetBurst } from "./burst";
 import { PANEL_ID } from "./dom";
@@ -52,6 +53,8 @@ export function mountPanel(): HTMLElement | null {
   if (existing) return existing;
   const panel = buildPanel();
   panel.hidden = true;
+  setPanelShown(false);
+  notePanelMounted();
   document.body.appendChild(panel);
   wirePanel(panel);
   unsubscribe ??= subscribe(syncPanel);

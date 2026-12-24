@@ -1,5 +1,6 @@
 import { t } from "../i18n";
 import { notify } from "../player";
+import { drawerState, type TabId, updateDrawer } from "../store";
 
 import { watchAccount } from "./account";
 import {
@@ -17,8 +18,6 @@ import { segmented } from "./segmented";
 import { renderSettingsTab } from "./settingsTab";
 import { renderStatsTab } from "./statsTab";
 
-export type TabId = "saved" | "stats" | "settings";
-
 const OPEN_CLASS = "open";
 const DRAWER_CLASS = "ytloop-drawer";
 const HANDLE_CLASS = "ytloop-drawer-handle";
@@ -28,14 +27,12 @@ const BODY_CLASS = "ytloop-drawer-body";
 const ICON_BUTTON_CLASS = "ytloop-icon-btn";
 const OUTSIDE_EVENT = "pointerdown";
 
-let active: TabId = "saved";
-
 const drawerOf = (): HTMLElement | null => document.getElementById(DRAWER_ID);
 
 const bodyOf = (): HTMLElement | null => document.getElementById(DRAWER_BODY_ID);
 
 /** @internal */
-export const isSideDrawerOpen = (): boolean => drawerOf()?.classList.contains(OPEN_CLASS) ?? false;
+export const isSideDrawerOpen = (): boolean => drawerOf() != null && drawerState().open;
 
 const tabChoices = () => [
   { value: "saved" as const, label: t.side.tabSaved },
@@ -46,11 +43,12 @@ const tabChoices = () => [
 function renderBody(): void {
   const body = bodyOf();
   if (!body || !isSideDrawerOpen()) return;
-  if (active === "saved") {
+  const { tab } = drawerState();
+  if (tab === "saved") {
     void renderSavedTab(body);
     return;
   }
-  if (active === "settings") {
+  if (tab === "settings") {
     renderSettingsTab(body);
     return;
   }
@@ -61,7 +59,7 @@ export function renderSideDrawer(): void {
   const tabs = document.getElementById(DRAWER_TABS_ID);
   if (tabs) {
     tabs.innerHTML = "";
-    tabs.append(segmented(tabChoices(), active, setActiveTab, TABS_CLASS));
+    tabs.append(segmented(tabChoices(), drawerState().tab, setActiveTab, TABS_CLASS));
   }
   renderBody();
 }
@@ -69,26 +67,27 @@ export function renderSideDrawer(): void {
 /** @internal */
 export function setActiveTab(tab: TabId): void {
   closeLanguageMenu();
-  active = tab;
+  updateDrawer({ tab });
   if (tab === "saved") notify("saved");
   renderSideDrawer();
 }
 
 export function refreshTab(tab: TabId): void {
-  if (tab === active) renderBody();
+  if (tab === drawerState().tab) renderBody();
 }
 
 export function setSideDrawerOpen(open: boolean): void {
   const drawer = drawerOf();
   if (!drawer) return;
   closeLanguageMenu();
+  updateDrawer({ open });
   drawer.classList.toggle(OPEN_CLASS, open);
   if (open) renderSideDrawer();
 }
 
 function closeOnOutsideClick(e: Event): void {
   const drawer = drawerOf();
-  if (!(e.target instanceof Node) || !drawer?.classList.contains(OPEN_CLASS)) return;
+  if (!(e.target instanceof Node) || !drawer || !isSideDrawerOpen()) return;
   if (document.getElementById(DRAWER_HANDLE_ID)?.contains(e.target)) return;
   if (!drawer.contains(e.target)) setSideDrawerOpen(false);
 }
@@ -129,6 +128,7 @@ export function mountSideDrawer(): void {
   dock().append(buildHandle());
   const drawer = el("div", DRAWER_CLASS);
   drawer.id = DRAWER_ID;
+  drawer.classList.toggle(OPEN_CLASS, drawerState().open);
   markLanguage(drawer);
   const tabs = el("div");
   tabs.id = DRAWER_TABS_ID;
@@ -150,4 +150,5 @@ export function unmountSideDrawer(): void {
   document.getElementById(DRAWER_HANDLE_ID)?.remove();
   document.getElementById(DRAWER_DOCK_ID)?.remove();
   drawerOf()?.remove();
+  updateDrawer({ open: false });
 }

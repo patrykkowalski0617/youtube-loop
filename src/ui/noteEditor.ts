@@ -1,9 +1,9 @@
 import { type Fragment } from "../core";
 import { t } from "../i18n";
 import { setFragmentComment } from "../player";
+import { setDraft, startEditing, stopEditing } from "../store";
 
 import { el } from "./dom";
-import { setDraft, startEditing, stopEditing } from "./fragmentState";
 import { shieldKeys } from "./keyShield";
 
 const EDITING_CLASS = "is-editing";

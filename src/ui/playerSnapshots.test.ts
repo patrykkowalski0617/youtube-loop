@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultVideoSettings, normalizeFragments } from "../core";
 import { removeMarkers, runtime, setPlayerState, updateMarkers } from "../player";
+import { setHovered } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { normalizedTree } from "../testing/domTree";
 
 import { PLAYER_BUTTON_ID } from "./dom";
-import { setHovered } from "./fragmentState";
 import { unmountPanel } from "./panel";
 import { injectPlayerButton } from "./playerButton";
 import { removeTimeline, updateTimeline } from "./timeline";

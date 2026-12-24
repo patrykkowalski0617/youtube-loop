@@ -20,6 +20,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `src/storage/` — the only place that touches `chrome.storage`. Promise-based.
 - `src/youtube/` — the only place that knows YouTube's DOM (selectors, video id, title, navigation).
 - `src/player/` — loop engine driving the `<video>` element and the progress-bar markers. Player state lives in a vanilla Zustand store (`store.ts`), written only through `setPlayerState`/`updateSettings`/`updateGlobal` (immutable); engine-only mutable fields live in `runtime.ts`.
+- `src/store/` — UI state in vanilla Zustand stores (fragment selection, panel, drawer, pending removals, account). No DOM.
 - `src/ui/` — panel, drawer, chart, fragments list, player button, drag. Markup + calls into core/player.
 - `src/sync/` — Google sign-in and the Firestore mirror. `index.ts` exports only the SDK-free modules (`config`, `messages`, `runtime`); everything that pulls the Firebase SDK is reached through `internal.ts` and must never be imported by `content/` or `ui/`.
 - `src/background/serviceWorker.ts` — the MV3 service worker: the only place that runs the sync engine. Every manifest entry point needs a distinct file name; two entries both called `index.ts` make the build wire one chunk into both loaders.

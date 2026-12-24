@@ -1,11 +1,11 @@
 import { formatTimePrecise, type Fragment } from "../core";
 import { t } from "../i18n";
 import { isCurrentFragment, playerState, removeFragment } from "../player";
+import { draftOf, isSelected, watchSelection } from "../store";
 
 import { byId, el } from "./dom";
 import { bindFragmentGestures, buildSelectionDock } from "./fragmentGestures";
 import { bindFragmentHover, markHovered } from "./fragmentHover";
-import { draftOf, isSelected, watchSelection } from "./fragmentState";
 import { TRASH_SVG } from "./icons";
 import { isEditorOpenIn } from "./noteEditor";
 import { placeAside } from "./panelAside";

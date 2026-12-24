@@ -1,10 +1,10 @@
 import { type LanePlacement, PERCENT } from "../core";
 import { isCurrentFragment } from "../player";
+import { draftOf, isSelected } from "../store";
 
 import { el } from "./dom";
 import { bindFragmentGestures } from "./fragmentGestures";
 import { bindFragmentHover, markHovered } from "./fragmentHover";
-import { draftOf, isSelected } from "./fragmentState";
 
 const BAR_CLASS = "ytloop-timeline-bar";
 const CURRENT_CLASS = "current";

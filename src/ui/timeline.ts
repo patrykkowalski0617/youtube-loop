@@ -1,8 +1,5 @@
 import { assignLanes, laneCount, type LanePlacement, PERCENT } from "../core";
 import { playerState, runtime } from "../player";
-import { getPlayerElement, PROGRESS_BAR_SELECTOR } from "../youtube";
-
-import { buildSelectionDock } from "./fragmentGestures";
 import {
   clearSelection,
   draftOf,
@@ -11,7 +8,10 @@ import {
   selectedIds,
   setHovered,
   watchSelection,
-} from "./fragmentState";
+} from "../store";
+import { getPlayerElement, PROGRESS_BAR_SELECTOR } from "../youtube";
+
+import { buildSelectionDock } from "./fragmentGestures";
 import { closeNoteEditors, isEditorOpenIn } from "./noteEditor";
 import { buildBar, markBars } from "./timelineBar";
 
