@@ -26,7 +26,7 @@ function setup(): { handle: HTMLElement; panel: HTMLElement } {
   const panel = byId(document, "panel");
   const handle = byId(document, "handle");
   sizePanel(panel);
-  enableDrag(handle, panel);
+  enableDrag([handle], panel);
   return { handle, panel };
 }
 
@@ -83,6 +83,20 @@ describe("enableDrag", () => {
     mouse(close, "mousedown", GRAB_X, GRAB_Y);
     mouse(window, "mousemove", GRAB_X + 100, GRAB_Y + 60);
     expect(panel.style.left).toBe("");
+  });
+
+  it("moves the panel from any of several handles but not from a list inside one", () => {
+    document.body.innerHTML =
+      '<div id="panel"><div id="head"></div><div id="aside"><ul><li id="row"></li></ul></div></div>';
+    const panel = byId(document, "panel");
+    sizePanel(panel);
+    enableDrag([byId(document, "head"), byId(document, "aside")], panel);
+    mouse(byId(document, "row"), "mousedown", GRAB_X, GRAB_Y);
+    mouse(window, "mousemove", GRAB_X + 100, GRAB_Y + 60);
+    expect(panel.style.left).toBe("");
+    mouse(byId(document, "aside"), "mousedown", GRAB_X, GRAB_Y);
+    mouse(window, "mousemove", GRAB_X + 100, GRAB_Y + 60);
+    expect(panel.style.left).toBe("100px");
   });
 
   it("stops following the mouse after the button is released", () => {

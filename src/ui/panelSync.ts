@@ -1,12 +1,13 @@
 import { formatTimePrecise, speedModeOf } from "../core";
+import { t } from "../i18n";
 import { isAtSpeedTarget, isVideoPlaying, store } from "../player";
 
 import { updateBurst } from "./burst";
 import { byId, inputById, setIfNotFocused } from "./dom";
+import { PAUSE_SVG, PLAY_SVG } from "./icons";
 import { ids, modeRadioId } from "./panelTemplate";
 
 const MAXED_CLASS = "is-maxed";
-const PLAYING_CLASS = "is-playing";
 const PRESSED_ATTRIBUTE = "aria-pressed";
 
 export function syncInputs(panel: HTMLElement): void {
@@ -33,7 +34,14 @@ export function syncInputs(panel: HTMLElement): void {
 }
 
 export function syncPlayButton(panel: HTMLElement): void {
-  byId(panel, ids.play).classList.toggle(PLAYING_CLASS, isVideoPlaying());
+  const button = byId(panel, ids.play);
+  const playing = isVideoPlaying();
+  if (button.dataset.playing === String(playing)) return;
+  button.dataset.playing = String(playing);
+  const label = playing ? t.panel.pause : t.panel.play;
+  button.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+  button.title = label;
+  button.setAttribute("aria-label", label);
 }
 
 export function syncStatus(panel: HTMLElement): void {

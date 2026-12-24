@@ -77,12 +77,14 @@ const atLoopEnd = (video: HTMLVideoElement): boolean =>
   store.settings.end != null &&
   video.currentTime >= store.settings.end - LOOP_END_TOLERANCE_SECONDS;
 
+/** @internal */
 export function stopPlayback(): void {
   if (!store.video) return;
   cancelTail();
   requestPlayState("pause");
 }
 
+/** @internal */
 export function resumePlayback(): void {
   const { video } = store;
   if (!video) return;
@@ -98,6 +100,13 @@ export function playFromStart(): void {
   if (store.settings.enabled && speedActive()) applySpeed();
   seekToStart();
   requestPlayState("play");
+}
+
+export function togglePlayback(): void {
+  const { video } = store;
+  if (!video) return;
+  if (video.paused) resumePlayback();
+  else stopPlayback();
 }
 
 export function toggleLoopPlayback(): void {

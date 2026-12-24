@@ -1,4 +1,5 @@
 :root {
+  --color-scheme: light;
   --c-brand: oklch(0.631 0.255 23.6);
   --c-brand-dark: oklch(0.583 0.236 24.6);
   --c-brand-soft: oklch(0.694 0.199 15.4);
@@ -81,7 +82,8 @@
   --aside-gap: var(--space-3);
   --aside-max-height: 320px;
   --icon-size: 16px;
-  --mark-swatch-size: 6px;
+  --chevron-size: 6px;
+  --chevron-stroke: 1.5px;
   --disabled-opacity: 0.4;
   --thumb-width: 112px;
   --thumb-ratio: 16 / 9;
@@ -139,6 +141,7 @@
 
 :root[dark],
 [dark] {
+  --color-scheme: dark;
   --bg: var(--c-ink-850);
   --fg: var(--c-ink-50);
   --accent: var(--c-brand-soft);

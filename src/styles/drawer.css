@@ -43,6 +43,7 @@
   line-height: var(--leading);
   transform: translateX(100%);
   transition: transform var(--duration-base) var(--ease-out);
+  color-scheme: var(--color-scheme);
 }
 
 .ytloop-drawer * {
@@ -100,25 +101,87 @@
   scrollbar-gutter: stable;
 }
 
-#ytloop-drawer .ytloop-drawer-search {
-  width: 100%;
-  height: var(--control-height-lg);
-  padding: 0 var(--space-2);
+#ytloop-drawer #ytloop-drawer-tabs {
+  padding-right: var(--space-3);
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+#ytloop-drawer .ytloop-drawer-body > * {
+  flex: none;
+}
+
+#ytloop-drawer .ytloop-drawer-filter {
+  display: flex;
+  gap: var(--space-2);
+}
+
+#ytloop-drawer .ytloop-drawer-search,
+#ytloop-drawer .ytloop-drawer-sort select {
+  height: var(--control-height);
+  margin: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--fg);
   font-family: inherit;
   font-size: var(--text-body);
+  line-height: var(--leading);
+  appearance: none;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+#ytloop-drawer .ytloop-drawer-search {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-3);
 }
 
 #ytloop-drawer .ytloop-drawer-search::placeholder {
   color: var(--fg-faint);
 }
 
-#ytloop-drawer .ytloop-drawer-search:focus {
+#ytloop-drawer .ytloop-drawer-search:focus,
+#ytloop-drawer .ytloop-drawer-sort select:focus {
   border-color: var(--accent);
   outline: none;
+}
+
+#ytloop-drawer .ytloop-drawer-sort {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+
+#ytloop-drawer .ytloop-drawer-sort select {
+  padding: 0 calc(var(--space-3) * 2 + var(--chevron-size)) 0 var(--space-3);
+  cursor: pointer;
+}
+
+#ytloop-drawer .ytloop-drawer-sort option {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#ytloop-drawer .ytloop-drawer-sort::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  width: var(--chevron-size);
+  height: var(--chevron-size);
+  border-right: var(--chevron-stroke) solid var(--fg-muted);
+  border-bottom: var(--chevron-stroke) solid var(--fg-muted);
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  #ytloop-drawer .ytloop-drawer-sort select:hover {
+    background: var(--state-hover);
+  }
 }
 
 #ytloop-drawer ul {

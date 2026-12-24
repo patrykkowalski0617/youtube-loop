@@ -2,8 +2,9 @@ import { SPEED_MODES } from "../core";
 import { t } from "../i18n";
 
 import { LOOP_SVG, PANEL_ID } from "./dom";
-import { PLAY_SVG, RESTART_SVG, STOP_SVG } from "./icons";
+import { PLAY_FROM_START_SVG, PLAY_SVG } from "./icons";
 import { markLanguage } from "./language";
+import { SEGMENTED_CLASS, SEGMENTED_OPTION_CLASS } from "./segmented";
 import { extensionVersion } from "./version";
 
 export const ids = {
@@ -21,13 +22,12 @@ export const ids = {
   speedStart: "ytloop-speed-start",
   speedTarget: "ytloop-speed-target",
   speedStep: "ytloop-speed-step",
-  stop: "ytloop-stop",
   play: "ytloop-play",
   fromStart: "ytloop-from-start",
   fragAdd: "ytloop-frag-add",
   fragAside: "ytloop-frag-aside",
   fragCount: "ytloop-frag-count",
-  fragHistory: "ytloop-frag-history",
+  history: "ytloop-head-history",
   fragDock: "ytloop-frag-dock",
   fragList: "ytloop-frag-list",
 } as const;
@@ -39,21 +39,18 @@ type MarkEdge = "start" | "end";
 
 const readout = (edge: MarkEdge, label: string, inputId: string, buttonId: string): string => `
   <div class="ytloop-mark ytloop-mark-${edge}">
-    <span class="ytloop-mark-label">${label}</span>
-    <div class="ytloop-mark-value">
-      <input type="text" id="${inputId}" class="ytloop-readout" placeholder="${t.panel.timePlaceholder}" aria-label="${label}" title="${label}" autocomplete="off" spellcheck="false">
-      <button id="${buttonId}" class="ytloop-now" title="${t.panel.setToCurrentTime(label)}">${t.panel.now}</button>
-    </div>
+    <input type="text" id="${inputId}" class="ytloop-readout" placeholder="${t.panel.timePlaceholder}" aria-label="${label}" title="${label}" autocomplete="off" spellcheck="false">
+    <button id="${buttonId}" class="ytloop-now" title="${t.panel.setToCurrentTime(label)}">${t.panel.now}</button>
   </div>`;
 
-const numberField = (label: string, inputId: string, extraClass = ""): string => `
-  <label class="ytloop-field ${extraClass}">
+const numberField = (label: string, inputId: string): string => `
+  <label class="ytloop-field">
     <span>${label}</span>
     <input type="text" id="${inputId}" autocomplete="off" inputmode="decimal" spellcheck="false">
   </label>`;
 
 const modeOption = (mode: string, label: string): string => `
-  <label class="ytloop-segment">
+  <label class="${SEGMENTED_OPTION_CLASS}">
     <input type="radio" name="${MODE_RADIO_NAME}" id="${modeRadioId(mode)}" value="${mode}">
     <span>${label}</span>
   </label>`;
@@ -65,7 +62,8 @@ const panelMarkup = (): string => {
   const p = t.panel;
   return `
   <header class="ytloop-head" id="${ids.drag}">
-    <span class="ytloop-brand">${LOOP_SVG}${p.title}<small class="ytloop-version">${p.version(extensionVersion())}</small></span>
+    <span class="ytloop-brand">${p.title}<small class="ytloop-version">${p.version(extensionVersion())}</small></span>
+    <div id="${ids.history}" class="ytloop-head-history"></div>
     <button id="${ids.close}" class="ytloop-icon-btn" title="${p.hidePanel}">${t.common.close}</button>
   </header>
 
@@ -78,7 +76,7 @@ const panelMarkup = (): string => {
   </section>
 
   <section class="ytloop-section ytloop-tempo">
-    <div class="ytloop-segments">
+    <div class="${SEGMENTED_CLASS}">
       ${SPEED_MODES.map((mode) => modeOption(mode, p.speedMode[mode])).join("")}
     </div>
     <div class="ytloop-fields">
@@ -90,24 +88,22 @@ const panelMarkup = (): string => {
         ${numberField(p.targetSpeed, ids.speedTarget)}
         ${numberField(p.step, ids.speedStep)}
       </div>
-      ${numberField(p.gap, ids.tail, "ytloop-field-edge")}
+      ${numberField(p.gap, ids.tail)}
     </div>
   </section>
 
   <section class="ytloop-section ytloop-transport">
-    ${transportButton(ids.stop, p.stop, STOP_SVG)}
     ${transportButton(ids.play, p.play, PLAY_SVG)}
-    ${transportButton(ids.fromStart, p.playFromBeginning, RESTART_SVG)}
+    ${transportButton(ids.fromStart, p.playFromBeginning, PLAY_FROM_START_SVG)}
     ${transportButton(ids.enable, p.enable, LOOP_SVG, "ytloop-loop-toggle")}
   </section>
 
   <aside id="${ids.fragAside}" class="ytloop-section ytloop-aside">
     <div class="ytloop-aside-head">
       <span class="ytloop-aside-title">${t.fragments.heading}<span id="${ids.fragCount}" class="ytloop-aside-count"></span></span>
-      <div id="${ids.fragHistory}" class="ytloop-aside-history"></div>
     </div>
-    <div id="${ids.fragDock}" class="ytloop-aside-dock-slot"></div>
     <ul id="${ids.fragList}" class="ytloop-fragment-list"></ul>
+    <div id="${ids.fragDock}" class="ytloop-aside-dock-slot"></div>
   </aside>`;
 };
 

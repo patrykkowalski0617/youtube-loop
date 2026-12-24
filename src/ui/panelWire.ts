@@ -12,7 +12,6 @@ import {
 } from "../core";
 import {
   playFromStart,
-  resumePlayback,
   saveCurrent,
   setConstSpeed,
   setEnd,
@@ -24,8 +23,8 @@ import {
   setStart,
   setStartFromVideo,
   setTail,
-  stopPlayback,
   toggleEnabled,
+  togglePlayback,
 } from "../player";
 
 import { byId, flashState, inputById, onCommit } from "./dom";
@@ -109,8 +108,7 @@ export function wirePanel(panel: HTMLElement): void {
 
   byId(panel, ids.setStart).addEventListener("click", setStartFromVideo);
   byId(panel, ids.setEnd).addEventListener("click", setEndFromVideo);
-  byId(panel, ids.stop).addEventListener("click", stopPlayback);
-  byId(panel, ids.play).addEventListener("click", resumePlayback);
+  byId(panel, ids.play).addEventListener("click", togglePlayback);
   byId(panel, ids.fromStart).addEventListener("click", playFromStart);
   byId(panel, ids.enable).addEventListener("click", toggleEnabled);
   byId(panel, ids.close).addEventListener("click", () => {
@@ -122,7 +120,7 @@ export function wirePanel(panel: HTMLElement): void {
     flashState(add, ADDED_CLASS, FLASH_MS);
   });
 
-  byId(panel, ids.fragHistory).append(buildHistoryControls());
+  byId(panel, ids.history).append(buildHistoryControls());
   wireFragmentList(panel);
-  enableDrag(byId(panel, ids.drag), panel);
+  enableDrag([byId(panel, ids.drag), byId(panel, ids.fragAside)], panel);
 }

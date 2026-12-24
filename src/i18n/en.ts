@@ -1,6 +1,6 @@
 export const en = {
   panel: {
-    title: "Loop",
+    title: "Loop Fragments",
     enable: "Loop the segment",
     hidePanel: "Hide panel",
     start: "Start",
@@ -20,7 +20,7 @@ export const en = {
     step: "Step",
     play: "Play",
     playFromBeginning: "Play from start",
-    stop: "Stop",
+    pause: "Pause",
     version: (v: string) => `v${v}`,
   },
   status: {
@@ -28,7 +28,7 @@ export const en = {
   },
   side: {
     handle: "◴ Loop",
-    title: "YouTube Loop",
+    title: "Loop Fragments",
     close: "Close",
     tabStats: "Statistics",
     tabSaved: "Saved videos",
@@ -302,7 +302,7 @@ export const en = {
     none: "No tags yet",
   },
   playerButton: {
-    title: "Loop segment (YouTube Loop)",
+    title: "Loop segment (Loop Fragments)",
   },
   account: {
     signIn: "Sign in with Google",

@@ -66,6 +66,14 @@ describe("saved tab", () => {
     expect(document.getElementById("ytloop-drawer-handle")).not.toBeNull();
   });
 
+  it("puts search and sort in one row and names the sort for screen readers", async () => {
+    await renderSavedList();
+    const row = document.querySelector(".ytloop-drawer-filter");
+    expect(row?.querySelector("#ytloop-drawer-search")).not.toBeNull();
+    const sort = row?.querySelector("#ytloop-drawer-sort");
+    expect(sort?.getAttribute("aria-label")).toBe("Sort by");
+  });
+
   it("lists every saved video", async () => {
     await renderSavedList();
     expect(items()).toHaveLength(2);

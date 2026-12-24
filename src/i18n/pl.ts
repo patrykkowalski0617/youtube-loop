@@ -18,7 +18,7 @@ function repetitions(count: number): string {
 
 export const pl: Dictionary = {
   panel: {
-    title: "Pętla",
+    title: "Loop Fragments",
     enable: "Zapętl fragment",
     hidePanel: "Ukryj panel",
     start: "Początek",
@@ -29,8 +29,8 @@ export const pl: Dictionary = {
     gap: "Przerwa (s)",
     speedMode: {
       off: "Pełna prędkość",
-      fixed: "Stałe",
-      ramp: "Narastające",
+      fixed: "Stała",
+      ramp: "Narastająca",
     },
     speed: "Tempo",
     startSpeed: "Od",
@@ -38,7 +38,7 @@ export const pl: Dictionary = {
     step: "Krok",
     play: "Odtwarzaj",
     playFromBeginning: "Odtwarzaj od początku",
-    stop: "Zatrzymaj",
+    pause: "Wstrzymaj",
     version: (v: string) => `v${v}`,
   },
   status: {
@@ -46,7 +46,7 @@ export const pl: Dictionary = {
   },
   side: {
     handle: "◴ Pętla",
-    title: "YouTube Loop",
+    title: "Loop Fragments",
     close: "Zamknij",
     tabStats: "Statystyki",
     tabSaved: "Zapisane filmy",
@@ -320,7 +320,7 @@ export const pl: Dictionary = {
     none: "Brak tagów",
   },
   playerButton: {
-    title: "Zapętl fragment (YouTube Loop)",
+    title: "Zapętl fragment (Loop Fragments)",
   },
   account: {
     signIn: "Zaloguj przez Google",

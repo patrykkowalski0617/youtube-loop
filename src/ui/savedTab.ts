@@ -22,6 +22,9 @@ const sortLabels = (): Record<SavedSort, string> => ({
   title: t.drawer.sortTitle,
 });
 
+const FILTER_CLASS = "ytloop-drawer-filter";
+const SORT_CLASS = "ytloop-drawer-sort";
+
 let query = "";
 let sort: SavedSort = DEFAULT_SAVED_SORT;
 let unshieldSearch: (() => void) | null = null;
@@ -61,9 +64,11 @@ function searchField(): HTMLInputElement {
 }
 
 function sortField(): HTMLElement {
-  const row = el("label", "ytloop-drawer-sort");
+  const box = el("div", SORT_CLASS);
   const select = el("select");
   select.id = DRAWER_SORT_ID;
+  select.title = t.drawer.sortBy;
+  select.setAttribute("aria-label", t.drawer.sortBy);
   for (const [value, label] of Object.entries(sortLabels())) {
     const option = el("option", undefined, label);
     option.value = value;
@@ -74,8 +79,8 @@ function sortField(): HTMLElement {
     if (isSavedSort(select.value)) sort = select.value;
     void renderSavedList();
   });
-  row.append(el("span", undefined, t.drawer.sortBy), select);
-  return row;
+  box.append(select);
+  return box;
 }
 
 export async function renderSavedTab(body: HTMLElement): Promise<void> {
@@ -85,7 +90,9 @@ export async function renderSavedTab(body: HTMLElement): Promise<void> {
     const list = el("ul");
     list.id = DRAWER_LIST_ID;
     body.innerHTML = "";
-    body.append(searchField(), sortField(), tagFilter, list);
+    const filter = el("div", FILTER_CLASS);
+    filter.append(searchField(), sortField());
+    body.append(filter, tagFilter, list);
   }
   await renderSavedList();
 }

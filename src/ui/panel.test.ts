@@ -117,4 +117,27 @@ describe("panel", () => {
       uninstallChromeMock();
     }
   });
+
+  it("plays and pauses with one button that swaps its icon and label", () => {
+    const play = byId(panel, ids.play);
+    expect(play.getAttribute("aria-label")).toBe("Play");
+    play.click();
+    video.dispatchEvent(new Event("play"));
+    expect(calls.play).toBe(1);
+    expect(play.getAttribute("aria-label")).toBe("Pause");
+    play.click();
+    video.dispatchEvent(new Event("pause"));
+    expect(calls.pause).toBe(1);
+    expect(play.getAttribute("aria-label")).toBe("Play");
+  });
+
+  it("keeps undo and redo in the header", () => {
+    expect(panel.querySelector(".ytloop-head #ytloop-undo")).not.toBeNull();
+    expect(panel.querySelector(".ytloop-aside #ytloop-undo")).toBeNull();
+  });
+
+  it("puts the selection dock below the fragment list so the rows never move", () => {
+    const list = byId(panel, ids.fragList);
+    expect(list.nextElementSibling?.id).toBe(ids.fragDock);
+  });
 });
