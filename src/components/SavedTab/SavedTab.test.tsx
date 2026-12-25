@@ -247,4 +247,29 @@ describe("SavedTab", () => {
     expect(playerState().settings.end).toBe(7);
     expect(drawerState().open).toBe(false);
   });
+
+  it("keeps the newest list when an older load finishes last", async () => {
+    type Get = (keys: unknown, done: (items: Record<string, unknown>) => void) => void;
+    const local = chrome.storage.local as unknown as { get: Get };
+    const get = local.get.bind(local);
+    let finishStale = (): void => undefined;
+    vi.spyOn(local, "get").mockImplementationOnce((keys, done) => {
+      get(keys, (items) => {
+        finishStale = () => {
+          done(items);
+        };
+      });
+    });
+    await reload();
+    mock.store[SAVED_LIST_KEY] = [];
+    await reload();
+    act(() => {
+      finishStale();
+    });
+    await settle();
+    expect(items()).toHaveLength(0);
+    expect(document.querySelector("#ytloop-drawer-list .ytloop-empty")?.textContent).toBe(
+      "No saved videos yet.",
+    );
+  });
 });
