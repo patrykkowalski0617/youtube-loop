@@ -20,6 +20,8 @@ import {
   unconfiguredState,
 } from "../sync/internal";
 
+import { broadcastToTabs } from "./broadcastToTabs";
+
 const PUSH_DEBOUNCE_MS = 1500;
 
 let state: SyncState = isSyncConfigured
@@ -32,9 +34,7 @@ const pendingVideoIds = new Set<string>();
 
 function setState(patch: Partial<SyncState>): void {
   state = { ...state, ...patch };
-  chrome.runtime
-    .sendMessage({ type: SYNC_MESSAGE.stateChanged, state } satisfies SyncMessage)
-    .catch(() => undefined);
+  void broadcastToTabs({ type: SYNC_MESSAGE.stateChanged, state });
 }
 
 const errorText = (e: unknown): string => (e instanceof Error ? e.message : String(e));
@@ -53,9 +53,7 @@ async function withRemoteGuard(run: () => Promise<number | null>): Promise<void>
 }
 
 function broadcastPulled(): void {
-  chrome.runtime
-    .sendMessage({ type: SYNC_MESSAGE.pulled } satisfies SyncMessage)
-    .catch(() => undefined);
+  void broadcastToTabs({ type: SYNC_MESSAGE.pulled });
 }
 
 function onAccountChanged(account: AccountSnapshot | null): void {
