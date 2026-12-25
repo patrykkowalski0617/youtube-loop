@@ -24,7 +24,7 @@ import {
   withTag,
   withTagName,
 } from "../core";
-import { detectLanguage, isLanguage, type Language, setLanguage, t } from "../i18n";
+import { detectLanguage, isLanguage, type Language, setLanguage } from "../i18n";
 import {
   loadGlobalSettings,
   loadTags,
@@ -179,7 +179,7 @@ function currentSnapshot(): SavedEntry | null {
   return {
     ...pickVideoSettings(settings),
     videoId,
-    title: getVideoTitle(videoId || t.common.noTitle),
+    title: getVideoTitle(videoId),
     savedAt: Date.now(),
   };
 }

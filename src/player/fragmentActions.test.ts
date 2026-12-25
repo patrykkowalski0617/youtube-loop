@@ -7,8 +7,10 @@ import {
   type Fragment,
   HISTORY_LIMIT,
   normalizeFragments,
+  type SavedEntry,
 } from "../core";
-import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
+import { SAVED_LIST_KEY } from "../storage";
+import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
 import { loadForVideo } from "./actions";
@@ -155,5 +157,43 @@ describe("fragment actions", () => {
     await loadForVideo(OTHER_VIDEO_ID);
     expect(canUndoFragments()).toBe(false);
     expect(canRedoFragments()).toBe(false);
+  });
+});
+
+const HEADING = "A song";
+
+describe("a video saved by its first fragment", () => {
+  let chromeMock: ChromeMock;
+
+  beforeEach(() => {
+    chromeMock = installChromeMock();
+    setPlayerState({ videoId: VIDEO_ID, fragmentHistory: emptyHistory() });
+    seed([]);
+    updateSettings({ start: NEW_RANGE.start });
+    updateSettings({ end: NEW_RANGE.end });
+  });
+
+  afterEach(async () => {
+    await flushAsync();
+    setPlayerState({ videoId: null });
+    document.body.replaceChildren();
+    document.title = "";
+    uninstallChromeMock();
+  });
+
+  const savedTitle = async (): Promise<string | undefined> => {
+    saveCurrent();
+    await flushAsync();
+    const list = chromeMock.store[SAVED_LIST_KEY] as SavedEntry[] | undefined;
+    return list?.[0]?.title;
+  };
+
+  it("takes its title from the page heading", async () => {
+    document.body.innerHTML = `<h1 class="ytd-watch-metadata">${HEADING}</h1>`;
+    expect(await savedTitle()).toBe(HEADING);
+  });
+
+  it("falls back to the video id when the page has no title", async () => {
+    expect(await savedTitle()).toBe(VIDEO_ID);
   });
 });

@@ -332,6 +332,5 @@ export const pl: Dictionary = {
   },
   common: {
     close: "✕",
-    noTitle: "(bez tytułu)",
   },
 };

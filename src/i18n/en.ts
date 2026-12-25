@@ -314,6 +314,5 @@ export const en = {
   },
   common: {
     close: "✕",
-    noTitle: "(no title)",
   },
 };
