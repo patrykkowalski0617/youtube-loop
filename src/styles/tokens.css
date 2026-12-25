@@ -121,6 +121,7 @@
   --timeline-lane-gap: 3px;
   --timeline-offset: 14px;
   --timeline-edit-width: 170px;
+  --timeline-scheme: only light;
   --timeline-fill: color-mix(in oklab, var(--c-ink-0) 62%, transparent);
   --timeline-fill-hover: var(--c-ink-0);
   --timeline-current-hover: color-mix(in oklab, var(--c-brand) 78%, var(--c-ink-0));

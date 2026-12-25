@@ -19,6 +19,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--timeline-fill);
+  color-scheme: var(--timeline-scheme);
   box-shadow: 0 0 3px var(--timeline-shade);
   cursor: pointer;
   pointer-events: auto;

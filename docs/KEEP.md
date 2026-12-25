@@ -68,6 +68,10 @@ Check this list before every cleanup.
   contain an input, so the note field could not take focus and keystrokes were
   reported against the bar - which made the extension's own space shortcut
   play the video while someone was typing.
+- Timeline bars set `color-scheme: var(--timeline-scheme)` (`only light`)
+  although the page never asks for a scheme. It is the opt-out from Chrome's
+  forced dark mode: without it the white bars on the black player are inverted
+  to black and vanish. Plain `light` does not opt out.
 - `isEditableTarget` checks `document.activeElement` as well as the event
   target. Some hosts report a key event against an ancestor, and the space
   shortcut must never fire while a field has focus.
