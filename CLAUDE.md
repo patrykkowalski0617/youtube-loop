@@ -1,8 +1,9 @@
 # YouTube Loop — working rules
 
-Browser extension (Manifest V3, content script only) that loops a segment of a
-YouTube video. TypeScript; the UI is being ported to React 19 (plan in
-`docs/REACT_MIGRATION.md`), surface by surface. Build: Vite + CRXJS.
+Browser extension (Manifest V3: a content script, plus a service worker for
+sync) that loops a segment of a YouTube video. TypeScript; the UI is React 19
+with vanilla Zustand stores (the port is recorded in `docs/REACT_MIGRATION.md`).
+Build: Vite + CRXJS.
 Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 
 ## Commands
@@ -74,7 +75,7 @@ through its folder (`../core`), never through a deep path.
 
 ## Git
 
-- Commit only when explicitly told, one permission = one commit. The user is the sole author; no `Co-Authored-By`, no AI attribution.
+- Commit each finished, verified change yourself, without asking; one change = one commit. The user is the sole author; no `Co-Authored-By`, no AI attribution, never Claude as author, co-author or contributor.
 - Subject: short, sentence case, ends with `(vX.Y.Z)`. Body: prose explaining what was wrong and the non-obvious reasoning — the code has no comments, so the log is the explanatory record.
 - Write the message to a file and use `git commit -F`. Stage by naming each path.
 
@@ -84,4 +85,4 @@ through its folder (`../core`), never through a deep path.
 2. Tests for every helper you added or changed (make each go red once).
 3. Logic out of UI modules; no magic values.
 4. Walk the diff against these rules and name what you checked.
-5. `npm run check` green, then report. Leave the work uncommitted unless told otherwise.
+5. `npm run check` green, then commit and report. Never push unless told.

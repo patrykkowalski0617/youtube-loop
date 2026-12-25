@@ -6,44 +6,49 @@ segment over and over.
 
 ## Features
 
-- Set the start and end of the loop with the **⏱ Now** button (grabs the current
-  video time) or type them manually (`m:ss`, `h:mm:ss`, or plain seconds).
-- Loop toggle — when the video reaches the end it automatically jumps back to the
-  start.
-- **Gap ("tail") between replays** — a pause between consecutive loops, 1 s by
-  default, editable, stored globally.
-- **Constant speed** — optionally play the loop at a fixed playback speed (range
-  0.25–2x); stored per video.
-- **Gradual speed change** — optionally each loop gets faster (or slower) by a
-  given step, from a start speed to a target speed (range 0.25–2x); stored per
-  video. When the target is reached the panel lights up with an animated ember
-  glow and an orbiting reflection. (Constant and gradual are mutually exclusive;
-  both can be off.)
-- **Spacebar control** (while the loop is active): if the video is playing, space
-  stops it (the current speed stays, visible in the UI); if it is stopped, space
-  jumps to the segment start and plays from the start speed.
-- **Per-video stats** — sums the real elapsed time of completed full loops
-  (segment length divided by playback speed), shown as total played time (in the
-  panel and next to each saved video), plus a **"Last 7 days" bar chart** with the
-  daily fastest tempo above each bar.
-- **Fastest tempo** — only in the **Gradually change speed** mode, the highest
-  speed at which a loop was played in full is tracked per day; the overall record
-  is shown under the chart with a
-  **"Don't count last record"** button to undo the most recent record (e.g. after
-  a fluke or scrubbing).
-- **Fragments** — a column on the right side of the panel with the saved
-  segments of the current video, labelled by their start and end and always
-  ordered chronologically by start. **+ Add** stores the current start/end as a
-  fragment (and saves the video to the list if it is not there yet); clicking a
-  fragment loads its start and end; ✕ (on hover) removes it.
-- **Saved videos** — save the current video together with its settings (and
-  title) to a list, opened as a drawer sliding in from the right edge. Clicking an
-  entry loads its settings; if you are not on that video, it navigates there first.
-- Markers highlighting the segment on the player's progress bar.
-- A 🔁 button in the player control bar that toggles the control panel.
-- A draggable floating panel; settings remembered per video
-  (`chrome.storage.local`).
-- Works with YouTube's SPA navigation (switching videos without a page reload).
+- **Loop marks** — set the start and the end with **⏱** (takes the current video
+  time) or type them (`m:ss.hh`, `h:mm:ss`, or plain seconds). The loop jumps
+  back to the start whenever the video reaches the end.
+- **Gap between repetitions** — a pause before each new pass, 1 s by default,
+  stored globally.
+- **Speed modes** — _Full speed_, _Fixed_ (one playback speed for the loop) or
+  _Ramp_ (each pass gets faster by a step, from a start speed to a target, range
+  0.25–2x). Stored per video. When the ramp holds its target the panel glows.
+  The marks and the number fields can be dragged up and down, stepped with the arrow keys, or
+  turned with the wheel while focused.
+- **Fragments** — **+** saves the marked segment as a fragment of the video (and
+  saves the video to the list if it is not there yet). Fragments are listed
+  beside the panel and drawn as bars just above YouTube's progress bar, stacked
+  in lanes when they overlap. Click a fragment to loop it; double-click to write
+  a note on it; right-click to select fragments and merge them into one. Every
+  fragment change can be undone and redone.
+- **Progress-bar markers** highlighting the looped segment.
+- **Drawer** (the **◴ Loop** tab on the right edge) with three tabs:
+  - _Statistics_ — practice time per day with the best tempo of each day,
+    repetitions, sessions, streaks, tempo history, time by hour, by fragment and
+    by tag; for this video or for all videos, over a chosen number of days. The
+    last counted repetition can be taken back.
+  - _Saved videos_ — every saved video with its thumbnail, played time, notes and
+    tags; search titles, tags and notes, filter by tag, sort four ways. Clicking
+    a card loads its settings, navigating to the video if needed; clicking a note
+    loops that fragment. Removing a card waits a few seconds so it can be undone.
+  - _Settings_ — language (English or Polish), the keyboard shortcuts, and the
+    account row for sign-in and sync.
+- **Keyboard shortcuts** on a video page, outside text fields:
+
+  | key                    | action                                           |
+  | ---------------------- | ------------------------------------------------ |
+  | Space                  | Play from the loop start, or pause while playing |
+  | R                      | Turn the loop on or off                          |
+  | A                      | Save the current segment as a fragment           |
+  | [ / ]                  | Set the loop start / end to the current time     |
+  | Ctrl+Z                 | Undo the last fragment change                    |
+  | Ctrl+Shift+Z or Ctrl+Y | Redo the fragment change                         |
+
+- A loop button in the player control bar shows and hides the panel; the panel
+  can be dragged by its header and remembers where it was.
+- Follows YouTube's light and dark theme and its in-page navigation (switching
+  videos without a reload).
 
 ## Installation (from a release zip)
 
@@ -55,28 +60,16 @@ segment over and over.
 4. Click **Load unpacked** and select the `dist/` folder.
 5. Open any video: `https://www.youtube.com/watch?v=...`.
 
-The floating "🔁 Loop segment" panel appears in the top-right corner.
+The floating _Loop Fragments_ panel appears in the top-right corner of the page.
 
 ## Usage
 
-1. Scrub the video to where the loop should start → click **⏱ Now** next to
-   "Start".
-2. Scrub to the end of the segment → click **⏱ Now** next to "End".
-   (You can also type the times manually, e.g. `1:30` and `2:05`.)
-3. Turn on **Enable**. The video will replay the segment in a loop.
-
-- **Gap between loops (s)** — pause between consecutive replays.
-- **Gradually change speed** — set Start / Target / Step to ramp the speed across
-  loops (defaults: start `0.65`, target `1`, step `0.05`).
-- **⏮ Play from beginning** — jump to the start of the segment (resets the speed).
-- **✕ Clear** — remove the loop settings for the current video.
-- **+ Add** (Fragments column) — save the current start/end as a fragment of this
-  video; click a fragment to load it back, ✕ to remove it.
-- **★ Save** — add the current video and its settings to the saved list.
-- **☰ Saved** (or the "★ Saved" tab on the right edge) — open the saved-videos
-  drawer; click an entry to load it (navigating to that video if needed), or ✕ to
-  remove it.
-- **Space** — toggle stop / restart-from-start (see Features).
+1. Scrub the video to where the loop should start and click **⏱** next to
+   _Start_; do the same for _End_ (or press `[` and `]`).
+2. Turn the loop on with the loop button at the bottom of the panel (or press
+   `R`). Space plays the segment from its start.
+3. Press **+** (or `A`) to keep the segment as a fragment and come back to it
+   later from the list, the bars above the progress bar or the drawer.
 
 ## Account and cloud sync (optional)
 
@@ -94,9 +87,11 @@ How it fits together:
 - The **service worker** (`src/background/`) owns Firebase. Sign-in uses
   `chrome.identity.launchWebAuthFlow` to get a Google `id_token`, then
   `signInWithCredential`; no offscreen document and no hosted page are needed.
-- The **content script never loads the SDK** — it talks to the worker with
-  `chrome.runtime.sendMessage`. Keeping the ~160 KB SDK off every YouTube page is
-  why `src/sync/index.ts` exports only the SDK-free modules.
+- The **content script never loads the SDK** — it asks the worker with
+  `chrome.runtime.sendMessage`, and the worker sends account changes and pulled
+  data back to each open tab with `chrome.tabs.sendMessage` (a runtime broadcast
+  from a worker never reaches content scripts). Keeping the ~160 KB SDK off every
+  YouTube page is why `src/sync/index.ts` exports only the SDK-free modules.
 - A pull runs on sign-in and on worker start; pushes are debounced 1.5 s after a
   change. Conflicts resolve per video by `updatedAt`, newest wins.
 - `firestore.rules` restricts every document to its owner: `request.auth.uid == uid`.
@@ -108,7 +103,7 @@ Requires Node 22 (`.nvmrc`).
 ```sh
 npm install
 npm run dev              # Vite + CRXJS: load dist/ unpacked once, then edits hot-reload on youtube.com
-npm run check            # typecheck + lint + format check + tests
+npm run check            # structure, typecheck, lint (TS and CSS), format, dead code, tests
 npm run build            # dist/ + release/youtube-loop-<version>.zip
 ```
 
@@ -118,22 +113,30 @@ changes are hot-reloaded on the YouTube tab.
 
 ### Layout
 
+The UI is React 19 with one root (`src/App`); places that belong to YouTube (the
+player controls, the progress bar) are reached with portals. State lives in
+vanilla Zustand stores, read by components through hooks.
+
 ```
 src/
-  content/   entry point (bootstrap, SPA navigation, Space key, marker tick)
-  core/      pure logic: time, speed, fragments, stats, settings - no DOM, no chrome.*
-  storage/   the only place that touches chrome.storage
-  youtube/   the only place that knows YouTube's DOM
-  player/    loop engine driving the <video> element, progress-bar markers, store
-  ui/        panel, drawer, chart, fragments list, player button, drag
-  sync/      sign-in and the Firestore mirror (index.ts is SDK-free on purpose)
-  background/ MV3 service worker: the only place the sync engine runs
-  i18n/      every user-visible string
-  styles/    tokens.css (all colours) + one CSS file per feature
-docs/        plan, open threads, things that look removable but are not
+  content/     entry point: bootstraps everything, owns nothing else
+  App/         the one React root
+  components/  React components, one folder each with its own stylesheet
+  hooks/       React hooks shared by components
+  store/       UI state (selection, panel, drawer, account) in Zustand stores
+  shortcuts/   keyboard shortcuts on the watch page
+  core/        pure logic: time, speed, fragments, stats - no DOM, no chrome.*
+  storage/     the only place that touches chrome.storage
+  youtube/     the only place that knows YouTube's DOM
+  player/      loop engine driving the <video> element, and its store
+  sync/        sign-in and the Firestore mirror (index.ts is SDK-free on purpose)
+  background/  MV3 service worker: the only place the sync engine runs
+  i18n/        every user-visible string, and the statistics formatters
+  styles/      tokens.css (all colours) and the sheets shared by components
+docs/          plans, open threads, things that look removable but are not
 ```
 
-Working rules for contributors (and for Claude) live in `CLAUDE.md`.
+Working rules for contributors live in `CLAUDE.md`.
 
 ## Licence
 

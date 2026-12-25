@@ -1,14 +1,17 @@
 ---
 name: ui-tokens
-description: How this extension's visual values are organised - colour, spacing, typography, motion, z-index - and how to add UI without introducing raw values. Read before touching src/styles or before any redesign, restyle or new UI surface in the panel, drawer, chart or player button.
+description: How this extension's visual values are organised - colour, spacing, typography, motion, z-index - and how to add UI without introducing raw values. Read before touching src/styles or a component stylesheet, or before any redesign, restyle or new UI surface in the panel, drawer, timeline, chart or player button.
 ---
 
 # UI values in YouTube Loop
 
-Plain CSS, no CSS-in-JS, no framework. Every visual constant lives in
-`src/styles/tokens.css`; the feature stylesheets consume it. `npm run lint:css`
-fails the build on a raw colour outside the token file, so this is enforced,
-not remembered.
+Plain CSS, no CSS-in-JS. The UI is React, and each component imports its own
+stylesheet from its folder (`src/components/Panel/Panel.css`); `src/styles/`
+keeps the tokens and the few sheets shared by several components. Every visual
+constant lives in `src/styles/tokens.css`; the stylesheets consume it.
+`npm run lint:css` fails the build on a raw colour outside the token file, so
+this is enforced, not remembered. Class names stayed one-to-one through the
+React port, so a selector in a stylesheet still names exactly what it did.
 
 ## The two tiers
 
@@ -82,6 +85,17 @@ follows the page rather than `prefers-color-scheme`. Define the complete light
 palette on bare `:root` and override only what changes under `[dark]`. Never
 give a colour its only definition inside a theme block.
 
+## Chrome's forced dark mode
+
+Chrome can darken pages that have no dark theme of their own (auto dark mode,
+`chrome://flags/#enable-force-dark`). It inverts light backgrounds and dark
+text. That suits the panel and the drawer, which float over the page, but not
+what sits on the video: the timeline bars are white on a black player in both
+YouTube themes, and inverted they turn black on black. Such an element sets
+`color-scheme: var(--timeline-scheme)` (`only light`), which tells Chrome to
+leave it alone. `light` alone does not opt out; only `only light` or `dark`
+does. Check a new surface in light, YouTube dark and forced dark.
+
 ## Hover on touch
 
 Gate hover styling behind `@media (hover: hover)`; on a touch device a
@@ -105,9 +119,9 @@ two things meant to be independent.
 Lifted from a React/styled-components guide; these parts were rejected
 deliberately, so do not reintroduce them:
 
-- **A typed TS accessor layer** (`color.bg` etc.). No TypeScript in this
-  project writes colours - styling is plain CSS files - so the layer would add
-  indirection and buy nothing.
+- **A typed TS accessor layer** (`color.bg` etc.). No component writes a
+  colour - inline `style` carries only geometry (a bar's width or height) -
+  so the layer would add indirection and buy nothing.
 - **`css` mixin modules.** No CSS-in-JS. Shared styling is a class or a
   custom property.
 - **Breakpoint helpers.** The panel is a fixed-width overlay on a desktop
