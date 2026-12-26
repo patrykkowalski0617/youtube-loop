@@ -70,4 +70,17 @@ describe("shieldKeys", () => {
     press(field);
     expect(reached).toEqual(KEY_EVENTS);
   });
+
+  it("shields a field that lives in a shadow root, where the window sees only its host", () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const shadowField = document.createElement("input");
+    host.attachShadow({ mode: "open" }).append(shadowField);
+    shieldKeys(shadowField);
+    for (const type of KEY_EVENTS) {
+      shadowField.dispatchEvent(
+        new KeyboardEvent(type, { key: " ", bubbles: true, composed: true }),
+      );
+    }
+    expect(reached).toEqual([]);
+  });
 });

@@ -5,6 +5,7 @@ import { StrictMode } from "react";
 
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 
+import { isFocused } from "@/components/ui";
 import { defaultVideoSettings, emptyHistory, normalizeFragments } from "@/core";
 import { playerState, setPlayerState, updateSettings } from "@/player";
 import {
@@ -28,6 +29,7 @@ const START = 50;
 const END = 150;
 const WATCH_URL = "/watch?v=video";
 const HOME_URL = "/";
+const SURFACE_ID = "ytloop-timeline-surface";
 const PARENT = { id: "parent", start: 0, end: 100, comment: "chorus" };
 const SUB = { id: "sub", start: 20, end: 30, comment: "" };
 const LATER = { id: "later", start: 120, end: 140, comment: "" };
@@ -50,9 +52,11 @@ function player(): HTMLElement {
   return node;
 }
 
-const strip = (): HTMLElement | null => document.getElementById("ytloop-timeline");
+const surface = (): ShadowRoot | null => document.getElementById(SURFACE_ID)?.shadowRoot ?? null;
+const strip = (): HTMLElement | null => surface()?.getElementById("ytloop-timeline") ?? null;
+const inStrip = (selector: string): Element | null => surface()?.querySelector(selector) ?? null;
 const bars = (): HTMLElement[] => [
-  ...document.querySelectorAll<HTMLElement>(".ytloop-timeline-bar"),
+  ...(surface()?.querySelectorAll<HTMLElement>(".ytloop-timeline-bar") ?? []),
 ];
 const bar = (id: string): HTMLElement => {
   const found = bars().find((b) => b.dataset.id === id);
@@ -126,7 +130,8 @@ describe("Timeline", () => {
   });
 
   it("lives in the player, not in the auto-hiding control bar", () => {
-    expect(strip()?.parentElement?.id).toBe("movie_player");
+    expect(document.getElementById(SURFACE_ID)?.parentElement?.id).toBe("movie_player");
+    expect(strip()).not.toBeNull();
   });
 
   it("places a bar across the share of the video each fragment covers", () => {
@@ -194,7 +199,7 @@ describe("Timeline", () => {
   it("edits the note on a double click, focused, and saves it on Enter", async () => {
     fireEvent.doubleClick(bar(SUB.id));
     const input = editorIn(SUB.id);
-    expect(document.activeElement).toBe(input);
+    expect(isFocused(input)).toBe(true);
     fireEvent.change(input, { target: { value: "the bend" } });
     fireEvent.keyDown(input, { key: "Enter" });
     await flushAsync();
@@ -210,7 +215,7 @@ describe("Timeline", () => {
     if (clear) fireEvent.pointerDown(clear);
     await flushAsync();
     expect(input.value).toBe("");
-    expect(document.activeElement).toBe(input);
+    expect(isFocused(input)).toBe(true);
     expect(isEditingNote()).toBe(true);
     expect(commentOf(PARENT.id)).toBe("chorus");
     fireEvent.keyDown(input, { key: "Enter" });
@@ -259,7 +264,7 @@ describe("Timeline", () => {
     });
     expect(bar(SUB.id).classList.contains("being-edited")).toBe(true);
     expect(bar(SUB.id).textContent).toBe("from the list");
-    expect(document.querySelector(".ytloop-note-input")).toBeNull();
+    expect(inStrip(".ytloop-note-input")).toBeNull();
   });
 
   it("saves an open editor when the strip goes away", () => {
@@ -353,15 +358,14 @@ describe("Timeline", () => {
   });
 
   it("puts the merge dock under the earliest selected bar and merges at two", () => {
-    expect(document.querySelector(".ytloop-selection-dock")).toBeNull();
+    expect(inStrip(".ytloop-selection-dock")).toBeNull();
     fireEvent.contextMenu(bar(LATER.id));
     fireEvent.contextMenu(bar(SUB.id));
-    const merge = document.querySelector<HTMLButtonElement>(
-      ".ytloop-timeline-dock .ytloop-dock-merge",
-    );
-    expect(merge?.parentElement?.style.left).toBe("10%");
-    expect(merge?.disabled).toBe(false);
-    if (merge) fireEvent.click(merge);
+    const merge = inStrip(".ytloop-timeline-dock .ytloop-dock-merge");
+    if (!(merge instanceof HTMLButtonElement)) throw new Error("no merge button");
+    expect(merge.parentElement?.style.left).toBe("10%");
+    expect(merge.disabled).toBe(false);
+    fireEvent.click(merge);
     expect(playerState().settings.fragments.map((f) => [f.start, f.end])).toEqual([
       [0, 100],
       [20, 140],

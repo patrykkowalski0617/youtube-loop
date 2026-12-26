@@ -16,8 +16,6 @@ import { SavedFilter } from "./elements/SavedFilter";
 import { TagFilter } from "./elements/TagFilter";
 import { DRAWER_LIST_ID } from "./helpers";
 
-import "./SavedTab.css";
-
 interface Library {
   entries: SavedEntry[];
   played: Record<string, PlayedSummary>;

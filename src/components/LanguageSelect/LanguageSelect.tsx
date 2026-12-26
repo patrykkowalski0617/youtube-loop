@@ -5,8 +5,6 @@ import { useLanguage, useTranslation } from "@/hooks";
 import { type Language, LANGUAGE_LABELS, LANGUAGES } from "@/i18n";
 import { setAppLanguage } from "@/player";
 
-import "./LanguageSelect.css";
-
 const FIELD_CLASS = "ytloop-setting-field";
 const OPEN_FIELD_CLASS = `${FIELD_CLASS} open`;
 const OPTION_CLASS = "ytloop-lang-option";

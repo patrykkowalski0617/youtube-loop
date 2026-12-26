@@ -6,8 +6,6 @@ import { isSyncConfigured } from "@/sync";
 
 import { ACCOUNT_ID, accountLabel } from "./helpers";
 
-import "./AccountRow.css";
-
 const ROW_CLASS = "ytloop-account";
 const SIGNED_IN_ROW_CLASS = `${ROW_CLASS} signed-in`;
 

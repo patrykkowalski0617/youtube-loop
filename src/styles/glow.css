@@ -1,9 +1,3 @@
-@property --ytloop-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
 #ytloop-panel.is-maxed {
   border-color: var(--c-ember);
   animation: ytloop-ember 3.2s ease-in-out infinite;

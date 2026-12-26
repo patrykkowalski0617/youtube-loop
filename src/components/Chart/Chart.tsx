@@ -6,8 +6,6 @@ import { StatSection } from "../StatSection";
 
 import { chartColumns } from "./helpers";
 
-import "./Chart.css";
-
 const COLUMNS_PROPERTY = "--ytloop-chart-columns";
 const COLUMN_CLASS = "ytloop-chart-col";
 const TODAY_COLUMN_CLASS = `${COLUMN_CLASS} today`;

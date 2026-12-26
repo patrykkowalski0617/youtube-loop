@@ -6,8 +6,8 @@ export function App() {
       <PlayerButton />
       <ProgressMarkers />
       <Timeline />
-      <Panel />
       <Drawer />
+      <Panel />
     </>
   );
 }

@@ -1,18 +1,22 @@
 import { useLayoutEffect, useMemo } from "react";
 
-export function useAppendedNode(host: Element | null, id: string): HTMLElement | null {
-  const node = useMemo(() => {
-    if (!host) return null;
-    const created = document.createElement("div");
-    created.id = id;
-    return created;
-  }, [host, id]);
+import { createSurface } from "@/components/ui";
+
+export function useAppendedNode(
+  host: Element | null,
+  surfaceId: string,
+  id: string,
+): HTMLElement | null {
+  const surface = useMemo(
+    () => (host ? createSurface(surfaceId, id) : null),
+    [host, surfaceId, id],
+  );
   useLayoutEffect(() => {
-    if (!host || !node) return;
-    host.appendChild(node);
+    if (!host || !surface) return;
+    host.appendChild(surface.host);
     return () => {
-      node.remove();
+      surface.host.remove();
     };
-  }, [host, node]);
-  return node;
+  }, [host, surface]);
+  return surface?.container ?? null;
 }

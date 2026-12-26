@@ -1,3 +1,4 @@
+import { isFocused } from "@/components/ui";
 import {
   nudgeValue,
   SCRUB_DEAD_ZONE_PX,
@@ -102,7 +103,7 @@ export function makeScrubbable(input: HTMLInputElement, options: ScrubbableOptio
   input.addEventListener(
     "wheel",
     (e) => {
-      if (document.activeElement !== input) return;
+      if (!isFocused(input)) return;
       e.preventDefault();
       nudge(e.deltaY < 0 ? TOWARDS_MORE : TOWARDS_LESS, e);
     },

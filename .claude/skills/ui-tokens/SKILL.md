@@ -5,9 +5,16 @@ description: How this extension's visual values are organised - colour, spacing,
 
 # UI values in YouTube Loop
 
-Plain CSS, no CSS-in-JS. The UI is React, and each component imports its own
-stylesheet from its folder (`src/components/Panel/Panel.css`); `src/styles/`
-keeps the tokens and the few sheets shared by several components. Every visual
+Plain CSS, no CSS-in-JS. The UI is React, and each component keeps its
+stylesheet in its folder (`src/components/Panel/Panel.css`); `src/styles/`
+keeps the tokens and the few sheets shared by several components. The panel,
+the drawer and the timeline render inside shadow roots, so their stylesheets
+are listed in `src/styles/surface.css`, which goes into each root as a
+`<style>`; a new stylesheet for those surfaces is added there, not imported by
+its component. What sits in YouTube's own nodes (the player button, the
+progress-bar markers) imports its stylesheet and stays on the page, together
+with `content.css`: the tokens and `@property`. Custom properties inherit into a
+shadow tree, so the tokens reach every surface from `:root`. Every visual
 constant lives in `src/styles/tokens.css`; the stylesheets consume it.
 `npm run lint:css` fails the build on a raw colour outside the token file, so
 this is enforced, not remembered. Class names stayed one-to-one through the
@@ -105,7 +112,8 @@ Gate hover styling behind `@media (hover: hover)`; on a touch device a
 
 A custom property is a string and does not animate. Declared with `@property`
 it becomes typed and interpolatable - `glow.css` already relies on this for
-`--ytloop-angle`. Use it for any value an animation writes every frame.
+`--ytloop-angle`. Chrome ignores `@property` inside a shadow root, so the
+declaration lives in `tokens.css` on the page. Use it for any value an animation writes every frame.
 
 ## Deliberately isolated palettes
 

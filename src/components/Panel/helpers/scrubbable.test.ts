@@ -164,4 +164,21 @@ describe("scrubbing signal", () => {
     field.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 1 }));
     expect(signals).toEqual([true, false]);
   });
+
+  it("takes the wheel when the focused field sits in a shadow root", () => {
+    detach();
+    const host = document.body.appendChild(document.createElement("div"));
+    const shadowInput = document.createElement("input");
+    host.attachShadow({ mode: "open" }).append(shadowInput);
+    shadowInput.value = String(START_VALUE);
+    detach = makeScrubbable(shadowInput, {
+      step: STEP,
+      read: Number,
+      format: String,
+      commit: (v) => committed.push(v),
+    });
+    shadowInput.focus();
+    shadowInput.dispatchEvent(new WheelEvent("wheel", { deltaY: -1, cancelable: true }));
+    expect(committed.at(-1)).toBeCloseTo(START_VALUE + STEP);
+  });
 });

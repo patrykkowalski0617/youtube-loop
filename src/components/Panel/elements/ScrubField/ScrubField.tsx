@@ -1,5 +1,6 @@
 import { type FocusEvent, type KeyboardEvent, useLayoutEffect, useRef } from "react";
 
+import { isFocused } from "@/components/ui";
 import { type ScrubbableOptions } from "../../helpers";
 import { useScrub } from "../../hooks";
 
@@ -35,7 +36,7 @@ export function ScrubField({
   const ref = useRef<HTMLInputElement>(null);
   useLayoutEffect(() => {
     const input = ref.current;
-    if (input && document.activeElement !== input) input.value = value;
+    if (input && !isFocused(input)) input.value = value;
   }, [value]);
   useScrub(ref, scrub);
   const commitOnLeave = (e: FocusEvent<HTMLInputElement>): void => {

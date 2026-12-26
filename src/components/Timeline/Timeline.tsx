@@ -6,8 +6,6 @@ import { PLAYER_SELECTOR } from "@/youtube";
 
 import { TimelineStrip } from "./elements/TimelineStrip";
 
-import "./Timeline.css";
-
 export function Timeline() {
   const watching = useWatchPage();
   const player = useHostNode(PLAYER_SELECTOR);

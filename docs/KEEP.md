@@ -58,9 +58,9 @@ Check this list before every cleanup.
   YouTube autohides the controls, which is the one thing it must not do. It
   also skips repositioning when the measured bar has zero width, because a
   collapsed rect would otherwise slam the strip into the corner.
-- The timeline strip is a node of its own (`#ytloop-timeline`, made by
-  `useAppendedNode`) that React portals into, not a portal straight into
-  `#movie_player`. React listens on the portal container, so with the player as
+- The timeline strip is a node of its own (`#ytloop-timeline`, inside the
+  shadow root of `#ytloop-timeline-surface`, made by `useAppendedNode`) that
+  React portals into, not a portal straight into `#movie_player`. React listens on the portal container, so with the player as
   the container YouTube's own listeners on it would see every click, double
   click and right click before the bars could stop them, and a click on a bar
   would also pause the video.
@@ -72,6 +72,22 @@ Check this list before every cleanup.
   although the page never asks for a scheme. It is the opt-out from Chrome's
   forced dark mode: without it the white bars on the black player are inverted
   to black and vanish. Plain `light` does not opt out.
+- The panel, the drawer and the timeline render inside open shadow roots
+  (`createSurface`), each with `surface.css` in a `<style>`. The tokens and the
+  `@property` declaration stay in the page stylesheet on purpose: custom
+  properties inherit into a shadow tree, so `[dark]` on `<html>` still themes
+  everything, while Chrome ignores `@property` inside a shadow root.
+- The player button, the progress-bar markers and `playerControls.css` stay in
+  the page's DOM and stylesheet. They sit inside YouTube's own nodes and borrow
+  their layout; a shadow root there would cut them off from it.
+- Inside a shadow root `e.target` seen from the window, and
+  `document.activeElement`, are the host, not the field. So `shieldKeys` and
+  `useOutsidePointerDown` read `e.composedPath()`, and the scrub fields ask
+  `isFocused`, which looks in the node's own root. Going back to `e.target` or
+  `document.activeElement` silently breaks typing in the panel and lets
+  YouTube's own keys through.
+- `App` renders `Drawer` before `Panel`. Both share the top z-index, so the
+  later one paints on top; the panel has always opened above the drawer.
 - `isEditableTarget` checks `document.activeElement` as well as the event
   target. Some hosts report a key event against an ancestor, and the space
   shortcut must never fire while a field has focus.

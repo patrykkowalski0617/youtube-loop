@@ -5,7 +5,7 @@ const SHIELDED_EVENTS = ["keydown", "keyup", "keypress"] as const;
 /** @internal */
 export function shieldKeys(field: HTMLElement, onKeyDown?: (e: KeyboardEvent) => void): () => void {
   const shield = (e: Event): void => {
-    if (e.target !== field) return;
+    if (e.composedPath()[0] !== field) return;
     e.stopImmediatePropagation();
     if (e.type === "keydown" && e instanceof KeyboardEvent) onKeyDown?.(e);
   };

@@ -51,4 +51,13 @@ describe("normalizedTree", () => {
   it("ignores comments", () => {
     expect(normalizedTree(parse("<b><!-- x -->y</b>"))).toBe('<b>\n  "y"\n</b>\n');
   });
+
+  it("descends into a shadow root and leaves its stylesheet out", () => {
+    const host = parse('<div id="host"></div>');
+    const shadow = host.attachShadow({ mode: "open" });
+    shadow.innerHTML = "<style>p { color: red; }</style><p>inside</p>";
+    expect(normalizedTree(host)).toBe(
+      '<div id="host">\n  <#shadow-root>\n    <p>\n      "inside"\n    </p>\n  </#shadow-root>\n</div>\n',
+    );
+  });
 });

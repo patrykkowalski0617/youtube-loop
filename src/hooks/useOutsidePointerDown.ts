@@ -8,9 +8,8 @@ export function useOutsidePointerDown(
 ): void {
   useEffect(() => {
     const listener = (e: Event): void => {
-      const { target } = e;
-      if (!(target instanceof Node)) return;
-      if (inside.some((ref) => ref.current?.contains(target))) return;
+      const path = e.composedPath();
+      if (inside.some((ref) => ref.current && path.includes(ref.current))) return;
       onOutside();
     };
     document.addEventListener(OUTSIDE_EVENT, listener, true);

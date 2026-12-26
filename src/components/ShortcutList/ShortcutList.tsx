@@ -5,8 +5,6 @@ import { useTranslation } from "@/hooks";
 import { type Dictionary } from "@/i18n";
 import { StatSection } from "../StatSection";
 
-import "./ShortcutList.css";
-
 const CHORD_JOINER = "+";
 const JOIN_CLASS = "ytloop-shortcut-join";
 

@@ -113,8 +113,9 @@ changes are hot-reloaded on the YouTube tab.
 
 ### Layout
 
-The UI is React 19 with one root (`src/App`); places that belong to YouTube (the
-player controls, the progress bar) are reached with portals. State lives in
+The UI is React 19 with one root (`src/App`), rendered inside a shadow root so
+YouTube's CSS and the extension's cannot affect each other; places that belong
+to YouTube (the player controls, the progress bar) are reached with portals. State lives in
 vanilla Zustand stores, read by components through hooks.
 
 ```

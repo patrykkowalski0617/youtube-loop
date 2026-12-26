@@ -1,6 +1,8 @@
 const INDENT = "  ";
 const FORM_TAGS = new Set(["INPUT", "SELECT", "TEXTAREA"]);
 const CHECKABLE_TYPES = new Set(["checkbox", "radio"]);
+const SHADOW_ROOT_TAG = "#shadow-root";
+const STYLE_TAG = "STYLE";
 
 const quote = (value: string): string => JSON.stringify(value);
 
@@ -39,6 +41,15 @@ function formStateOf(el: Element): string[] {
   return state;
 }
 
+function shadowLinesOf(el: Element, depth: number): string[] {
+  if (!el.shadowRoot) return [];
+  const pad = INDENT.repeat(depth);
+  const children = Array.from(el.shadowRoot.childNodes)
+    .filter((child) => !(child instanceof Element && child.tagName === STYLE_TAG))
+    .flatMap((child) => linesOf(child, depth + 1));
+  return [`${pad}<${SHADOW_ROOT_TAG}>`, ...children, `${pad}</${SHADOW_ROOT_TAG}>`];
+}
+
 function linesOf(node: Node, depth: number): string[] {
   const pad = INDENT.repeat(depth);
   if (node.nodeType === Node.TEXT_NODE) {
@@ -48,7 +59,10 @@ function linesOf(node: Node, depth: number): string[] {
   if (!(node instanceof Element)) return [];
   const tag = node.tagName.toLowerCase();
   const head = [tag, ...attributesOf(node), ...formStateOf(node)].join(" ");
-  const children = Array.from(node.childNodes).flatMap((child) => linesOf(child, depth + 1));
+  const children = [
+    ...shadowLinesOf(node, depth + 1),
+    ...Array.from(node.childNodes).flatMap((child) => linesOf(child, depth + 1)),
+  ];
   if (!children.length) return [`${pad}<${head} />`];
   return [`${pad}<${head}>`, ...children, `${pad}</${tag}>`];
 }

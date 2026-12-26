@@ -9,6 +9,7 @@ import { useAppendedNode, useStripPosition } from "../../hooks";
 import { TimelineBar } from "../TimelineBar";
 
 const TIMELINE_ID = "ytloop-timeline";
+const TIMELINE_SURFACE_ID = "ytloop-timeline-surface";
 const DOCK_CLASS = "ytloop-timeline-dock";
 const LANES_PROPERTY = "--ytloop-lanes";
 
@@ -19,7 +20,7 @@ interface TimelineStripProps {
 }
 
 export function TimelineStrip({ player, duration, fragments }: TimelineStripProps) {
-  const strip = useAppendedNode(player, TIMELINE_ID);
+  const strip = useAppendedNode(player, TIMELINE_SURFACE_ID, TIMELINE_ID);
   const selected = useFragmentSelection((s) => s.selected);
   const placements = assignLanes(fragments);
   const lanes = laneCount(placements);
