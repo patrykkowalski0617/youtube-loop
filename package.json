@@ -1,6 +1,6 @@
 {
   "name": "youtube-loop",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "license": "UNLICENSED",
   "description": "Mark the start and end of a loop on a YouTube video and replay the chosen segment over and over.",
@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
-    "@crxjs/vite-plugin": "^2.7.1",
+    "@crxjs/vite-plugin": "^3.0.0",
     "@csstools/selector-specificity": "6.0.0",
     "@eslint/js": "^10.0.1",
     "@rolldown/plugin-babel": "^0.3.2",
