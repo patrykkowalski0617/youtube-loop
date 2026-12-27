@@ -1,11 +1,10 @@
 import { type Fragment } from "@/core";
-import { usePlayerStore } from "@/hooks";
+import { useLoopedGroup, usePlayerStore } from "@/hooks";
 import { isCurrentRange } from "@/player";
 import { isHovered, type NoteSurface, setHovered, useFragmentSelection } from "@/store";
 
 export interface FragmentMarks {
   current: boolean;
-  selected: boolean;
   hovered: boolean;
   draft: string | null;
   editingHere: boolean;
@@ -21,8 +20,8 @@ export function useFragmentMarks(
   surface: NoteSurface,
 ): [FragmentMarks, HoverHandlers] {
   const { id } = fragment;
-  const current = usePlayerStore((s) => isCurrentRange(s.settings, fragment));
-  const selected = useFragmentSelection((s) => s.selected.includes(id));
+  const loaded = usePlayerStore((s) => isCurrentRange(s.settings, fragment));
+  const current = useLoopedGroup().ids.includes(id) || loaded;
   const hovered = useFragmentSelection((s) => s.hovered === id);
   const draft = useFragmentSelection((s) => (s.editing?.id === id ? s.editing.draft : null));
   const editingHere = useFragmentSelection(
@@ -36,5 +35,5 @@ export function useFragmentMarks(
       if (isHovered(id)) setHovered(null);
     },
   };
-  return [{ current, selected, hovered, draft, editingHere }, hover];
+  return [{ current, hovered, draft, editingHere }, hover];
 }

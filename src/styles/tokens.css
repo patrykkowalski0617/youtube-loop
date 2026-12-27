@@ -22,7 +22,6 @@
   --c-ember-deep: oklch(0.346 0.123 34.5);
   --c-ember-glow: oklch(0.923 0.071 79.8);
   --c-ember-ink: oklch(0.936 0.054 76.9);
-  --c-amber-soft: oklch(0.694 0.199 45);
 
   --bg: var(--c-ink-0);
   --fg: var(--c-ink-950);
@@ -134,8 +133,6 @@
   --fragment-hover-glow-blur: 5px;
   --fragment-list-glow: color-mix(in oklab, var(--c-ink-0) 15%, transparent);
   --timeline-shade: color-mix(in oklab, var(--c-ink-950) 70%, transparent);
-  --selection-fill: var(--c-amber-soft);
-  --selection-ink: var(--c-ink-950);
   --timeline-note-hint: color-mix(in oklab, var(--c-ink-950) 55%, var(--c-ink-0));
 
   --z-markers: 30;

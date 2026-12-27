@@ -1,9 +1,9 @@
 import { type MouseEvent } from "react";
 
 import { type Fragment } from "@/core";
-import { useTranslation } from "@/hooks";
-import { loadFragment } from "@/player";
-import { type NoteSurface, startEditing, toggleSelected } from "@/store";
+import { useLoopedGroup, useTranslation } from "@/hooks";
+import { type NoteSurface, startEditing } from "@/store";
+import { loadAlone, rightClickTitle, selectUpTo } from "../helpers";
 
 interface FragmentGestures {
   title: string;
@@ -17,23 +17,20 @@ const swallow = (e: MouseEvent): void => {
   e.stopPropagation();
 };
 
-export function useFragmentGestures(
-  fragment: Fragment,
-  surface: NoteSurface,
-  selected: boolean,
-): FragmentGestures {
+export function useFragmentGestures(fragment: Fragment, surface: NoteSurface): FragmentGestures {
   const t = useTranslation();
   const noteTitle = fragment.comment ? t.fragments.editNoteOnBar : t.fragments.addNoteOnBar;
-  const selectTitle = selected ? t.fragments.deselectOnBar : t.fragments.selectOnBar;
+  const group = useLoopedGroup();
+  const rightTitle = rightClickTitle(t, group, fragment.id);
   return {
-    title: `${noteTitle} · ${selectTitle}`,
+    title: rightTitle ? `${noteTitle} · ${rightTitle}` : noteTitle,
     onClick: (e) => {
       swallow(e);
-      loadFragment(fragment);
+      loadAlone(fragment);
     },
     onContextMenu: (e) => {
       swallow(e);
-      toggleSelected(fragment.id);
+      selectUpTo(fragment);
     },
     onDoubleClick: (e) => {
       swallow(e);

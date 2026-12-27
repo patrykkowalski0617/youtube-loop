@@ -99,15 +99,6 @@
   outline: 2px solid var(--c-brand);
 }
 
-#ytloop-timeline .ytloop-timeline-bar.selected,
-#ytloop-timeline .ytloop-timeline-bar.selected.hovered {
-  background: var(--selection-fill);
-}
-
-#ytloop-timeline .ytloop-timeline-bar.selected .ytloop-timeline-label {
-  color: var(--selection-ink);
-}
-
 #ytloop-timeline .ytloop-timeline-dock {
   position: absolute;
   bottom: 100%;
@@ -140,12 +131,6 @@
 #ytloop-timeline .ytloop-timeline-dock .ytloop-dock-merge {
   color: var(--accent);
   font-weight: var(--weight-bold);
-}
-
-#ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn:disabled {
-  color: var(--fg-faint);
-  font-weight: var(--weight-normal);
-  cursor: default;
 }
 
 @media (hover: hover) {

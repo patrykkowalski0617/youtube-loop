@@ -18,7 +18,7 @@ interface TimelineBarProps {
 export function TimelineBar({ placement, duration }: TimelineBarProps) {
   const { fragment } = placement;
   const [marks, hover] = useFragmentMarks(fragment, "timeline");
-  const gestures = useFragmentGestures(fragment, "timeline", marks.selected);
+  const gestures = useFragmentGestures(fragment, "timeline");
   return (
     <BarShell
       placement={placement}

@@ -273,6 +273,18 @@ export function loadFragment(f: Fragment): void {
   commit();
 }
 
+export function loopRange(start: number, end: number): void {
+  stopPass();
+  updateSettings({ start, end, enabled: true });
+  cancelTail();
+  const { video } = runtime;
+  if (video && (video.paused || video.currentTime < start || video.currentTime >= end)) {
+    seekToStart();
+  }
+  if (video && speedActive()) applySpeedIfEnabled();
+  commit();
+}
+
 function applySettings(next: VideoSettings, keepFragmentsIfPresent: boolean): void {
   stopPass();
   const current = playerState().settings.fragments;

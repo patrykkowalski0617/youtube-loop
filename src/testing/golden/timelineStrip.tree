@@ -4,12 +4,12 @@
   <div id="ytloop-timeline-surface">
     <#shadow-root>
       <div id="ytloop-timeline" style="--ytloop-lanes: 2; bottom: 30px; left: 12px; width: 616px">
-        <div class="ytloop-timeline-bar" data-id="parent" role="button" style="--ytloop-lane: 0; left: 0%; width: 50%" tabindex="0" title="Double-click to edit the note · Right-click to select for merging">
+        <div class="ytloop-timeline-bar" data-id="parent" role="button" style="--ytloop-lane: 0; left: 0%; width: 50%" tabindex="0" title="Double-click to edit the note · Right-click to select">
           <span class="ytloop-timeline-label">
             "chorus"
           </span>
         </div>
-        <div class="hovered ytloop-timeline-bar" data-id="sub" role="button" style="--ytloop-lane: 1; left: 10%; width: 5%" tabindex="0" title="Double-click to add a note · Right-click to select for merging">
+        <div class="hovered ytloop-timeline-bar" data-id="sub" role="button" style="--ytloop-lane: 1; left: 10%; width: 5%" tabindex="0" title="Double-click to add a note · Right-click to select">
           <span class="ytloop-timeline-label" />
         </div>
         <div class="is-draft ytloop-timeline-bar" data-id="draft" role="note" style="--ytloop-lane: 1; left: 25%; width: 50%" tabindex="-1">
@@ -17,7 +17,7 @@
             "Not saved"
           </span>
         </div>
-        <div class="ytloop-timeline-bar" data-id="later" role="button" style="--ytloop-lane: 0; left: 60%; width: 10%" tabindex="0" title="Double-click to add a note · Right-click to select for merging">
+        <div class="ytloop-timeline-bar" data-id="later" role="button" style="--ytloop-lane: 0; left: 60%; width: 10%" tabindex="0" title="Double-click to add a note · Right-click to select">
           <span class="ytloop-timeline-label" />
         </div>
       </div>

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { marksClass } from "./marksClass";
 
-const NONE = { current: false, selected: false, hovered: false, draft: null, editingHere: false };
+const NONE = { current: false, hovered: false, draft: null, editingHere: false };
 
 describe("marksClass", () => {
   it("gives the base alone when nothing marks the fragment", () => {
@@ -11,7 +11,6 @@ describe("marksClass", () => {
 
   it.each([
     [{ current: true }, "bar current"],
-    [{ selected: true }, "bar selected"],
     [{ draft: "" }, "bar being-edited"],
     [{ hovered: true }, "bar hovered"],
   ])("gives each mark its own class: %o", (mark, expected) => {
@@ -19,7 +18,7 @@ describe("marksClass", () => {
   });
 
   it("keeps the classes in a fixed order", () => {
-    const all = { ...NONE, current: true, selected: true, hovered: true, draft: "x" };
-    expect(marksClass("bar", all)).toBe("bar current selected being-edited hovered");
+    const all = { ...NONE, current: true, hovered: true, draft: "x" };
+    expect(marksClass("bar", all)).toBe("bar current being-edited hovered");
   });
 });

@@ -10,7 +10,7 @@ import {
   isDraftFragment,
   laneCount,
 } from "@/core";
-import { useFragmentSelection } from "@/store";
+import { useLoopedGroup } from "@/hooks";
 import { useAppendedNode, useStripPosition } from "../../hooks";
 import { DraftBar } from "../DraftBar";
 import { TimelineBar } from "../TimelineBar";
@@ -29,7 +29,7 @@ interface TimelineStripProps {
 
 export function TimelineStrip({ player, duration, fragments, shown }: TimelineStripProps) {
   const strip = useAppendedNode(player, TIMELINE_SURFACE_ID, TIMELINE_ID);
-  const selected = useFragmentSelection((s) => s.selected);
+  const { ids: selected } = useLoopedGroup();
   const placements = assignLanes(shown);
   const lanes = laneCount(placements);
   useLayoutEffect(() => {

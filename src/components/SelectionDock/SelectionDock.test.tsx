@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 
 import { defaultVideoSettings, emptyHistory, normalizeFragments } from "@/core";
-import { playerState, setPlayerState } from "@/player";
-import { clearSelection, selectedIds, toggleSelected } from "@/store";
+import { playerState, setPlayerState, updateSettings } from "@/player";
+import { clearSelection, selectedGroup, selectGroup } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { flushAsync } from "@/testing/flush";
 
@@ -25,9 +25,10 @@ const button = (n: number): HTMLButtonElement => {
   if (!found) throw new Error(`no button ${n}`);
   return found;
 };
-const select = (...ids: string[]): void => {
+const select = (anchorId: string, targetId: string): void => {
   act(() => {
-    for (const id of ids) toggleSelected(id);
+    selectGroup({ anchorId, targetId });
+    updateSettings({ start: 10, end: 40 });
   });
 };
 
@@ -57,22 +58,14 @@ describe("SelectionDock", () => {
   });
 
   it("carries the class and the place it is given", () => {
-    select("a");
+    select("a", "b");
     expect(dock()?.classList.contains(DOCK_CLASS)).toBe(true);
     expect(dock()?.style.left).toBe(LEFT);
   });
 
-  it("offers merging only from two selected fragments on", () => {
-    select("a");
-    expect(button(0).disabled).toBe(true);
-    select("b");
-    expect(button(0).disabled).toBe(false);
+  it("offers merging the group and clearing it", () => {
+    select("a", "b");
     expect(button(0).textContent).toBe("Merge (2)");
-  });
-
-  it("always offers to clear the selection", () => {
-    select("a");
-    expect(button(1).disabled).toBe(false);
     expect(button(1).textContent).toBe("Clear selection");
   });
 
@@ -83,14 +76,14 @@ describe("SelectionDock", () => {
       [10, 40],
       [50, 60],
     ]);
-    expect(selectedIds()).toEqual([]);
+    expect(selectedGroup()).toBeNull();
     expect(dock()).toBeNull();
   });
 
-  it("clears the selection without touching the fragments", () => {
+  it("goes back to the first fragment without touching the list", () => {
     select("a", "b");
     fireEvent.click(button(1));
-    expect(selectedIds()).toEqual([]);
+    expect(selectedGroup()).toBeNull();
     expect(playerState().settings.fragments).toHaveLength(FRAGMENTS.length);
   });
 });

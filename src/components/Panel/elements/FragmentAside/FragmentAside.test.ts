@@ -129,19 +129,19 @@ describe("fragment list", () => {
     expect(rows()).toHaveLength(2);
   });
 
-  it("selects a row on a right click and shows the selection dock", () => {
-    fireEvent.contextMenu(loadArea(0));
-    expect(rows()[0]?.classList.contains("selected")).toBe(true);
-    expect(panel.querySelector(".ytloop-aside-dock")).not.toBeNull();
+  it("turns the rows up to the right-clicked one red and shows the dock", () => {
+    fireEvent.click(loadArea(0));
     fireEvent.contextMenu(loadArea(2));
-    expect(panel.querySelector(".ytloop-aside-dock button")?.textContent).toBe("Merge (2)");
+    expect(rows().map((r) => r.classList.contains("current"))).toEqual([true, true, true]);
+    expect(panel.querySelector(".ytloop-aside-dock button")?.textContent).toBe("Merge (3)");
   });
 
-  it("drops the dock when the selection is cleared", () => {
-    fireEvent.contextMenu(loadArea(0));
+  it("drops the dock and returns to the first row when the selection is cleared", () => {
+    fireEvent.click(loadArea(0));
+    fireEvent.contextMenu(loadArea(1));
     fireEvent.click(panel.querySelectorAll(".ytloop-aside-dock button")[1] ?? panel);
     expect(panel.querySelector(".ytloop-aside-dock")).toBeNull();
-    expect(rows()[0]?.classList.contains("selected")).toBe(false);
+    expect(rows().map((r) => r.classList.contains("current"))).toEqual([true, false, false]);
   });
 
   it("saves the note on Enter and leaves the editor", async () => {

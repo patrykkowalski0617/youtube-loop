@@ -520,26 +520,10 @@
   font-weight: var(--weight-bold);
 }
 
-#ytloop-panel .ytloop-aside-dock .ytloop-dock-btn:disabled {
-  color: var(--fg-faint);
-  font-weight: var(--weight-normal);
-  cursor: default;
-}
-
 @media (hover: hover) {
   #ytloop-panel .ytloop-aside-dock .ytloop-dock-btn:enabled:hover {
     background: var(--state-hover);
   }
-}
-
-#ytloop-panel .ytloop-fragment-row.selected {
-  background: var(--selection-fill);
-}
-
-#ytloop-panel .ytloop-fragment-row.selected .ytloop-fragment-load,
-#ytloop-panel .ytloop-fragment-row.selected .ytloop-fragment-note,
-#ytloop-panel .ytloop-fragment-row.selected .ytloop-fragment-remove {
-  color: var(--selection-ink);
 }
 
 #ytloop-panel .ytloop-fragment-load.is-editing {

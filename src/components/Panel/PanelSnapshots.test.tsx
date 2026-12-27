@@ -16,7 +16,7 @@ import {
   setStart,
 } from "@/player";
 import { videoSettingsKey } from "@/storage";
-import { clearSelection, setHovered, toggleSelected } from "@/store";
+import { clearSelection, selectGroup, setHovered } from "@/store";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { normalizedTree } from "@/testing/domTree";
 import { panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
@@ -103,10 +103,10 @@ describe("panel snapshots", () => {
     await expect(panelTree()).toMatchFileSnapshot(golden("panelRampSpeed"));
   });
 
-  it("two fragments, one selected, one hovered", async () => {
+  it("two fragments selected as a group, one hovered", async () => {
     mock.store[videoSettingsKey(VIDEO_ID)] = {
       ...defaultVideoSettings(),
-      start: SECOND.start,
+      start: FIRST.start,
       end: SECOND.end,
       fragments: [FIRST, SECOND],
     };
@@ -114,7 +114,7 @@ describe("panel snapshots", () => {
       await loadForVideo(VIDEO_ID);
     });
     act(() => {
-      toggleSelected(FIRST.id);
+      selectGroup({ anchorId: FIRST.id, targetId: SECOND.id });
       setHovered(SECOND.id);
     });
     await expect(panelTree()).toMatchFileSnapshot(golden("panelFragments"));

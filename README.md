@@ -20,7 +20,8 @@ segment over and over.
   saves the video to the list if it is not there yet). Fragments are listed
   beside the panel and drawn as bars just above YouTube's progress bar, stacked
   in lanes when they overlap. Click a fragment to loop it; double-click to write
-  a note on it; right-click to select fragments and merge them into one. Every
+  a note on it. With one fragment loaded, right-click another to select
+  everything between them and loop it as one; merge the group to keep it. Every
   fragment change can be undone and redone.
 - **Progress-bar markers** highlighting the looped segment.
 - **Drawer** (the **◴ Loop** tab on the right edge) with three tabs:

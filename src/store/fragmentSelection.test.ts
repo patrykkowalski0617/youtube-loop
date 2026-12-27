@@ -8,14 +8,13 @@ import {
   fragmentSelectionStore,
   isEditingNote,
   isHovered,
-  isSelected,
   keepSelectionWithin,
-  selectedIds,
+  selectedGroup,
+  selectGroup,
   setDraft,
   setHovered,
   startEditing,
   stopEditing,
-  toggleSelected,
 } from "./fragmentSelection";
 
 const FRAGMENTS = normalizeFragments([
@@ -61,42 +60,28 @@ describe("hover", () => {
 });
 
 describe("selection", () => {
-  it("selects and deselects the same fragment on repeated toggles", () => {
-    toggleSelected("a");
-    expect(isSelected("a")).toBe(true);
-    toggleSelected("a");
-    expect(isSelected("a")).toBe(false);
-  });
-
-  it("lists the selected ids in the order they were picked", () => {
-    toggleSelected("b");
-    toggleSelected("a");
-    expect(selectedIds()).toEqual(["b", "a"]);
-  });
-
-  it("clears everything at once", () => {
-    toggleSelected("a");
-    toggleSelected("b");
+  it("holds the ends of the group and clears them", () => {
+    selectGroup({ anchorId: "a", targetId: "b" });
+    expect(selectedGroup()).toEqual({ anchorId: "a", targetId: "b" });
     clearSelection();
-    expect(selectedIds()).toEqual([]);
+    expect(selectedGroup()).toBeNull();
   });
 
   it("tells watchers when pruning drops something, and only then", () => {
-    toggleSelected("a");
-    toggleSelected("gone");
+    selectGroup({ anchorId: "a", targetId: "gone" });
     const watcher = vi.fn();
     const stop = fragmentSelectionStore.subscribe(watcher);
     keepSelectionWithin(FRAGMENTS);
     keepSelectionWithin(FRAGMENTS);
     stop();
     expect(watcher).toHaveBeenCalledOnce();
+    expect(selectedGroup()).toBeNull();
   });
 
-  it("forgets fragments that no longer exist", () => {
-    toggleSelected("a");
-    toggleSelected("gone");
+  it("keeps a group whose ends still exist", () => {
+    selectGroup({ anchorId: "a", targetId: "b" });
     keepSelectionWithin(FRAGMENTS);
-    expect(selectedIds()).toEqual(["a"]);
+    expect(selectedGroup()).not.toBeNull();
   });
 });
 
@@ -104,11 +89,10 @@ describe("watching", () => {
   it("tells watchers about every change to the selection", () => {
     const watcher = vi.fn();
     const stop = fragmentSelectionStore.subscribe(watcher);
-    toggleSelected("a");
-    toggleSelected("b");
+    selectGroup({ anchorId: "a", targetId: "b" });
     clearSelection();
     stop();
-    expect(watcher).toHaveBeenCalledTimes(3);
+    expect(watcher).toHaveBeenCalledTimes(2);
   });
 
   it("stays quiet when clearing an empty selection", () => {
@@ -122,7 +106,7 @@ describe("watching", () => {
   it("stops telling a watcher that has unsubscribed", () => {
     const watcher = vi.fn();
     fragmentSelectionStore.subscribe(watcher)();
-    toggleSelected("a");
+    selectGroup({ anchorId: "a", targetId: "b" });
     expect(watcher).not.toHaveBeenCalled();
   });
 });

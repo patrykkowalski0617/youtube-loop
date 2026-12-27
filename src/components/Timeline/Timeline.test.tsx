@@ -13,7 +13,7 @@ import {
   isEditingNote,
   isHovered,
   notePageChanged,
-  selectedIds,
+  selectedGroup,
   setHovered,
   startEditing,
   stopEditing,
@@ -173,12 +173,8 @@ describe("Timeline", () => {
 
   it("shows the note on the bar and the gestures in the tooltip", () => {
     expect(bar(PARENT.id).querySelector(".ytloop-timeline-label")?.textContent).toBe("chorus");
-    expect(bar(PARENT.id).title).toBe(
-      "Double-click to edit the note · Right-click to select for merging",
-    );
-    expect(bar(SUB.id).title).toBe(
-      "Double-click to add a note · Right-click to select for merging",
-    );
+    expect(bar(PARENT.id).title).toBe("Double-click to edit the note · Right-click to select");
+    expect(bar(SUB.id).title).toBe("Double-click to add a note · Right-click to select");
   });
 
   it("loads the fragment when its bar is clicked", () => {
@@ -358,7 +354,8 @@ describe("Timeline", () => {
   });
 
   it("drops the hover and the selection when the strip goes away", () => {
-    fireEvent.contextMenu(bar(SUB.id));
+    fireEvent.click(bar(SUB.id));
+    fireEvent.contextMenu(bar(LATER.id));
     inAct(() => {
       setHovered(LATER.id);
     });
@@ -366,43 +363,43 @@ describe("Timeline", () => {
       setPlayerState({ duration: null });
     });
     expect(isHovered(LATER.id)).toBe(false);
-    expect(selectedIds()).toEqual([]);
+    expect(selectedGroup()).toBeNull();
   });
 
-  it("selects and deselects a bar on a right click and keeps the browser menu away", () => {
+  it("turns every bar up to the right-clicked one red and keeps the browser menu away", () => {
+    fireEvent.click(bar(SUB.id));
     const event = new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
     act(() => {
-      bar(PARENT.id).dispatchEvent(event);
+      bar(LATER.id).dispatchEvent(event);
     });
     expect(event.defaultPrevented).toBe(true);
-    expect(bar(PARENT.id).classList.contains("selected")).toBe(true);
-    expect(bar(SUB.id).classList.contains("selected")).toBe(false);
-    fireEvent.contextMenu(bar(PARENT.id));
-    expect(selectedIds()).toEqual([]);
+    const red = bars().filter((b) => b.classList.contains("current"));
+    expect(red.map((b) => b.dataset.id).sort()).toEqual([LATER.id, SUB.id]);
+    expect(playerState().settings.start).toBe(SUB.start);
+    expect(playerState().settings.end).toBe(LATER.end);
   });
 
-  it("puts the merge dock under the earliest selected bar and merges at two", () => {
+  it("puts the merge dock under the earliest selected bar and merges", () => {
     expect(inStrip(".ytloop-selection-dock")).toBeNull();
-    fireEvent.contextMenu(bar(LATER.id));
+    fireEvent.click(bar(LATER.id));
     fireEvent.contextMenu(bar(SUB.id));
     const merge = inStrip(".ytloop-timeline-dock .ytloop-dock-merge");
     if (!(merge instanceof HTMLButtonElement)) throw new Error("no merge button");
     expect(merge.parentElement?.style.left).toBe("10%");
-    expect(merge.disabled).toBe(false);
     fireEvent.click(merge);
     expect(playerState().settings.fragments.map((f) => [f.start, f.end])).toEqual([
       [0, 100],
       [20, 140],
     ]);
-    expect(selectedIds()).toEqual([]);
+    expect(selectedGroup()).toBeNull();
   });
 
-  it("forgets a selected fragment once it is removed", () => {
-    fireEvent.contextMenu(bar(SUB.id));
+  it("forgets the group once one of its ends is removed", () => {
+    fireEvent.click(bar(SUB.id));
     fireEvent.contextMenu(bar(LATER.id));
     inAct(() => {
       updateSettings({ fragments: normalizeFragments([PARENT, SUB]) });
     });
-    expect(selectedIds()).toEqual([SUB.id]);
+    expect(selectedGroup()).toBeNull();
   });
 });

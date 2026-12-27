@@ -29,7 +29,7 @@
   <section class="ytloop-section ytloop-stopwatch">
     <div class="ytloop-marks">
       <div class="ytloop-mark ytloop-mark-start">
-        <input aria-label="Start" autocomplete="off" class="ytloop-readout" id="ytloop-start" placeholder="0:00.00" spellcheck="false" title="Start" type="text" .value="1:04.50" />
+        <input aria-label="Start" autocomplete="off" class="ytloop-readout" id="ytloop-start" placeholder="0:00.00" spellcheck="false" title="Start" type="text" .value="0:12.00" />
         <button aria-label="Set start to the current time" class="ytloop-now" id="ytloop-set-start" title="Set start to the current time">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
             <path d="M9 1h6v2H9zm10 6.4 1.4-1.4A11 11 0 0 0 19 4.6L17.6 6A9 9 0 1 0 19 7.4zM13 14h-2V8h2z" fill="currentColor" />
@@ -141,8 +141,8 @@
       </span>
     </div>
     <ul class="ytloop-fragment-list" id="ytloop-frag-list">
-      <li class="selected ytloop-fragment-row" data-id="first">
-        <div class="ytloop-fragment-load" role="button" tabindex="0" title="Double-click to add a note · Right-click to deselect">
+      <li class="current ytloop-fragment-row" data-id="first">
+        <div class="ytloop-fragment-load" role="button" tabindex="0" title="Double-click to add a note · Right-click to select only this fragment">
           <span class="ytloop-fragment-range">
             "0:12.00 – 0:20.00"
           </span>
@@ -155,7 +155,7 @@
         </button>
       </li>
       <li class="current hovered ytloop-fragment-row" data-id="second">
-        <div class="ytloop-fragment-load" role="button" tabindex="0" title="Double-click to edit the note · Right-click to select for merging">
+        <div class="ytloop-fragment-load" role="button" tabindex="0" title="Double-click to edit the note · Right-click to select everything from the red fragment to this one">
           <span class="ytloop-fragment-range">
             "1:04.50 – 1:20.25"
           </span>
@@ -172,10 +172,10 @@
     </ul>
     <div class="ytloop-aside-dock-slot" id="ytloop-frag-dock">
       <div class="ytloop-aside-dock ytloop-selection-dock">
-        <button class="ytloop-dock-btn ytloop-dock-merge" disabled title="Merge the selected fragments into one; their notes are dropped">
-          "Merge (1)"
+        <button class="ytloop-dock-btn ytloop-dock-merge" title="Merge the selected fragments into one; their notes are dropped">
+          "Merge (2)"
         </button>
-        <button class="ytloop-dock-btn" title="Clear selection">
+        <button class="ytloop-dock-btn" title="Go back to the first selected fragment">
           "Clear selection"
         </button>
       </div>

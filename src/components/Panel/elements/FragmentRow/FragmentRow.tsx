@@ -23,7 +23,7 @@ interface FragmentRowProps {
 export function FragmentRow({ fragment }: FragmentRowProps) {
   const t = useTranslation();
   const [marks, hover] = useFragmentMarks(fragment, "list");
-  const gestures = useFragmentGestures(fragment, "list", marks.selected);
+  const gestures = useFragmentGestures(fragment, "list");
   return (
     <RowShell
       id={fragment.id}

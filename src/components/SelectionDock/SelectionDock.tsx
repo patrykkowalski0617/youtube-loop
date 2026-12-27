@@ -1,9 +1,9 @@
 import { type CSSProperties, type MouseEvent } from "react";
 
-import { joinClasses, MERGE_MIN_FRAGMENTS } from "@/core";
-import { useTranslation } from "@/hooks";
-import { mergeFragments } from "@/player";
-import { clearSelection, useFragmentSelection } from "@/store";
+import { joinClasses } from "@/core";
+import { useLoopedGroup, useTranslation } from "@/hooks";
+import { loopRange, mergeFragments, playerState } from "@/player";
+import { clearSelection } from "@/store";
 
 const DOCK_CLASS = "ytloop-selection-dock";
 const BUTTON_CLASS = "ytloop-dock-btn";
@@ -21,7 +21,7 @@ const swallow = (e: MouseEvent): void => {
 
 export function SelectionDock({ className, style }: SelectionDockProps) {
   const t = useTranslation();
-  const ids = useFragmentSelection((s) => s.selected);
+  const { anchorId, ids } = useLoopedGroup();
   if (!ids.length) return null;
   const merge = (e: MouseEvent): void => {
     swallow(e);
@@ -31,18 +31,15 @@ export function SelectionDock({ className, style }: SelectionDockProps) {
   const clear = (e: MouseEvent): void => {
     swallow(e);
     clearSelection();
+    const anchor = playerState().settings.fragments.find((f) => f.id === anchorId);
+    if (anchor) loopRange(anchor.start, anchor.end);
   };
   return (
     <div className={joinClasses(DOCK_CLASS, className)} style={style}>
-      <button
-        className={MERGE_CLASS}
-        title={t.fragments.mergeTitle}
-        disabled={ids.length < MERGE_MIN_FRAGMENTS}
-        onClick={merge}
-      >
+      <button className={MERGE_CLASS} title={t.fragments.mergeTitle} onClick={merge}>
         {t.fragments.merge(ids.length)}
       </button>
-      <button className={BUTTON_CLASS} title={t.fragments.clearSelection} onClick={clear}>
+      <button className={BUTTON_CLASS} title={t.fragments.clearSelectionTitle} onClick={clear}>
         {t.fragments.clearSelection}
       </button>
     </div>

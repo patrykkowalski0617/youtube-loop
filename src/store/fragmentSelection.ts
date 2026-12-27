@@ -1,6 +1,6 @@
 import { createStore } from "zustand/vanilla";
 
-import { type Fragment } from "../core";
+import { type Fragment, type GroupEnds } from "../core";
 
 export type NoteSurface = "list" | "timeline";
 
@@ -11,13 +11,13 @@ export interface NoteDraft {
 }
 
 export interface FragmentSelection {
-  selected: string[];
+  group: GroupEnds | null;
   editing: NoteDraft | null;
   hovered: string | null;
 }
 
 export const fragmentSelectionStore = createStore<FragmentSelection>()(() => ({
-  selected: [],
+  group: null,
   editing: null,
   hovered: null,
 }));
@@ -26,17 +26,10 @@ const selection = fragmentSelectionStore;
 
 const current = (): FragmentSelection => selection.getState();
 
-/** @internal */
-export const isSelected = (id: string): boolean => current().selected.includes(id);
+export const selectedGroup = (): GroupEnds | null => current().group;
 
-/** @internal */
-export const selectedIds = (): string[] => current().selected;
-
-export function toggleSelected(id: string): void {
-  const { selected } = current();
-  selection.setState({
-    selected: selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id],
-  });
+export function selectGroup(group: GroupEnds): void {
+  selection.setState({ group });
 }
 
 export const editingNote = (): NoteDraft | null => current().editing;
@@ -67,14 +60,15 @@ export function setHovered(id: string | null): void {
 
 export function keepSelectionWithin(fragments: Fragment[]): void {
   const existing = new Set(fragments.map((f) => f.id));
-  const { selected, hovered } = current();
-  const kept = selected.filter((id) => existing.has(id));
+  const { group, hovered } = current();
+  const keptGroup =
+    group && existing.has(group.anchorId) && existing.has(group.targetId) ? group : null;
   const keptHover = hovered !== null && existing.has(hovered) ? hovered : null;
-  if (kept.length === selected.length && keptHover === hovered) return;
-  selection.setState({ selected: kept, hovered: keptHover });
+  if (keptGroup === group && keptHover === hovered) return;
+  selection.setState({ group: keptGroup, hovered: keptHover });
 }
 
 export function clearSelection(): void {
-  if (!current().selected.length) return;
-  selection.setState({ selected: [] });
+  if (!current().group) return;
+  selection.setState({ group: null });
 }
