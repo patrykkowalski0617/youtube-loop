@@ -8,7 +8,7 @@
   gap: var(--section-gap);
   width: var(--panel-width);
   max-width: calc(100vw - var(--space-6));
-  padding: var(--space-3);
+  padding: var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg);
@@ -81,7 +81,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--fg-faint);
+  color: var(--fg-muted);
   font-family: inherit;
   font-size: var(--text-body);
   cursor: pointer;
@@ -94,29 +94,50 @@
 }
 
 #ytloop-panel .ytloop-stopwatch {
-  display: grid;
-  grid-template-columns: 1fr var(--panel-edge-column);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 #ytloop-panel .ytloop-marks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--border);
-  border-right: 0;
-  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-  background: var(--control-bg);
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
 }
 
 #ytloop-panel .ytloop-mark {
   display: flex;
+  flex: 1;
   align-items: stretch;
   min-width: 0;
   height: var(--control-height-lg);
-  padding-left: var(--space-2);
+  overflow: hidden;
+  padding-left: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--control-bg);
 }
 
-#ytloop-panel .ytloop-mark + .ytloop-mark {
-  border-left: 1px solid var(--border);
+#ytloop-panel .ytloop-advance {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--control-bg);
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+#ytloop-panel .ytloop-advance:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: default;
 }
 
 #ytloop-panel .ytloop-readout {
@@ -151,28 +172,31 @@
 }
 
 #ytloop-panel .ytloop-now {
+  display: inline-flex;
   flex: none;
-  width: var(--control-height);
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
-  border-radius: 0;
   background: transparent;
   color: var(--fg-muted);
-  font-family: inherit;
-  font-size: var(--text-body);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-out);
 }
 
 #ytloop-panel .ytloop-lap {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-radius: var(--radius-sm);
   background: var(--control-bg);
-  color: var(--accent);
-  font-family: inherit;
-  font-size: var(--text-lap);
-  font-weight: var(--weight-bold);
+  color: var(--fg-muted);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-out);
 }
@@ -257,7 +281,12 @@
 }
 
 #ytloop-panel .ytloop-transport-btn svg,
-#ytloop-panel .ytloop-history-btn svg {
+#ytloop-panel .ytloop-history-btn svg,
+#ytloop-panel .ytloop-icon-btn svg,
+#ytloop-panel .ytloop-now svg,
+#ytloop-panel .ytloop-advance svg,
+#ytloop-panel .ytloop-lap svg,
+#ytloop-panel .ytloop-fragment-remove svg {
   width: var(--icon-size);
   height: var(--icon-size);
 }
@@ -274,6 +303,7 @@
 @media (hover: hover) {
   #ytloop-panel .ytloop-icon-btn:hover,
   #ytloop-panel .ytloop-now:hover,
+  #ytloop-panel .ytloop-advance:enabled:hover,
   #ytloop-panel .ytloop-transport-btn:hover,
   #ytloop-panel .ytloop-lap:hover,
   #ytloop-panel .ytloop-history-btn:enabled:hover {
@@ -284,6 +314,7 @@
 #ytloop-panel .ytloop-transport-btn:active,
 #ytloop-panel .ytloop-lap:active,
 #ytloop-panel .ytloop-now:active,
+#ytloop-panel .ytloop-advance:enabled:active,
 #ytloop-panel .ytloop-icon-btn:active {
   transform: translateY(1px);
 }
@@ -419,13 +450,8 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--fg-faint);
+  color: var(--fg-muted);
   cursor: pointer;
-}
-
-#ytloop-panel .ytloop-fragment-remove svg {
-  width: var(--control-height-sm);
-  height: var(--control-height-sm);
 }
 
 @media (hover: hover) {
@@ -449,6 +475,15 @@
   #ytloop-panel .ytloop-fragment-remove:hover {
     color: var(--accent);
   }
+}
+
+#ytloop-panel .ytloop-fragment-row.is-draft {
+  border: 1px dashed var(--fg-faint);
+  background: var(--draft-bg);
+}
+
+#ytloop-panel .ytloop-fragment-row.is-draft .ytloop-fragment-load {
+  cursor: default;
 }
 
 #ytloop-panel .ytloop-aside-dock-slot:empty {

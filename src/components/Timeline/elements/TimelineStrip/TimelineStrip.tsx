@@ -3,9 +3,16 @@ import { createPortal } from "react-dom";
 
 import { finishNote } from "@/components/NoteEditor";
 import { SelectionDock } from "@/components/SelectionDock";
-import { assignLanes, earliestSelectedPercent, type Fragment, laneCount } from "@/core";
+import {
+  assignLanes,
+  earliestSelectedPercent,
+  type Fragment,
+  isDraftFragment,
+  laneCount,
+} from "@/core";
 import { useFragmentSelection } from "@/store";
 import { useAppendedNode, useStripPosition } from "../../hooks";
+import { DraftBar } from "../DraftBar";
 import { TimelineBar } from "../TimelineBar";
 
 const TIMELINE_ID = "ytloop-timeline";
@@ -17,12 +24,13 @@ interface TimelineStripProps {
   player: Element;
   duration: number;
   fragments: Fragment[];
+  shown: Fragment[];
 }
 
-export function TimelineStrip({ player, duration, fragments }: TimelineStripProps) {
+export function TimelineStrip({ player, duration, fragments, shown }: TimelineStripProps) {
   const strip = useAppendedNode(player, TIMELINE_SURFACE_ID, TIMELINE_ID);
   const selected = useFragmentSelection((s) => s.selected);
-  const placements = assignLanes(fragments);
+  const placements = assignLanes(shown);
   const lanes = laneCount(placements);
   useLayoutEffect(() => {
     strip?.style.setProperty(LANES_PROPERTY, String(lanes));
@@ -40,9 +48,13 @@ export function TimelineStrip({ player, duration, fragments }: TimelineStripProp
     : undefined;
   return createPortal(
     <>
-      {placements.map((placement) => (
-        <TimelineBar key={placement.fragment.id} placement={placement} duration={duration} />
-      ))}
+      {placements.map((placement) => {
+        const { id, start, end } = placement.fragment;
+        const draft = isDraftFragment(placement.fragment);
+        const Bar = draft ? DraftBar : TimelineBar;
+        const key = draft ? `${id}-${start}-${end}` : id;
+        return <Bar key={key} placement={placement} duration={duration} />;
+      })}
       <SelectionDock className={DOCK_CLASS} style={dockStyle} />
     </>,
     strip,

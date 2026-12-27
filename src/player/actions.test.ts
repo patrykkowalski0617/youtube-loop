@@ -26,6 +26,7 @@ import { flushAsync } from "../testing/flush";
 
 import {
   addTagTo,
+  advanceSegment,
   loadEntry,
   loadEntryFragment,
   loadForVideo,
@@ -255,6 +256,20 @@ describe("settings setters", () => {
     setEndFromVideo();
     expect(playerState().settings.start).toBe(PLAYHEAD);
     expect(playerState().settings.end).toBe(PLAYHEAD);
+  });
+
+  it("moves on to the segment after the marked end", () => {
+    runtime.video = { duration: 100 } as HTMLVideoElement;
+    updateSettings({ start: 10, end: 20 });
+    advanceSegment();
+    expect(playerState().settings).toMatchObject({ start: 19, end: 25 });
+  });
+
+  it("stays put when there is no end to move on from", () => {
+    updateSettings({ start: 10, end: null });
+    advanceSegment();
+    expect(playerState().settings.start).toBe(10);
+    expect(writes).toBe(1);
   });
 
   it("takes nothing from the playhead without a video", () => {

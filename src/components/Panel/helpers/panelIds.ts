@@ -9,6 +9,7 @@ export const panelIds = {
   close: "ytloop-close",
   start: "ytloop-start",
   setStart: "ytloop-set-start",
+  advance: "ytloop-advance",
   end: "ytloop-end",
   setEnd: "ytloop-set-end",
   fragAdd: "ytloop-frag-add",

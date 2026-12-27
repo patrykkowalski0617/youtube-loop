@@ -25,6 +25,21 @@ export function isSameRange(
   return sameTime(f.start, start) && sameTime(f.end, end);
 }
 
+const DRAFT_FRAGMENT_ID = "draft";
+
+export const isDraftFragment = (f: Fragment): boolean => f.id === DRAFT_FRAGMENT_ID;
+
+export function withDraftFragment(
+  list: Fragment[],
+  start: number | null,
+  end: number | null,
+): Fragment[] {
+  if (start == null || end == null || end <= start) return list;
+  if (list.some((f) => isSameRange(f, start, end))) return list;
+  const draft = { id: DRAFT_FRAGMENT_ID, start, end, comment: "" };
+  return [...list, draft].sort((x, y) => x.start - y.start || x.end - y.end);
+}
+
 /** @internal */
 export function normalizeComment(value: unknown): string {
   return typeof value === "string" ? value.trim().slice(0, FRAGMENT_COMMENT_MAX) : "";

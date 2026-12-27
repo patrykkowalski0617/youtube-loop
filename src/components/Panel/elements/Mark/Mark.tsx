@@ -1,8 +1,10 @@
+import { TIMER_SVG } from "@/components/ui";
 import { useTranslation } from "@/hooks";
 import { type ScrubbableOptions } from "../../helpers";
 import { ScrubField } from "../ScrubField";
 
 const READOUT_CLASS = "ytloop-readout";
+const TIMER_ICON = { __html: TIMER_SVG };
 
 interface MarkProps {
   edge: "start" | "end";
@@ -32,10 +34,10 @@ export function Mark({ edge, label, inputId, buttonId, value, commit, scrub, onN
         id={buttonId}
         className="ytloop-now"
         title={t.panel.setToCurrentTime(label)}
+        aria-label={t.panel.setToCurrentTime(label)}
         onClick={onNow}
-      >
-        {t.panel.now}
-      </button>
+        dangerouslySetInnerHTML={TIMER_ICON}
+      />
     </div>
   );
 }

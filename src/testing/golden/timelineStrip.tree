@@ -12,6 +12,11 @@
         <div class="hovered ytloop-timeline-bar" data-id="sub" role="button" style="--ytloop-lane: 1; left: 10%; width: 5%" tabindex="0" title="Double-click to add a note · Right-click to select for merging">
           <span class="ytloop-timeline-label" />
         </div>
+        <div class="is-draft ytloop-timeline-bar" data-id="draft" role="note" style="--ytloop-lane: 1; left: 25%; width: 50%" tabindex="-1">
+          <span class="ytloop-timeline-label">
+            "Not saved"
+          </span>
+        </div>
         <div class="ytloop-timeline-bar" data-id="later" role="button" style="--ytloop-lane: 0; left: 60%; width: 10%" tabindex="0" title="Double-click to add a note · Right-click to select for merging">
           <span class="ytloop-timeline-label" />
         </div>

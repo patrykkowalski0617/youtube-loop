@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { useHostNode, usePlayerStore, useWatchPage } from "@/hooks";
+import { useHostNode, usePlayerStore, useShownFragments, useWatchPage } from "@/hooks";
 import { keepSelectionWithin } from "@/store";
 import { PLAYER_SELECTOR } from "@/youtube";
 
@@ -11,10 +11,11 @@ export function Timeline() {
   const player = useHostNode(PLAYER_SELECTOR);
   const duration = usePlayerStore((s) => s.duration);
   const fragments = usePlayerStore((s) => s.settings.fragments);
-  const shown = watching && player !== null && duration !== null && fragments.length > 0;
+  const all = useShownFragments();
+  const shown = watching && player !== null && duration !== null && all.length > 0;
   useEffect(() => {
     keepSelectionWithin(shown ? fragments : []);
   }, [shown, fragments]);
   if (!shown) return null;
-  return <TimelineStrip player={player} duration={duration} fragments={fragments} />;
+  return <TimelineStrip player={player} duration={duration} fragments={fragments} shown={all} />;
 }

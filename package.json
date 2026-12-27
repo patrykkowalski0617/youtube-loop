@@ -1,6 +1,6 @@
 {
   "name": "youtube-loop",
-  "version": "3.1.0",
+  "version": "3.3.4",
   "private": true,
   "license": "UNLICENSED",
   "description": "Mark the start and end of a loop on a YouTube video and replay the chosen segment over and over.",

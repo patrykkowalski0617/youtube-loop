@@ -1,11 +1,21 @@
+import { PLUS_SVG, SAVE_SVG } from "@/components/ui";
 import { formatTimePrecise, parseTime, TIME_SCRUB_STEP } from "@/core";
 import { useFlash, usePlayerStore, useTranslation } from "@/hooks";
-import { saveCurrent, setEnd, setEndFromVideo, setStart, setStartFromVideo } from "@/player";
+import {
+  advanceSegment,
+  saveCurrent,
+  setEnd,
+  setEndFromVideo,
+  setStart,
+  setStartFromVideo,
+} from "@/player";
 import { revealPlayerControls } from "@/youtube";
 import { panelFieldValues, panelIds, type ScrubbableOptions } from "../../helpers";
 import { Mark } from "../Mark";
 
 const ADD_CLASS = "ytloop-lap";
+const SAVE_ICON = { __html: SAVE_SVG };
+const ADVANCE_ICON = { __html: PLUS_SVG };
 const ADDED_CLASS = `${ADD_CLASS} is-added`;
 const ADDED_FLASH_MS = 1200;
 
@@ -64,14 +74,22 @@ export function Stopwatch() {
         />
       </div>
       <button
+        id={panelIds.advance}
+        className="ytloop-advance"
+        title={t.panel.advanceTitle}
+        aria-label={t.panel.advanceTitle}
+        disabled={settings.end == null}
+        onClick={advanceSegment}
+        dangerouslySetInnerHTML={ADVANCE_ICON}
+      />
+      <button
         id={panelIds.fragAdd}
         className={added ? ADDED_CLASS : ADD_CLASS}
         title={t.fragments.addTitle}
         aria-label={t.fragments.addTitle}
         onClick={add}
-      >
-        {t.fragments.add}
-      </button>
+        dangerouslySetInnerHTML={SAVE_ICON}
+      />
     </section>
   );
 }

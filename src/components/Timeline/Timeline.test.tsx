@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { StrictMode } from "react";
 
@@ -284,7 +284,11 @@ describe("Timeline", () => {
     });
     expect(bar(PARENT.id)).toBe(first);
     inAct(() => {
-      updateSettings({ fragments: normalizeFragments([PARENT]) });
+      updateSettings({
+        fragments: normalizeFragments([PARENT]),
+        start: PARENT.start,
+        end: PARENT.end,
+      });
     });
     expect(bars()).toHaveLength(1);
   });
@@ -296,9 +300,29 @@ describe("Timeline", () => {
     expect(strip()).toBeNull();
     inAct(() => {
       setPlayerState({ duration: DURATION });
-      updateSettings({ fragments: [] });
+      updateSettings({ fragments: [], start: null, end: null });
     });
     expect(strip()).toBeNull();
+  });
+
+  it("shows an unsaved range as a draft bar that does nothing when clicked", () => {
+    const draft = bar("draft");
+    expect(draft.classList.contains("is-draft")).toBe(true);
+    const clicked = vi.fn();
+    player().addEventListener("click", clicked);
+    fireEvent.click(draft);
+    fireEvent.doubleClick(draft);
+    fireEvent.contextMenu(draft);
+    expect(clicked).not.toHaveBeenCalled();
+    expect(isEditingNote()).toBe(false);
+    expect(playerState().settings.start).toBe(START);
+  });
+
+  it("drops the draft bar once the range is a saved fragment", () => {
+    inAct(() => {
+      updateSettings({ start: LATER.start, end: LATER.end });
+    });
+    expect(bars().map((b) => b.dataset.id)).not.toContain("draft");
   });
 
   it("leaves the player when the viewer leaves the watch page", () => {

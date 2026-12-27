@@ -11,6 +11,7 @@ export * from "./records";
 export * from "./savedSearch";
 export * from "./savedSort";
 export * from "./scrub";
+export * from "./segment";
 export * from "./settings";
 export * from "./shortcuts";
 export * from "./speed";

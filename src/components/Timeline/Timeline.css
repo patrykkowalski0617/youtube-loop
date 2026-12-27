@@ -153,3 +153,13 @@
     background: var(--state-hover);
   }
 }
+
+#ytloop-timeline .ytloop-timeline-bar.is-draft {
+  border: 1px dashed var(--timeline-draft-line);
+  background: var(--timeline-draft-fill);
+  cursor: default;
+}
+
+#ytloop-timeline .ytloop-timeline-bar.is-draft .ytloop-timeline-label {
+  color: var(--timeline-draft-line);
+}

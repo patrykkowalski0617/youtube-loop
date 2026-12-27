@@ -1,7 +1,10 @@
+import { CLOSE_SVG } from "@/components/ui";
 import { useTranslation } from "@/hooks";
 import { setPanelShown } from "@/store";
 import { extensionVersion, panelIds } from "../../helpers";
 import { HistoryControls } from "../HistoryControls";
+
+const CLOSE_ICON = { __html: CLOSE_SVG };
 
 const hidePanel = (): void => {
   setPanelShown(false);
@@ -20,10 +23,10 @@ export function PanelHead() {
         id={panelIds.close}
         className="ytloop-icon-btn"
         title={t.panel.hidePanel}
+        aria-label={t.panel.hidePanel}
         onClick={hidePanel}
-      >
-        {t.common.close}
-      </button>
+        dangerouslySetInnerHTML={CLOSE_ICON}
+      />
     </header>
   );
 }

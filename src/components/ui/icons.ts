@@ -23,3 +23,17 @@ export const PLAY_SVG = svg("M8 5v14l11-7z");
 export const PAUSE_SVG = svg("M6 5h4v14H6zm8 0h4v14h-4z");
 
 export const PLAY_FROM_START_SVG = svg("M5 5h2v14H5zm4 0v14l11-7z");
+
+export const SAVE_SVG = svg(
+  "M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z",
+);
+
+export const TIMER_SVG = svg(
+  "M9 1h6v2H9zm10 6.4 1.4-1.4A11 11 0 0 0 19 4.6L17.6 6A9 9 0 1 0 19 7.4zM13 14h-2V8h2z",
+);
+
+export const PLUS_SVG = svg("M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z");
+
+export const CLOSE_SVG = svg(
+  "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z",
+);

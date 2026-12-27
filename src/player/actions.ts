@@ -7,6 +7,7 @@ import {
   DEFAULT_TAIL_SECONDS,
   emptyHistory,
   emptyStats,
+  followingSegment,
   type Fragment,
   keptTags,
   normalizeTagName,
@@ -113,6 +114,13 @@ export function setEndFromVideo(): void {
   const now = currentVideoTime();
   if (now == null) return;
   setEnd(now);
+}
+
+export function advanceSegment(): void {
+  const next = followingSegment(playerState().settings.end, runtime.video?.duration ?? Number.NaN);
+  if (!next) return;
+  updateSettings({ start: atTimeStep(next.start), end: atTimeStep(next.end) });
+  commit();
 }
 
 export function setTail(value: number): void {

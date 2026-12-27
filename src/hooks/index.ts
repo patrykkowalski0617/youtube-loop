@@ -5,5 +5,6 @@ export * from "./useKeyShield";
 export * from "./useLanguage";
 export * from "./useOutsidePointerDown";
 export * from "./usePlayerStore";
+export * from "./useShownFragments";
 export * from "./useTranslation";
 export * from "./useWatchPage";

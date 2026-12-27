@@ -4,10 +4,12 @@ import { FRAGMENT_COMMENT_MAX } from "./constants";
 import { SAVED_NOTES_LIMIT } from "./constants";
 import {
   fragmentNotes,
+  isDraftFragment,
   isSameRange,
   normalizeComment,
   normalizeFragments,
   type NoteSummary,
+  withDraftFragment,
   withFragment,
   withFragmentComment,
   withMergedFragments,
@@ -205,5 +207,33 @@ describe("withMergedFragments", () => {
       { id: "c", start: 1, end: 4 },
     ]);
     expect(withMergedFragments(twin, ["a", "b"]).map((f) => f.id)).toEqual(["c"]);
+  });
+});
+
+describe("withDraftFragment", () => {
+  const saved = normalizeFragments([
+    { id: "a", start: 1, end: 2 },
+    { id: "b", start: 5, end: 8 },
+  ]);
+
+  it("puts an unsaved range among the saved ones in time order", () => {
+    const shown = withDraftFragment(saved, 3, 4);
+    expect(shown.map((f) => [f.start, f.end])).toEqual([
+      [1, 2],
+      [3, 4],
+      [5, 8],
+    ]);
+    expect(shown.map(isDraftFragment)).toEqual([false, true, false]);
+  });
+
+  it("adds nothing for a range that is already saved", () => {
+    expect(withDraftFragment(saved, 5, 8)).toBe(saved);
+  });
+
+  it("adds nothing for a range that is missing a mark or does not run forwards", () => {
+    expect(withDraftFragment(saved, null, 4)).toBe(saved);
+    expect(withDraftFragment(saved, 3, null)).toBe(saved);
+    expect(withDraftFragment(saved, 4, 4)).toBe(saved);
+    expect(withDraftFragment(saved, 4, 3)).toBe(saved);
   });
 });
