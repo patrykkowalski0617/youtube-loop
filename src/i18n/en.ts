@@ -255,7 +255,7 @@ export const en = {
     keys: {
       Space: "Space",
       KeyR: "R",
-      KeyA: "A",
+      KeyS: "S",
       BracketLeft: "[",
       BracketRight: "]",
       KeyZ: "Z",

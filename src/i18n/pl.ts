@@ -273,7 +273,7 @@ export const pl: Dictionary = {
     keys: {
       Space: "Spacja",
       KeyR: "R",
-      KeyA: "A",
+      KeyS: "S",
       BracketLeft: "[",
       BracketRight: "]",
       KeyZ: "Z",

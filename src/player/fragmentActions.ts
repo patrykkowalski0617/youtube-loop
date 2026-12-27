@@ -2,6 +2,7 @@ import {
   canRedo,
   canUndo,
   type Fragment,
+  isSameRange,
   recorded,
   redone,
   undone,
@@ -10,8 +11,9 @@ import {
   withMergedFragments,
   withoutFragment,
 } from "../core";
+import { clearSelection } from "../store";
 
-import { persistToSaved } from "./actions";
+import { loopRange, persistToSaved } from "./actions";
 import { playerState, setPlayerState, updateSettings } from "./store";
 
 function setFragments(next: Fragment[], createSaved: boolean): void {
@@ -35,6 +37,10 @@ export function saveCurrent(): void {
   const next = start != null && end != null ? withFragment(fragments, start, end) : fragments;
   if (next !== fragments) remember(fragments);
   setFragments(next, true);
+  if (start != null && end != null && next.some((f) => isSameRange(f, start, end))) {
+    clearSelection();
+    loopRange(start, end);
+  }
 }
 
 export const removeFragment = (id: string): void => {

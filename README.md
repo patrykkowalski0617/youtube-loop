@@ -41,7 +41,7 @@ segment over and over.
   | ---------------------- | ------------------------------------------------ |
   | Space                  | Play from the loop start, or pause while playing |
   | R                      | Turn the loop on or off                          |
-  | A                      | Save the current segment as a fragment           |
+  | S                      | Save the current segment as a fragment           |
   | [ / ]                  | Set the loop start / end to the current time     |
   | Ctrl+Z                 | Undo the last fragment change                    |
   | Ctrl+Shift+Z or Ctrl+Y | Redo the fragment change                         |

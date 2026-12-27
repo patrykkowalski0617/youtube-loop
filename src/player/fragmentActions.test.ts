@@ -10,6 +10,7 @@ import {
   type SavedEntry,
 } from "../core";
 import { SAVED_LIST_KEY } from "../storage";
+import { selectedGroup, selectGroup } from "../store";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
@@ -119,6 +120,19 @@ describe("fragment actions", () => {
     saveCurrent();
     expect(playerState().settings.fragments).toHaveLength(2);
     expect(canUndoFragments()).toBe(false);
+  });
+
+  it("loops the newly saved fragment alone, ending a looped group", () => {
+    updateSettings({ start: FIRST.start, end: SECOND.end, enabled: false });
+    selectGroup({ anchorId: FIRST.id, targetId: SECOND.id });
+    saveCurrent();
+    expect(selectedGroup()).toBeNull();
+    expect(playerState().settings).toMatchObject({
+      start: FIRST.start,
+      end: SECOND.end,
+      enabled: true,
+    });
+    expect(ids()).toHaveLength(3);
   });
 
   it("offers a redo only after an undo", () => {

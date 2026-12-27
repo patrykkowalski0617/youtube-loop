@@ -14,7 +14,7 @@ describe("findShortcut", () => {
   it("maps each plain key to its action", () => {
     expect(findShortcut(press("Space"))).toBe("playFromStart");
     expect(findShortcut(press("KeyR"))).toBe("toggleLoop");
-    expect(findShortcut(press("KeyA"))).toBe("addFragment");
+    expect(findShortcut(press("KeyS"))).toBe("addFragment");
     expect(findShortcut(press("BracketLeft"))).toBe("setStart");
     expect(findShortcut(press("BracketRight"))).toBe("setEnd");
   });
