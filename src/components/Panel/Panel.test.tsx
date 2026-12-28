@@ -330,6 +330,29 @@ describe("Panel", () => {
     expect(panel.classList.contains("is-maxed")).toBe(false);
   });
 
+  it("shows the live tempo beside Ramp only while a ramp plays", () => {
+    const rampLabel = () => node("ytloop-mode-ramp").closest("label") as HTMLElement;
+    const live = () => rampLabel().querySelector(".ytloop-ramp-live")?.textContent ?? null;
+    act(() => {
+      updateSettings({ ...RAMP, enabled: true, speedEnabled: true });
+      setPlayerState({ playing: true, currentSpeed: RAMP.speedStart });
+    });
+    expect(live()).toBe(RAMP.speedStart.toFixed(2));
+    act(() => {
+      setPlayerState({ currentSpeed: RAMP.speedTarget });
+    });
+    expect(live()).toBe(RAMP.speedTarget.toFixed(2));
+    act(() => {
+      setPlayerState({ playing: false });
+    });
+    expect(live()).toBeNull();
+    act(() => {
+      setPlayerState({ playing: true });
+      updateSettings({ constEnabled: true, speedEnabled: false });
+    });
+    expect(live()).toBeNull();
+  });
+
   it("follows the language, the fragment list included", () => {
     const close = node("ytloop-close").title;
     const empty = panel.querySelector(".ytloop-fragment-list")?.textContent;

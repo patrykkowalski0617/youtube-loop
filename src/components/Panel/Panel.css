@@ -217,6 +217,11 @@
   gap: var(--panel-column-gap);
 }
 
+#ytloop-panel .ytloop-ramp-live {
+  margin-inline-start: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
 #ytloop-panel .ytloop-mode-group {
   display: contents;
 }

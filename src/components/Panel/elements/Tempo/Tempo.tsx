@@ -10,6 +10,7 @@ import {
   TAIL_SCRUB_STEP,
 } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
+import { tempoText } from "@/i18n";
 import {
   setConstSpeed,
   setSpeedMode,
@@ -58,7 +59,10 @@ export function Tempo() {
   const t = useTranslation();
   const settings = usePlayerStore((s) => s.settings);
   const global = usePlayerStore((s) => s.global);
+  const playing = usePlayerStore((s) => s.playing);
+  const currentSpeed = usePlayerStore((s) => s.currentSpeed);
   const mode = speedModeOf(settings);
+  const liveSpeed = mode === "ramp" && playing ? tempoText(currentSpeed) : null;
   const values = panelFieldValues(settings, global);
   return (
     <section className="ytloop-section ytloop-tempo">
@@ -76,6 +80,9 @@ export function Tempo() {
               }}
             />
             <span>{t.panel.speedMode[option]}</span>
+            {option === "ramp" && liveSpeed != null ? (
+              <span className="ytloop-ramp-live">{liveSpeed}</span>
+            ) : null}
           </label>
         ))}
       </div>
