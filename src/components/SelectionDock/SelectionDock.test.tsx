@@ -63,10 +63,11 @@ describe("SelectionDock", () => {
     expect(dock()?.style.left).toBe(LEFT);
   });
 
-  it("offers merging the group and clearing it", () => {
+  it("offers merging, adding new, and clearing", () => {
     select("a", "b");
     expect(button(0).textContent).toBe("Merge (2)");
-    expect(button(1).textContent).toBe("Clear selection");
+    expect(button(1).textContent).toBe("New (2)");
+    expect(button(2).textContent).toBe("Clear");
   });
 
   it("merges the selected fragments and empties the selection", () => {
@@ -80,9 +81,22 @@ describe("SelectionDock", () => {
     expect(dock()).toBeNull();
   });
 
-  it("goes back to the first fragment without touching the list", () => {
+  it("adds a new fragment from the range and empties the selection", () => {
     select("a", "b");
     fireEvent.click(button(1));
+    expect(playerState().settings.fragments.map((f) => [f.start, f.end])).toEqual([
+      [10, 20],
+      [10, 40],
+      [30, 40],
+      [50, 60],
+    ]);
+    expect(selectedGroup()).toBeNull();
+    expect(dock()).toBeNull();
+  });
+
+  it("goes back to the first fragment without touching the list", () => {
+    select("a", "b");
+    fireEvent.click(button(2));
     expect(selectedGroup()).toBeNull();
     expect(playerState().settings.fragments).toHaveLength(FRAGMENTS.length);
   });

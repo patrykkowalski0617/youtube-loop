@@ -139,7 +139,7 @@ describe("fragment list", () => {
   it("drops the dock and returns to the first row when the selection is cleared", () => {
     fireEvent.click(loadArea(0));
     fireEvent.contextMenu(loadArea(1));
-    fireEvent.click(panel.querySelectorAll(".ytloop-aside-dock button")[1] ?? panel);
+    fireEvent.click(panel.querySelectorAll(".ytloop-aside-dock button")[2] ?? panel);
     expect(panel.querySelector(".ytloop-aside-dock")).toBeNull();
     expect(rows().map((r) => r.classList.contains("current"))).toEqual([true, false, false]);
   });

@@ -175,8 +175,11 @@
         <button class="ytloop-dock-btn ytloop-dock-merge" title="Merge the selected fragments into one; their notes are dropped">
           "Merge (2)"
         </button>
+        <button class="ytloop-dock-btn ytloop-dock-new" title="Create a new fragment from the selected range; keep the selected fragments">
+          "New (2)"
+        </button>
         <button class="ytloop-dock-btn" title="Go back to the first selected fragment">
-          "Clear selection"
+          "Clear"
         </button>
       </div>
     </div>

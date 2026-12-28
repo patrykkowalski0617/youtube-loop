@@ -55,6 +55,15 @@ export const mergeFragments = (ids: string[]): void => {
   change(withMergedFragments(playerState().settings.fragments, ids));
 };
 
+export const addMergedAsNew = (ids: string[]): void => {
+  const { fragments } = playerState().settings;
+  const chosen = fragments.filter((f) => ids.includes(f.id));
+  if (chosen.length < 2) return;
+  const start = Math.min(...chosen.map((f) => f.start));
+  const end = Math.max(...chosen.map((f) => f.end));
+  change(withFragment(fragments, start, end));
+};
+
 /** @internal */
 export const canUndoFragments = (): boolean => canUndo(playerState().fragmentHistory);
 
