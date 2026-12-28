@@ -11,7 +11,7 @@ import {
 } from "../core";
 import { saveVideoStats } from "../storage";
 
-import { playerState, setPlayerState } from "./store";
+import { isLooping, playerState, setPlayerState } from "./store";
 
 export interface RepOutcome {
   segmentSeconds: number;
@@ -118,7 +118,7 @@ export function markResumed(): void {
   const seconds = Math.min((Date.now() - pausedAt) / MS_PER_SECOND, limit);
   pausedAt = null;
   lastTickAt = null;
-  if (playerState().settings.enabled) idleSeconds += seconds;
+  if (isLooping(playerState())) idleSeconds += seconds;
 }
 
 export function endPractice(): void {

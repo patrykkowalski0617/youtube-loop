@@ -12,10 +12,11 @@ export function Timeline() {
   const duration = usePlayerStore((s) => s.duration);
   const fragments = usePlayerStore((s) => s.settings.fragments);
   const all = useShownFragments();
+  const docked = usePlayerStore((s) => s.docked);
   const shown = watching && player !== null && duration !== null && all.length > 0;
   useEffect(() => {
     keepSelectionWithin(shown ? fragments : []);
   }, [shown, fragments]);
-  if (!shown) return null;
+  if (!shown || !docked) return null;
   return <TimelineStrip player={player} duration={duration} fragments={fragments} shown={all} />;
 }

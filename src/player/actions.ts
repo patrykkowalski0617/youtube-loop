@@ -48,6 +48,7 @@ import { endPractice, undoLastRep } from "./practice";
 import { runtime } from "./runtime";
 import { applySpeed, applySpeedMode, releaseSpeed, resetSpeed } from "./speed";
 import {
+  isLooping,
   noteSavedChanged,
   playerState,
   setPlayerState,
@@ -71,7 +72,7 @@ function commit(): void {
 
 function applySpeedIfEnabled(): void {
   resetSpeed();
-  if (playerState().settings.enabled) applySpeed();
+  if (isLooping(playerState())) applySpeed();
 }
 
 /** @internal */
@@ -83,6 +84,16 @@ export function setEnabled(enabled: boolean): void {
     releaseSpeed();
   } else if (speedActive()) applySpeedIfEnabled();
   commit();
+}
+
+export function setDocked(docked: boolean): void {
+  if (playerState().docked === docked) return;
+  setPlayerState({ docked });
+  if (!docked) {
+    stopPass();
+    cancelTail();
+    releaseSpeed();
+  } else if (isLooping(playerState()) && speedActive()) applySpeedIfEnabled();
 }
 
 export function toggleEnabled(): void {
@@ -292,7 +303,7 @@ function applySettings(next: VideoSettings, keepFragmentsIfPresent: boolean): vo
   setPlayerState({ settings: { ...next, fragments } });
   cancelTail();
   resetSpeed();
-  if (next.enabled && speedActive()) applySpeed();
+  if (isLooping(playerState()) && speedActive()) applySpeed();
   else releaseSpeed();
 }
 

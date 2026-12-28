@@ -8,7 +8,7 @@ import {
 import { abandonPass, addGap, completeRep, practiceTick } from "./practice";
 import { NEUTRAL_SPEED, type PlayState, runtime } from "./runtime";
 import { applySpeed, resetSpeed, stepSpeed } from "./speed";
-import { playerState, speedActive } from "./store";
+import { isLooping, playerState, speedActive } from "./store";
 
 const ENFORCE_PLAY_STATE_TRIES = 6;
 const ENFORCE_PLAY_STATE_INTERVAL_MS = 40;
@@ -91,7 +91,7 @@ export function resumePlayback(): void {
   const { video } = runtime;
   if (!video) return;
   cancelTail();
-  if (playerState().settings.enabled && atLoopEnd(video)) restartLoop();
+  if (isLooping(playerState()) && atLoopEnd(video)) restartLoop();
   requestPlayState("play");
 }
 
@@ -99,7 +99,7 @@ export function playFromStart(): void {
   if (!runtime.video) return;
   cancelTail();
   resetSpeed();
-  if (playerState().settings.enabled && speedActive()) applySpeed();
+  if (isLooping(playerState()) && speedActive()) applySpeed();
   seekToStart();
   requestPlayState("play");
 }
@@ -144,13 +144,13 @@ function startTail(seconds: number): void {
     runtime.tailTimer = null;
     runtime.inTail = false;
     addGap(seconds);
-    if (playerState().settings.enabled) restartLoop();
+    if (isLooping(playerState())) restartLoop();
   }, seconds * MS_PER_SECOND);
 }
 
 const inLoopPass = (): boolean => {
-  const { enabled, end } = playerState().settings;
-  return enabled && !runtime.inTail && end != null;
+  const state = playerState();
+  return isLooping(state) && !runtime.inTail && state.settings.end != null;
 };
 
 export function onTimeUpdate(): void {
@@ -158,7 +158,7 @@ export function onTimeUpdate(): void {
   const { settings, global } = playerState();
   if (!video) return;
   practiceTick(inLoopPass());
-  if (!settings.enabled || inTail) return;
+  if (!isLooping(playerState()) || inTail) return;
   const { start, end } = settings;
   if (end == null) return;
   if (video.playbackRate > 0)

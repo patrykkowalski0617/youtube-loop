@@ -6,6 +6,7 @@ import {
   loadGlobal,
   noteSavedChanged,
   playerState,
+  setDocked,
 } from "../player";
 import { listenForShortcuts } from "../shortcuts";
 import {
@@ -13,6 +14,7 @@ import {
   mountPanel,
   notePageChanged,
   panelState,
+  panelStore,
   unmountPanel,
   watchAccount,
 } from "../store";
@@ -53,12 +55,20 @@ function watchPulledData(): void {
   });
 }
 
+function followPanel(): void {
+  setDocked(panelState().visible);
+  panelStore.subscribe(({ visible }) => {
+    setDocked(visible);
+  });
+}
+
 function bootstrap(): void {
   window.addEventListener(NAVIGATE_FINISH_EVENT, onNavigate);
   document.addEventListener(NAVIGATE_FINISH_EVENT, onNavigate);
   listenForShortcuts();
   watchPulledData();
   watchAccount();
+  followPanel();
   const observer = new MutationObserver(() => {
     notePageChanged();
     if (!isWatchPage()) return;

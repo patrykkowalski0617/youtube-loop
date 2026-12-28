@@ -28,6 +28,7 @@ export interface PlayerState {
   duration: number | null;
   savedRevision: number;
   playing: boolean;
+  docked: boolean;
   currentSpeed: number;
 }
 
@@ -42,6 +43,7 @@ export const playerStore = createStore<PlayerState>()(() => ({
   duration: null,
   savedRevision: 0,
   playing: false,
+  docked: true,
   currentSpeed: NEUTRAL_SPEED,
 }));
 
@@ -78,8 +80,12 @@ const rampOf = (settings: VideoSettings) => ({
 
 export const currentRamp = () => rampOf(playerState().settings);
 
-export const atSpeedTarget = ({ settings, currentSpeed }: PlayerState): boolean =>
-  settings.enabled && settings.speedEnabled && isRampAtTarget(currentSpeed, rampOf(settings));
+export const isLooping = ({ docked, settings }: PlayerState): boolean => docked && settings.enabled;
+
+export const atSpeedTarget = (state: PlayerState): boolean =>
+  isLooping(state) &&
+  state.settings.speedEnabled &&
+  isRampAtTarget(state.currentSpeed, rampOf(state.settings));
 
 export const isCurrentRange = ({ start, end }: VideoSettings, f: Fragment): boolean =>
   start != null && end != null && isSameRange(f, start, end);

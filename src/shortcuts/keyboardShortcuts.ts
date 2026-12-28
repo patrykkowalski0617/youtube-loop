@@ -1,5 +1,6 @@
 import { findShortcut, type KeyPress, type ShortcutAction } from "../core";
 import {
+  playerState,
   redoFragments,
   runtime,
   saveCurrent,
@@ -42,7 +43,7 @@ function swallow(e: KeyboardEvent): void {
 }
 
 function onKeydown(e: KeyboardEvent): void {
-  if (!isWatchPage() || !runtime.video || typingIn(e)) return;
+  if (!isWatchPage() || !playerState().docked || !runtime.video || typingIn(e)) return;
   const action = findShortcut(pressOf(e));
   if (!action) return;
   swallow(e);

@@ -1,7 +1,7 @@
 import { clampSpeed, nextRampSpeed, sameSpeed } from "../core";
 
 import { NEUTRAL_SPEED, runtime } from "./runtime";
-import { currentRamp, playerState, setPlayerState, speedActive } from "./store";
+import { currentRamp, isLooping, playerState, setPlayerState, speedActive } from "./store";
 
 function isOwnRate(rate: number): boolean {
   return runtime.appliedSpeed != null && sameSpeed(rate, runtime.appliedSpeed);
@@ -41,7 +41,7 @@ export function releaseSpeed(): void {
 }
 
 export function applySpeedMode(): void {
-  if (!playerState().settings.enabled) {
+  if (!isLooping(playerState())) {
     resetSpeed();
     return;
   }
@@ -57,6 +57,6 @@ export function onRateChange(): void {
   const { video } = runtime;
   if (!video || video.playbackRate <= 0 || isOwnRate(video.playbackRate)) return;
   runtime.externalSpeed = video.playbackRate;
-  if (!playerState().settings.enabled || !speedActive()) return;
+  if (!isLooping(playerState()) || !speedActive()) return;
   if (!sameSpeed(video.playbackRate, playerState().currentSpeed)) applySpeed();
 }
