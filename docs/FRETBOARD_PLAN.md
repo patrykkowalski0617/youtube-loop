@@ -10,22 +10,21 @@
 - `FretPoint.state` holds what a point shows: key, base chord, mode and shape.
   It is `null` until the pickers exist.
 
-## Waiting for the package
+## Done (v3.10.0)
 
-The package is `@patryk/fretboard` in the Guitar Shape Lib workspace. Its state
-arrives from two pickers: the chord dial (`onChordPick`: `musicKey`,
-`baseChordKey`, `mode`) and the shape picker (`onShapePick`: `shapeKey`,
-`offset`). `FretboardState` mirrors those two payloads.
+- `@patryk/fretboard` is linked from the sibling Guitar Shape Lib workspace.
+  `scripts/fretboardTypes.mjs` emits its declarations, so our stricter
+  `tsconfig` checks against them and not against its sources.
+- The fretboard, the chord dial and the shape picker each have a window of their
+  own. `components/PackageSurface` points `styled-components` at the shadow root
+  and turns the package's `rem` into pixels, because YouTube sets the root font
+  size to 10px.
+- A pick saves the state on the active point. Point changes share the undo
+  history with fragments.
 
-What has to be settled when it is added, as read from the package on
-2026-12-30 while it was still changing:
+## Open
 
-| id  | what                                                                              | why it matters here                                                                          |
-| --- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| FB1 | It ships TypeScript sources with `#` subpath imports and is private and unpacked. | It has to be linked or packed, and Vite and `tsc` have to resolve it.                        |
-| FB2 | It needs `styled-components` 6, which writes its styles to `document.head`.       | The window renders in a shadow root, so a `StyleSheetManager` has to point the styles there. |
-| FB3 | Radix popovers and dialogs portal to `document.body` unless given a container.    | Same reason: a portal outside the shadow root renders unstyled.                              |
-| FB4 | `useSegmentRangeDrag` writes `document.body.style`.                               | On this page the body belongs to YouTube.                                                    |
-| FB5 | The wood texture is an image file.                                                | A content script needs it in `web_accessible_resources`.                                     |
-| FB6 | The window is `--fretboard-width` (640px) wide.                                   | The board may need more.                                                                     |
-| FB7 | Stored keys are plain strings.                                                    | Check them against the package's data when a point is loaded.                                |
+| id  | what                                                                               | why it matters here                                                    |
+| --- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| FB8 | The dependency is a `file:` link to a sibling folder.                              | `npm ci` in CI has no such folder, so the workflow fails after a push. |
+| FB9 | The package sizes text in `rem` and expects IBM Plex Sans, which it does not ship. | The host converts the units and falls back to another font.            |

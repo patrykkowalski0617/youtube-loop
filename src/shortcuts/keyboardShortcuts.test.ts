@@ -52,7 +52,7 @@ describe("keyboard shortcuts", () => {
     document.body.innerHTML = '<input id="text"><input id="toggle" type="checkbox">';
     setPlayerState({
       settings: { ...defaultVideoSettings(), enabled: true, start: LOOP_START },
-      fragmentHistory: emptyHistory(),
+      markHistory: emptyHistory(),
     });
     runtime.video = fakeVideo();
     probe.sawKeydown = false;

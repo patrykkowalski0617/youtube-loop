@@ -19,7 +19,7 @@ import { videoSettingsKey } from "@/storage";
 import { clearSelection, selectGroup, setHovered } from "@/store";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { normalizedTree } from "@/testing/domTree";
-import { panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
+import { asideNode, panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
 
 const VIDEO_ID = "snapshot-video";
 const DURATION = 240;
@@ -47,7 +47,8 @@ function mountVideo(): void {
   };
 }
 
-const panelTree = (): string => normalizedTree(panelNode());
+const panelTree = (): string =>
+  [panelNode(), asideNode()].map((window) => normalizedTree(window)).join("");
 
 let mock: ChromeMock;
 

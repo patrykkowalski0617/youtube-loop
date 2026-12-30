@@ -1,4 +1,5 @@
 const MOCK_VERSION = "0.0.0";
+const MOCK_ORIGIN = "chrome-extension://mock";
 
 type Items = Record<string, unknown>;
 
@@ -43,6 +44,9 @@ export function installChromeMock(initial: Items = {}): ChromeMock {
   const runtime = {
     getManifest(): { version: string } {
       return { version: MOCK_VERSION };
+    },
+    getURL(path: string): string {
+      return `${MOCK_ORIGIN}${path}`;
     },
     sendMessage(message: { type: string }): Promise<unknown> {
       mock.sent.push(message);

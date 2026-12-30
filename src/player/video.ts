@@ -2,6 +2,7 @@ import { knownDuration } from "../core";
 import { getVideoElement } from "../youtube";
 
 import { onTimeUpdate } from "./loop";
+import { followPoints } from "./pointTracking";
 import { markPaused, markResumed } from "./practice";
 import { runtime } from "./runtime";
 import { adoptVideoSpeed, onRateChange } from "./speed";
@@ -33,6 +34,16 @@ const onPause = (): void => {
   notePlaying();
 };
 
+function followFrames(video: HTMLVideoElement): void {
+  if (!("requestVideoFrameCallback" in video)) return;
+  const onFrame = (): void => {
+    if (runtime.video !== video) return;
+    followPoints(video.currentTime);
+    video.requestVideoFrameCallback(onFrame);
+  };
+  video.requestVideoFrameCallback(onFrame);
+}
+
 export function attachVideo(): void {
   const video = getVideoElement();
   if (!video || video === runtime.video) return;
@@ -46,4 +57,5 @@ export function attachVideo(): void {
   video.addEventListener("play", onPlay);
   video.addEventListener("pause", onPause);
   video.addEventListener("ratechange", onRateChange);
+  followFrames(video);
 }

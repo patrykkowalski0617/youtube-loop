@@ -146,7 +146,7 @@
             </kbd>
           </span>
           <span class="ytloop-shortcut-action">
-            "Undo the last fragment change"
+            "Undo the last fragment or point change"
           </span>
         </li>
         <li class="ytloop-shortcut-row">
@@ -180,7 +180,7 @@
             </kbd>
           </span>
           <span class="ytloop-shortcut-action">
-            "Redo the fragment change"
+            "Redo the change"
           </span>
         </li>
       </ul>

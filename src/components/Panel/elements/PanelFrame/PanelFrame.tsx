@@ -1,12 +1,11 @@
 import { useRef } from "react";
 
-import { useDragHandle, useLanguage, usePlayerStore, useSettledPosition } from "@/hooks";
+import { WindowFrame } from "@/components/WindowFrame";
+import { usePlayerStore, useTranslation, useWindowShown } from "@/hooks";
 import { atSpeedTarget } from "@/player";
 import { usePanelStore } from "@/store";
-import { beginPanelDrag, isDragHandle, PANEL_ID, settlePanel } from "../../helpers";
+import { extensionVersion, PANEL_ID, panelIds } from "../../helpers";
 import { useBurst, useClassToggle, usePanelFlash } from "../../hooks";
-import { FragmentAside } from "../FragmentAside";
-import { PanelHead } from "../PanelHead";
 import { Stopwatch } from "../Stopwatch";
 import { Tempo } from "../Tempo";
 import { Transport } from "../Transport";
@@ -14,23 +13,33 @@ import { Transport } from "../Transport";
 const MAXED_CLASS = "is-maxed";
 
 export function PanelFrame() {
-  const language = useLanguage();
-  const visible = usePanelStore((s) => s.visible);
+  const t = useTranslation();
+  const shown = useWindowShown("loop");
   const flashes = usePanelStore((s) => s.flashes);
   const atTarget = usePlayerStore(atSpeedTarget);
   const ref = useRef<HTMLDivElement>(null);
-  const startDrag = useDragHandle(ref, isDragHandle, beginPanelDrag);
   useClassToggle(ref, MAXED_CLASS, atTarget);
   useBurst(ref, atTarget);
   usePanelFlash(ref, flashes);
-  useSettledPosition(ref, visible, settlePanel);
   return (
-    <div id={PANEL_ID} ref={ref} lang={language} hidden={!visible} onMouseDown={startDrag}>
-      <PanelHead />
+    <WindowFrame
+      id="loop"
+      elementId={PANEL_ID}
+      shown={shown}
+      headId={panelIds.drag}
+      closeId={panelIds.close}
+      closable
+      windowRef={ref}
+      title={
+        <>
+          {t.panel.title}
+          <small className="ytloop-version">{t.panel.version(extensionVersion())}</small>
+        </>
+      }
+    >
       <Stopwatch />
       <Tempo />
       <Transport />
-      <FragmentAside />
-    </div>
+    </WindowFrame>
   );
 }

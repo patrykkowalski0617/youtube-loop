@@ -11,10 +11,12 @@ import manifest from "./manifest.json" with { type: "json" };
 const RELEASE_DIR = "release";
 const DEV_PORT = 5190;
 
+export const SHARED_DEPENDENCIES = ["react", "react-dom", "styled-components", "zustand"];
+
 export const SOURCE_ALIAS = { "@": fileURLToPath(new URL("./src", import.meta.url)) };
 
 export default defineConfig({
-  resolve: { alias: SOURCE_ALIAS },
+  resolve: { alias: SOURCE_ALIAS, dedupe: SHARED_DEPENDENCIES },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),

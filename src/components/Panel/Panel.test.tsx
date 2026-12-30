@@ -6,7 +6,6 @@ import { act, fireEvent } from "@testing-library/react";
 import {
   defaultGlobalSettings,
   emptyHistory,
-  normalizeFragments,
   SCRUB_PIXELS_PER_STEP,
   TIME_SCRUB_STEP,
 } from "@/core";
@@ -15,18 +14,16 @@ import {
   attachVideo,
   loadForVideo,
   loadGlobal,
+  moveWindow,
   playerState,
-  removeFragment,
   runtime,
   setPlayerState,
   updateSettings,
 } from "@/player";
 import { SAVED_LIST_KEY } from "@/storage";
-import { autoOpenPanel, togglePanel } from "@/store";
+import { autoOpenPanel, showPanelWindow } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
-import { panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
-
-import { REDO_ID, UNDO_ID } from "./helpers";
+import { asideNode, panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
 
 const VIDEO_ID = "test-video";
 const START = 10;
@@ -105,7 +102,7 @@ describe("Panel", () => {
     attachVideo();
     await loadGlobal();
     await loadForVideo(VIDEO_ID);
-    setPlayerState({ fragmentHistory: emptyHistory() });
+    setPlayerState({ markHistory: emptyHistory() });
     panel = renderPanel();
   });
 
@@ -263,35 +260,6 @@ describe("Panel", () => {
     expect(start.value).toBe("0:1");
   });
 
-  it("keeps undo and redo in the header, following the fragment history", () => {
-    act(() => {
-      updateSettings({
-        fragments: normalizeFragments([
-          { id: "a", start: 10, end: 20 },
-          { id: "b", start: 30, end: 40 },
-        ]),
-      });
-    });
-    const undo = node(UNDO_ID) as HTMLButtonElement;
-    const redo = node(REDO_ID) as HTMLButtonElement;
-    expect(panel.querySelector(".ytloop-head #ytloop-undo")).toBe(undo);
-    expect([undo.disabled, redo.disabled, undo.title, redo.title]).toEqual([
-      true,
-      true,
-      "Undo",
-      "Redo",
-    ]);
-    act(() => {
-      removeFragment("a");
-    });
-    expect(undo.disabled).toBe(false);
-    click(UNDO_ID);
-    expect(playerState().settings.fragments.map((f) => f.id)).toEqual(["a", "b"]);
-    expect([undo.disabled, redo.disabled]).toEqual([true, false]);
-    click(REDO_ID);
-    expect(playerState().settings.fragments.map((f) => f.id)).toEqual(["b"]);
-  });
-
   it("puts the selection dock below the fragment list so the rows never move", () => {
     expect(node("ytloop-frag-list").nextElementSibling?.id).toBe("ytloop-frag-dock");
   });
@@ -302,14 +270,13 @@ describe("Panel", () => {
     expect(panelNode().hidden).toBe(true);
   });
 
-  it("flashes when the player button shows it, and not when it opens by itself", () => {
+  it("flashes when the taskbar shows it, and not when it opens by itself", () => {
     act(() => {
       autoOpenPanel(VIDEO_ID, true);
     });
     expect(panel.classList.contains("ytloop-flash")).toBe(false);
     act(() => {
-      togglePanel();
-      togglePanel();
+      showPanelWindow();
     });
     expect(panel.classList.contains("ytloop-flash")).toBe(true);
     act(() => {
@@ -355,13 +322,13 @@ describe("Panel", () => {
 
   it("follows the language, the fragment list included", () => {
     const close = node("ytloop-close").title;
-    const empty = panel.querySelector(".ytloop-fragment-list")?.textContent;
+    const empty = asideNode().querySelector(".ytloop-fragment-list")?.textContent;
     act(() => {
       setLanguage("pl");
     });
     expect(panel.lang).toBe("pl");
     expect(node("ytloop-close").title).not.toBe(close);
-    expect(panel.querySelector(".ytloop-fragment-list")?.textContent).not.toBe(empty);
+    expect(asideNode().querySelector(".ytloop-fragment-list")?.textContent).not.toBe(empty);
   });
 
   describe("position", () => {
@@ -380,7 +347,9 @@ describe("Panel", () => {
       fireEvent.mouseMove(window, { clientX: 500, clientY: 500 });
       expect(panel.style.left).toBe("100px");
       expect(panel.style.top).toBe("60px");
-      expect(playerState().global.panelX).toBeCloseTo(100 / (VIEWPORT_WIDTH - PANEL_WIDTH));
+      expect(playerState().global.windows.loop.spot?.x).toBeCloseTo(
+        100 / (VIEWPORT_WIDTH - PANEL_WIDTH),
+      );
     });
 
     it("does not start a drag on a button in the header", () => {
@@ -395,14 +364,12 @@ describe("Panel", () => {
       fireEvent.mouseDown(node("ytloop-drag"), { clientX: 120, clientY: 40 });
       removePanel();
       fireEvent.mouseMove(window, { clientX: 220, clientY: 100 });
-      expect(playerState().global.panelX).toBeNull();
+      expect(playerState().global.windows.loop.spot).toBeNull();
     });
 
     it("takes the remembered spot when shown and keeps it inside a smaller window", () => {
       act(() => {
-        setPlayerState({
-          global: { ...defaultGlobalSettings(), panelX: FAR_CORNER, panelY: FAR_CORNER },
-        });
+        moveWindow("loop", { x: FAR_CORNER, y: FAR_CORNER }, null);
       });
       showPanel(true);
       expect(panel.style.left).toBe(`${VIEWPORT_WIDTH - PANEL_WIDTH}px`);

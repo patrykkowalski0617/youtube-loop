@@ -41,17 +41,12 @@ Check this list before every cleanup.
   attribute, never `style.display`. An inline `display` overrides the
   stylesheet's `display: flex`, which silently disables every `gap` in the
   layout - the bug that made the redesign look unspaced no matter what the gap
-  tokens said. `#ytloop-panel[hidden]` and `.ytloop-chart[hidden]` exist for
+  tokens said. `.ytloop-window[hidden]` and `.ytloop-chart[hidden]` exist for
   this reason.
 - Hairline borders stay `1px` and a component's own geometry (switch track and
   knob, chevron, shadow offsets) stays literal in its rule. Only values that
   repeat as decisions - spacing, radius, type, duration, control heights -
   are tokens.
-- The two `!important` declarations in `src/styles/playerButton.css` override
-  YouTube's own `.ytp-button` rules for display and padding; without them the
-  loop icon sits at the wrong size and offset among the native controls. The
-  icon is 24x24 and inherits white, turning brand red only while the panel is
-  open - it has to read as one of YouTube's buttons, not as ours.
 - `src/components/Timeline` appends its strip to the player element, not to
   `.ytp-chrome-bottom`, and measures the progress bar to align itself. Moving
   it inside the chrome would be tidier and would make it vanish every time
@@ -77,7 +72,7 @@ Check this list before every cleanup.
   `@property` declaration stay in the page stylesheet on purpose: custom
   properties inherit into a shadow tree, so `[dark]` on `<html>` still themes
   everything, while Chrome ignores `@property` inside a shadow root.
-- The player button, the progress-bar markers and `playerControls.css` stay in
+- The progress-bar markers and `playerControls.css` stay in
   the page's DOM and stylesheet. They sit inside YouTube's own nodes and borrow
   their layout; a shadow root there would cut them off from it.
 - Inside a shadow root `e.target` seen from the window, and
@@ -86,8 +81,9 @@ Check this list before every cleanup.
   `isFocused`, which looks in the node's own root. Going back to `e.target` or
   `document.activeElement` silently breaks typing in the panel and lets
   YouTube's own keys through.
-- `App` renders `Drawer` before `Panel`. Both share the top z-index, so the
-  later one paints on top; the panel has always opened above the drawer.
+- The windows sit above the drawer (`--z-window` over `--z-drawer`) and below the
+  taskbar. Their own order is `--ytloop-stack`, from `windowStack`, so the last
+  one touched is on top without moving any node in the DOM.
 - `isEditableTarget` checks `document.activeElement` as well as the event
   target. Some hosts report a key event against an ancestor, and the space
   shortcut must never fire while a field has focus.
@@ -146,9 +142,10 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   when the window changes. `panelLeft`/`panelTop` from before the change
   normalise into that range, so an old value lands at an edge instead of off
   screen.
-- `applyStoredPosition` (`src/components/Panel/helpers/position.ts`) skips a hidden panel: `offsetWidth` reads 0 while
-  the `hidden` attribute is set, so the placement would be computed against a
-  panel of no size. Showing the panel applies the position again.
+- `settleWindow` (`src/components/WindowFrame/helpers/placement.ts`) skips a hidden
+  window: `offsetWidth` reads 0 while the `hidden` attribute is set, so the
+  placement would be computed against a window of no size. Showing the window
+  applies the position again.
 - Removing a saved video deletes `ytloop:<id>` and `ytloop:stat:<id>` and records
   the id under `removed` in `ytloop:sync`. The tombstone is the only thing that
   stops the next full sync from treating the surviving cloud document as the
@@ -168,12 +165,10 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   during the drag. `src/youtube/playerControls.ts` adds the class to the player element and
   `src/components/Panel/helpers/scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
   the panel, because YouTube re-renders its own chrome but never strips an unknown class.
-- The panel root (`#ytloop-panel`) gets no `className` from React. `is-maxed` and
-  `ytloop-flash` are toggled with `classList` by `useClassToggle` and
-  `usePanelFlash`, because `placeAside` (`src/components/Panel/helpers/placeAside.ts`)
-  toggles `aside-left` on the same element while the panel is dragged or placed,
-  outside any render, and React writing `className` would wipe it on the next
-  render.
+- `WindowFrame` gives its root a `className` that never changes. `is-maxed` and
+  `ytloop-flash` are toggled on the same node with `classList` by
+  `useClassToggle` and `usePanelFlash`; a changing `className` from React would
+  wipe them on the next render.
 - An open note editor is saved, not dropped, when its surface goes away
   (`finishNote(true, surface)` on unmount of the fragment list and of the
   timeline strip). Closing the panel or leaving the video mid-edit used to keep

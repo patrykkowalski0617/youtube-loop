@@ -1,21 +1,25 @@
 import {
+  ChordWindow,
   Drawer,
   FretboardWindow,
   Panel,
-  PlayerButton,
   ProgressMarkers,
+  ShapeWindow,
+  Taskbar,
   Timeline,
 } from "@/components";
 
 export function App() {
   return (
     <>
-      <PlayerButton />
       <ProgressMarkers />
       <Timeline />
       <Drawer />
-      <FretboardWindow />
       <Panel />
+      <FretboardWindow />
+      <ChordWindow />
+      <ShapeWindow />
+      <Taskbar />
     </>
   );
 }

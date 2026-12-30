@@ -1,6 +1,11 @@
-import { POINT_MIN_GAP_SECONDS, SAME_TIME_EPSILON } from "./constants";
+import {
+  LOOP_END_TOLERANCE_SECONDS,
+  POINT_MIN_GAP_SECONDS,
+  SAME_TIME_EPSILON,
+  SCRUB_BEFORE_START_TOLERANCE_SECONDS,
+} from "./constants";
 import { newId } from "./ids";
-import { type FretboardState, type FretPoint, type ShapeChoice } from "./types";
+import { type FretboardState, type FretPoint, type FretRange, type ShapeChoice } from "./types";
 
 const ID_PREFIX = "p";
 
@@ -20,6 +25,16 @@ export const withoutPoint = (list: FretPoint[], id: string): FretPoint[] =>
 export const pointAt = (list: FretPoint[], time: number): FretPoint | null =>
   list.filter((p) => p.time <= time + SAME_TIME_EPSILON).at(-1) ?? null;
 
+export function withPointState(list: FretPoint[], id: string, state: FretboardState): FretPoint[] {
+  const point = list.find((p) => p.id === id);
+  if (!point || JSON.stringify(point.state) === JSON.stringify(state)) return list;
+  return list.map((p) => (p === point ? { ...p, state } : p));
+}
+
+export const isOutsideLoop = (time: number, start: number | null, end: number | null): boolean =>
+  (start != null && time < start - SCRUB_BEFORE_START_TOLERANCE_SECONDS) ||
+  (end != null && time >= end - LOOP_END_TOLERANCE_SECONDS);
+
 type Loose<T> = Partial<Record<keyof T, unknown>>;
 
 const isObject = (value: unknown): value is object => typeof value === "object" && value !== null;
@@ -30,12 +45,24 @@ function normalizeShape(raw: unknown): ShapeChoice | null {
   return typeof shapeKey === "string" && typeof offset === "number" ? { shapeKey, offset } : null;
 }
 
+function normalizeRange(raw: unknown): FretRange | null {
+  if (!isObject(raw)) return null;
+  const { start, end } = raw as Loose<FretRange>;
+  return typeof start === "number" && typeof end === "number" ? { start, end } : null;
+}
+
 function normalizeState(raw: unknown): FretboardState | null {
   if (!isObject(raw)) return null;
-  const { musicKey, baseChordKey, mode, shape } = raw as Loose<FretboardState>;
+  const { musicKey, baseChordKey, mode, shape, range } = raw as Loose<FretboardState>;
   if (typeof musicKey !== "string" || typeof baseChordKey !== "string") return null;
   if (typeof mode !== "string") return null;
-  return { musicKey, baseChordKey, mode, shape: normalizeShape(shape) };
+  return {
+    musicKey,
+    baseChordKey,
+    mode,
+    shape: normalizeShape(shape),
+    range: normalizeRange(range),
+  };
 }
 
 export function normalizePoints(raw: unknown): FretPoint[] {
@@ -50,3 +77,9 @@ export function normalizePoints(raw: unknown): FretPoint[] {
     })
     .sort(byTime);
 }
+
+export const keyInForce = (points: FretPoint[], index: number): string | null =>
+  points
+    .slice(0, index + 1)
+    .filter((p) => p.state)
+    .at(-1)?.state?.musicKey ?? null;

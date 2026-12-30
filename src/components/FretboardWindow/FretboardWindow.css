@@ -1,61 +1,27 @@
-#ytloop-fretboard {
+.ytloop-window .ytloop-fretboard-summary {
   display: flex;
-  position: fixed;
-  top: var(--fretboard-top);
-  left: clamp(
-    var(--space-4),
-    100vw - var(--fretboard-width) - var(--fretboard-right-reserve),
-    50vw - var(--fretboard-width) / 2
-  );
-  z-index: var(--z-fretboard);
-  box-sizing: border-box;
-  flex-direction: column;
-  width: var(--fretboard-width);
-  max-width: calc(100vw - 2 * var(--space-4));
-  border: var(--panel-border-width) solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  color: var(--fg);
-  box-shadow: 0 10px 30px var(--shadow-cast);
-  font-family: var(--font);
-  font-size: var(--text-body);
-  line-height: var(--leading);
-  -webkit-font-smoothing: antialiased;
-  color-scheme: var(--color-scheme);
-}
-
-#ytloop-fretboard * {
-  box-sizing: border-box;
-}
-
-#ytloop-fretboard :focus-visible {
-  outline: 2px solid var(--accent-ring);
-  outline-offset: 1px;
-}
-
-#ytloop-fretboard .ytloop-fretboard-head {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--border);
-  cursor: move;
-  user-select: none;
+  color: var(--fg-muted);
 }
 
-#ytloop-fretboard .ytloop-fretboard-title {
+.ytloop-window .ytloop-fretboard-summary p {
   flex: 1;
   margin: 0;
-  font-size: var(--text-title);
-  font-weight: var(--weight-bold);
 }
 
-#ytloop-fretboard .ytloop-fretboard-btn {
+.ytloop-window .ytloop-fretboard-point {
+  color: var(--fg);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ytloop-window .ytloop-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  min-width: var(--control-height);
   height: var(--control-height);
   padding: 0 var(--space-2);
   border: 1px solid var(--border);
@@ -65,54 +31,39 @@
   font-family: inherit;
   font-size: var(--text-body);
   cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out);
 }
 
-#ytloop-fretboard .ytloop-fretboard-close {
-  padding: 0;
-  border-color: transparent;
-  color: var(--fg-muted);
-}
-
-#ytloop-fretboard .ytloop-fretboard-btn:disabled {
+.ytloop-window .ytloop-btn:disabled {
   opacity: var(--disabled-opacity);
   cursor: default;
 }
 
-#ytloop-fretboard .ytloop-fretboard-btn span {
+.ytloop-window .ytloop-btn span {
   display: inline-flex;
 }
 
-#ytloop-fretboard .ytloop-fretboard-btn svg {
+.ytloop-window .ytloop-btn svg {
   width: var(--icon-size);
   height: var(--icon-size);
 }
 
-#ytloop-fretboard .ytloop-fretboard-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: var(--fretboard-body-height);
-  padding: var(--space-4);
-  color: var(--fg-muted);
-  text-align: center;
+.ytloop-window .ytloop-stage {
+  min-height: var(--fretboard-board-height);
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--stage-bg);
+  color: var(--stage-fg);
+  font-size: var(--fretboard-text);
+  line-height: normal;
 }
 
-#ytloop-fretboard .ytloop-fretboard-body p {
+.ytloop-window .ytloop-loading {
   margin: 0;
-}
-
-#ytloop-fretboard .ytloop-fretboard-point {
-  color: var(--fg);
-  font-size: var(--text-readout);
-  font-weight: var(--weight-bold);
-  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
 }
 
 @media (hover: hover) {
-  #ytloop-fretboard .ytloop-fretboard-btn:enabled:hover {
+  .ytloop-window .ytloop-btn:enabled:hover {
     background: var(--state-hover);
   }
 }

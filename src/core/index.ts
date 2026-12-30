@@ -32,3 +32,4 @@ export * from "./tags";
 export * from "./time";
 export * from "./timelineGeometry";
 export * from "./types";
+export * from "./windows";

@@ -1,9 +1,9 @@
 import { defineConfig } from "vitest/config";
 
-import { SOURCE_ALIAS } from "./vite.config.ts";
+import { SHARED_DEPENDENCIES, SOURCE_ALIAS } from "./vite.config.ts";
 
 export default defineConfig({
-  resolve: { alias: SOURCE_ALIAS },
+  resolve: { alias: SOURCE_ALIAS, dedupe: SHARED_DEPENDENCIES },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
     environment: "node",

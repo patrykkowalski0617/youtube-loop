@@ -1,11 +1,6 @@
 import {
-  canRedo,
-  canUndo,
   type Fragment,
   isSameRange,
-  recorded,
-  redone,
-  undone,
   withFragment,
   withFragmentComment,
   withMergedFragments,
@@ -13,30 +8,18 @@ import {
 } from "../core";
 import { clearSelection } from "../store";
 
-import { loopRange, persistToSaved } from "./actions";
-import { playerState, setPlayerState, updateSettings } from "./store";
-
-function setFragments(next: Fragment[], createSaved: boolean): void {
-  updateSettings({ fragments: next });
-  void persistToSaved({ fragments: next }, createSaved);
-}
-
-function remember(previous: Fragment[]): void {
-  setPlayerState({ fragmentHistory: recorded(playerState().fragmentHistory, previous) });
-}
+import { loopRange } from "./actions";
+import { commitMarks } from "./marks";
+import { playerState } from "./store";
 
 function change(next: Fragment[]): void {
-  const current = playerState().settings.fragments;
-  if (next === current) return;
-  remember(current);
-  setFragments(next, false);
+  if (next !== playerState().settings.fragments) commitMarks({ fragments: next }, false);
 }
 
 export function saveCurrent(): void {
   const { start, end, fragments } = playerState().settings;
   const next = start != null && end != null ? withFragment(fragments, start, end) : fragments;
-  if (next !== fragments) remember(fragments);
-  setFragments(next, true);
+  commitMarks({ fragments: next }, true);
   if (start != null && end != null && next.some((f) => isSameRange(f, start, end))) {
     clearSelection();
     loopRange(start, end);
@@ -63,23 +46,3 @@ export const addMergedAsNew = (ids: string[]): void => {
   const end = Math.max(...chosen.map((f) => f.end));
   change(withFragment(fragments, start, end));
 };
-
-/** @internal */
-export const canUndoFragments = (): boolean => canUndo(playerState().fragmentHistory);
-
-/** @internal */
-export const canRedoFragments = (): boolean => canRedo(playerState().fragmentHistory);
-
-export function undoFragments(): void {
-  const step = undone(playerState().fragmentHistory, playerState().settings.fragments);
-  if (!step) return;
-  setPlayerState({ fragmentHistory: step.history });
-  setFragments(step.value, false);
-}
-
-export function redoFragments(): void {
-  const step = redone(playerState().fragmentHistory, playerState().settings.fragments);
-  if (!step) return;
-  setPlayerState({ fragmentHistory: step.history });
-  setFragments(step.value, false);
-}

@@ -1,31 +1,29 @@
 import { formatTimePrecise } from "@/core";
-import { usePlayerStore, useTranslation } from "@/hooks";
+import { usePointInForce, useTranslation } from "@/hooks";
 import { removePoint } from "@/player";
 
 export function PointSummary() {
   const t = useTranslation();
-  const points = usePlayerStore((s) => s.settings.points);
-  const activeId = usePlayerStore((s) => s.activePointId);
-  const index = points.findIndex((p) => p.id === activeId);
-  const active = points[index];
-  if (!active) {
-    const hint = points.length ? t.fretboard.noneReached : t.fretboard.noPoints;
+  const { points, index, point } = usePointInForce();
+  if (!point) {
     return (
-      <div className="ytloop-fretboard-body">
-        <p>{hint}</p>
+      <div className="ytloop-fretboard-summary">
+        <p>{points.length ? t.fretboard.noneReached : t.fretboard.noPoints}</p>
       </div>
     );
   }
   return (
-    <div className="ytloop-fretboard-body">
-      <p className="ytloop-fretboard-point">
-        {t.fretboard.point(index + 1, points.length, formatTimePrecise(active.time))}
+    <div className="ytloop-fretboard-summary">
+      <p>
+        <span className="ytloop-fretboard-point">
+          {t.fretboard.point(index + 1, points.length, formatTimePrecise(point.time))}
+        </span>
+        {point.state ? null : ` · ${t.fretboard.noState}`}
       </p>
-      <p>{t.fretboard.noState}</p>
       <button
-        className="ytloop-fretboard-btn"
+        className="ytloop-btn"
         onClick={() => {
-          removePoint(active.id);
+          removePoint(point.id);
         }}
       >
         {t.fretboard.removePoint}

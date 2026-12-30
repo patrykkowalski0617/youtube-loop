@@ -6,7 +6,7 @@ import { act } from "@testing-library/react";
 import { defaultVideoSettings, emptyHistory, normalizeFragments } from "@/core";
 import { setPlayerState, updateSettings } from "@/player";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
-import { panelNode, removePanel, renderPanel } from "@/testing/panel";
+import { asideNode, removePanel, renderPanel } from "@/testing/panel";
 
 const SAVED = normalizeFragments([
   { id: "a", start: 1, end: 2 },
@@ -14,14 +14,14 @@ const SAVED = normalizeFragments([
 ]);
 
 const rows = (): (string | undefined)[] =>
-  [...panelNode().querySelectorAll<HTMLElement>(".ytloop-fragment-row")].map((r) => r.dataset.id);
+  [...asideNode().querySelectorAll<HTMLElement>(".ytloop-fragment-row")].map((r) => r.dataset.id);
 
 describe("unsaved fragment in the list", () => {
   beforeEach(() => {
     installChromeMock();
     setPlayerState({
       videoId: "video",
-      fragmentHistory: emptyHistory(),
+      markHistory: emptyHistory(),
       settings: { ...defaultVideoSettings(), start: 10, end: 20, fragments: SAVED },
     });
     renderPanel();
@@ -35,13 +35,13 @@ describe("unsaved fragment in the list", () => {
 
   it("sits among the saved rows in time order, without controls", () => {
     expect(rows()).toEqual(["a", "draft", "b"]);
-    const draft = panelNode().querySelector(".ytloop-fragment-row.is-draft");
+    const draft = asideNode().querySelector(".ytloop-fragment-row.is-draft");
     expect(draft?.querySelectorAll("button")).toHaveLength(0);
     expect(draft?.textContent).toContain("Not saved");
   });
 
   it("is not counted as a fragment", () => {
-    expect(panelNode().querySelector("#ytloop-frag-count")?.textContent).toBe("2");
+    expect(asideNode().querySelector("#ytloop-frag-count")?.textContent).toBe("2");
   });
 
   it("goes away once the marks match a saved fragment", () => {

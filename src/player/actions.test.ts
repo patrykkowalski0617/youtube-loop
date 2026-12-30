@@ -399,14 +399,14 @@ describe("loading", () => {
   it("loads the settings and the stats of a video and resets its history", async () => {
     setPlayerState({
       statsUndo: emptyStats(),
-      fragmentHistory: { ...emptyHistory(), past: [[FRAGMENT]] },
+      markHistory: { ...emptyHistory(), past: [{ fragments: [FRAGMENT], points: [] }] },
     });
     await loadForVideo(VIDEO_ID);
     expect(playerState().videoId).toBe(VIDEO_ID);
     expect(playerState().settings).toMatchObject({ start: 1, end: 2 });
     expect(playerState().stats.seconds).toBe(PLAYED_SECONDS);
     expect(playerState().statsUndo).toBeNull();
-    expect(playerState().fragmentHistory).toEqual(emptyHistory());
+    expect(playerState().markHistory).toEqual(emptyHistory());
   });
 
   it("resets to defaults for a page without a video", async () => {

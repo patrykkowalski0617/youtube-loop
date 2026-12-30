@@ -37,7 +37,7 @@ describe("SelectionDock", () => {
     installChromeMock();
     setPlayerState({
       videoId: "video",
-      fragmentHistory: emptyHistory(),
+      markHistory: emptyHistory(),
       settings: { ...defaultVideoSettings(), fragments: FRAGMENTS },
     });
     render(<SelectionDock className={DOCK_CLASS} style={{ left: LEFT }} />);

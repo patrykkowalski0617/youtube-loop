@@ -1,0 +1,38 @@
+import { useState } from "react";
+
+import {
+  createFretboardController,
+  DEFAULT_WOOD_TEXTURE,
+  GuitarFretboard,
+} from "@patryk/fretboard/fretboard";
+
+import { PackageSurface } from "@/components/PackageSurface";
+import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";
+import { type FretPoint } from "@/core";
+import { useLanguage } from "@/hooks";
+import { setPointState } from "@/player";
+
+import { useDraggedRange } from "./hooks";
+
+export function FretboardBoard({ point }: { point: FretPoint | null }) {
+  const language = useLanguage();
+  const [controller] = useState(createFretboardController);
+  const state = point?.state ?? null;
+  const { draft, drag } = useDraggedRange((range) => {
+    if (point && state) setPointState(point.id, { ...state, range });
+  });
+  return (
+    <PackageSurface>
+      <GuitarFretboard
+        controller={controller}
+        state={boardStateOf(state)}
+        range={draft ?? state?.range ?? FULL_NECK}
+        editable={false}
+        shapeSelector={false}
+        language={language}
+        woodTexture={chrome.runtime.getURL(DEFAULT_WOOD_TEXTURE)}
+        events={{ onRangeChange: drag }}
+      />
+    </PackageSurface>
+  );
+}

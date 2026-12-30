@@ -35,17 +35,13 @@ describe("normalizeVideoSettings", () => {
 describe("normalizeGlobalSettings", () => {
   it("returns defaults for missing input and keeps valid fields", () => {
     expect(normalizeGlobalSettings(null)).toEqual(defaultGlobalSettings());
-    expect(normalizeGlobalSettings({ tail: 2, panelX: 0.4 })).toEqual({
-      ...defaultGlobalSettings(),
-      tail: 2,
-      panelX: 0.4,
-    });
+    expect(normalizeGlobalSettings({ tail: 2 })).toEqual({ ...defaultGlobalSettings(), tail: 2 });
   });
 
-  it("drops a position saved before the panel spot was a share of the viewport", () => {
-    expect(normalizeGlobalSettings({ panelX: 640, panelY: -12 })).toMatchObject({
-      panelX: 1,
-      panelY: 0,
+  it("carries the panel spot saved by earlier versions over to the loop window", () => {
+    expect(normalizeGlobalSettings({ panelX: 640, panelY: -12 }).windows.loop.spot).toEqual({
+      x: 1,
+      y: 0,
     });
   });
 });

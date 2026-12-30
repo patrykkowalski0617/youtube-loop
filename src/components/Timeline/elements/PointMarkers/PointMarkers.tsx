@@ -2,7 +2,7 @@ import { type MouseEvent } from "react";
 
 import { formatTimePrecise, joinClasses, PERCENT } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
-import { showPoint } from "@/player";
+import { goToPoint } from "@/player";
 
 const POINT_CLASS = "ytloop-point";
 const ACTIVE_CLASS = "current";
@@ -29,7 +29,7 @@ export function PointMarkers({ duration }: { duration: number }) {
         aria-current={active}
         onClick={(e) => {
           swallow(e);
-          showPoint(point.id);
+          goToPoint(point.id);
         }}
         onDoubleClick={swallow}
       />

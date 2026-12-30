@@ -23,7 +23,7 @@ import {
 } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { flushAsync } from "@/testing/flush";
-import { closePanel, removePanel, renderPanel } from "@/testing/panel";
+import { asideNode, closePanel, removePanel, renderPanel } from "@/testing/panel";
 
 const VIDEO_ID = "video";
 const FRAGMENTS = [
@@ -67,9 +67,10 @@ describe("fragment list", () => {
     attachVideo();
     await loadGlobal();
     await loadForVideo(VIDEO_ID);
-    setPlayerState({ fragmentHistory: emptyHistory() });
+    setPlayerState({ markHistory: emptyHistory() });
     updateSettings({ fragments: normalizeFragments(FRAGMENTS) });
-    panel = renderPanel();
+    renderPanel();
+    panel = asideNode();
   });
 
   afterEach(async () => {
@@ -106,7 +107,7 @@ describe("fragment list", () => {
     inAct(() => {
       updateSettings({ fragments: [] });
     });
-    expect(panel.querySelector(".ytloop-aside")?.textContent).toContain("No fragments yet.");
+    expect(panel.textContent).toContain("No fragments yet.");
   });
 
   it("loads a fragment on a click and keeps the same rows so a double click can follow", () => {

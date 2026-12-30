@@ -15,12 +15,13 @@ import {
   type VideoStats,
 } from "../core";
 
+import type { Marks } from "./marks";
 import { NEUTRAL_SPEED } from "./runtime";
 
 export interface PlayerState {
   videoId: string | null;
   settings: VideoSettings;
-  fragmentHistory: History<Fragment[]>;
+  markHistory: History<Marks>;
   global: GlobalSettings;
   tags: Tag[];
   activePointId: string | null;
@@ -36,7 +37,7 @@ export interface PlayerState {
 export const playerStore = createStore<PlayerState>()(() => ({
   videoId: null,
   settings: defaultVideoSettings(),
-  fragmentHistory: emptyHistory(),
+  markHistory: emptyHistory(),
   global: defaultGlobalSettings(),
   tags: [],
   activePointId: null,

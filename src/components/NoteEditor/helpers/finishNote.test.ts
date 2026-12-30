@@ -16,7 +16,7 @@ describe("finishNote", () => {
     installChromeMock();
     setPlayerState({
       videoId: "video",
-      fragmentHistory: emptyHistory(),
+      markHistory: emptyHistory(),
       settings: { ...defaultVideoSettings(), fragments: normalizeFragments([FRAGMENT]) },
     });
     startEditing(FRAGMENT.id, FRAGMENT.comment, "list");

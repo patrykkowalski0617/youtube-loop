@@ -1,4 +1,4 @@
-<div hidden id="ytloop-panel" lang="en">
+<div class="ytloop-window ytloop-window-loop" data-window="loop" hidden id="ytloop-panel" lang="en" style="--ytloop-stack: 0">
   <header class="ytloop-head" id="ytloop-drag">
     <span class="ytloop-brand">
       "Loop Fragments"
@@ -6,26 +6,12 @@
         "v0.0.0"
       </small>
     </span>
-    <div class="ytloop-head-history" id="ytloop-head-history">
-      <div class="ytloop-history" id="ytloop-history">
-        <button aria-label="Undo" class="ytloop-history-btn" disabled id="ytloop-undo" title="Undo">
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-            <path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A7.96 7.96 0 0 1 12.5 10.5c3.54 0 6.55 2.31 7.6 5.5l2.37-.78A10.5 10.5 0 0 0 12.5 8z" fill="currentColor" />
-          </svg>
-        </button>
-        <button aria-label="Redo" class="ytloop-history-btn" disabled id="ytloop-redo" title="Redo">
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-            <path d="M18.4 10.6A10.5 10.5 0 0 0 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16a7.99 7.99 0 0 1 7.6-5.5c1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z" fill="currentColor" />
-          </svg>
-        </button>
-      </div>
-    </div>
-    <button aria-label="Hide the fretboard" aria-pressed="true" class="ytloop-fretboard-toggle ytloop-icon-btn" title="Hide the fretboard">
+    <button aria-label="Minimize: Loop" class="ytloop-icon-btn ytloop-minimize" title="Minimize: Loop">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path d="M2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2zM7 6h1v12H7zm8 0h1v12h-1z" fill="currentColor" />
+        <path d="M6 17h12v2H6z" fill="currentColor" />
       </svg>
     </button>
-    <button aria-label="Hide panel" class="ytloop-icon-btn" id="ytloop-close" title="Hide panel">
+    <button aria-label="Close: Loop" class="ytloop-icon-btn" id="ytloop-close" title="Close: Loop">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z" fill="currentColor" />
       </svg>
@@ -136,20 +122,25 @@
       </svg>
     </button>
   </section>
-  <aside class="ytloop-aside ytloop-section" id="ytloop-frag-aside">
-    <div class="ytloop-aside-head">
-      <span class="ytloop-aside-title">
-        "Fragments"
-        <span class="ytloop-aside-count" id="ytloop-frag-count">
-          "0"
-        </span>
+</div>
+<div class="ytloop-window ytloop-window-fragments" data-window="fragments" hidden id="ytloop-frag-aside" lang="en" style="--ytloop-stack: 1; bottom: auto; left: 12px; right: auto; top: 0px">
+  <header class="ytloop-head">
+    <span class="ytloop-brand">
+      "Fragments"
+      <span class="ytloop-aside-count" id="ytloop-frag-count">
+        "0"
       </span>
-    </div>
-    <ul class="ytloop-fragment-list" id="ytloop-frag-list">
-      <li class="ytloop-empty">
-        "No fragments yet. Mark a start and an end, then save it."
-      </li>
-    </ul>
-    <div class="ytloop-aside-dock-slot" id="ytloop-frag-dock" />
-  </aside>
+    </span>
+    <button aria-label="Minimize: Fragments" class="ytloop-icon-btn ytloop-minimize" title="Minimize: Fragments">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M6 17h12v2H6z" fill="currentColor" />
+      </svg>
+    </button>
+  </header>
+  <ul class="ytloop-fragment-list" id="ytloop-frag-list">
+    <li class="ytloop-empty">
+      "No fragments yet. Mark a start and an end, then save it."
+    </li>
+  </ul>
+  <div class="ytloop-aside-dock-slot" id="ytloop-frag-dock" />
 </div>

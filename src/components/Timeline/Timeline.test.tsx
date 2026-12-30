@@ -97,7 +97,7 @@ describe("Timeline", () => {
     setPlayerState({
       videoId: "video",
       duration: DURATION,
-      fragmentHistory: emptyHistory(),
+      markHistory: emptyHistory(),
       settings: {
         ...defaultVideoSettings(),
         enabled: true,

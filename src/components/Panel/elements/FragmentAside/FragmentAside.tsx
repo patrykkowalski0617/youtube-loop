@@ -2,8 +2,9 @@ import { useEffect } from "react";
 
 import { finishNote } from "@/components/NoteEditor";
 import { SelectionDock } from "@/components/SelectionDock";
+import { WindowFrame } from "@/components/WindowFrame";
 import { isDraftFragment } from "@/core";
-import { usePlayerStore, useShownFragments, useTranslation } from "@/hooks";
+import { usePlayerStore, useShownFragments, useTranslation, useWindowShown } from "@/hooks";
 import { panelIds } from "../../helpers";
 import { DraftRow } from "../DraftRow";
 import { FragmentRow } from "../FragmentRow";
@@ -14,6 +15,7 @@ export function FragmentAside() {
   const t = useTranslation();
   const fragments = usePlayerStore((s) => s.settings.fragments);
   const shown = useShownFragments();
+  const open = useWindowShown("fragments");
   useEffect(
     () => () => {
       finishNote(true, "list");
@@ -21,15 +23,19 @@ export function FragmentAside() {
     [],
   );
   return (
-    <aside id={panelIds.fragAside} className="ytloop-section ytloop-aside">
-      <div className="ytloop-aside-head">
-        <span className="ytloop-aside-title">
+    <WindowFrame
+      id="fragments"
+      elementId={panelIds.fragAside}
+      shown={open}
+      title={
+        <>
           {t.fragments.heading}
           <span id={panelIds.fragCount} className="ytloop-aside-count">
             {fragments.length}
           </span>
-        </span>
-      </div>
+        </>
+      }
+    >
       <ul id={panelIds.fragList} className="ytloop-fragment-list">
         {shown.length ? (
           shown.map((fragment) =>
@@ -46,6 +52,6 @@ export function FragmentAside() {
       <div id={panelIds.fragDock} className="ytloop-aside-dock-slot">
         <SelectionDock className={DOCK_CLASS} />
       </div>
-    </aside>
+    </WindowFrame>
   );
 }

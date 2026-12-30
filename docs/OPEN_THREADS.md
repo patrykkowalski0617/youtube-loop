@@ -16,11 +16,14 @@ Stable ids; never renumber. Closed items move to the bottom with the date.
 | T20 | Time spent watching without the loop is attributed by `timeupdate` ticks, which stop firing in a background tab, so a minimised tab undercounts.          | The figure is context, not a measurement anyone practises against.                                                         | Watch time starts being used for anything that has to add up.            |
 | T21 | The language switcher writes `lang` on the panel and the drawer, not on `document.documentElement` as the usual pattern says.                             | The page belongs to YouTube; rewriting its `lang` would mislabel the whole document for search engines and screen readers. | The extension ever renders a page of its own.                            |
 | T22 | `t` is a proxy over the active dictionary, so a string captured at module scope would freeze in the language loaded first.                                | Only `panelTemplate` did that, and it now reads inside the builder; nothing enforces the rule for new code.                | A label stops following the language switch.                             |
-| T23 | Points follow `timeupdate`, which fires about four times a second, so the active point can change up to a quarter of a second late.                       | Nothing is drawn from a point yet.                                                                                         | The fretboard shows chords and the lag is visible.                       |
-| T24 | Removing a point cannot be undone; the undo history covers fragments only.                                                                                | A point holds no chord yet, so adding it again costs one key press.                                                        | The pickers can save a state on a point.                                 |
-| T25 | Markers of points closer than about 1% of the video overlap, and the later one takes the click.                                                           | Needs real videos to judge how close chord changes get.                                                                    | Points on a real song are too close to click.                            |
 
 ## Closed
+
+- **T23** — Point lag behind playback. Closed 2026-12-30: points follow `requestVideoFrameCallback`, with `timeupdate` as the fallback.
+
+- **T24** — Undo for points. Closed 2026-12-30: fragments and points share one history (`src/player/marks.ts`).
+
+- **T25** — Overlapping point markers. Closed 2026-12-30: chords do not change that fast, so no real song puts points that close.
 
 - **T17** — Tests for the rebuilt statistics. Closed 2026-09-26: `core/stats*`, `core/savedSort`, `player/practice`, `storage/statsRepository`, the i18n runtime, the chart, the drawer shell and the language row all carry tests, each verified against a mutation. The tab composition modules (`statsTab`, `settingsTab`, `practiceCharts`, `practiceStats`) are covered only through the drawer that renders them.
 

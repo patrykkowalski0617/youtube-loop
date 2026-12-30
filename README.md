@@ -18,7 +18,7 @@ segment over and over.
   turned with the wheel while focused.
 - **Fragments** — **+** saves the marked segment as a fragment of the video (and
   saves the video to the list if it is not there yet). Fragments are listed
-  beside the panel and drawn as bars just above YouTube's progress bar, stacked
+  in their own window and drawn as bars just above YouTube's progress bar, stacked
   in lanes when they overlap. Click a fragment to loop it; double-click to write
   a note on it. With one fragment loaded, right-click another to select
   everything between them and loop it as one; merge the group to keep it. Every
@@ -43,11 +43,19 @@ segment over and over.
   | R                      | Turn the loop on or off                          |
   | S                      | Save the current segment as a fragment           |
   | [ / ]                  | Set the loop start / end to the current time     |
-  | Ctrl+Z                 | Undo the last fragment change                    |
-  | Ctrl+Shift+Z or Ctrl+Y | Redo the fragment change                         |
+  | P                      | Add a point at the current time                  |
+  | Ctrl+Z                 | Undo the last fragment or point change           |
+  | Ctrl+Shift+Z or Ctrl+Y | Redo the change                                  |
 
-- A loop button in the player control bar shows and hides the panel; the panel
-  can be dragged by its header and remembers where it was.
+- **Points and the fretboard** — **Add point** (or `P`) puts a point on the
+  video timeline. The chord and shape windows set what the point shows; playback
+  reaching it, or a click on its marker (which also seeks there), puts that on
+  the fretboard. Adding, changing and removing points can be undone.
+- **Windows** — the loop panel, the fragment list, the fretboard and the two
+  pickers are separate windows: drag them by the header, minimize them, and
+  bring them back from the taskbar at the bottom of the page, which also holds
+  undo and redo. The fragment list sticks to either side of the loop panel.
+  Positions are remembered.
 - Follows YouTube's light and dark theme and its in-page navigation (switching
   videos without a reload).
 

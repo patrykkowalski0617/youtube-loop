@@ -1,3 +1,5 @@
+import type { WindowLayout } from "./windows";
+
 export interface Fragment {
   id: string;
   start: number;
@@ -10,11 +12,17 @@ export interface ShapeChoice {
   offset: number;
 }
 
+export interface FretRange {
+  start: number;
+  end: number;
+}
+
 export interface FretboardState {
   musicKey: string;
   baseChordKey: string;
   mode: string;
   shape: ShapeChoice | null;
+  range: FretRange | null;
 }
 
 export interface FretPoint {
@@ -94,9 +102,5 @@ export interface VideoStats {
 export interface GlobalSettings {
   tail: number;
   lang: string | null;
-  panelX: number | null;
-  panelY: number | null;
-  fretboardX: number | null;
-  fretboardY: number | null;
-  fretboardShown: boolean;
+  windows: WindowLayout;
 }

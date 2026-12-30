@@ -15,16 +15,8 @@ import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../test
 import { flushAsync } from "../testing/flush";
 
 import { loadForVideo } from "./actions";
-import {
-  canRedoFragments,
-  canUndoFragments,
-  mergeFragments,
-  redoFragments,
-  removeFragment,
-  saveCurrent,
-  setFragmentComment,
-  undoFragments,
-} from "./fragmentActions";
+import { mergeFragments, removeFragment, saveCurrent, setFragmentComment } from "./fragmentActions";
+import { canRedoMarks, canUndoMarks, redoMarks, undoMarks } from "./marks";
 import { playerState, setPlayerState, updateSettings } from "./store";
 
 const VIDEO_ID = "video";
@@ -46,7 +38,7 @@ const seed = (fragments: Partial<Fragment>[]): void => {
 describe("fragment actions", () => {
   beforeEach(() => {
     installChromeMock();
-    setPlayerState({ videoId: VIDEO_ID, fragmentHistory: emptyHistory() });
+    setPlayerState({ videoId: VIDEO_ID, markHistory: emptyHistory() });
     seed([FIRST, SECOND]);
   });
 
@@ -59,32 +51,32 @@ describe("fragment actions", () => {
   it("removes a fragment and brings it back on undo", () => {
     removeFragment(FIRST.id);
     expect(ids()).toEqual([SECOND.id]);
-    undoFragments();
+    undoMarks();
     expect(ids()).toEqual([FIRST.id, SECOND.id]);
   });
 
   it("removes it again on redo", () => {
     removeFragment(FIRST.id);
-    undoFragments();
-    redoFragments();
+    undoMarks();
+    redoMarks();
     expect(ids()).toEqual([SECOND.id]);
   });
 
   it("restores the old note after a note change is undone", () => {
     setFragmentComment(FIRST.id, "verse");
     expect(playerState().settings.fragments[0]?.comment).toBe("verse");
-    undoFragments();
+    undoMarks();
     expect(playerState().settings.fragments[0]?.comment).toBe(FIRST.comment);
   });
 
   it("records nothing when the note stays the same", () => {
     setFragmentComment(FIRST.id, FIRST.comment);
-    expect(canUndoFragments()).toBe(false);
+    expect(canUndoMarks()).toBe(false);
   });
 
   it("records nothing when the fragment to remove does not exist", () => {
     removeFragment("missing");
-    expect(canUndoFragments()).toBe(false);
+    expect(canUndoMarks()).toBe(false);
   });
 
   it("merges fragments into one and undoes the merge", () => {
@@ -95,14 +87,14 @@ describe("fragment actions", () => {
       end: SECOND.end,
       comment: "",
     });
-    undoFragments();
+    undoMarks();
     expect(ids()).toEqual([FIRST.id, SECOND.id]);
     expect(playerState().settings.fragments[0]?.comment).toBe(FIRST.comment);
   });
 
   it("records nothing for a merge of fewer than two fragments", () => {
     mergeFragments([FIRST.id]);
-    expect(canUndoFragments()).toBe(false);
+    expect(canUndoMarks()).toBe(false);
   });
 
   it("saves the marked range as a fragment and undoes that", () => {
@@ -110,7 +102,7 @@ describe("fragment actions", () => {
     updateSettings({ end: NEW_RANGE.end });
     saveCurrent();
     expect(playerState().settings.fragments).toHaveLength(3);
-    undoFragments();
+    undoMarks();
     expect(playerState().settings.fragments).toHaveLength(2);
   });
 
@@ -119,7 +111,7 @@ describe("fragment actions", () => {
     updateSettings({ end: FIRST.end });
     saveCurrent();
     expect(playerState().settings.fragments).toHaveLength(2);
-    expect(canUndoFragments()).toBe(false);
+    expect(canUndoMarks()).toBe(false);
   });
 
   it("loops the newly saved fragment alone, ending a looped group", () => {
@@ -137,29 +129,29 @@ describe("fragment actions", () => {
 
   it("offers a redo only after an undo", () => {
     removeFragment(FIRST.id);
-    expect(canRedoFragments()).toBe(false);
-    undoFragments();
-    expect(canRedoFragments()).toBe(true);
+    expect(canRedoMarks()).toBe(false);
+    undoMarks();
+    expect(canRedoMarks()).toBe(true);
   });
 
   it("drops the redo branch when something new is done after an undo", () => {
     removeFragment(FIRST.id);
-    undoFragments();
+    undoMarks();
     setFragmentComment(SECOND.id, "new");
-    expect(canRedoFragments()).toBe(false);
+    expect(canRedoMarks()).toBe(false);
   });
 
   it("does nothing when asked to undo or redo with an empty history", () => {
-    undoFragments();
-    redoFragments();
+    undoMarks();
+    redoMarks();
     expect(ids()).toEqual([FIRST.id, SECOND.id]);
   });
 
   it("can undo no more than the history limit", () => {
     for (let n = 0; n < OVER_LIMIT; n += 1) setFragmentComment(FIRST.id, `note ${n}`);
     let undone = 0;
-    while (canUndoFragments()) {
-      undoFragments();
+    while (canUndoMarks()) {
+      undoMarks();
       undone += 1;
     }
     expect(undone).toBe(HISTORY_LIMIT);
@@ -167,10 +159,10 @@ describe("fragment actions", () => {
 
   it("starts every video with an empty history", async () => {
     removeFragment(FIRST.id);
-    expect(canUndoFragments()).toBe(true);
+    expect(canUndoMarks()).toBe(true);
     await loadForVideo(OTHER_VIDEO_ID);
-    expect(canUndoFragments()).toBe(false);
-    expect(canRedoFragments()).toBe(false);
+    expect(canUndoMarks()).toBe(false);
+    expect(canRedoMarks()).toBe(false);
   });
 });
 
@@ -181,7 +173,7 @@ describe("a video saved by its first fragment", () => {
 
   beforeEach(() => {
     chromeMock = installChromeMock();
-    setPlayerState({ videoId: VIDEO_ID, fragmentHistory: emptyHistory() });
+    setPlayerState({ videoId: VIDEO_ID, markHistory: emptyHistory() });
     seed([]);
     updateSettings({ start: NEW_RANGE.start });
     updateSettings({ end: NEW_RANGE.end });

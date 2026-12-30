@@ -36,10 +36,9 @@ export function setPanelShown(visible: boolean): void {
   if (panelState().mounted) panelStore.setState({ visible });
 }
 
-export function togglePanel(): void {
+export function showPanelWindow(): void {
   mountPanel();
-  const show = !panelState().visible;
-  panelStore.setState((s) => ({ visible: show, flashes: show ? s.flashes + 1 : s.flashes }));
+  panelStore.setState((s) => ({ visible: true, flashes: s.flashes + 1 }));
 }
 
 function claimAutoOpen(videoId: string | null): boolean {

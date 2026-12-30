@@ -18,9 +18,13 @@ import {
   renamedTags,
   roundToStep,
   type SavedEntry,
+  type SnapSide,
   type SpeedMode,
   speedModeFlags,
   type VideoSettings,
+  type WindowId,
+  type WindowMode,
+  type WindowPrefs,
   withoutTagName,
   withTag,
   withTagName,
@@ -76,7 +80,6 @@ function applySpeedIfEnabled(): void {
   if (isLooping(playerState())) applySpeed();
 }
 
-/** @internal */
 export function setEnabled(enabled: boolean): void {
   updateSettings({ enabled });
   if (!enabled) {
@@ -181,20 +184,21 @@ function applyStoredLanguage(): void {
   setLanguage(isLanguage(stored) ? stored : detectLanguage(navigator.languages));
 }
 
-export function setPanelSpot(spot: PanelSpot): void {
-  updateGlobal({ panelX: spot.x, panelY: spot.y });
+function updateWindow(id: WindowId, patch: Partial<WindowPrefs>): void {
+  const { windows } = playerState().global;
+  updateGlobal({ windows: { ...windows, [id]: { ...windows[id], ...patch } } });
 }
 
-export function persistWindowSpot(): void {
+export function setWindowMode(id: WindowId, mode: WindowMode): void {
+  updateWindow(id, { mode });
   persistGlobal();
 }
 
-export function setFretboardSpot(spot: PanelSpot): void {
-  updateGlobal({ fretboardX: spot.x, fretboardY: spot.y });
+export function moveWindow(id: WindowId, spot: PanelSpot, snap: SnapSide | null): void {
+  updateWindow(id, { spot, snap });
 }
 
-export function setFretboardShown(fretboardShown: boolean): void {
-  updateGlobal({ fretboardShown });
+export function persistWindows(): void {
   persistGlobal();
 }
 
@@ -226,7 +230,7 @@ export async function removeSaved(videoId: string): Promise<void> {
   await removeSavedEntry(videoId);
   if (videoId === playerState().videoId) {
     applySettings(normalizeVideoSettings(null), false);
-    setPlayerState({ stats: emptyStats(), statsUndo: null, fragmentHistory: emptyHistory() });
+    setPlayerState({ stats: emptyStats(), statsUndo: null, markHistory: emptyHistory() });
   }
   noteSavedChanged();
   await pruneTags();
@@ -342,7 +346,7 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
     videoId,
     activePointId: null,
     statsUndo: null,
-    fragmentHistory: emptyHistory(),
+    markHistory: emptyHistory(),
     settings: normalizeVideoSettings(null),
     stats: emptyStats(),
   });

@@ -1,14 +1,19 @@
-import { type FretPoint, pointNear, roundToStep, withoutPoint, withPoint } from "../core";
+import {
+  type FretboardState,
+  isOutsideLoop,
+  pointNear,
+  roundToStep,
+  withoutPoint,
+  withPoint,
+  withPointState,
+} from "../core";
 
-import { persistToSaved } from "./actions";
-import { followPoints, forgetReachedPoint, showPoint } from "./pointTracking";
+import { setEnabled } from "./actions";
+import { cancelTail } from "./loop";
+import { commitMarks } from "./marks";
+import { showPoint } from "./pointTracking";
 import { runtime } from "./runtime";
-import { playerState, updateSettings } from "./store";
-
-function setPoints(points: FretPoint[], createSaved: boolean): void {
-  updateSettings({ points });
-  void persistToSaved({ points }, createSaved);
-}
+import { isLooping, playerState } from "./store";
 
 export function addPointAtCurrentTime(): void {
   const { video } = runtime;
@@ -16,16 +21,30 @@ export function addPointAtCurrentTime(): void {
   const time = roundToStep(video.currentTime);
   const current = playerState().settings.points;
   const next = withPoint(current, time);
-  if (next !== current) setPoints(next, true);
+  if (next !== current) commitMarks({ points: next }, true);
   const added = pointNear(next, time);
-  if (!added) return;
-  runtime.reachedPointId = added.id;
-  showPoint(added.id);
+  if (added) showPoint(added.id);
 }
 
 export function removePoint(id: string): void {
-  setPoints(withoutPoint(playerState().settings.points, id), false);
-  forgetReachedPoint();
-  showPoint(null);
-  followPoints(runtime.video?.currentTime ?? null);
+  commitMarks({ points: withoutPoint(playerState().settings.points, id) }, false);
+}
+
+export function setPointState(id: string, state: FretboardState): void {
+  const current = playerState().settings.points;
+  const next = withPointState(current, id, state);
+  if (next !== current) commitMarks({ points: next }, false);
+}
+
+export function goToPoint(id: string): void {
+  const { video } = runtime;
+  const state = playerState();
+  const point = state.settings.points.find((p) => p.id === id);
+  if (!video || !point) return;
+  const { start, end } = state.settings;
+  if (isLooping(state) && isOutsideLoop(point.time, start, end)) setEnabled(false);
+  cancelTail();
+  video.currentTime = point.time;
+  runtime.reachedPointId = id;
+  showPoint(id);
 }

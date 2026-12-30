@@ -2,14 +2,14 @@ import { findShortcut, type KeyPress, type ShortcutAction } from "../core";
 import {
   addPointAtCurrentTime,
   playerState,
-  redoFragments,
+  redoMarks,
   runtime,
   saveCurrent,
   setEndFromVideo,
   setStartFromVideo,
   toggleEnabled,
   toggleLoopPlayback,
-  undoFragments,
+  undoMarks,
 } from "../player";
 import { isEditingNote } from "../store";
 import { isWatchPage } from "../youtube";
@@ -23,8 +23,8 @@ const SHORTCUT_HANDLERS: Record<ShortcutAction, () => void> = {
   setStart: setStartFromVideo,
   setEnd: setEndFromVideo,
   addPoint: addPointAtCurrentTime,
-  undo: undoFragments,
-  redo: redoFragments,
+  undo: undoMarks,
+  redo: redoMarks,
 };
 
 const heldCodes = new Set<string>();

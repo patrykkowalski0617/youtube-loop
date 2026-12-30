@@ -39,3 +39,13 @@ export const CLOSE_SVG = svg(
 );
 
 export const FRETBOARD_SVG = svg("M2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2zM7 6h1v12H7zm8 0h1v12h-1z");
+
+export const MINIMIZE_SVG = svg("M6 17h12v2H6z");
+
+export const FRAGMENTS_SVG = svg("M3 5h12v3H3zm6 5.5h12v3H9zM5 16h10v3H5z");
+
+export const CHORD_SVG = svg(
+  "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+);
+
+export const SHAPE_SVG = svg("M5 4h4v4H5zm10 3h4v4h-4zM5 16h4v4H5zm10-2h4v4h-4z");

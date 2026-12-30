@@ -6,7 +6,7 @@ import {
   panelState,
   resetPanel,
   setPanelShown,
-  togglePanel,
+  showPanelWindow,
   unmountPanel,
 } from "./panel";
 
@@ -46,20 +46,15 @@ describe("panel state", () => {
   });
 });
 
-describe("togglePanel", () => {
-  it("mounts the panel and shows it, then hides it", () => {
-    togglePanel();
+describe("showPanelWindow", () => {
+  it("mounts the panel and shows it", () => {
+    showPanelWindow();
     expect(panelState()).toMatchObject({ mounted: true, visible: true });
-    togglePanel();
-    expect(panelState().visible).toBe(false);
   });
 
-  it("asks for a flash only when it shows the panel", () => {
-    togglePanel();
-    expect(panelState().flashes).toBe(1);
-    togglePanel();
-    expect(panelState().flashes).toBe(1);
-    togglePanel();
+  it("asks for a flash every time", () => {
+    showPanelWindow();
+    showPanelWindow();
     expect(panelState().flashes).toBe(2);
   });
 });

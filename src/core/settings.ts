@@ -6,10 +6,10 @@ import {
   DEFAULT_TAIL_SECONDS,
 } from "./constants";
 import { normalizeFragments } from "./fragments";
-import { normalizeSpotValue } from "./panelPosition";
 import { normalizePoints } from "./points";
 import { normalizeTagNames } from "./tags";
 import { type GlobalSettings, type VideoSettings } from "./types";
+import { defaultWindows, normalizeWindows } from "./windows";
 
 export const defaultVideoSettings = (): VideoSettings => ({
   start: null,
@@ -29,18 +29,12 @@ export const defaultVideoSettings = (): VideoSettings => ({
 export const defaultGlobalSettings = (): GlobalSettings => ({
   tail: DEFAULT_TAIL_SECONDS,
   lang: null,
-  panelX: null,
-  panelY: null,
-  fretboardX: null,
-  fretboardY: null,
-  fretboardShown: true,
+  windows: defaultWindows(),
 });
 
 const numberOr = (v: unknown, fallback: number): number =>
   typeof v === "number" && Number.isFinite(v) ? v : fallback;
 const numberOrNull = (v: unknown): number | null => (typeof v === "number" ? v : null);
-const spotOrNull = (v: unknown): number | null =>
-  typeof v === "number" ? normalizeSpotValue(v) : null;
 const booleanOr = (v: unknown, fallback: boolean): boolean =>
   typeof v === "boolean" ? v : fallback;
 
@@ -67,15 +61,11 @@ export function normalizeVideoSettings(raw: unknown): VideoSettings {
 export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
   const d = defaultGlobalSettings();
   if (typeof raw !== "object" || raw === null) return d;
-  const r = raw as Partial<Record<keyof GlobalSettings, unknown>>;
+  const r = raw as Partial<Record<keyof GlobalSettings | "panelX" | "panelY", unknown>>;
   return {
     tail: numberOr(r.tail, d.tail),
     lang: typeof r.lang === "string" ? r.lang : d.lang,
-    panelX: spotOrNull(r.panelX),
-    panelY: spotOrNull(r.panelY),
-    fretboardX: spotOrNull(r.fretboardX),
-    fretboardY: spotOrNull(r.fretboardY),
-    fretboardShown: booleanOr(r.fretboardShown, d.fretboardShown),
+    windows: normalizeWindows(r.windows, { x: r.panelX, y: r.panelY }),
   };
 }
 

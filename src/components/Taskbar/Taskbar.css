@@ -1,0 +1,90 @@
+#ytloop-taskbar {
+  display: flex;
+  position: fixed;
+  bottom: var(--space-2);
+  left: 50%;
+  z-index: var(--z-taskbar);
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  box-shadow: 0 10px 30px var(--shadow-cast);
+  color-scheme: var(--color-scheme);
+  translate: -50% 0;
+}
+
+#ytloop-taskbar * {
+  box-sizing: border-box;
+}
+
+#ytloop-taskbar .ytloop-history {
+  display: flex;
+  gap: var(--space-1);
+  padding-left: var(--space-1);
+  border-left: 1px solid var(--border);
+}
+
+#ytloop-taskbar .ytloop-task {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--control-height-lg);
+  height: var(--control-height-lg);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  cursor: pointer;
+}
+
+#ytloop-taskbar .ytloop-task span {
+  display: inline-flex;
+}
+
+#ytloop-taskbar .ytloop-task svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+#ytloop-taskbar .ytloop-task[data-state="open"] {
+  border-bottom-color: var(--accent);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+#ytloop-taskbar .ytloop-task[data-state="minimized"] {
+  border-bottom-color: var(--border-strong);
+}
+
+#ytloop-taskbar .ytloop-task:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
+#ytloop-taskbar .ytloop-task:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  #ytloop-taskbar .ytloop-task:enabled:hover {
+    background: var(--state-hover);
+  }
+}
+
+@media (max-width: 599px) {
+  #ytloop-taskbar .ytloop-task span.ytloop-task-label {
+    display: none;
+  }
+}
