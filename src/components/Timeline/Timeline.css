@@ -20,9 +20,7 @@
   border-radius: var(--radius-sm);
   background: var(--timeline-fill);
   color-scheme: var(--timeline-scheme);
-  box-shadow:
-    var(--timeline-bevel),
-    0 1px 4px var(--timeline-shade);
+  box-shadow: 0 0 3px var(--timeline-shade);
   cursor: pointer;
   pointer-events: auto;
   transition: background var(--duration-fast) var(--ease-out);
@@ -107,13 +105,18 @@
   display: flex;
   margin-bottom: var(--space-1);
   overflow: hidden;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: 0 2px 8px var(--shadow-cast);
   pointer-events: auto;
 }
 
 #ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn {
   height: var(--control-height-icon);
   padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
   color: var(--fg-muted);
   font-family: var(--font);
   font-size: var(--text-body);
@@ -121,9 +124,19 @@
   cursor: pointer;
 }
 
+#ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn + .ytloop-dock-btn {
+  border-left: 1px solid var(--border);
+}
+
 #ytloop-timeline .ytloop-timeline-dock .ytloop-dock-merge {
   color: var(--accent);
   font-weight: var(--weight-bold);
+}
+
+@media (hover: hover) {
+  #ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn:enabled:hover {
+    background: var(--state-hover);
+  }
 }
 
 #ytloop-timeline .ytloop-timeline-bar.is-draft {

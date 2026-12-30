@@ -276,6 +276,10 @@ export const en = {
   fretboard: {
     addPointTitle: "Add a point at the current time (P)",
     removePoint: "Remove point",
+    noteNames: "Show note names",
+    noteNamesKey: "C",
+    intervals: "Show intervals",
+    intervalsKey: "1",
     pickPoint: "Click a point or play up to one to set its chord.",
     chordFirst: "Choose a chord for this point first.",
     marker: (time: string) => `Fretboard point at ${time}`,

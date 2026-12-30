@@ -1,4 +1,4 @@
-:is(.ytloop-window, #ytloop-drawer) .ytloop-segmented {
+:is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar) .ytloop-segmented {
   display: inline-grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
@@ -11,7 +11,7 @@
   box-shadow: var(--elevation-well);
 }
 
-:is(.ytloop-window, #ytloop-drawer) .ytloop-segmented-btn {
+:is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar) .ytloop-segmented-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,13 +32,14 @@
     color var(--duration-fast) var(--ease-out);
 }
 
-:is(.ytloop-window, #ytloop-drawer) .ytloop-segmented-btn input {
+:is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar) .ytloop-segmented-btn input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-:is(.ytloop-window, #ytloop-drawer) .ytloop-segmented-btn:is(.selected, :has(input:checked)) {
+:is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar)
+  .ytloop-segmented-btn:is(.selected, :has(input:checked)) {
   border-color: var(--edge-raised);
   background: var(--key);
   box-shadow: var(--elevation-key);
@@ -46,12 +47,13 @@
   font-weight: var(--weight-bold);
 }
 
-:is(.ytloop-window, #ytloop-drawer) .ytloop-segmented-btn:has(input:focus-visible) {
+:is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar)
+  .ytloop-segmented-btn:has(input:focus-visible) {
   outline: 2px solid var(--accent-ring);
 }
 
 @media (hover: hover) {
-  :is(.ytloop-window, #ytloop-drawer)
+  :is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar)
     .ytloop-segmented-btn:not(.selected, :has(input:checked)):hover {
     background: var(--state-hover);
     color: var(--fg);

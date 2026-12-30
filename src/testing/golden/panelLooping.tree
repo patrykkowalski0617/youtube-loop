@@ -88,6 +88,14 @@
         <path d="M8 4 1 11l7 7 7-7zm7 2h8v2h-8z" fill="currentColor" />
       </svg>
     </button>
+    <div class="ytloop-note-labels ytloop-segmented">
+      <button class="selected ytloop-segmented-btn" title="Show note names">
+        "C"
+      </button>
+      <button class="ytloop-segmented-btn" title="Show intervals">
+        "1"
+      </button>
+    </div>
   </div>
   <div class="ytloop-task-group">
     <button aria-pressed="true" class="ytloop-task" data-state="open" data-task="fragments" title="Fragments">

@@ -294,6 +294,10 @@ export const pl: Dictionary = {
   fretboard: {
     addPointTitle: "Dodaj punkt w bieżącej chwili (P)",
     removePoint: "Usuń punkt",
+    noteNames: "Pokaż nazwy dźwięków",
+    noteNamesKey: "C",
+    intervals: "Pokaż interwały",
+    intervalsKey: "1",
     pickPoint: "Kliknij punkt albo odtwórz film do punktu, żeby ustawić jego akord.",
     chordFirst: "Najpierw wybierz akord dla tego punktu.",
     marker: (time: string) => `Punkt gryfu w ${time}`,

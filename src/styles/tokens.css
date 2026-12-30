@@ -43,29 +43,24 @@
   --state-hover: color-mix(in oklab, var(--fg) 8%, transparent);
   --accent-wash: color-mix(in oklab, var(--accent) 12%, transparent);
   --accent-ring: color-mix(in oklab, var(--accent) 45%, transparent);
-  --shadow-cast: color-mix(in oklab, var(--c-black) 85%, transparent);
-  --shadow-contact: color-mix(in oklab, var(--c-black) 65%, transparent);
+  --shadow-cast: color-mix(in oklab, var(--c-black) 55%, transparent);
+  --shadow-contact: color-mix(in oklab, var(--c-black) 38%, transparent);
 
-  --edge-light: color-mix(in oklab, var(--fg) 22%, var(--bg));
-  --edge-shade: color-mix(in oklab, var(--c-black) 70%, var(--bg));
+  --edge-light: color-mix(in oklab, var(--fg) 14%, var(--bg));
+  --edge-shade: color-mix(in oklab, var(--c-black) 40%, var(--bg));
   --edge-raised: var(--edge-light) var(--edge-shade) var(--edge-shade) var(--edge-light);
   --edge-sunken: var(--edge-shade) var(--edge-light) var(--edge-light) var(--edge-shade);
 
   --chassis: linear-gradient(
     160deg,
-    color-mix(in oklab, var(--fg) 8%, var(--bg)),
+    color-mix(in oklab, var(--fg) 4%, var(--bg)),
     var(--bg) 45%,
-    color-mix(in oklab, var(--c-black) 22%, var(--bg))
+    color-mix(in oklab, var(--c-black) 12%, var(--bg))
   );
   --key: linear-gradient(
     160deg,
-    color-mix(in oklab, var(--fg) 18%, var(--bg)),
-    color-mix(in oklab, var(--fg) 6%, var(--bg))
-  );
-  --key-hover: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--fg) 26%, var(--bg)),
-    color-mix(in oklab, var(--fg) 10%, var(--bg))
+    color-mix(in oklab, var(--fg) 12%, var(--bg)),
+    color-mix(in oklab, var(--fg) 7%, var(--bg))
   );
   --key-down: linear-gradient(
     160deg,
@@ -76,20 +71,12 @@
   --display-ink: var(--c-ember-ink);
 
   --elevation-key:
-    inset 0 1px 0 color-mix(in oklab, var(--fg) 12%, transparent), 0 1px 2px var(--shadow-contact),
-    0 3px 5px -2px var(--shadow-cast);
-  --elevation-key-down:
-    inset 0 2px 4px var(--shadow-cast),
-    inset 0 -1px 0 color-mix(in oklab, var(--fg) 8%, transparent);
-  --elevation-well:
-    inset 1px 2px 4px var(--shadow-cast), 0 1px 0 color-mix(in oklab, var(--fg) 8%, transparent);
-  --elevation-resting:
-    6px 14px 14px -8px var(--shadow-cast), 4px 6px 12px -4px var(--shadow-contact),
-    0 2px 4px var(--shadow-contact);
-  --elevation-floating:
-    14px 30px 34px -14px var(--shadow-cast), 8px 14px 22px -8px var(--shadow-contact),
-    0 3px 7px var(--shadow-contact), -6px -12px 24px -8px var(--shadow-contact);
-  --elevation-docked: -14px 0 34px -8px var(--shadow-cast), -3px 0 8px var(--shadow-contact);
+    inset 0 1px 0 color-mix(in oklab, var(--fg) 7%, transparent), 0 1px 2px var(--shadow-contact);
+  --elevation-key-down: inset 0 1px 3px var(--shadow-cast);
+  --elevation-well: inset 0 1px 3px var(--shadow-cast);
+  --elevation-resting: 0 6px 12px -6px var(--shadow-cast), 0 1px 3px var(--shadow-contact);
+  --elevation-floating: 0 12px 26px -10px var(--shadow-cast), 0 2px 6px var(--shadow-contact);
+  --elevation-docked: -8px 0 24px -8px var(--shadow-cast);
 
   --fretboard-elevation: var(--elevation-resting);
   --chord-dial-elevation: var(--elevation-floating);
@@ -157,6 +144,8 @@
   --ytloop-chart-columns: 7;
 
   --duration-fast: 120ms;
+  --press-light: 0.93;
+  --hover-light: 1.12;
   --duration-base: 220ms;
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-burst: cubic-bezier(0.34, 0.12, 0.2, 1);
@@ -195,9 +184,6 @@
   --fragment-hover-glow-blur: 5px;
   --fragment-list-glow: color-mix(in oklab, var(--c-ink-0) 15%, transparent);
   --timeline-shade: color-mix(in oklab, var(--c-ink-950) 70%, transparent);
-  --timeline-bevel:
-    inset 0 1px 0 var(--c-ink-0),
-    inset 0 -3px 3px -1px color-mix(in oklab, var(--c-black) 40%, transparent);
   --timeline-note-hint: color-mix(in oklab, var(--c-ink-950) 55%, var(--c-ink-0));
 
   --point-hit: 14px;
@@ -215,7 +201,7 @@
   --z-markers: 30;
   --z-timeline: 31;
   --z-page-overlay: 2000;
-  --z-window: 2147483000;
-  --z-drawer: 2147483100;
-  --z-taskbar: 2147483647;
+  --z-window: 2147000000;
+  --z-drawer: 2147200000;
+  --z-taskbar: 2147400000;
 }

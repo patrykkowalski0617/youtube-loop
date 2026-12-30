@@ -143,6 +143,11 @@ export function setTail(value: number): void {
   persistGlobal();
 }
 
+export function setShowIntervals(showIntervals: boolean): void {
+  updateGlobal({ showIntervals });
+  persistGlobal();
+}
+
 export function setSpeedMode(mode: SpeedMode): void {
   updateSettings(speedModeFlags(mode));
   persistSettings();

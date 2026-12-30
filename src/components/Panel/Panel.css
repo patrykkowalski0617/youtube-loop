@@ -229,11 +229,8 @@
   }
 }
 
-.ytloop-window .ytloop-lap:active,
-.ytloop-window .ytloop-now:active,
-.ytloop-window .ytloop-advance:enabled:active,
-.ytloop-window .ytloop-icon-btn:active {
-  transform: translateY(1px);
+.ytloop-window .ytloop-now:active {
+  filter: brightness(var(--press-light));
 }
 
 .ytloop-window .ytloop-aside-count {

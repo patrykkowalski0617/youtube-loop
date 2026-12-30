@@ -9,13 +9,14 @@ import {
 import { PackageSurface } from "@/components/PackageSurface";
 import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";
 import { type FretPoint } from "@/core";
-import { useLanguage } from "@/hooks";
+import { useLanguage, usePlayerStore } from "@/hooks";
 import { setPointState } from "@/player";
 
 import { useDraggedRange } from "./hooks";
 
 export function FretboardBoard({ point }: { point: FretPoint | null }) {
   const language = useLanguage();
+  const showIntervals = usePlayerStore((s) => s.global.showIntervals);
   const [controller] = useState(createFretboardController);
   const state = point?.state ?? null;
   const { draft, drag } = useDraggedRange((range) => {
@@ -29,6 +30,7 @@ export function FretboardBoard({ point }: { point: FretPoint | null }) {
         range={draft ?? state?.range ?? FULL_NECK}
         editable={false}
         shapeSelector={false}
+        showIntervals={showIntervals}
         language={language}
         woodTexture={chrome.runtime.getURL(DEFAULT_WOOD_TEXTURE)}
         events={{ onRangeChange: drag }}

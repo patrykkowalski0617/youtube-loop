@@ -1,8 +1,7 @@
 .ytloop-window,
 #ytloop-taskbar,
 .ytloop-drawer,
-#ytloop-drawer .ytloop-lang-menu,
-#ytloop-timeline .ytloop-timeline-dock {
+#ytloop-drawer .ytloop-lang-menu {
   border: 1px solid;
   border-color: var(--edge-raised);
   background: var(--chassis);
@@ -10,8 +9,7 @@
 
 .ytloop-window,
 #ytloop-taskbar,
-#ytloop-drawer .ytloop-lang-menu,
-#ytloop-timeline .ytloop-timeline-dock {
+#ytloop-drawer .ytloop-lang-menu {
   box-shadow: var(--elevation-floating);
 }
 
@@ -25,7 +23,6 @@
 .ytloop-window .ytloop-advance,
 .ytloop-window .ytloop-lap,
 .ytloop-window .ytloop-aside-dock .ytloop-dock-btn,
-#ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn,
 #ytloop-drawer .ytloop-setting-row,
 #ytloop-drawer .ytloop-account-btn,
 #ytloop-drawer .ytloop-saved-undo-btn,
@@ -64,6 +61,27 @@
   box-shadow: var(--elevation-key);
 }
 
+#ytloop-taskbar .ytloop-task,
+.ytloop-window .ytloop-icon-btn,
+.ytloop-drawer .ytloop-icon-btn,
+.ytloop-window .ytloop-advance,
+.ytloop-window .ytloop-lap,
+.ytloop-window .ytloop-aside-dock .ytloop-dock-btn,
+#ytloop-drawer .ytloop-setting-row,
+#ytloop-drawer .ytloop-account-btn,
+#ytloop-drawer .ytloop-saved-undo-btn,
+#ytloop-drawer .ytloop-undo-record,
+#ytloop-drawer .ytloop-shortcut-key,
+.ytloop-tag-add,
+.ytloop-tag-option,
+#ytloop-drawer .ytloop-drawer-sort select {
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    filter var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
 @media (hover: hover) {
   #ytloop-taskbar .ytloop-task:not(:disabled):hover,
   .ytloop-window .ytloop-icon-btn:not(:disabled):hover,
@@ -71,7 +89,6 @@
   .ytloop-window .ytloop-advance:not(:disabled):hover,
   .ytloop-window .ytloop-lap:not(:disabled):hover,
   .ytloop-window .ytloop-aside-dock .ytloop-dock-btn:not(:disabled):hover,
-  #ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn:not(:disabled):hover,
   #ytloop-drawer .ytloop-setting-row:not(:disabled):hover,
   #ytloop-drawer .ytloop-account-btn:not(:disabled):hover,
   #ytloop-drawer .ytloop-saved-undo-btn:not(:disabled):hover,
@@ -80,7 +97,7 @@
   .ytloop-tag-add:not(:disabled):hover,
   .ytloop-tag-option:not(:disabled):hover,
   #ytloop-drawer .ytloop-drawer-sort select:not(:disabled):hover {
-    background: var(--key-hover);
+    filter: brightness(var(--hover-light));
   }
 }
 
@@ -90,7 +107,6 @@
 .ytloop-window .ytloop-advance:not(:disabled):active,
 .ytloop-window .ytloop-lap:not(:disabled):active,
 .ytloop-window .ytloop-aside-dock .ytloop-dock-btn:not(:disabled):active,
-#ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn:not(:disabled):active,
 #ytloop-drawer .ytloop-setting-row:not(:disabled):active,
 #ytloop-drawer .ytloop-account-btn:not(:disabled):active,
 #ytloop-drawer .ytloop-saved-undo-btn:not(:disabled):active,
@@ -98,7 +114,11 @@
 #ytloop-drawer .ytloop-shortcut-key:not(:disabled):active,
 .ytloop-tag-add:not(:disabled):active,
 .ytloop-tag-option:not(:disabled):active,
-#ytloop-drawer .ytloop-drawer-sort select:not(:disabled):active,
+#ytloop-drawer .ytloop-drawer-sort select:not(:disabled):active {
+  box-shadow: var(--elevation-key-down);
+  filter: brightness(var(--press-light));
+}
+
 #ytloop-taskbar .ytloop-task[data-state="open"],
 #ytloop-taskbar .ytloop-task[aria-expanded="true"],
 #ytloop-taskbar .ytloop-task[aria-pressed="true"] {

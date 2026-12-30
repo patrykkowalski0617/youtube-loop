@@ -103,4 +103,5 @@ export interface GlobalSettings {
   tail: number;
   lang: string | null;
   windows: WindowLayout;
+  showIntervals: boolean;
 }

@@ -31,6 +31,15 @@
   shapes are picked in their own window.
 - The chord dial is bare and fixed at the bottom right.
 
+## Next: the piano
+
+The package is getting a piano. When it arrives:
+
+- the taskbar gets a piano key next to the fretboard key;
+- one instrument at a time: switching one on switches the other off;
+- the piano is shown where the fretboard is now;
+- the note name / interval switch drives it too.
+
 ## Open
 
 | id   | what                                                    | why it matters here                                                                |
