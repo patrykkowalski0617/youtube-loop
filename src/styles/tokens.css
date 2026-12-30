@@ -140,12 +140,14 @@
   --package-text: 16px;
   --chord-dial-width: 360px;
   --window-top: 360px;
+  --masthead-height: 56px;
   --taskbar-clearance: 72px;
   --shape-window-width: 288px;
 
   --z-raised: 1;
   --z-markers: 30;
   --z-timeline: 31;
+  --z-page-overlay: 2000;
   --z-window: 2147483000;
   --z-drawer: 2147483100;
   --z-taskbar: 2147483647;

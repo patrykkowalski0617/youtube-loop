@@ -10,6 +10,7 @@
 @import "../components/Taskbar/Taskbar.css";
 @import "../components/Timeline/Timeline.css";
 @import "../components/PackageSurface/PackageSurface.css";
+@import "../components/PageFretboard/PageFretboard.css";
 @import "../components/ChordWindow/ChordWindow.css";
 @import "../components/ShapeWindow/ShapeWindow.css";
 @import "./segmented.css";

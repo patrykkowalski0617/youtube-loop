@@ -1,0 +1,10 @@
+#ytloop-fretboard {
+  position: absolute;
+  top: var(--masthead-height);
+  right: 0;
+  left: 0;
+  z-index: var(--z-page-overlay);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}

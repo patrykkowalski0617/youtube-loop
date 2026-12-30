@@ -59,7 +59,7 @@ segment over and over.
   puts a point on the video timeline, and picking a chord with no point active
   adds one. The chord dial and the shape picker set what the point shows;
   playback reaching it, or a click on its marker (which also seeks there), puts
-  that on the fretboard, which sits under YouTube's header and scrolls with the
+  that on the fretboard, which lies over the video just under YouTube's header and scrolls with the
   page. The fretboard and the dial are shown and hidden from the taskbar.
   Adding, changing and removing points can be undone.
 - Follows YouTube's light and dark theme and its in-page navigation (switching

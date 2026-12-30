@@ -22,10 +22,13 @@
 - A pick saves the state on the active point. Point changes share the undo
   history with fragments.
 
-## Done (v3.12.0)
+## Done (v3.12.1)
 
-- The fretboard is bare, at the top of YouTube's watch column
-  (`ytd-watch-flexy`), so it pushes the video down and scrolls with the page.
+- The fretboard is bare and lies over the video, just under YouTube's header.
+  It is appended to `body`, out of YouTube's layout, scrolls with the page and
+  slides beneath the header.
+- The package's elevation shadows are left unset and its shape selector is off:
+  shapes are picked in their own window.
 - The chord dial is bare and fixed at the bottom right.
 
 ## Open
