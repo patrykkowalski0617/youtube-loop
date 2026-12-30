@@ -111,13 +111,7 @@
     <section class="ytloop-tempo">
       <div class="ytloop-segmented">
         <label class="ytloop-segmented-btn">
-          <input checked id="ytloop-mode-off" name="ytloop-speed-mode" type="radio" value="off" .value="off" .checked=true />
-          <span>
-            "Full speed"
-          </span>
-        </label>
-        <label class="ytloop-segmented-btn">
-          <input id="ytloop-mode-fixed" name="ytloop-speed-mode" type="radio" value="fixed" .value="fixed" .checked=false />
+          <input checked id="ytloop-mode-fixed" name="ytloop-speed-mode" type="radio" value="fixed" .value="fixed" .checked=true />
           <span>
             "Fixed"
           </span>
@@ -130,7 +124,7 @@
         </label>
       </div>
       <div class="ytloop-fields">
-        <div class="ytloop-mode-group" hidden id="ytloop-const-fields">
+        <div class="ytloop-mode-group" id="ytloop-const-fields">
           <label class="ytloop-field">
             <span>
               "Speed"
@@ -164,6 +158,12 @@
           </span>
           <input autocomplete="off" id="ytloop-tail" inputmode="decimal" spellcheck="false" type="text" .value="1" />
         </label>
+        <button aria-pressed="true" class="ytloop-lamp-key" id="ytloop-full-speed" type="button">
+          <span aria-hidden="true" class="ytloop-lamp" />
+          <span class="ytloop-lamp-legend">
+            "Full speed"
+          </span>
+        </button>
       </div>
     </section>
   </div>

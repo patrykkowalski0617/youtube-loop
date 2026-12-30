@@ -20,6 +20,7 @@ import {
   type SavedEntry,
   type SpeedMode,
   speedModeFlags,
+  speedModeOf,
   type VideoSettings,
   type WindowId,
   type WindowMode,
@@ -150,7 +151,8 @@ export function setSpeedMode(mode: SpeedMode): void {
 
 export function setConstSpeed(value: number): void {
   updateSettings({ constSpeed: Number.isFinite(value) ? clampSpeed(value) : DEFAULT_CONST_SPEED });
-  if (playerState().settings.constEnabled) applySpeedIfEnabled();
+  if (speedModeOf(playerState().settings) === "off") setSpeedMode("fixed");
+  else if (playerState().settings.constEnabled) applySpeedIfEnabled();
   commit();
 }
 

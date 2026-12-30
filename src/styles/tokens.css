@@ -5,7 +5,7 @@
 }
 
 :root {
-  --color-scheme: light;
+  --color-scheme: dark;
   --c-brand: oklch(0.631 0.255 23.6);
   --c-brand-dark: oklch(0.583 0.236 24.6);
   --c-brand-soft: oklch(0.694 0.199 15.4);
@@ -13,6 +13,7 @@
   --c-ink-850: oklch(0.239 0.005 60);
   --c-ink-50: oklch(0.958 0.004 60);
   --c-ink-0: oklch(1 0 90);
+  --c-black: oklch(0 0 0);
   --c-tempo: oklch(0.574 0.195 257.9);
   --c-tempo-light: oklch(0.766 0.108 259.8);
   --c-mark-start: oklch(0.881 0.181 94);
@@ -23,11 +24,11 @@
   --c-ember-glow: oklch(0.923 0.071 79.8);
   --c-ember-ink: oklch(0.936 0.054 76.9);
 
-  --bg: var(--c-ink-0);
-  --fg: var(--c-ink-950);
-  --accent: var(--c-brand);
-  --accent-strong: var(--c-brand-dark);
-  --tempo: var(--c-tempo);
+  --bg: var(--c-ink-850);
+  --fg: var(--c-ink-50);
+  --accent: var(--c-brand-soft);
+  --accent-strong: var(--c-brand);
+  --tempo: var(--c-tempo-light);
 
   --fg-muted: color-mix(in oklab, var(--fg) 62%, var(--bg));
   --fg-faint: color-mix(in oklab, var(--fg) 42%, var(--bg));
@@ -38,7 +39,65 @@
   --state-hover: color-mix(in oklab, var(--fg) 8%, transparent);
   --accent-wash: color-mix(in oklab, var(--accent) 12%, transparent);
   --accent-ring: color-mix(in oklab, var(--accent) 45%, transparent);
-  --shadow-cast: color-mix(in oklab, var(--c-ink-950) 30%, transparent);
+  --shadow-cast: color-mix(in oklab, var(--c-black) 85%, transparent);
+  --shadow-contact: color-mix(in oklab, var(--c-black) 65%, transparent);
+
+  --edge-light: color-mix(in oklab, var(--fg) 22%, var(--bg));
+  --edge-shade: color-mix(in oklab, var(--c-black) 70%, var(--bg));
+  --edge-raised: var(--edge-light) var(--edge-shade) var(--edge-shade) var(--edge-light);
+  --edge-sunken: var(--edge-shade) var(--edge-light) var(--edge-light) var(--edge-shade);
+
+  --chassis: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--fg) 8%, var(--bg)),
+    var(--bg) 45%,
+    color-mix(in oklab, var(--c-black) 22%, var(--bg))
+  );
+  --key: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--fg) 18%, var(--bg)),
+    color-mix(in oklab, var(--fg) 6%, var(--bg))
+  );
+  --key-hover: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--fg) 26%, var(--bg)),
+    color-mix(in oklab, var(--fg) 10%, var(--bg))
+  );
+  --key-down: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--c-black) 30%, var(--bg)),
+    color-mix(in oklab, var(--fg) 8%, var(--bg))
+  );
+  --well: color-mix(in oklab, var(--c-black) 45%, var(--bg));
+  --display-ink: var(--c-ember-ink);
+
+  --elevation-key:
+    inset 0 1px 0 color-mix(in oklab, var(--fg) 12%, transparent), 0 1px 2px var(--shadow-contact),
+    0 3px 5px -2px var(--shadow-cast);
+  --elevation-key-down:
+    inset 0 2px 4px var(--shadow-cast),
+    inset 0 -1px 0 color-mix(in oklab, var(--fg) 8%, transparent);
+  --elevation-well:
+    inset 1px 2px 4px var(--shadow-cast), 0 1px 0 color-mix(in oklab, var(--fg) 8%, transparent);
+  --elevation-resting:
+    6px 14px 14px -8px var(--shadow-cast), 4px 6px 12px -4px var(--shadow-contact),
+    0 2px 4px var(--shadow-contact);
+  --elevation-floating:
+    14px 30px 34px -14px var(--shadow-cast), 8px 14px 22px -8px var(--shadow-contact),
+    0 3px 7px var(--shadow-contact), -6px -12px 24px -8px var(--shadow-contact);
+  --elevation-docked: -14px 0 34px -8px var(--shadow-cast), -3px 0 8px var(--shadow-contact);
+
+  --fretboard-elevation: var(--elevation-resting);
+  --chord-dial-elevation: var(--elevation-floating);
+  --chord-dial-switch-elevation: var(--elevation-floating);
+  --shape-picker-elevation: var(--elevation-floating);
+  --shape-selector-elevation: var(--elevation-key);
+  --shape-selector-pressed-elevation: var(--elevation-key-down);
+
+  --lamp-size: 8px;
+  --lamp-off: color-mix(in oklab, var(--accent) 16%, var(--well));
+  --lamp-on: color-mix(in oklab, var(--accent) 80%, var(--c-ink-0));
+  --lamp-glow: 0 0 6px 1px color-mix(in oklab, var(--accent) 70%, transparent);
   --undo-fill: color-mix(in oklab, var(--fg) 13%, var(--bg));
   --section-bg: color-mix(in oklab, var(--fg) 5%, var(--bg));
   --draft-bg: color-mix(in oklab, var(--section-bg) 45%, transparent);
@@ -108,8 +167,8 @@
   --ember-blaze: color-mix(in oklab, var(--c-ember) 75%, transparent);
   --ember-inset: color-mix(in oklab, var(--c-ember) 35%, transparent);
 
-  --tag-lightness: 0.62;
-  --tag-chroma: 0.14;
+  --tag-lightness: 0.78;
+  --tag-chroma: 0.13;
   --tag-input-width: 110px;
   --tag-options-height: 156px;
   --tag-swatch-size: 8px;
@@ -152,17 +211,4 @@
   --z-window: 2147483000;
   --z-drawer: 2147483100;
   --z-taskbar: 2147483647;
-}
-
-:root[dark],
-[dark] {
-  --color-scheme: dark;
-  --bg: var(--c-ink-850);
-  --fg: var(--c-ink-50);
-  --accent: var(--c-brand-soft);
-  --accent-strong: var(--c-brand);
-  --tempo: var(--c-tempo-light);
-  --shadow-cast: color-mix(in oklab, var(--c-ink-950) 55%, transparent);
-  --tag-lightness: 0.78;
-  --tag-chroma: 0.13;
 }

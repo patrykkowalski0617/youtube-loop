@@ -5,6 +5,7 @@ import {
   SPEED_MIN,
   SPEED_MODES,
   SPEED_SCRUB_STEP,
+  type SpeedMode,
   speedModeOf,
   TAIL_MIN,
   TAIL_SCRUB_STEP,
@@ -41,6 +42,8 @@ const decimalField = (apply: (value: number) => void, range: DecimalRange): Numb
   },
 });
 
+const TAB_MODES: SpeedMode[] = SPEED_MODES.filter((option) => option !== "off");
+
 const SPEED_RANGE: DecimalRange = { step: SPEED_SCRUB_STEP, min: SPEED_MIN, max: SPEED_MAX };
 
 const FIELDS = {
@@ -64,17 +67,19 @@ export function Tempo() {
   const mode = speedModeOf(settings);
   const liveSpeed = mode === "ramp" && playing ? tempoText(currentSpeed) : null;
   const values = panelFieldValues(settings, global);
+  const tab: SpeedMode = mode === "ramp" ? "ramp" : "fixed";
+  const fullSpeed = mode === "off";
   return (
     <section className="ytloop-tempo">
       <div className={SEGMENTED_CLASS}>
-        {SPEED_MODES.map((option) => (
+        {TAB_MODES.map((option) => (
           <label key={option} className={SEGMENTED_OPTION_CLASS}>
             <input
               type="radio"
               name={MODE_RADIO_NAME}
               id={modeRadioId(option)}
               value={option}
-              checked={mode === option}
+              checked={tab === option}
               onChange={() => {
                 setSpeedMode(option);
               }}
@@ -87,7 +92,7 @@ export function Tempo() {
         ))}
       </div>
       <div className="ytloop-fields">
-        <div className="ytloop-mode-group" id={panelIds.constFields} hidden={mode !== "fixed"}>
+        <div className="ytloop-mode-group" id={panelIds.constFields} hidden={tab !== "fixed"}>
           <NumberField
             id={panelIds.constSpeed}
             label={t.panel.speed}
@@ -95,7 +100,7 @@ export function Tempo() {
             spec={FIELDS.constSpeed}
           />
         </div>
-        <div className="ytloop-mode-group" id={panelIds.speedFields} hidden={mode !== "ramp"}>
+        <div className="ytloop-mode-group" id={panelIds.speedFields} hidden={tab !== "ramp"}>
           <NumberField
             id={panelIds.speedStart}
             label={t.panel.startSpeed}
@@ -121,6 +126,20 @@ export function Tempo() {
           value={values.tail}
           spec={FIELDS.tail}
         />
+        {tab === "fixed" ? (
+          <button
+            id={panelIds.fullSpeed}
+            type="button"
+            className="ytloop-lamp-key"
+            aria-pressed={fullSpeed}
+            onClick={() => {
+              setSpeedMode(fullSpeed ? "fixed" : "off");
+            }}
+          >
+            <span className="ytloop-lamp" aria-hidden="true" />
+            <span className="ytloop-lamp-legend">{t.panel.speedMode.off}</span>
+          </button>
+        ) : null}
       </div>
     </section>
   );

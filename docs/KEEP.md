@@ -70,8 +70,10 @@ Check this list before every cleanup.
 - The panel, the drawer and the timeline render inside open shadow roots
   (`createSurface`), each with `surface.css` in a `<style>`. The tokens and the
   `@property` declaration stay in the page stylesheet on purpose: custom
-  properties inherit into a shadow tree, so `[dark]` on `<html>` still themes
-  everything, while Chrome ignores `@property` inside a shadow root.
+  properties inherit into a shadow tree from `:root`, while Chrome ignores
+  `@property` inside a shadow root.
+- The surfaces have one dark finish and do not follow YouTube's theme: they are
+  drawn as hardware (`docs/REAL_UI.md`), and hardware keeps its colour.
 - The progress-bar markers and `playerControls.css` stay in
   the page's DOM and stylesheet. They sit inside YouTube's own nodes and borrow
   their layout; a shadow root there would cut them off from it.

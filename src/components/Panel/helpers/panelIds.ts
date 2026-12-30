@@ -13,6 +13,7 @@ export const panelIds = {
   speedTarget: "ytloop-speed-target",
   speedStep: "ytloop-speed-step",
   tail: "ytloop-tail",
+  fullSpeed: "ytloop-full-speed",
   play: "ytloop-play",
   fromStart: "ytloop-from-start",
   enable: "ytloop-enable",

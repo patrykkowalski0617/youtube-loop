@@ -56,6 +56,7 @@ through its folder (`../core`), never through a deep path.
 - Named exports only. Imports in fixed groups (node/vite → third-party → project folders → local), alphabetical within each group; `eslint --fix` enforces this.
 - Colours only through tokens in `src/styles/tokens.css`; `npm run lint:css` fails on a raw colour anywhere else. Before touching `src/styles` or designing a new surface, read the `ui-tokens` skill.
 - UI text only through `src/i18n`. The UI language is English; fix spelling and grammar silently.
+- The UI looks like real musical hardware (Real UI): read `docs/REAL_UI.md` before touching anything visual.
 - Do not resurrect mechanisms the project deliberately removed, even under a different name.
 - Bump `version` in `manifest.json` with every change (patch for fixes, minor for features).
 

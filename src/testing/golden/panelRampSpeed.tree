@@ -74,13 +74,7 @@
     <section class="ytloop-tempo">
       <div class="ytloop-segmented">
         <label class="ytloop-segmented-btn">
-          <input checked id="ytloop-mode-off" name="ytloop-speed-mode" type="radio" value="off" .value="off" .checked=false />
-          <span>
-            "Full speed"
-          </span>
-        </label>
-        <label class="ytloop-segmented-btn">
-          <input id="ytloop-mode-fixed" name="ytloop-speed-mode" type="radio" value="fixed" .value="fixed" .checked=false />
+          <input checked id="ytloop-mode-fixed" name="ytloop-speed-mode" type="radio" value="fixed" .value="fixed" .checked=false />
           <span>
             "Fixed"
           </span>
