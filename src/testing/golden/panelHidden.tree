@@ -225,7 +225,6 @@
         <input autocomplete="off" id="ytloop-tail" inputmode="decimal" spellcheck="false" type="text" .value="1" />
       </label>
       <button aria-pressed="true" class="ytloop-lamp-key" id="ytloop-full-speed" type="button">
-        <span aria-hidden="true" class="ytloop-lamp" />
         <span class="ytloop-lamp-legend">
           "Full speed"
         </span>

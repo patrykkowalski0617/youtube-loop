@@ -60,16 +60,6 @@
   height: var(--icon-size);
 }
 
-#ytloop-taskbar .ytloop-task[data-state="open"] {
-  border-bottom-color: var(--accent);
-  background: var(--surface);
-  color: var(--fg);
-}
-
-#ytloop-taskbar .ytloop-task[data-state="minimized"] {
-  border-bottom-color: var(--border-strong);
-}
-
 #ytloop-taskbar .ytloop-task:disabled {
   opacity: var(--disabled-opacity);
   cursor: default;
@@ -90,8 +80,35 @@
   font-variant-numeric: tabular-nums;
 }
 
-#ytloop-taskbar .ytloop-tempo-button[aria-expanded="true"] {
-  background: var(--surface);
+#ytloop-taskbar .ytloop-note-labels.ytloop-segmented {
+  gap: var(--space-1);
+  height: var(--control-height-lg);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn {
+  min-width: var(--control-height-lg);
+  font-size: var(--text-body);
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    filter var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+#ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn:not(.selected) {
+  border-color: var(--edge-raised);
+  background: var(--key);
+  box-shadow: var(--elevation-key);
+  color: var(--fg-muted);
+}
+
+@media (hover: hover) {
+  #ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn:hover {
+    filter: brightness(var(--hover-light));
+  }
 }
 
 .ytloop-window.ytloop-flyout {
@@ -104,11 +121,13 @@
 @media (max-width: 599px) {
   #ytloop-taskbar,
   #ytloop-taskbar .ytloop-history,
-  #ytloop-taskbar .ytloop-task-group {
+  #ytloop-taskbar .ytloop-task-group,
+  #ytloop-taskbar .ytloop-note-labels.ytloop-segmented {
     gap: 0;
   }
 
-  #ytloop-taskbar .ytloop-task {
+  #ytloop-taskbar .ytloop-task,
+  #ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn {
     min-width: var(--control-height);
     padding: 0 var(--space-1);
   }

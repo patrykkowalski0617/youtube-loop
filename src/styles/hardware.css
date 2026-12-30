@@ -119,33 +119,16 @@
   filter: brightness(var(--press-light));
 }
 
-#ytloop-taskbar .ytloop-task[data-state="open"],
-#ytloop-taskbar .ytloop-task[aria-expanded="true"],
-#ytloop-taskbar .ytloop-task[aria-pressed="true"] {
-  border-color: var(--edge-sunken);
+#ytloop-taskbar .ytloop-task[data-state="minimized"] {
+  box-shadow: var(--elevation-key-idle);
+}
+
+#ytloop-taskbar
+  .ytloop-task:is([data-state="open"], [aria-expanded="true"], [aria-pressed="true"]) {
+  border-color: var(--edge-lit);
   background: var(--key-down);
-  box-shadow: var(--elevation-key-down);
-}
-
-#ytloop-taskbar .ytloop-task[data-state]::after {
-  content: "";
-  position: absolute;
-  bottom: var(--space-hair);
-  left: 50%;
-  width: var(--space-4);
-  height: var(--space-hair);
-  border-radius: var(--radius-pill);
-  background: var(--lamp-off);
-  translate: -50% 0;
-}
-
-#ytloop-taskbar .ytloop-task[data-state="open"]::after {
-  background: var(--lamp-on);
-  box-shadow: var(--lamp-glow);
-}
-
-#ytloop-taskbar .ytloop-task[data-state="closed"]::after {
-  background: var(--well);
+  box-shadow: var(--elevation-key-lit);
+  color: var(--fg);
 }
 
 #ytloop-taskbar .ytloop-transport-btn[aria-pressed="true"],

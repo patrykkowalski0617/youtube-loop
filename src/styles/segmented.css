@@ -40,9 +40,9 @@
 
 :is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar)
   .ytloop-segmented-btn:is(.selected, :has(input:checked)) {
-  border-color: var(--edge-raised);
-  background: var(--key);
-  box-shadow: var(--elevation-key);
+  border-color: var(--edge-lit);
+  background: var(--key-down);
+  box-shadow: var(--elevation-key-lit);
   color: var(--display-ink);
   font-weight: var(--weight-bold);
 }

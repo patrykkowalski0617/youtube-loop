@@ -136,7 +136,6 @@ export function Tempo() {
               setSpeedMode(fullSpeed ? "fixed" : "off");
             }}
           >
-            <span className="ytloop-lamp" aria-hidden="true" />
             <span className="ytloop-lamp-legend">{t.panel.speedMode.off}</span>
           </button>
         ) : null}

@@ -16,9 +16,12 @@ hardware, not flat web panels. The dial and the fretboard from
   Heights: a key on a panel, a board resting on the page, a floating object
   (windows, dial, taskbar), the docked drawer.
 - Materials: chassis (windows, drawer, taskbar), key (buttons), well (inputs,
-  readouts, tracks, lists), lamp (state).
-- Light is not paint. A state that is on shows as a lit lamp or a lit legend on
-  a pressed key, never as a tinted body.
+  readouts, tracks, lists), backlight (state).
+- Light is not paint. A key that is on is pressed in and keeps its inner shadow;
+  a weak backlight comes out of the same rim and only tints that shadow. No
+  separate indicator lamps or diodes: the whole key is the indicator. A window
+  that is running but minimised gets the faintest backlight without the press.
+- A new control has the height, type size and key material of its neighbours.
 - Readouts are lit digits in a well.
 - One finish in both YouTube themes: hardware does not change colour with the
   page.

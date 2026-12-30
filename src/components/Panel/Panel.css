@@ -163,7 +163,7 @@
 .ytloop-window .ytloop-lamp-key {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  justify-content: flex-end;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -173,17 +173,6 @@
   font-size: var(--text-micro);
   line-height: var(--leading);
   cursor: pointer;
-}
-
-.ytloop-window .ytloop-lamp {
-  align-self: center;
-  width: var(--lamp-size);
-  height: var(--lamp-size);
-  margin-block: calc((var(--text-micro) * var(--leading) - var(--lamp-size)) / 2);
-  border: 1px solid;
-  border-color: var(--edge-sunken);
-  border-radius: var(--radius-pill);
-  background: var(--lamp-off);
 }
 
 .ytloop-window .ytloop-lamp-legend {
@@ -199,15 +188,10 @@
   white-space: nowrap;
 }
 
-.ytloop-window .ytloop-lamp-key[aria-pressed="true"] .ytloop-lamp {
-  background: var(--lamp-on);
-  box-shadow: var(--lamp-glow);
-}
-
 .ytloop-window .ytloop-lamp-key[aria-pressed="true"] .ytloop-lamp-legend {
-  border-color: var(--edge-sunken);
+  border-color: var(--edge-lit);
   background: var(--key-down);
-  box-shadow: var(--elevation-key-down);
+  box-shadow: var(--elevation-key-lit);
   color: var(--fg);
 }
 

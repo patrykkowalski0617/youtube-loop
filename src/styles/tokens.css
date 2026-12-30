@@ -81,13 +81,16 @@
   --fretboard-elevation: var(--elevation-resting);
   --chord-dial-elevation: var(--elevation-floating);
   --chord-dial-switch-elevation: var(--elevation-floating);
-  --shape-picker-elevation: var(--elevation-floating);
+  --shape-picker-elevation: 0 0 transparent;
   --shape-selector-elevation: var(--elevation-key);
   --shape-selector-pressed-elevation: var(--elevation-key-down);
 
-  --lamp-size: 8px;
-  --lamp-off: color-mix(in oklab, var(--accent) 16%, var(--well));
-  --lamp-on: color-mix(in oklab, var(--accent) 80%, var(--c-ink-0));
+  --shadow-lit: color-mix(in oklab, var(--accent) 32%, var(--shadow-cast));
+  --backlight: color-mix(in oklab, var(--accent) 20%, transparent);
+  --backlight-idle: color-mix(in oklab, var(--accent) 10%, transparent);
+  --edge-lit: color-mix(in oklab, var(--accent) 16%, transparent);
+  --elevation-key-lit: inset 0 1px 3px var(--shadow-lit), inset 0 0 8px var(--backlight);
+  --elevation-key-idle: inset 0 0 8px var(--backlight-idle), 0 1px 2px var(--shadow-contact);
   --lamp-glow: 0 0 6px 1px color-mix(in oklab, var(--accent) 70%, transparent);
   --undo-fill: color-mix(in oklab, var(--fg) 13%, var(--bg));
   --section-bg: color-mix(in oklab, var(--fg) 5%, var(--bg));
