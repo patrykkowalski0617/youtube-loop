@@ -191,6 +191,9 @@
   --fragment-hover-glow-blur: 5px;
   --fragment-list-glow: color-mix(in oklab, var(--c-ink-0) 15%, transparent);
   --timeline-shade: color-mix(in oklab, var(--c-ink-950) 70%, transparent);
+  --timeline-bevel:
+    inset 0 1px 0 var(--c-ink-0),
+    inset 0 -3px 3px -1px color-mix(in oklab, var(--c-black) 40%, transparent);
   --timeline-note-hint: color-mix(in oklab, var(--c-ink-950) 55%, var(--c-ink-0));
 
   --point-hit: 14px;

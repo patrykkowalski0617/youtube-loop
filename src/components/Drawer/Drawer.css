@@ -9,10 +9,7 @@
   width: var(--drawer-width-wide);
   max-width: 90vw;
   padding: var(--space-3) var(--space-3) var(--taskbar-clearance);
-  border-left: 1px solid var(--border);
-  background: var(--bg);
   color: var(--fg);
-  box-shadow: -8px 0 28px var(--shadow-cast);
   font-family: var(--font);
   font-size: var(--text-body);
   line-height: var(--leading);
@@ -49,9 +46,7 @@
   justify-content: center;
   width: var(--control-height-icon);
   height: var(--control-height-icon);
-  border: 0;
   border-radius: var(--radius-sm);
-  background: transparent;
   color: var(--fg-faint);
   font-family: inherit;
   font-size: var(--text-body);
@@ -75,7 +70,6 @@
 
 @media (hover: hover) {
   .ytloop-drawer .ytloop-icon-btn:hover {
-    background: var(--state-hover);
     color: var(--fg);
   }
 }

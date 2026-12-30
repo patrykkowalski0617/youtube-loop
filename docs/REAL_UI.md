@@ -24,6 +24,9 @@ hardware, not flat web panels. The dial and the fretboard from
   page.
 - One typeface. Sentence case, no all-caps legends.
 
+`styles/hardware.css` is the only place that gives a surface, key or well its
+material; component stylesheets keep the layout.
+
 ## Plan
 
 | id  | what                                                        | state |
@@ -31,8 +34,8 @@ hardware, not flat web panels. The dial and the fretboard from
 | U1  | This rule, recorded                                         | done  |
 | U2  | Full speed as a lamp key inside the fixed tempo             | done  |
 | U3  | Finish, material and elevation tokens; package elevations   | done  |
-| U4  | Chassis: windows, taskbar, tempo flyout, drawer             |       |
-| U5  | Fragments window: keys, wells, readouts, list, transport    |       |
-| U6  | Drawer contents: saved videos, tags, settings, statistics   |       |
-| U7  | Timeline, shape window and anything still flat              |       |
+| U4  | Chassis: windows, taskbar, tempo flyout, drawer             | done  |
+| U5  | Fragments window: keys, wells, readouts, list, transport    | done  |
+| U6  | Drawer contents: saved videos, tags, settings, statistics   | done  |
+| U7  | Timeline, shape window and anything still flat              | done  |
 | U8  | The package's colours, once it exposes `--fretboard-color-` |       |

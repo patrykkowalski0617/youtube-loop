@@ -13,9 +13,7 @@
   gap: var(--space-3);
   min-height: var(--control-height-lg);
   padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
   color: var(--fg);
   font-size: var(--text-body);
   line-height: var(--leading);
@@ -31,9 +29,7 @@
 #ytloop-drawer .ytloop-shortcut-key {
   min-width: var(--control-height-icon);
   padding: var(--space-hair) var(--space-1);
-  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: var(--surface-sunken);
   color: var(--fg);
   font-family: inherit;
   font-size: var(--text-micro);

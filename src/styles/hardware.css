@@ -1,0 +1,155 @@
+.ytloop-window,
+#ytloop-taskbar,
+.ytloop-drawer,
+#ytloop-drawer .ytloop-lang-menu,
+#ytloop-timeline .ytloop-timeline-dock {
+  border: 1px solid;
+  border-color: var(--edge-raised);
+  background: var(--chassis);
+}
+
+.ytloop-window,
+#ytloop-taskbar,
+#ytloop-drawer .ytloop-lang-menu,
+#ytloop-timeline .ytloop-timeline-dock {
+  box-shadow: var(--elevation-floating);
+}
+
+.ytloop-drawer {
+  box-shadow: var(--elevation-docked);
+}
+
+#ytloop-taskbar .ytloop-task,
+.ytloop-window .ytloop-icon-btn,
+.ytloop-drawer .ytloop-icon-btn,
+.ytloop-window .ytloop-advance,
+.ytloop-window .ytloop-lap,
+.ytloop-window .ytloop-aside-dock .ytloop-dock-btn,
+#ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn,
+#ytloop-drawer .ytloop-setting-row,
+#ytloop-drawer .ytloop-account-btn,
+#ytloop-drawer .ytloop-saved-undo-btn,
+#ytloop-drawer .ytloop-undo-record,
+#ytloop-drawer .ytloop-shortcut-key,
+.ytloop-tag-add,
+.ytloop-tag-option,
+#ytloop-drawer .ytloop-drawer-sort select {
+  border: 1px solid;
+  border-color: var(--edge-raised);
+  background: var(--key);
+  box-shadow: var(--elevation-key);
+}
+
+.ytloop-window .ytloop-mark,
+.ytloop-window .ytloop-field input,
+#ytloop-drawer .ytloop-drawer-search,
+.ytloop-tag-input,
+#ytloop-drawer .ytloop-chart-track,
+#ytloop-drawer .ytloop-bar-track,
+#ytloop-drawer .ytloop-stat-tile,
+#ytloop-drawer .ytloop-saved-thumb,
+.ytloop-window .ytloop-aside-dock {
+  border: 1px solid;
+  border-color: var(--edge-sunken);
+  background: var(--well);
+  box-shadow: var(--elevation-well);
+}
+
+#ytloop-drawer .ytloop-saved-item,
+.ytloop-window .ytloop-fragment-row,
+#ytloop-drawer .ytloop-shortcut-row {
+  border: 1px solid;
+  border-color: var(--edge-raised);
+  background: var(--key);
+  box-shadow: var(--elevation-key);
+}
+
+@media (hover: hover) {
+  #ytloop-taskbar .ytloop-task:not(:disabled):hover,
+  .ytloop-window .ytloop-icon-btn:not(:disabled):hover,
+  .ytloop-drawer .ytloop-icon-btn:not(:disabled):hover,
+  .ytloop-window .ytloop-advance:not(:disabled):hover,
+  .ytloop-window .ytloop-lap:not(:disabled):hover,
+  .ytloop-window .ytloop-aside-dock .ytloop-dock-btn:not(:disabled):hover,
+  #ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn:not(:disabled):hover,
+  #ytloop-drawer .ytloop-setting-row:not(:disabled):hover,
+  #ytloop-drawer .ytloop-account-btn:not(:disabled):hover,
+  #ytloop-drawer .ytloop-saved-undo-btn:not(:disabled):hover,
+  #ytloop-drawer .ytloop-undo-record:not(:disabled):hover,
+  #ytloop-drawer .ytloop-shortcut-key:not(:disabled):hover,
+  .ytloop-tag-add:not(:disabled):hover,
+  .ytloop-tag-option:not(:disabled):hover,
+  #ytloop-drawer .ytloop-drawer-sort select:not(:disabled):hover {
+    background: var(--key-hover);
+  }
+}
+
+#ytloop-taskbar .ytloop-task:not(:disabled):active,
+.ytloop-window .ytloop-icon-btn:not(:disabled):active,
+.ytloop-drawer .ytloop-icon-btn:not(:disabled):active,
+.ytloop-window .ytloop-advance:not(:disabled):active,
+.ytloop-window .ytloop-lap:not(:disabled):active,
+.ytloop-window .ytloop-aside-dock .ytloop-dock-btn:not(:disabled):active,
+#ytloop-timeline .ytloop-timeline-dock .ytloop-dock-btn:not(:disabled):active,
+#ytloop-drawer .ytloop-setting-row:not(:disabled):active,
+#ytloop-drawer .ytloop-account-btn:not(:disabled):active,
+#ytloop-drawer .ytloop-saved-undo-btn:not(:disabled):active,
+#ytloop-drawer .ytloop-undo-record:not(:disabled):active,
+#ytloop-drawer .ytloop-shortcut-key:not(:disabled):active,
+.ytloop-tag-add:not(:disabled):active,
+.ytloop-tag-option:not(:disabled):active,
+#ytloop-drawer .ytloop-drawer-sort select:not(:disabled):active,
+#ytloop-taskbar .ytloop-task[data-state="open"],
+#ytloop-taskbar .ytloop-task[aria-expanded="true"],
+#ytloop-taskbar .ytloop-task[aria-pressed="true"] {
+  border-color: var(--edge-sunken);
+  background: var(--key-down);
+  box-shadow: var(--elevation-key-down);
+}
+
+#ytloop-taskbar .ytloop-task[data-state]::after {
+  content: "";
+  position: absolute;
+  bottom: var(--space-hair);
+  left: 50%;
+  width: var(--space-4);
+  height: var(--space-hair);
+  border-radius: var(--radius-pill);
+  background: var(--lamp-off);
+  translate: -50% 0;
+}
+
+#ytloop-taskbar .ytloop-task[data-state="open"]::after {
+  background: var(--lamp-on);
+  box-shadow: var(--lamp-glow);
+}
+
+#ytloop-taskbar .ytloop-task[data-state="closed"]::after {
+  background: var(--well);
+}
+
+#ytloop-taskbar .ytloop-transport-btn[aria-pressed="true"],
+#ytloop-taskbar .ytloop-tempo-button {
+  color: var(--display-ink);
+}
+
+.ytloop-window .ytloop-field input,
+.ytloop-window .ytloop-readout {
+  color: var(--display-ink);
+}
+
+.ytloop-window .ytloop-lap.is-added {
+  box-shadow: var(--lamp-glow);
+}
+
+.ytloop-window .ytloop-fragment-row.current,
+#ytloop-drawer .ytloop-saved-item.current {
+  border-color: var(--accent);
+  box-shadow: var(--lamp-glow);
+}
+
+.ytloop-window .ytloop-fragment-row.is-draft {
+  border: 1px dashed var(--fg-faint);
+  background: var(--well);
+  box-shadow: var(--elevation-well);
+}

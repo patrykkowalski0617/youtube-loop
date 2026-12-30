@@ -29,14 +29,14 @@
   0%,
   100% {
     box-shadow:
-      0 10px 30px var(--shadow-cast),
+      var(--elevation-floating),
       0 0 16px 1px var(--ember-halo),
       inset 0 0 8px var(--ember-inset);
   }
 
   50% {
     box-shadow:
-      0 10px 30px var(--shadow-cast),
+      var(--elevation-floating),
       0 0 34px 8px var(--ember-blaze),
       inset 0 0 14px var(--ember-veil);
   }
@@ -87,12 +87,12 @@
 @keyframes ytloop-flash {
   from {
     box-shadow:
-      0 10px 30px var(--shadow-cast),
+      var(--elevation-floating),
       0 0 0 4px var(--accent-ring);
   }
 
   to {
-    box-shadow: 0 10px 30px var(--shadow-cast);
+    box-shadow: var(--elevation-floating);
   }
 }
 

@@ -21,9 +21,7 @@
 #ytloop-drawer .ytloop-account-btn {
   flex: none;
   padding: 0 var(--space-2);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: transparent;
   color: var(--fg-muted);
   font-family: inherit;
   font-size: var(--text-micro);
@@ -43,7 +41,6 @@
 
 @media (hover: hover) {
   #ytloop-drawer .ytloop-account-btn:hover:not(:disabled) {
-    background: var(--state-hover);
     color: var(--fg);
   }
 }

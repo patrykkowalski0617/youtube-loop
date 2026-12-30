@@ -28,7 +28,6 @@
   align-items: flex-end;
   height: 100%;
   border-radius: var(--radius-sm);
-  background: var(--surface-sunken);
 }
 
 #ytloop-drawer .ytloop-chart-bar {

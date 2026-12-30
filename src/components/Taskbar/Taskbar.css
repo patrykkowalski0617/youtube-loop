@@ -14,10 +14,7 @@
   margin-inline: auto;
   anchor-name: --ytloop-taskbar;
   padding: var(--space-1);
-  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--bg);
-  box-shadow: 0 10px 30px var(--shadow-cast);
   color-scheme: var(--color-scheme);
 }
 
@@ -39,6 +36,7 @@
 }
 
 #ytloop-taskbar .ytloop-task {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -46,10 +44,7 @@
   min-width: var(--control-height-lg);
   height: var(--control-height-lg);
   padding: 0 var(--space-2);
-  border: 0;
-  border-bottom: 2px solid transparent;
   border-radius: var(--radius-sm);
-  background: transparent;
   color: var(--fg-muted);
   font-family: var(--font);
   font-size: var(--text-body);
@@ -83,12 +78,6 @@
 #ytloop-taskbar .ytloop-task:focus-visible {
   outline: 2px solid var(--accent-ring);
   outline-offset: 1px;
-}
-
-@media (hover: hover) {
-  #ytloop-taskbar .ytloop-task:enabled:hover {
-    background: var(--state-hover);
-  }
 }
 
 #ytloop-taskbar .ytloop-transport-btn[aria-pressed="true"] {

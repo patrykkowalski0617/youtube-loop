@@ -15,4 +15,5 @@
 @import "../components/ShapeWindow/ShapeWindow.css";
 @import "./segmented.css";
 @import "./stats.css";
+@import "./hardware.css";
 @import "./glow.css";

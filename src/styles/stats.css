@@ -36,9 +36,7 @@
   flex-direction: column;
   gap: var(--space-hair);
   padding: var(--space-2);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
 }
 
 #ytloop-drawer .ytloop-stat-label {
@@ -79,7 +77,6 @@
 #ytloop-drawer .ytloop-bar-track {
   height: var(--bar-track-height);
   border-radius: var(--radius-pill);
-  background: var(--surface-sunken);
 }
 
 #ytloop-drawer .ytloop-bar-fill {
@@ -109,9 +106,7 @@
 #ytloop-drawer .ytloop-undo-record {
   align-self: flex-start;
   padding: 0 var(--space-2);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: transparent;
   color: var(--fg-faint);
   font-family: inherit;
   font-size: var(--text-micro);
@@ -121,7 +116,6 @@
 
 @media (hover: hover) {
   #ytloop-drawer .ytloop-undo-record:hover {
-    background: var(--state-hover);
     color: var(--fg);
   }
 }

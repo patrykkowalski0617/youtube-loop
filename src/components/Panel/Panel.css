@@ -19,9 +19,7 @@
   height: var(--control-height-lg);
   overflow: hidden;
   padding-left: var(--space-1);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--control-bg);
 }
 
 .ytloop-window .ytloop-advance {
@@ -32,9 +30,7 @@
   width: var(--control-height-lg);
   height: var(--control-height-lg);
   padding: 0;
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--control-bg);
   color: var(--fg-muted);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-out);
@@ -99,9 +95,7 @@
   width: var(--control-height-lg);
   height: var(--control-height-lg);
   padding: 0;
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--control-bg);
   color: var(--fg-muted);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-out);
@@ -152,9 +146,7 @@
   width: 100%;
   height: var(--control-height);
   padding: 0 var(--space-1);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--control-bg);
   color: var(--fg);
   font-family: inherit;
   font-size: var(--text-body);
@@ -270,7 +262,6 @@
   display: flex;
   align-items: center;
   border-radius: var(--radius-sm);
-  background: var(--section-bg);
   cursor: default;
 }
 
@@ -358,17 +349,13 @@
 .ytloop-window .ytloop-aside-dock {
   display: flex;
   overflow: hidden;
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--control-bg);
 }
 
 .ytloop-window .ytloop-aside-dock .ytloop-dock-btn {
   flex: 1;
   height: var(--control-height);
   padding: 0 var(--space-2);
-  border: 0;
-  background: transparent;
   color: var(--fg-muted);
   font-family: inherit;
   font-size: var(--text-body);
@@ -376,19 +363,9 @@
   cursor: pointer;
 }
 
-.ytloop-window .ytloop-aside-dock .ytloop-dock-btn + .ytloop-dock-btn {
-  border-left: 1px solid var(--border);
-}
-
 .ytloop-window .ytloop-aside-dock .ytloop-dock-merge {
   color: var(--accent);
   font-weight: var(--weight-bold);
-}
-
-@media (hover: hover) {
-  .ytloop-window .ytloop-aside-dock .ytloop-dock-btn:enabled:hover {
-    background: var(--state-hover);
-  }
 }
 
 .ytloop-window .ytloop-fragment-load.is-editing {
