@@ -10,6 +10,7 @@ export interface Runtime {
   tailTimer: ReturnType<typeof setTimeout> | null;
   desiredPlayState: PlayState | null;
   loopRateMin: number;
+  reachedPointId: string | null;
 }
 
 export const runtime: Runtime = {
@@ -20,4 +21,5 @@ export const runtime: Runtime = {
   tailTimer: null,
   desiredPlayState: null,
   loopRateMin: Number.POSITIVE_INFINITY,
+  reachedPointId: null,
 };

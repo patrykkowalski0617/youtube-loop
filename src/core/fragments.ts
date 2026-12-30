@@ -1,17 +1,8 @@
 import { FRAGMENT_COMMENT_MAX, MERGE_MIN_FRAGMENTS, SAME_TIME_EPSILON } from "./constants";
+import { newId } from "./ids";
 import { type Fragment } from "./types";
 
 const ID_PREFIX = "f";
-const ID_RADIX = 36;
-const ID_RANDOM_LENGTH = 4;
-
-function newFragmentId(): string {
-  const time = Date.now().toString(ID_RADIX);
-  const random = Math.random()
-    .toString(ID_RADIX)
-    .slice(2, 2 + ID_RANDOM_LENGTH);
-  return `${ID_PREFIX}${time}${random}`;
-}
 
 function sameTime(a: number, b: number): boolean {
   return Math.abs(a - b) < SAME_TIME_EPSILON;
@@ -56,7 +47,7 @@ export function normalizeFragments(list: unknown): Fragment[] {
   return list
     .filter(isFragmentLike)
     .map((f) => ({
-      id: f.id ?? newFragmentId(),
+      id: f.id ?? newId(ID_PREFIX),
       start: f.start,
       end: f.end,
       comment: normalizeComment(f.comment),
@@ -66,7 +57,7 @@ export function normalizeFragments(list: unknown): Fragment[] {
 
 export function withFragment(list: Fragment[], start: number, end: number): Fragment[] {
   if (list.some((f) => isSameRange(f, start, end))) return list;
-  return normalizeFragments([...list, { id: newFragmentId(), start, end, comment: "" }]);
+  return normalizeFragments([...list, { id: newId(ID_PREFIX), start, end, comment: "" }]);
 }
 
 export function withoutFragment(list: Fragment[], id: string): Fragment[] {

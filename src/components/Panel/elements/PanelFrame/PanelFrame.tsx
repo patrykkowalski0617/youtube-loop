@@ -1,16 +1,10 @@
 import { useRef } from "react";
 
-import { useLanguage, usePlayerStore } from "@/hooks";
+import { useDragHandle, useLanguage, usePlayerStore, useSettledPosition } from "@/hooks";
 import { atSpeedTarget } from "@/player";
 import { usePanelStore } from "@/store";
-import { PANEL_ID } from "../../helpers";
-import {
-  useBurst,
-  useClassToggle,
-  usePanelDrag,
-  usePanelFlash,
-  usePanelPosition,
-} from "../../hooks";
+import { beginPanelDrag, isDragHandle, PANEL_ID, settlePanel } from "../../helpers";
+import { useBurst, useClassToggle, usePanelFlash } from "../../hooks";
 import { FragmentAside } from "../FragmentAside";
 import { PanelHead } from "../PanelHead";
 import { Stopwatch } from "../Stopwatch";
@@ -25,11 +19,11 @@ export function PanelFrame() {
   const flashes = usePanelStore((s) => s.flashes);
   const atTarget = usePlayerStore(atSpeedTarget);
   const ref = useRef<HTMLDivElement>(null);
-  const startDrag = usePanelDrag(ref);
+  const startDrag = useDragHandle(ref, isDragHandle, beginPanelDrag);
   useClassToggle(ref, MAXED_CLASS, atTarget);
   useBurst(ref, atTarget);
   usePanelFlash(ref, flashes);
-  usePanelPosition(ref, visible);
+  useSettledPosition(ref, visible, settlePanel);
   return (
     <div id={PANEL_ID} ref={ref} lang={language} hidden={!visible} onMouseDown={startDrag}>
       <PanelHead />

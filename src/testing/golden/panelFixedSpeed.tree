@@ -20,6 +20,11 @@
         </button>
       </div>
     </div>
+    <button aria-label="Hide the fretboard" aria-pressed="true" class="ytloop-fretboard-toggle ytloop-icon-btn" title="Hide the fretboard">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2zM7 6h1v12H7zm8 0h1v12h-1z" fill="currentColor" />
+      </svg>
+    </button>
     <button aria-label="Hide panel" class="ytloop-icon-btn" id="ytloop-close" title="Hide panel">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z" fill="currentColor" />

@@ -37,3 +37,5 @@ export const PLUS_SVG = svg("M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z");
 export const CLOSE_SVG = svg(
   "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z",
 );
+
+export const FRETBOARD_SVG = svg("M2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2zM7 6h1v12H7zm8 0h1v12h-1z");

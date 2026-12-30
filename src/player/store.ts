@@ -23,6 +23,7 @@ export interface PlayerState {
   fragmentHistory: History<Fragment[]>;
   global: GlobalSettings;
   tags: Tag[];
+  activePointId: string | null;
   stats: VideoStats;
   statsUndo: VideoStats | null;
   duration: number | null;
@@ -38,6 +39,7 @@ export const playerStore = createStore<PlayerState>()(() => ({
   fragmentHistory: emptyHistory(),
   global: defaultGlobalSettings(),
   tags: [],
+  activePointId: null,
   stats: emptyStats(),
   statsUndo: null,
   duration: null,
@@ -70,7 +72,10 @@ export const speedActive = (): boolean => {
   return settings.constEnabled || settings.speedEnabled;
 };
 
-export const hasFragments = (): boolean => playerState().settings.fragments.length > 0;
+export const hasMarks = (): boolean => {
+  const { fragments, points } = playerState().settings;
+  return fragments.length > 0 || points.length > 0;
+};
 
 const rampOf = (settings: VideoSettings) => ({
   start: settings.speedStart,

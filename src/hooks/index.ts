@@ -1,3 +1,4 @@
+export * from "./useDragHandle";
 export * from "./useFlash";
 export * from "./useHostNode";
 export * from "./useHostSlot";
@@ -6,6 +7,7 @@ export * from "./useLanguage";
 export * from "./useLoopedGroup";
 export * from "./useOutsidePointerDown";
 export * from "./usePlayerStore";
+export * from "./useSettledPosition";
 export * from "./useShownFragments";
 export * from "./useTranslation";
 export * from "./useWatchPage";

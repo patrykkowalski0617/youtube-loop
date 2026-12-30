@@ -126,6 +126,16 @@
         <li class="ytloop-shortcut-row">
           <span class="ytloop-shortcut-keys">
             <kbd class="ytloop-shortcut-key">
+              "P"
+            </kbd>
+          </span>
+          <span class="ytloop-shortcut-action">
+            "Add a fretboard point at the current time"
+          </span>
+        </li>
+        <li class="ytloop-shortcut-row">
+          <span class="ytloop-shortcut-keys">
+            <kbd class="ytloop-shortcut-key">
               "Ctrl"
             </kbd>
             <span class="ytloop-shortcut-join">

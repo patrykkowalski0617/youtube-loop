@@ -2,6 +2,7 @@ import { CLOSE_SVG } from "@/components/ui";
 import { useTranslation } from "@/hooks";
 import { setPanelShown } from "@/store";
 import { extensionVersion, panelIds } from "../../helpers";
+import { FretboardToggle } from "../FretboardToggle";
 import { HistoryControls } from "../HistoryControls";
 
 const CLOSE_ICON = { __html: CLOSE_SVG };
@@ -19,6 +20,7 @@ export function PanelHead() {
         <small className="ytloop-version">{t.panel.version(extensionVersion())}</small>
       </span>
       <HistoryControls />
+      <FretboardToggle />
       <button
         id={panelIds.close}
         className="ytloop-icon-btn"

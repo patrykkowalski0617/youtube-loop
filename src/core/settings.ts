@@ -7,6 +7,7 @@ import {
 } from "./constants";
 import { normalizeFragments } from "./fragments";
 import { normalizeSpotValue } from "./panelPosition";
+import { normalizePoints } from "./points";
 import { normalizeTagNames } from "./tags";
 import { type GlobalSettings, type VideoSettings } from "./types";
 
@@ -21,6 +22,7 @@ export const defaultVideoSettings = (): VideoSettings => ({
   speedTarget: DEFAULT_SPEED_TARGET,
   speedStep: DEFAULT_SPEED_STEP,
   fragments: [],
+  points: [],
   tags: [],
 });
 
@@ -29,6 +31,9 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   lang: null,
   panelX: null,
   panelY: null,
+  fretboardX: null,
+  fretboardY: null,
+  fretboardShown: true,
 });
 
 const numberOr = (v: unknown, fallback: number): number =>
@@ -54,6 +59,7 @@ export function normalizeVideoSettings(raw: unknown): VideoSettings {
     speedTarget: numberOr(r.speedTarget, d.speedTarget),
     speedStep: numberOr(r.speedStep, d.speedStep),
     fragments: normalizeFragments(r.fragments),
+    points: normalizePoints(r.points),
     tags: normalizeTagNames(r.tags),
   };
 }
@@ -67,6 +73,9 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     lang: typeof r.lang === "string" ? r.lang : d.lang,
     panelX: spotOrNull(r.panelX),
     panelY: spotOrNull(r.panelY),
+    fretboardX: spotOrNull(r.fretboardX),
+    fretboardY: spotOrNull(r.fretboardY),
+    fretboardShown: booleanOr(r.fretboardShown, d.fretboardShown),
   };
 }
 
@@ -82,6 +91,7 @@ export function pickVideoSettings(s: VideoSettings): VideoSettings {
     speedTarget: s.speedTarget,
     speedStep: s.speedStep,
     fragments: s.fragments,
+    points: s.points,
     tags: s.tags,
   };
 }

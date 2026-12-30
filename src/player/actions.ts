@@ -44,6 +44,7 @@ import {
 import { getVideoTitle, watchUrl } from "../youtube";
 
 import { cancelTail, resetLoopRate, seekToStart, stopPass } from "./loop";
+import { followPoints, forgetReachedPoint } from "./pointTracking";
 import { endPractice, undoLastRep } from "./practice";
 import { runtime } from "./runtime";
 import { applySpeed, applySpeedMode, releaseSpeed, resetSpeed } from "./speed";
@@ -184,7 +185,16 @@ export function setPanelSpot(spot: PanelSpot): void {
   updateGlobal({ panelX: spot.x, panelY: spot.y });
 }
 
-export function persistPanelPosition(): void {
+export function persistWindowSpot(): void {
+  persistGlobal();
+}
+
+export function setFretboardSpot(spot: PanelSpot): void {
+  updateGlobal({ fretboardX: spot.x, fretboardY: spot.y });
+}
+
+export function setFretboardShown(fretboardShown: boolean): void {
+  updateGlobal({ fretboardShown });
   persistGlobal();
 }
 
@@ -296,11 +306,13 @@ export function loopRange(start: number, end: number): void {
   commit();
 }
 
-function applySettings(next: VideoSettings, keepFragmentsIfPresent: boolean): void {
+function applySettings(next: VideoSettings, keepMarksIfPresent: boolean): void {
   stopPass();
-  const current = playerState().settings.fragments;
-  const fragments = keepFragmentsIfPresent && current.length ? current : next.fragments;
-  setPlayerState({ settings: { ...next, fragments } });
+  const current = playerState().settings;
+  const fragments =
+    keepMarksIfPresent && current.fragments.length ? current.fragments : next.fragments;
+  const points = keepMarksIfPresent && current.points.length ? current.points : next.points;
+  setPlayerState({ settings: { ...next, fragments, points } });
   cancelTail();
   resetSpeed();
   if (isLooping(playerState()) && speedActive()) applySpeed();
@@ -328,6 +340,7 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
   endPractice();
   setPlayerState({
     videoId,
+    activePointId: null,
     statsUndo: null,
     fragmentHistory: emptyHistory(),
     settings: normalizeVideoSettings(null),
@@ -335,6 +348,7 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
   });
   cancelTail();
   resetLoopRate();
+  forgetReachedPoint();
   if (!videoId) {
     return;
   }
@@ -345,6 +359,7 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
   if (playerState().videoId !== videoId) return;
   setPlayerState({ stats });
   applySettings(settings, false);
+  followPoints(currentVideoTime());
 }
 
 export async function loadGlobal(): Promise<void> {

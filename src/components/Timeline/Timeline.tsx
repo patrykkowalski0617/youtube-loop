@@ -12,8 +12,10 @@ export function Timeline() {
   const duration = usePlayerStore((s) => s.duration);
   const fragments = usePlayerStore((s) => s.settings.fragments);
   const all = useShownFragments();
+  const pointCount = usePlayerStore((s) => s.settings.points.length);
   const docked = usePlayerStore((s) => s.docked);
-  const shown = watching && player !== null && duration !== null && all.length > 0;
+  const shown =
+    watching && player !== null && duration !== null && (all.length > 0 || pointCount > 0);
   useEffect(() => {
     keepSelectionWithin(shown ? fragments : []);
   }, [shown, fragments]);

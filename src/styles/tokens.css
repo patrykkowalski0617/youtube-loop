@@ -136,10 +136,23 @@
   --timeline-shade: color-mix(in oklab, var(--c-ink-950) 70%, transparent);
   --timeline-note-hint: color-mix(in oklab, var(--c-ink-950) 55%, var(--c-ink-0));
 
+  --point-hit: 14px;
+  --point-size: 8px;
+  --point-active-scale: 1.3;
+
+  --fretboard-width: 640px;
+  --fretboard-body-height: 192px;
+  --fretboard-top: 64px;
+  --fretboard-right-reserve: calc(
+    var(--panel-width) + 2 * var(--space-4) + var(--aside-width) + var(--aside-gap) + 2 *
+      var(--space-6)
+  );
+
   --z-markers: 30;
   --z-timeline: 31;
   --z-drawer-handle: 2147483500;
   --z-drawer: 2147483550;
+  --z-fretboard: 2147483580;
   --z-panel: 2147483600;
 }
 

@@ -1,7 +1,7 @@
 import { mountApp } from "../App";
 import {
   attachVideo,
-  hasFragments,
+  hasMarks,
   loadForVideo,
   loadGlobal,
   noteSavedChanged,
@@ -35,7 +35,7 @@ async function init(): Promise<void> {
   await loadGlobal();
   mountPanel();
   await loadForVideo(getVideoId());
-  autoOpenPanel(playerState().videoId, hasFragments());
+  autoOpenPanel(playerState().videoId, hasMarks());
   noteSavedChanged();
 }
 

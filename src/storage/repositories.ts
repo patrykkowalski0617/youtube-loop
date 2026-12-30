@@ -2,6 +2,7 @@ import {
   type GlobalSettings,
   normalizeFragments,
   normalizeGlobalSettings,
+  normalizePoints,
   normalizeTagNames,
   normalizeTags,
   normalizeVideoSettings,
@@ -123,5 +124,6 @@ export async function stageSettingsForNavigation(entry: SavedEntry): Promise<voi
   const fragments = stored.fragments.length
     ? stored.fragments
     : normalizeFragments(entry.fragments);
-  await saveVideoSettings(entry.videoId, { ...pickVideoSettings(entry), fragments });
+  const points = stored.points.length ? stored.points : normalizePoints(entry.points);
+  await saveVideoSettings(entry.videoId, { ...pickVideoSettings(entry), fragments, points });
 }

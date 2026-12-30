@@ -148,3 +148,45 @@
 #ytloop-timeline .ytloop-timeline-bar.is-draft .ytloop-timeline-label {
   color: var(--timeline-draft-line);
 }
+
+#ytloop-timeline .ytloop-point {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  align-items: center;
+  justify-content: center;
+  width: var(--point-hit);
+  height: var(--point-hit);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color-scheme: var(--timeline-scheme);
+  cursor: pointer;
+  pointer-events: auto;
+  translate: -50% 0;
+}
+
+#ytloop-timeline .ytloop-point::before {
+  content: "";
+  width: var(--point-size);
+  height: var(--point-size);
+  background: var(--timeline-fill-hover);
+  box-shadow: 0 0 3px var(--timeline-shade);
+  rotate: 45deg;
+  transition: scale var(--duration-fast) var(--ease-out);
+}
+
+#ytloop-timeline .ytloop-point.current::before {
+  background: var(--c-brand);
+  scale: var(--point-active-scale);
+}
+
+#ytloop-timeline .ytloop-point:focus-visible {
+  outline: 2px solid var(--accent-ring);
+}
+
+@media (hover: hover) {
+  #ytloop-timeline .ytloop-point:hover::before {
+    scale: var(--point-active-scale);
+  }
+}

@@ -2,6 +2,7 @@ export * from "./AccountRow";
 export * from "./BarList";
 export * from "./Chart";
 export * from "./Drawer";
+export * from "./FretboardWindow";
 export * from "./LanguageSelect";
 export * from "./NoteEditor";
 export * from "./Panel";

@@ -5,6 +5,24 @@ export interface Fragment {
   comment: string;
 }
 
+export interface ShapeChoice {
+  shapeKey: string;
+  offset: number;
+}
+
+export interface FretboardState {
+  musicKey: string;
+  baseChordKey: string;
+  mode: string;
+  shape: ShapeChoice | null;
+}
+
+export interface FretPoint {
+  id: string;
+  time: number;
+  state: FretboardState | null;
+}
+
 export interface Tag {
   name: string;
   hue: number;
@@ -21,6 +39,7 @@ export interface VideoSettings {
   speedTarget: number;
   speedStep: number;
   fragments: Fragment[];
+  points: FretPoint[];
   tags: string[];
 }
 
@@ -77,4 +96,7 @@ export interface GlobalSettings {
   lang: string | null;
   panelX: number | null;
   panelY: number | null;
+  fretboardX: number | null;
+  fretboardY: number | null;
+  fretboardShown: boolean;
 }

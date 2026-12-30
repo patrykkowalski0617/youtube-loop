@@ -1,8 +1,15 @@
 export type ShortcutCode =
-  "Space" | "KeyR" | "KeyS" | "BracketLeft" | "BracketRight" | "KeyZ" | "KeyY";
+  "Space" | "KeyR" | "KeyS" | "KeyP" | "BracketLeft" | "BracketRight" | "KeyZ" | "KeyY";
 
 export type ShortcutAction =
-  "playFromStart" | "toggleLoop" | "addFragment" | "setStart" | "setEnd" | "undo" | "redo";
+  | "playFromStart"
+  | "toggleLoop"
+  | "addFragment"
+  | "setStart"
+  | "setEnd"
+  | "addPoint"
+  | "undo"
+  | "redo";
 
 export interface KeyChord {
   code: ShortcutCode;
@@ -31,6 +38,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
   { action: "addFragment", chords: [plain("KeyS")] },
   { action: "setStart", chords: [plain("BracketLeft")] },
   { action: "setEnd", chords: [plain("BracketRight")] },
+  { action: "addPoint", chords: [plain("KeyP")] },
   { action: "undo", chords: [withCtrl("KeyZ")] },
   { action: "redo", chords: [withCtrl("KeyZ", true), withCtrl("KeyY")] },
 ];

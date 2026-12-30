@@ -5,6 +5,7 @@ import {
   SCRUB_BEFORE_START_TOLERANCE_SECONDS,
 } from "../core";
 
+import { followPoints } from "./pointTracking";
 import { abandonPass, addGap, completeRep, practiceTick } from "./practice";
 import { NEUTRAL_SPEED, type PlayState, runtime } from "./runtime";
 import { applySpeed, resetSpeed, stepSpeed } from "./speed";
@@ -157,6 +158,7 @@ export function onTimeUpdate(): void {
   const { video, inTail } = runtime;
   const { settings, global } = playerState();
   if (!video) return;
+  followPoints(video.currentTime);
   practiceTick(inLoopPass());
   if (!isLooping(playerState()) || inTail) return;
   const { start, end } = settings;

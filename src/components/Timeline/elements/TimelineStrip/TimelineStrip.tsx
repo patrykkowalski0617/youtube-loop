@@ -13,6 +13,7 @@ import {
 import { useLoopedGroup } from "@/hooks";
 import { useAppendedNode, useStripPosition } from "../../hooks";
 import { DraftBar } from "../DraftBar";
+import { PointMarkers } from "../PointMarkers";
 import { TimelineBar } from "../TimelineBar";
 
 const TIMELINE_ID = "ytloop-timeline";
@@ -55,6 +56,7 @@ export function TimelineStrip({ player, duration, fragments, shown }: TimelineSt
         const key = draft ? `${id}-${start}-${end}` : id;
         return <Bar key={key} placement={placement} duration={duration} />;
       })}
+      <PointMarkers duration={duration} />
       <SelectionDock className={DOCK_CLASS} style={dockStyle} />
     </>,
     strip,

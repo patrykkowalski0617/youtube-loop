@@ -1,50 +1,19 @@
-import { clampToBox, toPanelSpot } from "@/core";
-import { persistPanelPosition, setPanelSpot } from "@/player";
+import { beginDrag, type Grab, isDragHandle as isHandleWithin } from "@/components/ui";
+import { persistWindowSpot, setPanelSpot } from "@/player";
 
 import { panelIds } from "./panelIds";
-import { boxOf, placePanel, viewportBox } from "./position";
+import { placePanel } from "./position";
 
 const HANDLE_SELECTOR = `#${panelIds.drag}, #${panelIds.fragAside}`;
-const NOT_A_HANDLE_SELECTOR = "input, button, label, ul";
-
-interface Grab {
-  clientX: number;
-  clientY: number;
-}
 
 export const isDragHandle = (target: EventTarget | null): boolean =>
-  target instanceof Element &&
-  target.closest(HANDLE_SELECTOR) !== null &&
-  target.closest(NOT_A_HANDLE_SELECTOR) === null;
+  isHandleWithin(target, HANDLE_SELECTOR);
 
-export function beginPanelDrag(panel: HTMLElement, grab: Grab): () => void {
-  const rect = panel.getBoundingClientRect();
-  const offX = grab.clientX - rect.left;
-  const offY = grab.clientY - rect.top;
-  panel.style.right = "auto";
-  panel.style.bottom = "auto";
-  const controller = new AbortController();
-  const { signal } = controller;
-  window.addEventListener(
-    "mousemove",
-    (e) => {
-      const box = boxOf(panel);
-      const viewport = viewportBox();
-      const point = clampToBox({ left: e.clientX - offX, top: e.clientY - offY }, box, viewport);
+export const beginPanelDrag = (panel: HTMLElement, grab: Grab): (() => void) =>
+  beginDrag(panel, grab, {
+    onMove: (point, spot) => {
       placePanel(panel, point.left, point.top);
-      setPanelSpot(toPanelSpot(point, box, viewport));
+      setPanelSpot(spot);
     },
-    { signal },
-  );
-  window.addEventListener(
-    "mouseup",
-    () => {
-      controller.abort();
-      persistPanelPosition();
-    },
-    { signal },
-  );
-  return () => {
-    controller.abort();
-  };
-}
+    onDrop: persistWindowSpot,
+  });

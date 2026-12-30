@@ -1,4 +1,11 @@
-import { Drawer, Panel, PlayerButton, ProgressMarkers, Timeline } from "@/components";
+import {
+  Drawer,
+  FretboardWindow,
+  Panel,
+  PlayerButton,
+  ProgressMarkers,
+  Timeline,
+} from "@/components";
 
 export function App() {
   return (
@@ -7,6 +14,7 @@ export function App() {
       <ProgressMarkers />
       <Timeline />
       <Drawer />
+      <FretboardWindow />
       <Panel />
     </>
   );

@@ -7,6 +7,7 @@
 @import "../components/Drawer/Drawer.css";
 @import "../components/Panel/Panel.css";
 @import "../components/Timeline/Timeline.css";
+@import "../components/FretboardWindow/FretboardWindow.css";
 @import "./segmented.css";
 @import "./stats.css";
 @import "./glow.css";
