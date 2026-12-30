@@ -3,7 +3,7 @@ import { realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 
-const PACKAGE_DIR = realpathSync("node_modules/@patryk/fretboard");
+const PACKAGE_DIR = realpathSync("node_modules/@patryk/instrument");
 const OUT_DIR = resolve("node_modules/.fretboard-types");
 const PRIVATE_NAME_ERROR = "TS4023";
 const SUBPATH_IMPORTS = { "#*": ["./*", "./*.d.ts", "./*/index.d.ts"] };

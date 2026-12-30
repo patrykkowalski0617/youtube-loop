@@ -4,7 +4,7 @@ import {
   createFretboardController,
   DEFAULT_WOOD_TEXTURE,
   GuitarFretboard,
-} from "@patryk/fretboard/fretboard";
+} from "@patryk/instrument/fretboard";
 
 import { PackageSurface } from "@/components/PackageSurface";
 import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";

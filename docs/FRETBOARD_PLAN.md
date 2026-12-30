@@ -12,7 +12,7 @@
 
 ## Done (v3.10.0)
 
-- `@patryk/fretboard` is linked from the sibling Guitar Shape Lib workspace.
+- `@patryk/instrument` is linked from the sibling Guitar Shape Lib workspace.
   `scripts/fretboardTypes.mjs` emits its declarations, so our stricter
   `tsconfig` checks against them and not against its sources.
 - The fretboard, the chord dial and the shape picker each have a window of their

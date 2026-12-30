@@ -1,7 +1,7 @@
 import { type PointerEvent, useState } from "react";
 
-import { ChordDial } from "@patryk/fretboard/dial";
-import type { DiatonicMode } from "@patryk/fretboard/theory";
+import { ChordDial } from "@patryk/instrument/dial";
+import type { DiatonicMode } from "@patryk/instrument/theory";
 
 import { PackageSurface } from "@/components/PackageSurface";
 import { DEFAULT_MODE, musicKeyOf, stateOfPick } from "@/components/PackageSurface";

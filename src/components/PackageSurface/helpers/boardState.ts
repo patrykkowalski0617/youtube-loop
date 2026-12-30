@@ -1,5 +1,5 @@
-import type { ChordDialPick, ShapePick } from "@patryk/fretboard/dial";
-import { type FretboardShapeState, numberOfFrets } from "@patryk/fretboard/fretboard";
+import type { ChordDialPick, ShapePick } from "@patryk/instrument/dial";
+import { type FretboardShapeState, numberOfFrets } from "@patryk/instrument/fretboard";
 import {
   BASE_CHORDS,
   type BaseChordDataKey,
@@ -9,7 +9,7 @@ import {
   type GuitarShapeDataKey,
   UNIFIED_MUSIC_KEYS,
   type UnifiedMusicKeysDataKey,
-} from "@patryk/fretboard/theory";
+} from "@patryk/instrument/theory";
 
 import { type FretboardState, type FretRange } from "@/core";
 

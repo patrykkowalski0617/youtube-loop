@@ -1,4 +1,4 @@
-import { ShapePicker } from "@patryk/fretboard/dial";
+import { ShapePicker } from "@patryk/instrument/dial";
 
 import { PackageSurface } from "@/components/PackageSurface";
 import { chordKeyOf, musicKeyOf, selectedShapeOf } from "@/components/PackageSurface";
