@@ -49,8 +49,9 @@ function mountVideo(): void {
 
 const panelTree = (): string => {
   const taskbar = document.getElementById("ytloop-taskbar");
-  if (!taskbar) throw new Error("no taskbar");
-  return [panelNode(), taskbar].map((surface) => normalizedTree(surface)).join("");
+  const flyout = document.getElementById("ytloop-tempo-flyout");
+  if (!taskbar || !flyout) throw new Error("no taskbar");
+  return [panelNode(), taskbar, flyout].map((surface) => normalizedTree(surface)).join("");
 };
 
 let mock: ChromeMock;

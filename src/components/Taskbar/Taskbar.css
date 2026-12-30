@@ -2,21 +2,23 @@
   display: flex;
   position: fixed;
   bottom: var(--space-2);
-  left: 50%;
+  right: 0;
+  left: 0;
   z-index: var(--z-taskbar);
   box-sizing: border-box;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-1);
-  width: max-content;
+  width: fit-content;
   max-width: calc(100vw - 2 * var(--space-4));
+  margin-inline: auto;
+  anchor-name: --ytloop-taskbar;
   padding: var(--space-1);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg);
   box-shadow: 0 10px 30px var(--shadow-cast);
   color-scheme: var(--color-scheme);
-  translate: -50% 0;
 }
 
 #ytloop-taskbar * {
@@ -103,15 +105,11 @@
   background: var(--surface);
 }
 
-#ytloop-taskbar .ytloop-flyout {
-  position: absolute;
-  bottom: calc(100% + var(--space-2));
-  left: 0;
+.ytloop-window.ytloop-flyout {
+  bottom: calc(anchor(top) + var(--space-2));
+  left: max(var(--space-4), anchor(left));
   width: calc(var(--panel-width) + 2 * var(--space-4));
-}
-
-#ytloop-taskbar .ytloop-flyout[hidden] {
-  display: none;
+  position-anchor: --ytloop-taskbar;
 }
 
 @media (max-width: 599px) {

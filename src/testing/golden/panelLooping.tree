@@ -77,66 +77,6 @@
   <button aria-controls="ytloop-tempo-flyout" aria-expanded="false" aria-label="Speed" class="ytloop-task ytloop-tempo-button" id="ytloop-tempo-button" title="Speed">
     "1.00×"
   </button>
-  <div class="ytloop-flyout ytloop-window" hidden id="ytloop-tempo-flyout">
-    <section class="ytloop-tempo">
-      <div class="ytloop-segmented">
-        <label class="ytloop-segmented-btn">
-          <input checked id="ytloop-mode-fixed" name="ytloop-speed-mode" type="radio" value="fixed" .value="fixed" .checked=true />
-          <span>
-            "Fixed"
-          </span>
-        </label>
-        <label class="ytloop-segmented-btn">
-          <input id="ytloop-mode-ramp" name="ytloop-speed-mode" type="radio" value="ramp" .value="ramp" .checked=false />
-          <span>
-            "Ramp"
-          </span>
-        </label>
-      </div>
-      <div class="ytloop-fields">
-        <div class="ytloop-mode-group" id="ytloop-const-fields">
-          <label class="ytloop-field">
-            <span>
-              "Speed"
-            </span>
-            <input autocomplete="off" id="ytloop-const-speed" inputmode="decimal" spellcheck="false" type="text" .value="1" />
-          </label>
-        </div>
-        <div class="ytloop-mode-group" hidden id="ytloop-speed-fields">
-          <label class="ytloop-field">
-            <span>
-              "From"
-            </span>
-            <input autocomplete="off" id="ytloop-speed-start" inputmode="decimal" spellcheck="false" type="text" .value="0.65" />
-          </label>
-          <label class="ytloop-field">
-            <span>
-              "To"
-            </span>
-            <input autocomplete="off" id="ytloop-speed-target" inputmode="decimal" spellcheck="false" type="text" .value="1" />
-          </label>
-          <label class="ytloop-field">
-            <span>
-              "Step"
-            </span>
-            <input autocomplete="off" id="ytloop-speed-step" inputmode="decimal" spellcheck="false" type="text" .value="0.05" />
-          </label>
-        </div>
-        <label class="ytloop-field">
-          <span>
-            "Gap (s)"
-          </span>
-          <input autocomplete="off" id="ytloop-tail" inputmode="decimal" spellcheck="false" type="text" .value="1" />
-        </label>
-        <button aria-pressed="true" class="ytloop-lamp-key" id="ytloop-full-speed" type="button">
-          <span aria-hidden="true" class="ytloop-lamp" />
-          <span class="ytloop-lamp-legend">
-            "Full speed"
-          </span>
-        </button>
-      </div>
-    </section>
-  </div>
   <div class="ytloop-task-group">
     <button aria-label="Add a point at the current time (P)" class="ytloop-task" id="ytloop-point-add" title="Add a point at the current time (P)">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
@@ -232,3 +172,63 @@
     </button>
   </div>
 </nav>
+<div class="ytloop-flyout ytloop-window" hidden id="ytloop-tempo-flyout" style="--ytloop-stack: 4">
+  <section class="ytloop-tempo">
+    <div class="ytloop-segmented">
+      <label class="ytloop-segmented-btn">
+        <input checked id="ytloop-mode-fixed" name="ytloop-speed-mode" type="radio" value="fixed" .value="fixed" .checked=true />
+        <span>
+          "Fixed"
+        </span>
+      </label>
+      <label class="ytloop-segmented-btn">
+        <input id="ytloop-mode-ramp" name="ytloop-speed-mode" type="radio" value="ramp" .value="ramp" .checked=false />
+        <span>
+          "Ramp"
+        </span>
+      </label>
+    </div>
+    <div class="ytloop-fields">
+      <div class="ytloop-mode-group" id="ytloop-const-fields">
+        <label class="ytloop-field">
+          <span>
+            "Speed"
+          </span>
+          <input autocomplete="off" id="ytloop-const-speed" inputmode="decimal" spellcheck="false" type="text" .value="1" />
+        </label>
+      </div>
+      <div class="ytloop-mode-group" hidden id="ytloop-speed-fields">
+        <label class="ytloop-field">
+          <span>
+            "From"
+          </span>
+          <input autocomplete="off" id="ytloop-speed-start" inputmode="decimal" spellcheck="false" type="text" .value="0.65" />
+        </label>
+        <label class="ytloop-field">
+          <span>
+            "To"
+          </span>
+          <input autocomplete="off" id="ytloop-speed-target" inputmode="decimal" spellcheck="false" type="text" .value="1" />
+        </label>
+        <label class="ytloop-field">
+          <span>
+            "Step"
+          </span>
+          <input autocomplete="off" id="ytloop-speed-step" inputmode="decimal" spellcheck="false" type="text" .value="0.05" />
+        </label>
+      </div>
+      <label class="ytloop-field">
+        <span>
+          "Gap (s)"
+        </span>
+        <input autocomplete="off" id="ytloop-tail" inputmode="decimal" spellcheck="false" type="text" .value="1" />
+      </label>
+      <button aria-pressed="true" class="ytloop-lamp-key" id="ytloop-full-speed" type="button">
+        <span aria-hidden="true" class="ytloop-lamp" />
+        <span class="ytloop-lamp-legend">
+          "Full speed"
+        </span>
+      </button>
+    </div>
+  </section>
+</div>
