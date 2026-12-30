@@ -274,16 +274,10 @@ export const en = {
     },
   },
   fretboard: {
-    addPoint: "Add point",
     addPointTitle: "Add a point at the current time (P)",
     removePoint: "Remove point",
-    noPoints: "No points yet. Play to the spot where the chord changes and press Add point.",
-    noneReached: "Play up to a point, or click one above the progress bar.",
-    point: (index: number, count: number, time: string) => `Point ${index} of ${count} at ${time}`,
-    noState: "No chord on this point yet",
     pickPoint: "Click a point or play up to one to set its chord.",
     chordFirst: "Choose a chord for this point first.",
-    loading: "Loading the fretboard",
     marker: (time: string) => `Fretboard point at ${time}`,
   },
   windows: {

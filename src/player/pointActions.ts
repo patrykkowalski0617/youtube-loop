@@ -36,6 +36,12 @@ export function setPointState(id: string, state: FretboardState): void {
   if (next !== current) commitMarks({ points: next }, false);
 }
 
+export function setChordHere(pointId: string | null, state: FretboardState): void {
+  if (!pointId) addPointAtCurrentTime();
+  const target = pointId ?? playerState().activePointId;
+  if (target) setPointState(target, state);
+}
+
 export function goToPoint(id: string): void {
   const { video } = runtime;
   const state = playerState();

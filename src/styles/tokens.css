@@ -137,16 +137,11 @@
   --point-size: 8px;
   --point-active-scale: 1.3;
 
-  --fretboard-width: 720px;
-  --fretboard-board-height: 256px;
-  --fretboard-text: 16px;
-  --window-top: 80px;
+  --package-text: 16px;
+  --chord-dial-width: 360px;
+  --window-top: 360px;
   --taskbar-clearance: 72px;
-  --chord-window-width: 392px;
   --shape-window-width: 288px;
-  --stage-bg: var(--c-ink-950);
-  --stage-fg: var(--c-ink-50);
-  --fretboard-right-reserve: calc(var(--fragments-width) + 2 * var(--space-6));
 
   --z-raised: 1;
   --z-markers: 30;

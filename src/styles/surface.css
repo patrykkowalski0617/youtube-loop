@@ -9,7 +9,9 @@
 @import "../components/Panel/Panel.css";
 @import "../components/Taskbar/Taskbar.css";
 @import "../components/Timeline/Timeline.css";
-@import "../components/FretboardWindow/FretboardWindow.css";
+@import "../components/PackageSurface/PackageSurface.css";
+@import "../components/ChordWindow/ChordWindow.css";
+@import "../components/ShapeWindow/ShapeWindow.css";
 @import "./segmented.css";
 @import "./stats.css";
 @import "./glow.css";

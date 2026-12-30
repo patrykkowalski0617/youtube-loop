@@ -10,7 +10,7 @@ export function PackageSurface({ children }: { children: ReactNode }) {
   const [root, setRoot] = useState<Node | null>(null);
   return (
     <div
-      className="ytloop-stage"
+      className="ytloop-package"
       ref={(node) => {
         setRoot(node?.getRootNode() ?? null);
       }}

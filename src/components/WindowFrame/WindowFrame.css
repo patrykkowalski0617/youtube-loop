@@ -30,27 +30,11 @@
   width: var(--fragments-width);
 }
 
-.ytloop-window-fretboard {
-  top: var(--window-top);
-  left: clamp(
-    var(--space-4),
-    100vw - var(--fretboard-width) - var(--fretboard-right-reserve),
-    50vw - var(--fretboard-width) / 2
-  );
-  width: var(--fretboard-width);
-}
-
-.ytloop-window-chord {
-  right: var(--space-6);
-  bottom: var(--taskbar-clearance);
-  width: var(--chord-window-width);
-}
-
 .ytloop-window-shape {
   right: max(
     var(--space-4),
     min(
-      var(--space-6) + var(--chord-window-width) + var(--space-2),
+      var(--space-6) + var(--chord-dial-width) + var(--space-2),
       100vw - var(--shape-window-width) - var(--space-4)
     )
   );
@@ -59,8 +43,7 @@
 }
 
 @media (max-width: 599px) {
-  .ytloop-window-fragments,
-  .ytloop-window-chord {
+  .ytloop-window-fragments {
     right: var(--space-4);
   }
 }

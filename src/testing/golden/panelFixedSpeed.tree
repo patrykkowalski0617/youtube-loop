@@ -131,6 +131,18 @@
     </section>
   </div>
   <div class="ytloop-task-group">
+    <button aria-label="Add a point at the current time (P)" class="ytloop-task" id="ytloop-point-add" title="Add a point at the current time (P)">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M8 4 1 11l7 7 7-7zm10-1h2v3h3v2h-3v3h-2V8h-3V6h3z" fill="currentColor" />
+      </svg>
+    </button>
+    <button aria-label="Remove point" class="ytloop-task" disabled id="ytloop-point-remove" title="Remove point">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M8 4 1 11l7 7 7-7zm7 2h8v2h-8z" fill="currentColor" />
+      </svg>
+    </button>
+  </div>
+  <div class="ytloop-task-group">
     <button aria-pressed="true" class="ytloop-task" data-state="open" data-task="fragments" title="Fragments">
       <span aria-hidden="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">

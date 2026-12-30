@@ -1,0 +1,18 @@
+.ytloop-chord-dial {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--taskbar-clearance);
+  z-index: calc(var(--z-window) + var(--ytloop-stack, 0));
+  width: var(--chord-dial-width);
+  max-width: calc(100vw - 2 * var(--space-4));
+}
+
+.ytloop-chord-dial[hidden] {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .ytloop-chord-dial {
+    right: var(--space-4);
+  }
+}

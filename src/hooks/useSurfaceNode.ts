@@ -2,10 +2,11 @@ import { useLayoutEffect, useMemo } from "react";
 
 import { createSurface } from "@/components/ui";
 
-export function useAppendedNode(
+export function useSurfaceNode(
   host: Element | null,
   surfaceId: string,
   id: string,
+  place: "append" | "prepend" = "append",
 ): HTMLElement | null {
   const surface = useMemo(
     () => (host ? createSurface(surfaceId, id) : null),
@@ -13,10 +14,10 @@ export function useAppendedNode(
   );
   useLayoutEffect(() => {
     if (!host || !surface) return;
-    host.appendChild(surface.host);
+    host[place](surface.host);
     return () => {
       surface.host.remove();
     };
-  }, [host, surface]);
+  }, [host, surface, place]);
   return surface?.container ?? null;
 }

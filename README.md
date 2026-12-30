@@ -47,18 +47,21 @@ segment over and over.
   | Ctrl+Z                 | Undo the last fragment or point change           |
   | Ctrl+Shift+Z or Ctrl+Y | Redo the change                                  |
 
-- **Points and the fretboard** — **Add point** (or `P`) puts a point on the
-  video timeline. The chord and shape windows set what the point shows; playback
-  reaching it, or a click on its marker (which also seeks there), puts that on
-  the fretboard. Adding, changing and removing points can be undone.
 - **Taskbar** at the bottom of the page: play, play from the start, the loop
   switch and the current speed (which opens the speed modes and the gap); the
   windows, with one button that minimizes them all and brings them back; the
   saved videos, statistics and settings, which open in a drawer on the right;
   undo and redo.
-- **Windows** — the fragments (with the loop marks on top), the fretboard and the
-  two pickers are separate windows: drag them by the header and minimize them.
+- **Windows** — the fragments (with the loop marks on top), and the shape picker
+  are separate windows: drag them by the header and minimize them.
   Positions are remembered.
+- **Points and the fretboard**: the add point button on the taskbar (or `P`)
+  puts a point on the video timeline, and picking a chord with no point active
+  adds one. The chord dial and the shape picker set what the point shows;
+  playback reaching it, or a click on its marker (which also seeks there), puts
+  that on the fretboard, which sits under YouTube's header and scrolls with the
+  page. The fretboard and the dial are shown and hidden from the taskbar.
+  Adding, changing and removing points can be undone.
 - Follows YouTube's light and dark theme and its in-page navigation (switching
   videos without a reload).
 

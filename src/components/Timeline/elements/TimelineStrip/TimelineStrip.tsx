@@ -10,8 +10,8 @@ import {
   isDraftFragment,
   laneCount,
 } from "@/core";
-import { useLoopedGroup } from "@/hooks";
-import { useAppendedNode, useStripPosition } from "../../hooks";
+import { useLoopedGroup, useSurfaceNode } from "@/hooks";
+import { useStripPosition } from "../../hooks";
 import { DraftBar } from "../DraftBar";
 import { PointMarkers } from "../PointMarkers";
 import { TimelineBar } from "../TimelineBar";
@@ -29,7 +29,7 @@ interface TimelineStripProps {
 }
 
 export function TimelineStrip({ player, duration, fragments, shown }: TimelineStripProps) {
-  const strip = useAppendedNode(player, TIMELINE_SURFACE_ID, TIMELINE_ID);
+  const strip = useSurfaceNode(player, TIMELINE_SURFACE_ID, TIMELINE_ID);
   const { ids: selected } = useLoopedGroup();
   const placements = assignLanes(shown);
   const lanes = laneCount(placements);

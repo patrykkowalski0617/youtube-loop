@@ -63,3 +63,7 @@ export const MINIMIZE_ALL_SVG = svg(
 );
 
 export const RESTORE_ALL_SVG = svg("M4 18h16v2H4zm7-4V5.8L7.4 9.4 6 8l6-6 6 6-1.4 1.4L13 5.8V14z");
+
+export const ADD_POINT_SVG = svg("M8 4 1 11l7 7 7-7zm10-1h2v3h3v2h-3v3h-2V8h-3V6h3z");
+
+export const REMOVE_POINT_SVG = svg("M8 4 1 11l7 7 7-7zm7 2h8v2h-8z");

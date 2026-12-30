@@ -7,17 +7,17 @@ import { PackageSurface } from "@/components/PackageSurface";
 import { DEFAULT_MODE, musicKeyOf, stateOfPick } from "@/components/PackageSurface";
 import { type FretPoint } from "@/core";
 import { useLanguage } from "@/hooks";
-import { setPointState } from "@/player";
+import { setChordHere } from "@/player";
 
 interface ChordEditorProps {
-  point: FretPoint;
+  point: FretPoint | null;
   keyInForce: string | null;
 }
 
 export function ChordEditor({ point, keyInForce }: ChordEditorProps) {
   const language = useLanguage();
   const [turnedMode, setTurnedMode] = useState<DiatonicMode | null>(null);
-  const { state } = point;
+  const state = point?.state ?? null;
   const savedMode = state?.mode as DiatonicMode | undefined;
   return (
     <PackageSurface>
@@ -28,7 +28,7 @@ export function ChordEditor({ point, keyInForce }: ChordEditorProps) {
         language={language}
         events={{
           onChordPick: (pick) => {
-            setPointState(point.id, stateOfPick(pick, state?.range ?? null));
+            setChordHere(point?.id ?? null, stateOfPick(pick, state?.range ?? null));
           },
           onModeChange: setTurnedMode,
         }}

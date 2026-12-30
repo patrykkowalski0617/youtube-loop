@@ -24,7 +24,7 @@ export function ShapeWindow() {
       title={t.windows.names.shape}
     >
       {shown && point?.state ? (
-        <Suspense fallback={<p className="ytloop-loading">{t.fretboard.loading}</p>}>
+        <Suspense fallback={null}>
           <ShapeEditor pointId={point.id} state={point.state} />
         </Suspense>
       ) : (

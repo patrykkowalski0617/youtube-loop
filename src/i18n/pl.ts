@@ -292,16 +292,10 @@ export const pl: Dictionary = {
     },
   },
   fretboard: {
-    addPoint: "Dodaj punkt",
     addPointTitle: "Dodaj punkt w bieżącej chwili (P)",
     removePoint: "Usuń punkt",
-    noPoints: "Nie ma jeszcze punktów. Dojdź do miejsca zmiany akordu i naciśnij Dodaj punkt.",
-    noneReached: "Odtwórz film do punktu albo kliknij punkt nad paskiem postępu.",
-    point: (index: number, count: number, time: string) => `Punkt ${index} z ${count} w ${time}`,
-    noState: "Ten punkt nie ma jeszcze akordu",
     pickPoint: "Kliknij punkt albo odtwórz film do punktu, żeby ustawić jego akord.",
     chordFirst: "Najpierw wybierz akord dla tego punktu.",
-    loading: "Wczytywanie gryfu",
     marker: (time: string) => `Punkt gryfu w ${time}`,
   },
   windows: {

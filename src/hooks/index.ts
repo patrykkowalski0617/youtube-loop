@@ -9,6 +9,7 @@ export * from "./usePlayerStore";
 export * from "./usePointInForce";
 export * from "./useSettledPosition";
 export * from "./useShownFragments";
+export * from "./useSurfaceNode";
 export * from "./useTranslation";
 export * from "./useWatchPage";
 export * from "./useWindowShown";
