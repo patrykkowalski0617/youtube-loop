@@ -46,6 +46,18 @@ through its folder (`../core`), never through a deep path.
 - Check every file you edit against these conventions without being asked.
 - Check `docs/KEEP.md` before removing anything that looks orphaned.
 
+## The instrument package
+
+`@patryk/instrument` is linked from the sibling `guitar-shape-lib` repository.
+
+- Do not edit that repository from here. Only the session that builds the package
+  changes it: ask that session, and tell the user what you asked for.
+- A look the user wants here is set here, as values of the package's custom
+  properties in `src/styles/tokens.css`. Never override the package's internal
+  styles.
+- When the package has no property for it, ask for one. Unset, it must leave the
+  package's default look unchanged.
+
 ## Writing code
 
 - One source of truth. If a function already does the thing, use it; never add a parallel version.
