@@ -44,7 +44,6 @@
   background: var(--key-down);
   box-shadow: var(--elevation-key-lit);
   color: var(--display-ink);
-  font-weight: var(--weight-bold);
 }
 
 :is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar)

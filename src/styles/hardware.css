@@ -120,7 +120,7 @@
 }
 
 #ytloop-taskbar .ytloop-task[data-state="minimized"] {
-  box-shadow: var(--elevation-key-idle);
+  border-bottom-color: var(--edge-minimized);
 }
 
 #ytloop-taskbar
@@ -142,13 +142,15 @@
 }
 
 .ytloop-window .ytloop-lap.is-added {
-  box-shadow: var(--lamp-glow);
+  border-color: var(--edge-lit);
+  box-shadow: var(--elevation-key-lit);
 }
 
 .ytloop-window .ytloop-fragment-row.current,
 #ytloop-drawer .ytloop-saved-item.current {
-  border-color: var(--accent);
-  box-shadow: var(--lamp-glow);
+  border-color: var(--edge-lit);
+  background: var(--key-down);
+  box-shadow: var(--elevation-key-lit);
 }
 
 .ytloop-window .ytloop-fragment-row.is-draft {

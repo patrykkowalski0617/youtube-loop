@@ -2,6 +2,7 @@ export const SPEED_MIN = 0.25;
 export const SPEED_MAX = 2;
 export const DEFAULT_TAIL_SECONDS = 1;
 export const DEFAULT_CONST_SPEED = 1;
+export const FULL_SPEED = 1;
 export const DEFAULT_SPEED_START = 0.65;
 export const DEFAULT_SPEED_TARGET = 1;
 export const DEFAULT_SPEED_STEP = 0.05;

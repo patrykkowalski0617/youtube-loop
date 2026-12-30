@@ -1,4 +1,10 @@
-import { formatTimePrecise, type GlobalSettings, type VideoSettings } from "@/core";
+import {
+  formatTimePrecise,
+  FULL_SPEED,
+  type GlobalSettings,
+  speedModeOf,
+  type VideoSettings,
+} from "@/core";
 
 export interface PanelFieldValues {
   start: string;
@@ -19,7 +25,7 @@ export const panelFieldValues = (
   start: timeField(settings.start),
   end: timeField(settings.end),
   tail: String(global.tail),
-  constSpeed: String(settings.constSpeed),
+  constSpeed: String(speedModeOf(settings) === "off" ? FULL_SPEED : settings.constSpeed),
   speedStart: String(settings.speedStart),
   speedTarget: String(settings.speedTarget),
   speedStep: String(settings.speedStep),

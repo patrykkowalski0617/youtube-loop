@@ -75,6 +75,8 @@
 }
 
 #ytloop-taskbar .ytloop-tempo-button {
+  flex: none;
+  width: var(--tempo-key-width);
   color: var(--fg);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;

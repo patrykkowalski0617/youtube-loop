@@ -6,7 +6,7 @@ import { panelFieldValues } from "./panelFields";
 
 describe("panelFieldValues", () => {
   it("leaves unmarked times empty and writes the rest as plain numbers", () => {
-    const settings = { ...defaultVideoSettings(), constSpeed: 0.75 };
+    const settings = { ...defaultVideoSettings(), constEnabled: true, constSpeed: 0.75 };
     const global = { ...defaultGlobalSettings(), tail: 2 };
     expect(panelFieldValues(settings, global)).toEqual({
       start: "",

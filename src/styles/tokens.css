@@ -71,7 +71,7 @@
   --display-ink: var(--c-ember-ink);
 
   --elevation-key:
-    inset 0 1px 0 color-mix(in oklab, var(--fg) 7%, transparent), 0 1px 2px var(--shadow-contact);
+    inset 0 1px 0 color-mix(in oklab, var(--fg) 7%, transparent), 0 2px 3px var(--shadow-contact);
   --elevation-key-down: inset 0 1px 3px var(--shadow-cast);
   --elevation-well: inset 0 1px 3px var(--shadow-cast);
   --elevation-resting: 0 6px 12px -6px var(--shadow-cast), 0 1px 3px var(--shadow-contact);
@@ -87,11 +87,12 @@
 
   --shadow-lit: color-mix(in oklab, var(--accent) 32%, var(--shadow-cast));
   --backlight: color-mix(in oklab, var(--accent) 20%, transparent);
-  --backlight-idle: color-mix(in oklab, var(--accent) 10%, transparent);
-  --edge-lit: color-mix(in oklab, var(--accent) 16%, transparent);
+  --edge-lit-shade: color-mix(in oklab, var(--accent) 16%, var(--edge-shade));
+  --edge-lit-light: color-mix(in oklab, var(--accent) 16%, var(--edge-light));
+  --edge-lit: var(--edge-lit-shade) var(--edge-lit-light) var(--edge-lit-light)
+    var(--edge-lit-shade);
+  --edge-minimized: color-mix(in oklab, var(--accent) 55%, var(--edge-shade));
   --elevation-key-lit: inset 0 1px 3px var(--shadow-lit), inset 0 0 8px var(--backlight);
-  --elevation-key-idle: inset 0 0 8px var(--backlight-idle), 0 1px 2px var(--shadow-contact);
-  --lamp-glow: 0 0 6px 1px color-mix(in oklab, var(--accent) 70%, transparent);
   --undo-fill: color-mix(in oklab, var(--fg) 13%, var(--bg));
   --section-bg: color-mix(in oklab, var(--fg) 5%, var(--bg));
   --draft-bg: color-mix(in oklab, var(--section-bg) 45%, transparent);
@@ -198,6 +199,7 @@
   --window-top: 360px;
   --masthead-height: 56px;
   --taskbar-clearance: 72px;
+  --tempo-key-width: 12ch;
   --shape-window-width: 288px;
 
   --z-raised: 1;

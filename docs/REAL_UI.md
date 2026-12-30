@@ -19,8 +19,10 @@ hardware, not flat web panels. The dial and the fretboard from
   readouts, tracks, lists), backlight (state).
 - Light is not paint. A key that is on is pressed in and keeps its inner shadow;
   a weak backlight comes out of the same rim and only tints that shadow. No
-  separate indicator lamps or diodes: the whole key is the indicator. A window
-  that is running but minimised gets the faintest backlight without the press.
+  separate indicator lamps or diodes: the whole key is the indicator. A thing is
+  either raised, casting a shadow around itself, or pressed, with the shadow
+  inside: never both, and no glow spills outwards. A window that is running but
+  minimised stays raised with an accent lower edge.
 - A new control has the height, type size and key material of its neighbours.
 - Readouts are lit digits in a well.
 - One finish in both YouTube themes: hardware does not change colour with the

@@ -304,7 +304,7 @@
     opacity: 0;
   }
 
-  .ytloop-window .ytloop-fragment-row.hovered .ytloop-fragment-remove,
+  .ytloop-window .ytloop-fragment-row:hover .ytloop-fragment-remove,
   .ytloop-window .ytloop-fragment-remove:focus-visible {
     opacity: 1;
   }

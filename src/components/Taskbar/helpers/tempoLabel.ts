@@ -1,7 +1,6 @@
-import { speedModeOf, type VideoSettings } from "@/core";
+import { FULL_SPEED, speedModeOf, type VideoSettings } from "@/core";
 import { tempoText } from "@/i18n";
 
-const FULL_SPEED = 1;
 const TIMES = "×";
 const TOWARDS = "→";
 
