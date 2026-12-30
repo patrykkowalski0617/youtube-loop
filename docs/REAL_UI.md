@@ -16,7 +16,8 @@ hardware, not flat web panels. The dial and the fretboard from
   Heights: a key on a panel, a board resting on the page, a floating object
   (windows, dial, taskbar), the docked drawer.
 - Materials: chassis (windows, drawer, taskbar), key (buttons), well (inputs,
-  readouts, tracks, lists).
+  readouts, tracks, lists), glass (the dial's plate, bent at its rim by
+  `GlassLens`, and the plate under the position markers).
 - A key that is on is pressed in: sunken edge, darker body, shadow inside. That
   is the whole indication: no tint, backlight, lamp or diode. A thing is
   either raised, casting a shadow around itself, or pressed, with the shadow

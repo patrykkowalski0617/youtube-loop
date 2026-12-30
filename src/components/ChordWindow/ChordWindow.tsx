@@ -5,6 +5,8 @@ import { keyInForce } from "@/core";
 import { usePointInForce, useWindowShown } from "@/hooks";
 import { raiseWindow, usePanelStore, useWindowStackStore } from "@/store";
 
+import { GlassLens } from "./elements/GlassLens";
+
 const isDialFace = (): boolean => true;
 
 const ChordEditor = lazy(() =>
@@ -30,6 +32,7 @@ export function ChordWindow() {
         raiseWindow("chord");
       }}
     >
+      <GlassLens />
       {shown ? (
         <Suspense fallback={null}>
           <ChordEditor

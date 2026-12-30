@@ -82,6 +82,28 @@
   --piano-elevation: var(--elevation-resting);
   --chord-dial-elevation: var(--elevation-floating);
   --chord-dial-switch-elevation: var(--elevation-floating);
+  --glass-sheen: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--c-ink-0) 24%, transparent),
+    color-mix(in oklab, var(--c-ink-0) 3%, transparent) 46%,
+    color-mix(in oklab, var(--c-ink-0) 14%, transparent)
+  );
+  --glass-edge:
+    inset 1px 1px 0 color-mix(in oklab, var(--c-ink-0) 70%, transparent),
+    inset -1px -1px 2px color-mix(in oklab, var(--c-ink-0) 40%, transparent),
+    0 4px 8px -4px var(--shadow-cast);
+  --chord-dial-plate: var(--glass-sheen), color-mix(in oklab, var(--bg) 22%, transparent);
+  --chord-dial-plate-backdrop: url("#ytloop-glass-lens") blur(1px);
+  --chord-dial-chip-base: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--fg) 9%, var(--bg)) 86%,
+    transparent
+  );
+  --fretboard-markers-plate:
+    var(--glass-sheen), color-mix(in oklab, var(--c-ink-0) 55%, transparent);
+  --fretboard-markers-plate-backdrop: blur(10px);
+  --fretboard-markers-plate-edge: var(--glass-edge);
+  --fretboard-markers-foreground: var(--c-ink-950);
   --shape-selector-elevation: var(--elevation-key);
   --shape-selector-pressed-elevation: var(--elevation-key-down);
 
