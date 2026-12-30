@@ -1,31 +1,11 @@
-<div id="ytloop-drawer-dock">
-  <button class="ytloop-drawer-handle" id="ytloop-drawer-handle" title="◴ Loop">
-    <span>
-      "◴ Loop"
-    </span>
-  </button>
-</div>
 <div class="open ytloop-drawer" id="ytloop-drawer" lang="en">
   <div class="ytloop-drawer-head">
     <span>
-      "Loop Fragments"
+      "Saved videos"
     </span>
     <button class="ytloop-icon-btn" title="Close">
       "✕"
     </button>
-  </div>
-  <div id="ytloop-drawer-tabs">
-    <div class="ytloop-segmented ytloop-tabs">
-      <button class="selected ytloop-segmented-btn">
-        "Saved videos"
-      </button>
-      <button class="ytloop-segmented-btn">
-        "Statistics"
-      </button>
-      <button class="ytloop-segmented-btn">
-        "Settings"
-      </button>
-    </div>
   </div>
   <div class="ytloop-drawer-body" id="ytloop-drawer-body">
     <div class="ytloop-drawer-filter">

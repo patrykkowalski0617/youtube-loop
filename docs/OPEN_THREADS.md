@@ -16,6 +16,7 @@ Stable ids; never renumber. Closed items move to the bottom with the date.
 | T20 | Time spent watching without the loop is attributed by `timeupdate` ticks, which stop firing in a background tab, so a minimised tab undercounts.          | The figure is context, not a measurement anyone practises against.                                                         | Watch time starts being used for anything that has to add up.            |
 | T21 | The language switcher writes `lang` on the panel and the drawer, not on `document.documentElement` as the usual pattern says.                             | The page belongs to YouTube; rewriting its `lang` would mislabel the whole document for search engines and screen readers. | The extension ever renders a page of its own.                            |
 | T22 | `t` is a proxy over the active dictionary, so a string captured at module scope would freeze in the language loaded first.                                | Only `panelTemplate` did that, and it now reads inside the builder; nothing enforces the rule for new code.                | A label stops following the language switch.                             |
+| T26 | `components/Panel`, `panelStore` and `panelIds` keep the name of the loop window, which no longer exists.                                                 | A pure rename, and the change that removed the window was already large.                                                   | The next change to these modules.                                        |
 
 ## Closed
 

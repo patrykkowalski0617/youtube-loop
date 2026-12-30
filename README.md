@@ -24,7 +24,7 @@ segment over and over.
   everything between them and loop it as one; merge the group to keep it. Every
   fragment change can be undone and redone.
 - **Progress-bar markers** highlighting the looped segment.
-- **Drawer** (the **◴ Loop** tab on the right edge) with three tabs:
+- **Drawer**, opened from the taskbar, with three views:
   - _Statistics_ — practice time per day with the best tempo of each day,
     repetitions, sessions, streaks, tempo history, time by hour, by fragment and
     by tag; for this video or for all videos, over a chosen number of days. The
@@ -51,10 +51,13 @@ segment over and over.
   video timeline. The chord and shape windows set what the point shows; playback
   reaching it, or a click on its marker (which also seeks there), puts that on
   the fretboard. Adding, changing and removing points can be undone.
-- **Windows** — the loop panel, the fragment list, the fretboard and the two
-  pickers are separate windows: drag them by the header, minimize them, and
-  bring them back from the taskbar at the bottom of the page, which also holds
-  undo and redo. The fragment list sticks to either side of the loop panel.
+- **Taskbar** at the bottom of the page: play, play from the start, the loop
+  switch and the current speed (which opens the speed modes and the gap); the
+  windows, with one button that minimizes them all and brings them back; the
+  saved videos, statistics and settings, which open in a drawer on the right;
+  undo and redo.
+- **Windows** — the fragments (with the loop marks on top), the fretboard and the
+  two pickers are separate windows: drag them by the header and minimize them.
   Positions are remembered.
 - Follows YouTube's light and dark theme and its in-page navigation (switching
   videos without a reload).
@@ -69,13 +72,14 @@ segment over and over.
 4. Click **Load unpacked** and select the `dist/` folder.
 5. Open any video: `https://www.youtube.com/watch?v=...`.
 
-The floating _Loop Fragments_ panel appears in the top-right corner of the page.
+The taskbar appears at the bottom of the page, and the fragments window in the
+top-right corner.
 
 ## Usage
 
 1. Scrub the video to where the loop should start and click **⏱** next to
    _Start_; do the same for _End_ (or press `[` and `]`).
-2. Turn the loop on with the loop button at the bottom of the panel (or press
+2. Turn the loop on with the loop button on the taskbar (or press
    `R`). Space plays the segment from its start.
 3. Press **+** (or `A`) to keep the segment as a fragment and come back to it
    later from the list, the bars above the progress bar or the drawer.

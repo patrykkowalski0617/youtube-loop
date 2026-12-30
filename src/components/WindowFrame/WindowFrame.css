@@ -24,16 +24,10 @@
   display: none;
 }
 
-.ytloop-window-loop {
-  top: var(--window-top);
-  right: var(--space-6);
-  width: calc(var(--panel-width) + 2 * var(--space-4));
-}
-
 .ytloop-window-fragments {
   top: var(--window-top);
   right: var(--space-6);
-  width: var(--aside-width);
+  width: var(--fragments-width);
 }
 
 .ytloop-window-fretboard {
@@ -65,15 +59,9 @@
 }
 
 @media (max-width: 599px) {
-  .ytloop-window-loop,
   .ytloop-window-fragments,
   .ytloop-window-chord {
     right: var(--space-4);
-  }
-
-  .ytloop-window-fragments {
-    top: auto;
-    bottom: var(--taskbar-clearance);
   }
 }
 

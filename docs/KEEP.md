@@ -81,9 +81,12 @@ Check this list before every cleanup.
   `isFocused`, which looks in the node's own root. Going back to `e.target` or
   `document.activeElement` silently breaks typing in the panel and lets
   YouTube's own keys through.
-- The windows sit above the drawer (`--z-window` over `--z-drawer`) and below the
-  taskbar. Their own order is `--ytloop-stack`, from `windowStack`, so the last
-  one touched is on top without moving any node in the DOM.
+- Stacking is one scale in `tokens.css`: windows (`--z-window` plus
+  `--ytloop-stack` from `windowStack`), the drawer over them, the taskbar over
+  everything. Stylelint rejects a `z-index` that is not one of those tokens.
+- A click outside closes the drawer, except on the buttons that carry
+  `data-drawer-tab`; without that the pointer-down would close it and the click
+  would slide it open again.
 - `isEditableTarget` checks `document.activeElement` as well as the event
   target. Some hosts report a key event against an ancestor, and the space
   shortcut must never fire while a field has focus.
@@ -165,10 +168,9 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   during the drag. `src/youtube/playerControls.ts` adds the class to the player element and
   `src/components/Panel/helpers/scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
   the panel, because YouTube re-renders its own chrome but never strips an unknown class.
-- `WindowFrame` gives its root a `className` that never changes. `is-maxed` and
-  `ytloop-flash` are toggled on the same node with `classList` by
-  `useClassToggle` and `usePanelFlash`; a changing `className` from React would
-  wipe them on the next render.
+- The taskbar (`is-maxed`) and the fragments window (`ytloop-flash`) get their
+  classes with `classList` from `useClassToggle` and `usePanelFlash`, so their
+  `className` in React must never change or it would wipe them.
 - An open note editor is saved, not dropped, when its surface goes away
   (`finishNote(true, surface)` on unmount of the fragment list and of the
   timeline strip). Closing the panel or leaving the video mid-edit used to keep

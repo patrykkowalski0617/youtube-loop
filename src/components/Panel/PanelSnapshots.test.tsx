@@ -19,7 +19,7 @@ import { videoSettingsKey } from "@/storage";
 import { clearSelection, selectGroup, setHovered } from "@/store";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { normalizedTree } from "@/testing/domTree";
-import { asideNode, panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
+import { panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
 
 const VIDEO_ID = "snapshot-video";
 const DURATION = 240;
@@ -47,8 +47,11 @@ function mountVideo(): void {
   };
 }
 
-const panelTree = (): string =>
-  [panelNode(), asideNode()].map((window) => normalizedTree(window)).join("");
+const panelTree = (): string => {
+  const taskbar = document.getElementById("ytloop-taskbar");
+  if (!taskbar) throw new Error("no taskbar");
+  return [panelNode(), taskbar].map((surface) => normalizedTree(surface)).join("");
+};
 
 let mock: ChromeMock;
 

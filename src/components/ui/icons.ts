@@ -49,3 +49,17 @@ export const CHORD_SVG = svg(
 );
 
 export const SHAPE_SVG = svg("M5 4h4v4H5zm10 3h4v4h-4zM5 16h4v4H5zm10-2h4v4h-4z");
+
+export const SAVED_SVG = svg("M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z");
+
+export const STATS_SVG = svg("M4 11h4v9H4zm6-7h4v16h-4zm6 10h4v6h-4z");
+
+export const SETTINGS_SVG = svg(
+  "M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4L10.6 6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z",
+);
+
+export const MINIMIZE_ALL_SVG = svg(
+  "M4 18h16v2H4zm7-14h2v8.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4 3.6 3.6z",
+);
+
+export const RESTORE_ALL_SVG = svg("M4 18h16v2H4zm7-4V5.8L7.4 9.4 6 8l6-6 6 6-1.4 1.4L13 5.8V14z");

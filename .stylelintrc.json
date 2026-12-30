@@ -14,6 +14,9 @@
       "rules": {
         "color-no-hex": true,
         "color-named": "never",
+        "declaration-property-value-allowed-list": {
+          "z-index": ["/^var\\(--z-/", "/^calc\\(var\\(--z-/"]
+        },
         "declaration-property-value-disallowed-list": {
           "/.*/": ["/(^|[^-\\w])(rgba?|hsla?)\\(/"]
         }

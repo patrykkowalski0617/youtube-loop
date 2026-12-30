@@ -1,70 +1,42 @@
-<div id="ytloop-drawer-dock">
-  <button class="ytloop-drawer-handle" id="ytloop-drawer-handle" title="◴ Loop">
-    <span>
-      "◴ Loop"
-    </span>
-  </button>
-</div>
 <div class="open ytloop-drawer" id="ytloop-drawer" lang="en">
   <div class="ytloop-drawer-head">
     <span>
-      "Loop Fragments"
+      "Settings"
     </span>
     <button class="ytloop-icon-btn" title="Close">
       "✕"
     </button>
   </div>
-  <div id="ytloop-drawer-tabs">
-    <div class="ytloop-segmented ytloop-tabs">
-      <button class="ytloop-segmented-btn">
-        "Saved videos"
-      </button>
-      <button class="ytloop-segmented-btn">
-        "Statistics"
-      </button>
-      <button class="selected ytloop-segmented-btn">
-        "Settings"
-      </button>
-    </div>
-  </div>
   <div class="ytloop-drawer-body" id="ytloop-drawer-body">
-    <section class="ytloop-stat-section">
-      <h4 class="ytloop-stat-heading">
-        "Settings"
-      </h4>
-      <p class="ytloop-stat-hint">
-        "Every label in the panel, the drawer and the tooltips follows this setting."
-      </p>
-      <div class="ytloop-setting-rows">
-        <div class="ytloop-setting-field">
-          <button aria-expanded="false" aria-haspopup="listbox" aria-label="Language" class="ytloop-setting-row" title="Change the language of this extension" type="button">
-            <span class="ytloop-setting-glyph">
-              "◱"
-            </span>
-            <span class="ytloop-setting-label">
-              "Language"
-            </span>
-            <span class="ytloop-setting-value" lang="en">
-              "English"
-            </span>
-            <span class="ytloop-setting-chevron">
-              "›"
+    <div class="ytloop-setting-rows">
+      <div class="ytloop-setting-field">
+        <button aria-expanded="false" aria-haspopup="listbox" aria-label="Language" class="ytloop-setting-row" title="Change the language of this extension" type="button">
+          <span class="ytloop-setting-glyph">
+            "◱"
+          </span>
+          <span class="ytloop-setting-label">
+            "Language"
+          </span>
+          <span class="ytloop-setting-value" lang="en">
+            "English"
+          </span>
+          <span class="ytloop-setting-chevron">
+            "›"
+          </span>
+        </button>
+        <div aria-label="Choose a language" class="ytloop-lang-menu" hidden role="listbox">
+          <button aria-selected="true" class="selected ytloop-lang-option" lang="en" role="option" type="button">
+            "English"
+            <span class="ytloop-lang-check">
+              "✓"
             </span>
           </button>
-          <div aria-label="Choose a language" class="ytloop-lang-menu" hidden role="listbox">
-            <button aria-selected="true" class="selected ytloop-lang-option" lang="en" role="option" type="button">
-              "English"
-              <span class="ytloop-lang-check">
-                "✓"
-              </span>
-            </button>
-            <button aria-selected="false" class="ytloop-lang-option" lang="pl" role="option" type="button">
-              "Polski"
-            </button>
-          </div>
+          <button aria-selected="false" class="ytloop-lang-option" lang="pl" role="option" type="button">
+            "Polski"
+          </button>
         </div>
       </div>
-    </section>
+    </div>
     <section class="ytloop-stat-section">
       <h4 class="ytloop-stat-heading">
         "Keyboard shortcuts"
@@ -191,5 +163,9 @@
       </h4>
       <div class="ytloop-account" hidden id="ytloop-account" />
     </section>
+    <p class="ytloop-version">
+      "Loop Fragments"
+      "v0.0.0"
+    </p>
   </div>
 </div>

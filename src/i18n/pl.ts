@@ -18,6 +18,7 @@ function repetitions(count: number): string {
 
 export const pl: Dictionary = {
   panel: {
+    tempo: "Tempo",
     title: "Loop Fragments",
     enable: "Zapętl fragment",
     start: "Początek",
@@ -44,20 +45,18 @@ export const pl: Dictionary = {
     noPractice: "Nic jeszcze nie ćwiczone",
   },
   side: {
-    handle: "◴ Pętla",
-    title: "Loop Fragments",
     close: "Zamknij",
-    tabStats: "Statystyki",
-    tabSaved: "Zapisane filmy",
-    tabSettings: "Ustawienia",
+    tabs: {
+      saved: "Zapisane filmy",
+      stats: "Statystyki",
+      settings: "Ustawienia",
+    },
   },
   settings: {
-    heading: "Ustawienia",
     languageGlyph: "◱",
     languageLabel: "Język",
     languageTitle: "Zmień język rozszerzenia",
     languageMenu: "Wybierz język",
-    languageHint: "Każdy napis w panelu, szufladzie i podpowiedziach idzie za tym ustawieniem.",
     accountHeading: "Konto i synchronizacja",
     chevron: "›",
     check: "✓",
@@ -306,11 +305,12 @@ export const pl: Dictionary = {
     marker: (time: string) => `Punkt gryfu w ${time}`,
   },
   windows: {
+    minimizeAll: "Zminimalizuj wszystkie okna",
+    restoreAll: "Przywróć okna",
     taskbar: "Okna",
     minimize: (name: string) => `Zminimalizuj: ${name}`,
     close: (name: string) => `Zamknij: ${name}`,
     names: {
-      loop: "Pętla",
       fragments: "Fragmenty",
       fretboard: "Gryf",
       chord: "Akord",

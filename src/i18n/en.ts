@@ -1,5 +1,6 @@
 export const en = {
   panel: {
+    tempo: "Speed",
     title: "Loop Fragments",
     enable: "Loop the segment",
     start: "Start",
@@ -26,20 +27,18 @@ export const en = {
     noPractice: "Nothing played yet",
   },
   side: {
-    handle: "◴ Loop",
-    title: "Loop Fragments",
     close: "Close",
-    tabStats: "Statistics",
-    tabSaved: "Saved videos",
-    tabSettings: "Settings",
+    tabs: {
+      saved: "Saved videos",
+      stats: "Statistics",
+      settings: "Settings",
+    },
   },
   settings: {
-    heading: "Settings",
     languageGlyph: "◱",
     languageLabel: "Language",
     languageTitle: "Change the language of this extension",
     languageMenu: "Choose a language",
-    languageHint: "Every label in the panel, the drawer and the tooltips follows this setting.",
     accountHeading: "Account and sync",
     chevron: "›",
     check: "✓",
@@ -288,11 +287,12 @@ export const en = {
     marker: (time: string) => `Fretboard point at ${time}`,
   },
   windows: {
+    minimizeAll: "Minimize all windows",
+    restoreAll: "Restore windows",
     taskbar: "Windows",
     minimize: (name: string) => `Minimize: ${name}`,
     close: (name: string) => `Close: ${name}`,
     names: {
-      loop: "Loop",
       fragments: "Fragments",
       fretboard: "Fretboard",
       chord: "Chord",

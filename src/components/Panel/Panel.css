@@ -19,9 +19,8 @@
 
 .ytloop-window .ytloop-mark {
   display: flex;
-  flex: 1;
+  flex: none;
   align-items: stretch;
-  min-width: 0;
   height: var(--control-height-lg);
   overflow: hidden;
   padding-left: var(--space-1);
@@ -52,8 +51,8 @@
 }
 
 .ytloop-window .ytloop-readout {
-  flex: 1;
-  min-width: 0;
+  field-sizing: content;
+  min-width: var(--readout-min-width);
   padding: 0;
   border: 0;
   background: transparent;
@@ -173,30 +172,6 @@
   outline: none;
 }
 
-.ytloop-window .ytloop-transport {
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  gap: var(--panel-column-gap);
-}
-
-.ytloop-window .ytloop-transport-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--control-height);
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--control-bg);
-  color: var(--fg-muted);
-  cursor: pointer;
-  transition:
-    background var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.ytloop-window .ytloop-transport-btn svg,
 .ytloop-window .ytloop-icon-btn svg,
 .ytloop-window .ytloop-now svg,
 .ytloop-window .ytloop-advance svg,
@@ -206,26 +181,15 @@
   height: var(--icon-size);
 }
 
-.ytloop-window .ytloop-transport-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.ytloop-window .ytloop-loop-toggle {
-  color: var(--fg-faint);
-}
-
 @media (hover: hover) {
   .ytloop-window .ytloop-icon-btn:hover,
   .ytloop-window .ytloop-now:hover,
   .ytloop-window .ytloop-advance:enabled:hover,
-  .ytloop-window .ytloop-transport-btn:hover,
   .ytloop-window .ytloop-lap:hover {
     background: var(--state-hover);
   }
 }
 
-.ytloop-window .ytloop-transport-btn:active,
 .ytloop-window .ytloop-lap:active,
 .ytloop-window .ytloop-now:active,
 .ytloop-window .ytloop-advance:enabled:active,

@@ -1,23 +1,16 @@
 import { type ComponentType, useRef } from "react";
 
-import { type Choice } from "@/components/Segmented";
 import { useLanguage, useOutsidePointerDown, useTranslation } from "@/hooks";
-import { drawerState, setDrawerOpen, type TabId, updateDrawer, useDrawerStore } from "@/store";
+import { drawerState, setDrawerOpen, type TabId, useDrawerStore } from "@/store";
 import { SavedTab } from "../SavedTab";
-import { Segmented } from "../Segmented";
 import { SettingsTab } from "../SettingsTab";
 import { StatsTab } from "../StatsTab";
 
-import {
-  DRAWER_BODY_ID,
-  DRAWER_DOCK_ID,
-  DRAWER_HANDLE_ID,
-  DRAWER_ID,
-  DRAWER_TABS_ID,
-} from "./helpers";
+import { DRAWER_BODY_ID, DRAWER_ID, DRAWER_TRIGGER_ATTRIBUTE } from "./helpers";
 
 const DRAWER_CLASS = "ytloop-drawer";
 const OPEN_DRAWER_CLASS = `${DRAWER_CLASS} open`;
+const TRIGGER_SELECTOR = `[${DRAWER_TRIGGER_ATTRIBUTE}]`;
 
 const TAB_BODIES: Record<TabId, ComponentType> = {
   saved: SavedTab,
@@ -29,16 +22,8 @@ const closeDrawer = (): void => {
   setDrawerOpen(false);
 };
 
-const toggleDrawer = (): void => {
-  setDrawerOpen(!drawerState().open);
-};
-
 const closeOpenDrawer = (): void => {
   if (drawerState().open) closeDrawer();
-};
-
-const pickTab = (tab: TabId): void => {
-  updateDrawer({ tab });
 };
 
 export function Drawer() {
@@ -48,46 +33,24 @@ export function Drawer() {
   const visited = useDrawerStore((s) => s.visited);
   const tab = useDrawerStore((s) => s.tab);
   const drawerRef = useRef<HTMLDivElement>(null);
-  const handleRef = useRef<HTMLButtonElement>(null);
-  useOutsidePointerDown([drawerRef, handleRef], closeOpenDrawer);
-  const tabs: Choice<TabId>[] = [
-    { value: "saved", label: t.side.tabSaved },
-    { value: "stats", label: t.side.tabStats },
-    { value: "settings", label: t.side.tabSettings },
-  ];
+  useOutsidePointerDown([drawerRef], closeOpenDrawer, TRIGGER_SELECTOR);
   const Body = TAB_BODIES[tab];
   return (
-    <>
-      <div id={DRAWER_DOCK_ID}>
-        <button
-          ref={handleRef}
-          id={DRAWER_HANDLE_ID}
-          className="ytloop-drawer-handle"
-          title={t.side.handle}
-          onClick={toggleDrawer}
-        >
-          <span>{t.side.handle}</span>
+    <div
+      ref={drawerRef}
+      id={DRAWER_ID}
+      className={open ? OPEN_DRAWER_CLASS : DRAWER_CLASS}
+      lang={language}
+    >
+      <div className="ytloop-drawer-head">
+        <span>{t.side.tabs[tab]}</span>
+        <button className="ytloop-icon-btn" title={t.side.close} onClick={closeDrawer}>
+          {t.common.close}
         </button>
       </div>
-      <div
-        ref={drawerRef}
-        id={DRAWER_ID}
-        className={open ? OPEN_DRAWER_CLASS : DRAWER_CLASS}
-        lang={language}
-      >
-        <div className="ytloop-drawer-head">
-          <span>{t.side.title}</span>
-          <button className="ytloop-icon-btn" title={t.side.close} onClick={closeDrawer}>
-            {t.common.close}
-          </button>
-        </div>
-        <div id={DRAWER_TABS_ID}>
-          <Segmented choices={tabs} current={tab} onPick={pickTab} className="ytloop-tabs" />
-        </div>
-        <div id={DRAWER_BODY_ID} className="ytloop-drawer-body">
-          {visited ? <Body /> : null}
-        </div>
+      <div id={DRAWER_BODY_ID} className="ytloop-drawer-body">
+        {visited ? <Body /> : null}
       </div>
-    </>
+    </div>
   );
 }

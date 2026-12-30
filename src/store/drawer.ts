@@ -49,6 +49,12 @@ export function setDrawerOpen(open: boolean): void {
   drawerStore.setState((s) => ({ open, visited: s.visited || open }));
 }
 
+export function toggleDrawerTab(tab: TabId): void {
+  const { open, tab: shown } = drawerState();
+  updateDrawer({ tab });
+  setDrawerOpen(!open || shown !== tab);
+}
+
 export function toggleFilterTag(name: string): void {
   const { tags } = drawerState();
   drawerStore.setState({

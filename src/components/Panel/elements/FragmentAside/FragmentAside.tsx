@@ -1,13 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { finishNote } from "@/components/NoteEditor";
 import { SelectionDock } from "@/components/SelectionDock";
 import { WindowFrame } from "@/components/WindowFrame";
 import { isDraftFragment } from "@/core";
 import { usePlayerStore, useShownFragments, useTranslation, useWindowShown } from "@/hooks";
+import { usePanelStore } from "@/store";
 import { panelIds } from "../../helpers";
+import { usePanelFlash } from "../../hooks";
 import { DraftRow } from "../DraftRow";
 import { FragmentRow } from "../FragmentRow";
+import { Stopwatch } from "../Stopwatch";
 
 const DOCK_CLASS = "ytloop-aside-dock";
 
@@ -16,6 +19,9 @@ export function FragmentAside() {
   const fragments = usePlayerStore((s) => s.settings.fragments);
   const shown = useShownFragments();
   const open = useWindowShown("fragments");
+  const flashes = usePanelStore((s) => s.flashes);
+  const ref = useRef<HTMLDivElement>(null);
+  usePanelFlash(ref, flashes);
   useEffect(
     () => () => {
       finishNote(true, "list");
@@ -27,6 +33,8 @@ export function FragmentAside() {
       id="fragments"
       elementId={panelIds.fragAside}
       shown={open}
+      headId={panelIds.drag}
+      windowRef={ref}
       title={
         <>
           {t.fragments.heading}
@@ -36,6 +44,7 @@ export function FragmentAside() {
         </>
       }
     >
+      <Stopwatch />
       <ul id={panelIds.fragList} className="ytloop-fragment-list">
         {shown.length ? (
           shown.map((fragment) =>

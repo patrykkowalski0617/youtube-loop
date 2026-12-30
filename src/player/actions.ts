@@ -18,7 +18,6 @@ import {
   renamedTags,
   roundToStep,
   type SavedEntry,
-  type SnapSide,
   type SpeedMode,
   speedModeFlags,
   type VideoSettings,
@@ -194,8 +193,8 @@ export function setWindowMode(id: WindowId, mode: WindowMode): void {
   persistGlobal();
 }
 
-export function moveWindow(id: WindowId, spot: PanelSpot, snap: SnapSide | null): void {
-  updateWindow(id, { spot, snap });
+export function moveWindow(id: WindowId, spot: PanelSpot): void {
+  updateWindow(id, { spot });
 }
 
 export function persistWindows(): void {

@@ -36,7 +36,7 @@ describe("the language registry", () => {
   it("carries a native label and a dictionary for every supported code", () => {
     for (const code of LANGUAGES) {
       expect(LANGUAGE_LABELS[code]).toBeTruthy();
-      expect(DICTIONARIES[code].side.tabSettings).toBeTruthy();
+      expect(DICTIONARIES[code].side.tabs.settings).toBeTruthy();
     }
   });
 

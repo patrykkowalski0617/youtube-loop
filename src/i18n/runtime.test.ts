@@ -13,9 +13,9 @@ describe("setLanguage", () => {
   });
 
   it("makes every later read of t come from the new dictionary", () => {
-    expect(t.side.tabStats).toBe("Statistics");
+    expect(t.side.tabs.stats).toBe("Statistics");
     setLanguage("pl");
-    expect(t.side.tabStats).toBe("Statystyki");
+    expect(t.side.tabs.stats).toBe("Statystyki");
   });
 
   it("switches the strings built by a function too", () => {

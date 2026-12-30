@@ -1,9 +1,9 @@
-#ytloop-panel.is-maxed {
+#ytloop-taskbar.is-maxed {
   border-color: var(--c-ember);
   animation: ytloop-ember 3.2s ease-in-out infinite;
 }
 
-#ytloop-panel.is-maxed::before {
+#ytloop-taskbar.is-maxed::before {
   content: "";
   position: absolute;
   inset: -1px;
@@ -23,11 +23,6 @@
   mask-composite: exclude;
   animation: ytloop-orbit 26s linear infinite;
   pointer-events: none;
-}
-
-#ytloop-panel.is-maxed .ytloop-play {
-  background: linear-gradient(180deg, var(--c-ember-dim), var(--c-ember-deep));
-  color: var(--c-ember-ink);
 }
 
 @keyframes ytloop-ember {
@@ -53,7 +48,7 @@
   }
 }
 
-#ytloop-panel .ytloop-burst {
+#ytloop-taskbar .ytloop-burst {
   position: absolute;
   inset: 0;
   border: var(--burst-edge) solid var(--burst-color);
@@ -85,7 +80,7 @@
   }
 }
 
-#ytloop-panel.ytloop-flash {
+.ytloop-window.ytloop-flash {
   animation: ytloop-flash var(--duration-base) var(--ease-out);
 }
 
@@ -102,13 +97,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ytloop-panel.is-maxed,
-  #ytloop-panel.is-maxed::before,
-  #ytloop-panel.ytloop-flash {
+  #ytloop-taskbar.is-maxed,
+  #ytloop-taskbar.is-maxed::before,
+  .ytloop-window.ytloop-flash {
     animation: none;
   }
 
-  #ytloop-panel .ytloop-burst {
+  #ytloop-taskbar .ytloop-burst {
     display: none;
   }
 }

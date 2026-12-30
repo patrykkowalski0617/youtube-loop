@@ -93,7 +93,7 @@
 
 #ytloop-timeline .ytloop-timeline-bar.is-editing,
 #ytloop-timeline .ytloop-timeline-bar.current.is-editing {
-  z-index: 1;
+  z-index: var(--z-raised);
   min-width: var(--timeline-edit-width);
   background: var(--c-ink-0);
   outline: 2px solid var(--c-brand);

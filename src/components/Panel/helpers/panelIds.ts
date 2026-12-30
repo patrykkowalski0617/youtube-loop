@@ -1,8 +1,5 @@
-export const PANEL_ID = "ytloop-panel";
-
 export const panelIds = {
   drag: "ytloop-drag",
-  close: "ytloop-close",
   start: "ytloop-start",
   setStart: "ytloop-set-start",
   advance: "ytloop-advance",

@@ -23,7 +23,7 @@ import {
 } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { flushAsync } from "@/testing/flush";
-import { asideNode, closePanel, removePanel, renderPanel } from "@/testing/panel";
+import { closePanel, removePanel, renderPanel } from "@/testing/panel";
 
 const VIDEO_ID = "video";
 const FRAGMENTS = [
@@ -69,8 +69,7 @@ describe("fragment list", () => {
     await loadForVideo(VIDEO_ID);
     setPlayerState({ markHistory: emptyHistory() });
     updateSettings({ fragments: normalizeFragments(FRAGMENTS) });
-    renderPanel();
-    panel = asideNode();
+    panel = renderPanel();
   });
 
   afterEach(async () => {

@@ -18,12 +18,13 @@ import {
   playerState,
   runtime,
   setPlayerState,
+  setWindowMode,
   updateSettings,
 } from "@/player";
 import { SAVED_LIST_KEY } from "@/storage";
 import { autoOpenPanel, showPanelWindow } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
-import { asideNode, panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
+import { panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
 
 const VIDEO_ID = "test-video";
 const START = 10;
@@ -109,6 +110,7 @@ describe("Panel", () => {
   afterEach(() => {
     removePanel();
     act(() => {
+      setWindowMode("fragments", "open");
       setLanguage("en");
     });
     runtime.video = null;
@@ -264,10 +266,14 @@ describe("Panel", () => {
     expect(node("ytloop-frag-list").nextElementSibling?.id).toBe("ytloop-frag-dock");
   });
 
-  it("hides with its close button", () => {
+  it("offers to minimize and not to close", () => {
+    expect(panel.querySelectorAll(".ytloop-head button")).toHaveLength(1);
     showPanel(true);
-    click("ytloop-close");
+    act(() => {
+      panel.querySelector<HTMLElement>(".ytloop-minimize")?.click();
+    });
     expect(panelNode().hidden).toBe(true);
+    expect(playerState().global.windows.fragments.mode).toBe("minimized");
   });
 
   it("flashes when the taskbar shows it, and not when it opens by itself", () => {
@@ -285,16 +291,17 @@ describe("Panel", () => {
     expect(panel.classList.contains("ytloop-flash")).toBe(false);
   });
 
-  it("glows while the ramp holds its target", () => {
+  it("glows on the taskbar while the ramp holds its target", () => {
+    const taskbar = node("ytloop-taskbar");
     act(() => {
       updateSettings({ ...RAMP, enabled: true, speedEnabled: true });
       setPlayerState({ currentSpeed: RAMP.speedTarget });
     });
-    expect(panel.classList.contains("is-maxed")).toBe(true);
+    expect(taskbar.classList.contains("is-maxed")).toBe(true);
     act(() => {
       setPlayerState({ currentSpeed: RAMP.speedStart });
     });
-    expect(panel.classList.contains("is-maxed")).toBe(false);
+    expect(taskbar.classList.contains("is-maxed")).toBe(false);
   });
 
   it("shows the live tempo beside Ramp only while a ramp plays", () => {
@@ -321,14 +328,16 @@ describe("Panel", () => {
   });
 
   it("follows the language, the fragment list included", () => {
-    const close = node("ytloop-close").title;
-    const empty = asideNode().querySelector(".ytloop-fragment-list")?.textContent;
+    const minimize = (): string | undefined =>
+      panel.querySelector<HTMLElement>(".ytloop-minimize")?.title;
+    const english = minimize();
+    const empty = panelNode().querySelector(".ytloop-fragment-list")?.textContent;
     act(() => {
       setLanguage("pl");
     });
     expect(panel.lang).toBe("pl");
-    expect(node("ytloop-close").title).not.toBe(close);
-    expect(asideNode().querySelector(".ytloop-fragment-list")?.textContent).not.toBe(empty);
+    expect(minimize()).not.toBe(english);
+    expect(panelNode().querySelector(".ytloop-fragment-list")?.textContent).not.toBe(empty);
   });
 
   describe("position", () => {
@@ -347,14 +356,16 @@ describe("Panel", () => {
       fireEvent.mouseMove(window, { clientX: 500, clientY: 500 });
       expect(panel.style.left).toBe("100px");
       expect(panel.style.top).toBe("60px");
-      expect(playerState().global.windows.loop.spot?.x).toBeCloseTo(
+      expect(playerState().global.windows.fragments.spot?.x).toBeCloseTo(
         100 / (VIEWPORT_WIDTH - PANEL_WIDTH),
       );
     });
 
     it("does not start a drag on a button in the header", () => {
       showPanel(true);
-      fireEvent.mouseDown(node("ytloop-close"), { clientX: 120, clientY: 40 });
+      const minimize = panel.querySelector(".ytloop-minimize");
+      if (!minimize) throw new Error("no minimize button");
+      fireEvent.mouseDown(minimize, { clientX: 120, clientY: 40 });
       fireEvent.mouseMove(window, { clientX: 220, clientY: 100 });
       expect(panel.style.left).toBe("");
     });
@@ -364,12 +375,12 @@ describe("Panel", () => {
       fireEvent.mouseDown(node("ytloop-drag"), { clientX: 120, clientY: 40 });
       removePanel();
       fireEvent.mouseMove(window, { clientX: 220, clientY: 100 });
-      expect(playerState().global.windows.loop.spot).toBeNull();
+      expect(playerState().global.windows.fragments.spot).toBeNull();
     });
 
     it("takes the remembered spot when shown and keeps it inside a smaller window", () => {
       act(() => {
-        moveWindow("loop", { x: FAR_CORNER, y: FAR_CORNER }, null);
+        moveWindow("fragments", { x: FAR_CORNER, y: FAR_CORNER });
       });
       showPanel(true);
       expect(panel.style.left).toBe(`${VIEWPORT_WIDTH - PANEL_WIDTH}px`);

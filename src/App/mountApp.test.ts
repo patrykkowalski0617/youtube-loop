@@ -21,7 +21,7 @@ describe("mountApp", () => {
     });
     expect(document.querySelectorAll("#ytloop-root")).toHaveLength(1);
     expect(surfaceOf()?.getElementById("ytloop-surface")).not.toBeNull();
-    expect(surfaceOf()?.getElementById("ytloop-drawer-handle")).not.toBeNull();
-    expect(document.getElementById("ytloop-drawer-handle")).toBeNull();
+    expect(surfaceOf()?.getElementById("ytloop-drawer")).not.toBeNull();
+    expect(document.getElementById("ytloop-drawer")).toBeNull();
   });
 });

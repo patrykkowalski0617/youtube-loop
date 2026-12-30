@@ -39,9 +39,8 @@ function practisedToday() {
 
 function drawerTree(): string {
   const drawer = document.getElementById("ytloop-drawer");
-  const dock = document.getElementById("ytloop-drawer-dock");
-  if (!drawer || !dock) throw new Error("drawer did not mount");
-  return normalizedTree(dock) + normalizedTree(drawer);
+  if (!drawer) throw new Error("drawer did not mount");
+  return normalizedTree(drawer);
 }
 
 async function openTab(tab: "saved" | "stats" | "settings"): Promise<string> {

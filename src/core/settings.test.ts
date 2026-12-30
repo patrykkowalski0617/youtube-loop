@@ -38,8 +38,8 @@ describe("normalizeGlobalSettings", () => {
     expect(normalizeGlobalSettings({ tail: 2 })).toEqual({ ...defaultGlobalSettings(), tail: 2 });
   });
 
-  it("carries the panel spot saved by earlier versions over to the loop window", () => {
-    expect(normalizeGlobalSettings({ panelX: 640, panelY: -12 }).windows.loop.spot).toEqual({
+  it("carries the panel spot saved by earlier versions over to the fragments window", () => {
+    expect(normalizeGlobalSettings({ panelX: 640, panelY: -12 }).windows.fragments.spot).toEqual({
       x: 1,
       y: 0,
     });

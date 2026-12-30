@@ -5,20 +5,23 @@ import { LanguageSelect } from "../LanguageSelect";
 import { ShortcutList } from "../ShortcutList";
 import { StatSection } from "../StatSection";
 
+import { extensionVersion } from "./helpers";
+
 export function SettingsTab() {
   const t = useTranslation();
   const open = useDrawerStore((s) => s.open);
   return (
     <>
-      <StatSection heading={t.settings.heading} hint={t.settings.languageHint}>
-        <div className="ytloop-setting-rows">
-          <LanguageSelect key={String(open)} />
-        </div>
-      </StatSection>
+      <div className="ytloop-setting-rows">
+        <LanguageSelect key={String(open)} />
+      </div>
       <ShortcutList />
       <StatSection heading={t.settings.accountHeading}>
         <AccountRow />
       </StatSection>
+      <p className="ytloop-version">
+        {t.panel.title} {t.panel.version(extensionVersion())}
+      </p>
     </>
   );
 }

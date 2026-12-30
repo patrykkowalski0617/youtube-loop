@@ -19,14 +19,13 @@ interface WindowFrameProps {
   title: ReactNode;
   actions?: ReactNode;
   headId?: string;
-  closeId?: string;
   closable?: boolean;
   windowRef?: RefObject<HTMLDivElement | null>;
   children: ReactNode;
 }
 
 export function WindowFrame(props: WindowFrameProps) {
-  const { id, elementId, shown, title, actions, headId, closeId, closable, children } = props;
+  const { id, elementId, shown, title, actions, headId, closable, children } = props;
   const t = useTranslation();
   const language = useLanguage();
   const depth = useWindowStackStore((s) => s.order.indexOf(id));
@@ -62,7 +61,6 @@ export function WindowFrame(props: WindowFrameProps) {
         />
         {closable ? (
           <button
-            id={closeId}
             className="ytloop-icon-btn"
             title={t.windows.close(name)}
             aria-label={t.windows.close(name)}

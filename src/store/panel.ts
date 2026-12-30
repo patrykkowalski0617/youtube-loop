@@ -32,6 +32,7 @@ export function unmountPanel(): void {
   panelStore.setState({ mounted: false, visible: false });
 }
 
+/** @internal */
 export function setPanelShown(visible: boolean): void {
   if (panelState().mounted) panelStore.setState({ visible });
 }

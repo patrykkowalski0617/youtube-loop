@@ -1,28 +1,3 @@
-#ytloop-drawer-dock {
-  position: fixed;
-  top: 50%;
-  right: 0;
-  z-index: var(--z-drawer-handle);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--space-1);
-  transform: translateY(-50%);
-}
-
-.ytloop-drawer-handle {
-  padding: var(--space-4) var(--space-2);
-  border: 0;
-  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-  background: var(--accent-strong);
-  color: var(--c-ink-0);
-  font-family: var(--font);
-  font-size: var(--text-body);
-  font-weight: var(--weight-bold);
-  writing-mode: vertical-rl;
-  cursor: pointer;
-}
-
 .ytloop-drawer {
   position: fixed;
   top: 0;
@@ -33,7 +8,7 @@
   flex-direction: column;
   width: var(--drawer-width-wide);
   max-width: 90vw;
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--taskbar-clearance);
   border-left: 1px solid var(--border);
   background: var(--bg);
   color: var(--fg);
@@ -94,12 +69,6 @@
   scrollbar-gutter: stable;
 }
 
-#ytloop-drawer #ytloop-drawer-tabs {
-  padding-right: var(--space-3);
-  overflow: hidden;
-  scrollbar-gutter: stable;
-}
-
 #ytloop-drawer .ytloop-drawer-body > * {
   flex: none;
 }
@@ -108,10 +77,6 @@
   .ytloop-drawer .ytloop-icon-btn:hover {
     background: var(--state-hover);
     color: var(--fg);
-  }
-
-  .ytloop-drawer-handle:hover {
-    background: var(--accent);
   }
 }
 
