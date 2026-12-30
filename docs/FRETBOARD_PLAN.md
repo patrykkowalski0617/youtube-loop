@@ -33,8 +33,8 @@
 
 ## Open
 
-| id   | what                                                                               | why it matters here                                                    |
-| ---- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| FB8  | The dependency is a `file:` link to a sibling folder.                              | `npm ci` in CI has no such folder, so the workflow fails after a push. |
-| FB9  | The package sizes text in `rem` and expects IBM Plex Sans, which it does not ship. | The host converts the units and falls back to another font.            |
-| FB10 | The fret numbers are light text, meant for a dark page.                            | On YouTube's light theme they can barely be read.                      |
+| id   | what                                                    | why it matters here                                                                |
+| ---- | ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| FB8  | The dependency is a `file:` link to a sibling folder.   | `npm ci` in CI has no such folder, so the workflow fails after a push.             |
+| FB9  | The package sizes text in `rem`.                        | The host converts the units. Its typeface is ours, set through `--fretboard-font`. |
+| FB10 | The fret numbers are light text, meant for a dark page. | On YouTube's light theme they can barely be read.                                  |

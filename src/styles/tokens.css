@@ -56,6 +56,7 @@
   --radius-pill: 999px;
 
   --font: "Roboto", "Arial", sans-serif;
+  --fretboard-font: var(--font);
   --text-micro: 10px;
   --text-body: 12px;
   --text-title: 14px;

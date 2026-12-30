@@ -351,9 +351,9 @@ describe("Panel", () => {
     it("moves by the drag delta from the header and remembers the spot", () => {
       showPanel(true);
       fireEvent.mouseDown(node("ytloop-drag"), { clientX: 120, clientY: 40 });
-      fireEvent.mouseMove(window, { clientX: 220, clientY: 100 });
-      fireEvent.mouseUp(window);
-      fireEvent.mouseMove(window, { clientX: 500, clientY: 500 });
+      fireEvent.pointerMove(window, { clientX: 220, clientY: 100 });
+      fireEvent.pointerUp(window);
+      fireEvent.pointerMove(window, { clientX: 500, clientY: 500 });
       expect(panel.style.left).toBe("100px");
       expect(panel.style.top).toBe("60px");
       expect(playerState().global.windows.fragments.spot?.x).toBeCloseTo(
@@ -366,7 +366,7 @@ describe("Panel", () => {
       const minimize = panel.querySelector(".ytloop-minimize");
       if (!minimize) throw new Error("no minimize button");
       fireEvent.mouseDown(minimize, { clientX: 120, clientY: 40 });
-      fireEvent.mouseMove(window, { clientX: 220, clientY: 100 });
+      fireEvent.pointerMove(window, { clientX: 220, clientY: 100 });
       expect(panel.style.left).toBe("");
     });
 
@@ -374,7 +374,7 @@ describe("Panel", () => {
       showPanel(true);
       fireEvent.mouseDown(node("ytloop-drag"), { clientX: 120, clientY: 40 });
       removePanel();
-      fireEvent.mouseMove(window, { clientX: 220, clientY: 100 });
+      fireEvent.pointerMove(window, { clientX: 220, clientY: 100 });
       expect(playerState().global.windows.fragments.spot).toBeNull();
     });
 

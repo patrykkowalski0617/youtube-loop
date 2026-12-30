@@ -47,7 +47,7 @@ export function beginDrag(
   const controller = new AbortController();
   const { signal } = controller;
   window.addEventListener(
-    "mousemove",
+    "pointermove",
     (e) => {
       const box = boxOf(node);
       const viewport = viewportBox();
@@ -56,14 +56,12 @@ export function beginDrag(
     },
     { signal },
   );
-  window.addEventListener(
-    "mouseup",
-    () => {
-      controller.abort();
-      onDrop();
-    },
-    { signal },
-  );
+  const drop = (): void => {
+    controller.abort();
+    onDrop();
+  };
+  window.addEventListener("pointerup", drop, { signal });
+  window.addEventListener("pointercancel", drop, { signal });
   return () => {
     controller.abort();
   };

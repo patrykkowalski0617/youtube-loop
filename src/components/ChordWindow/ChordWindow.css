@@ -5,6 +5,7 @@
   z-index: calc(var(--z-window) + var(--ytloop-stack, 0));
   width: var(--chord-dial-width);
   max-width: calc(100vw - 2 * var(--space-4));
+  min-height: calc(var(--chord-dial-width) + var(--space-4));
 }
 
 .ytloop-chord-dial[hidden] {

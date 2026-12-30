@@ -9,6 +9,7 @@ export function useWindowPlacement(
   id: WindowId,
   ref: RefObject<HTMLElement | null>,
   shown: boolean,
+  isHandle: (target: EventTarget | null) => boolean = isWindowHandle,
 ) {
   const settle = useCallback(
     (node: HTMLElement) => {
@@ -17,7 +18,7 @@ export function useWindowPlacement(
     [id],
   );
   useSettledPosition(ref, shown, settle);
-  return useDragHandle(ref, isWindowHandle, (node: HTMLElement, grab: Grab) =>
+  return useDragHandle(ref, isHandle, (node: HTMLElement, grab: Grab) =>
     beginWindowDrag(id, node, grab),
   );
 }

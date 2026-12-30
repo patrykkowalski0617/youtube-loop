@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type PointerEvent, useState } from "react";
 
 import { ChordDial } from "@patryk/fretboard/dial";
 import type { DiatonicMode } from "@patryk/fretboard/theory";
@@ -12,9 +12,10 @@ import { setChordHere } from "@/player";
 interface ChordEditorProps {
   point: FretPoint | null;
   keyInForce: string | null;
+  onFaceGrab: (event: PointerEvent<HTMLDivElement>) => void;
 }
 
-export function ChordEditor({ point, keyInForce }: ChordEditorProps) {
+export function ChordEditor({ point, keyInForce, onFaceGrab }: ChordEditorProps) {
   const language = useLanguage();
   const [turnedMode, setTurnedMode] = useState<DiatonicMode | null>(null);
   const state = point?.state ?? null;
@@ -31,6 +32,7 @@ export function ChordEditor({ point, keyInForce }: ChordEditorProps) {
             setChordHere(point?.id ?? null, stateOfPick(pick, state?.range ?? null));
           },
           onModeChange: setTurnedMode,
+          onFaceGrab,
         }}
       />
     </PackageSurface>
