@@ -101,10 +101,6 @@
   transition: background var(--duration-fast) var(--ease-out);
 }
 
-.ytloop-window .ytloop-lap.is-added {
-  background: var(--accent-wash);
-}
-
 .ytloop-window .ytloop-tempo {
   display: flex;
   flex-direction: column;
@@ -189,9 +185,9 @@
 }
 
 .ytloop-window .ytloop-lamp-key[aria-pressed="true"] .ytloop-lamp-legend {
-  border-color: var(--edge-lit);
+  border-color: var(--edge-sunken);
   background: var(--key-down);
-  box-shadow: var(--elevation-key-lit);
+  box-shadow: var(--elevation-key-down);
   color: var(--fg);
 }
 
@@ -244,10 +240,6 @@
   align-items: center;
   border-radius: var(--radius-sm);
   cursor: default;
-}
-
-.ytloop-window .ytloop-fragment-row.current {
-  background: var(--accent-wash);
 }
 
 .ytloop-window .ytloop-fragment-load {

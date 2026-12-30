@@ -125,9 +125,9 @@
 
 #ytloop-taskbar
   .ytloop-task:is([data-state="open"], [aria-expanded="true"], [aria-pressed="true"]) {
-  border-color: var(--edge-lit);
+  border-color: var(--edge-sunken);
   background: var(--key-down);
-  box-shadow: var(--elevation-key-lit);
+  box-shadow: var(--elevation-key-down);
   color: var(--fg);
 }
 
@@ -142,15 +142,16 @@
 }
 
 .ytloop-window .ytloop-lap.is-added {
-  border-color: var(--edge-lit);
-  box-shadow: var(--elevation-key-lit);
+  border-color: var(--edge-sunken);
+  background: var(--key-down);
+  box-shadow: var(--elevation-key-down);
 }
 
 .ytloop-window .ytloop-fragment-row.current,
 #ytloop-drawer .ytloop-saved-item.current {
-  border-color: var(--edge-lit);
+  border-color: var(--edge-sunken);
   background: var(--key-down);
-  box-shadow: var(--elevation-key-lit);
+  box-shadow: var(--elevation-key-down);
 }
 
 .ytloop-window .ytloop-fragment-row.is-draft {

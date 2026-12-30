@@ -70,10 +70,6 @@
   outline-offset: 1px;
 }
 
-#ytloop-taskbar .ytloop-transport-btn[aria-pressed="true"] {
-  color: var(--accent);
-}
-
 #ytloop-taskbar .ytloop-tempo-button {
   flex: none;
   width: var(--tempo-key-width);

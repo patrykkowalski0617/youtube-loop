@@ -85,14 +85,7 @@
   --shape-selector-elevation: var(--elevation-key);
   --shape-selector-pressed-elevation: var(--elevation-key-down);
 
-  --shadow-lit: color-mix(in oklab, var(--accent) 32%, var(--shadow-cast));
-  --backlight: color-mix(in oklab, var(--accent) 20%, transparent);
-  --edge-lit-shade: color-mix(in oklab, var(--accent) 16%, var(--edge-shade));
-  --edge-lit-light: color-mix(in oklab, var(--accent) 16%, var(--edge-light));
-  --edge-lit: var(--edge-lit-shade) var(--edge-lit-light) var(--edge-lit-light)
-    var(--edge-lit-shade);
   --edge-minimized: color-mix(in oklab, var(--accent) 55%, var(--edge-shade));
-  --elevation-key-lit: inset 0 1px 3px var(--shadow-lit), inset 0 0 8px var(--backlight);
   --undo-fill: color-mix(in oklab, var(--fg) 13%, var(--bg));
   --section-bg: color-mix(in oklab, var(--fg) 5%, var(--bg));
   --draft-bg: color-mix(in oklab, var(--section-bg) 45%, transparent);
