@@ -79,6 +79,7 @@
   --elevation-docked: -8px 0 24px -8px var(--shadow-cast);
 
   --fretboard-elevation: var(--elevation-resting);
+  --piano-elevation: var(--elevation-resting);
   --chord-dial-elevation: var(--elevation-floating);
   --chord-dial-switch-elevation: var(--elevation-floating);
   --shape-selector-elevation: var(--elevation-key);

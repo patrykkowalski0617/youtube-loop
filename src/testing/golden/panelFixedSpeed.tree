@@ -111,6 +111,16 @@
         "Fretboard"
       </span>
     </button>
+    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="piano" title="Piano">
+      <span aria-hidden="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M3 4h18v16H3zm2 2v12h3v-5H7V6zm5 0v7H9v5h6v-5h-1V6zm6 0v7h-1v5h4V6z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="ytloop-task-label">
+        "Piano"
+      </span>
+    </button>
     <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="chord" title="Chord">
       <span aria-hidden="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
@@ -173,7 +183,7 @@
     </button>
   </div>
 </nav>
-<div class="ytloop-flyout ytloop-window" hidden id="ytloop-tempo-flyout" style="--ytloop-stack: 4">
+<div class="ytloop-flyout ytloop-window" hidden id="ytloop-tempo-flyout" style="--ytloop-stack: 5">
   <section class="ytloop-tempo">
     <div class="ytloop-segmented">
       <label class="ytloop-segmented-btn">

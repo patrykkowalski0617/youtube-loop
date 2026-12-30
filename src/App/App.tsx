@@ -1,7 +1,7 @@
 import {
   ChordWindow,
   Drawer,
-  PageFretboard,
+  PageInstrument,
   Panel,
   ProgressMarkers,
   ShapeWindow,
@@ -16,7 +16,7 @@ export function App() {
       <Timeline />
       <Drawer />
       <Panel />
-      <PageFretboard />
+      <PageInstrument />
       <ChordWindow />
       <ShapeWindow />
       <Taskbar />

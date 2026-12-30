@@ -293,6 +293,7 @@ export const en = {
     names: {
       fragments: "Fragments",
       fretboard: "Fretboard",
+      piano: "Piano",
       chord: "Chord",
       shape: "Shape",
     },

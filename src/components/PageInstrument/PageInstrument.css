@@ -1,4 +1,4 @@
-#ytloop-fretboard {
+#ytloop-instrument {
   position: absolute;
   top: var(--masthead-height);
   right: 0;
@@ -10,7 +10,7 @@
 }
 
 @media (min-width: 1024px) {
-  #ytloop-fretboard {
+  #ytloop-instrument {
     top: calc(var(--masthead-height) - var(--space-2));
   }
 }

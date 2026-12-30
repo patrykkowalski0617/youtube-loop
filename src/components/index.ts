@@ -5,7 +5,7 @@ export * from "./ChordWindow";
 export * from "./Drawer";
 export * from "./LanguageSelect";
 export * from "./NoteEditor";
-export * from "./PageFretboard";
+export * from "./PageInstrument";
 export * from "./Panel";
 export * from "./ProgressMarkers";
 export * from "./SavedTab";

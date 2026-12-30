@@ -13,6 +13,7 @@ import {
   normalizeTagName,
   normalizeVideoSettings,
   type PanelSpot,
+  patchWindows,
   pickVideoSettings,
   renamedTagNames,
   renamedTags,
@@ -192,7 +193,7 @@ function applyStoredLanguage(): void {
 
 function updateWindow(id: WindowId, patch: Partial<WindowPrefs>): void {
   const { windows } = playerState().global;
-  updateGlobal({ windows: { ...windows, [id]: { ...windows[id], ...patch } } });
+  updateGlobal({ windows: patchWindows(windows, id, patch) });
 }
 
 export function setWindowMode(id: WindowId, mode: WindowMode): void {

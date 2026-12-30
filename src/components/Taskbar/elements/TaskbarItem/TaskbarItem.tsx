@@ -1,4 +1,4 @@
-import { CHORD_SVG, FRAGMENTS_SVG, FRETBOARD_SVG, SHAPE_SVG } from "@/components/ui";
+import { CHORD_SVG, FRAGMENTS_SVG, FRETBOARD_SVG, PIANO_SVG, SHAPE_SVG } from "@/components/ui";
 import { type WindowId } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { toggleWindow } from "@/player";
@@ -7,6 +7,7 @@ import { usePanelStore } from "@/store";
 const ICONS: Record<WindowId, { __html: string }> = {
   fragments: { __html: FRAGMENTS_SVG },
   fretboard: { __html: FRETBOARD_SVG },
+  piano: { __html: PIANO_SVG },
   chord: { __html: CHORD_SVG },
   shape: { __html: SHAPE_SVG },
 };

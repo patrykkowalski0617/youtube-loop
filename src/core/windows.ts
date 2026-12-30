@@ -1,6 +1,6 @@
 import { normalizeSpotValue, type PanelSpot } from "./panelPosition";
 
-export const WINDOW_IDS = ["fragments", "fretboard", "chord", "shape"] as const;
+export const WINDOW_IDS = ["fragments", "fretboard", "piano", "chord", "shape"] as const;
 
 export type WindowId = (typeof WINDOW_IDS)[number];
 export type WindowMode = "open" | "minimized" | "closed";
@@ -12,6 +12,21 @@ export interface WindowPrefs {
 
 export type WindowLayout = Record<WindowId, WindowPrefs>;
 
+const INSTRUMENT_IDS: readonly WindowId[] = ["fretboard", "piano"];
+
+export function patchWindows(
+  windows: WindowLayout,
+  id: WindowId,
+  patch: Partial<WindowPrefs>,
+): WindowLayout {
+  const next = { ...windows, [id]: { ...windows[id], ...patch } };
+  if (patch.mode !== "open" || !INSTRUMENT_IDS.includes(id)) return next;
+  for (const other of INSTRUMENT_IDS) {
+    if (other !== id) next[other] = { ...next[other], mode: "closed" };
+  }
+  return next;
+}
+
 const MODES: readonly string[] = ["open", "minimized", "closed"];
 
 const prefs = (mode: WindowMode): WindowPrefs => ({ mode, spot: null });
@@ -19,6 +34,7 @@ const prefs = (mode: WindowMode): WindowPrefs => ({ mode, spot: null });
 export const defaultWindows = (): WindowLayout => ({
   fragments: prefs("open"),
   fretboard: prefs("open"),
+  piano: prefs("closed"),
   chord: prefs("closed"),
   shape: prefs("closed"),
 });

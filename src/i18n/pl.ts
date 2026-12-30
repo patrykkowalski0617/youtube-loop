@@ -311,6 +311,7 @@ export const pl: Dictionary = {
     names: {
       fragments: "Fragmenty",
       fretboard: "Gryf",
+      piano: "Pianino",
       chord: "Akord",
       shape: "Kształt",
     },

@@ -31,14 +31,12 @@
   shapes are picked in their own window.
 - The chord dial is bare and fixed at the bottom right.
 
-## Next: the piano
+## The piano
 
-The package is getting a piano. When it arrives:
-
-- the taskbar gets a piano key next to the fretboard key;
-- one instrument at a time: switching one on switches the other off;
-- the piano is shown where the fretboard is now;
-- the note name / interval switch drives it too.
+The piano shares the place above the video with the fretboard and reads the same
+point state. Only one instrument is on at a time (`patchWindows`): switching one
+on closes the other. The note name / interval switch drives both. The piano only
+displays; the range of the neck does not apply to it.
 
 ## Open
 
