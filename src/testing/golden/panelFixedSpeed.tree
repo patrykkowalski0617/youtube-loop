@@ -12,7 +12,7 @@
       </svg>
     </button>
   </header>
-  <section class="ytloop-section ytloop-stopwatch">
+  <section class="ytloop-stopwatch">
     <div class="ytloop-marks">
       <div class="ytloop-mark ytloop-mark-start">
         <input aria-label="Start" autocomplete="off" class="ytloop-readout" id="ytloop-start" placeholder="0:00.00" spellcheck="false" title="Start" type="text" .value="" />
@@ -71,7 +71,7 @@
     "0.75×"
   </button>
   <div class="ytloop-flyout ytloop-window" hidden id="ytloop-tempo-flyout">
-    <section class="ytloop-section ytloop-tempo">
+    <section class="ytloop-tempo">
       <div class="ytloop-segmented">
         <label class="ytloop-segmented-btn">
           <input checked id="ytloop-mode-off" name="ytloop-speed-mode" type="radio" value="off" .value="off" .checked=false />
@@ -183,9 +183,6 @@
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="currentColor" />
         </svg>
-      </span>
-      <span class="ytloop-task-label">
-        "Saved videos"
       </span>
     </button>
     <button aria-label="Statistics" aria-pressed="false" class="ytloop-task" data-drawer-tab="stats" data-state="closed" title="Statistics">

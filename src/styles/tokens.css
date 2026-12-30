@@ -72,17 +72,14 @@
   --panel-column-count: 4;
   --panel-column-gap: var(--space-2);
   --panel-columns: repeat(var(--panel-column-count), 1fr);
-  --section-pad: var(--space-2);
   --section-gap: var(--space-2);
-  --section-radius: var(--radius-md);
   --panel-width: 368px;
   --panel-border-width: 1px;
   --drawer-width: 320px;
   --drawer-width-wide: 420px;
   --menu-min-width: 160px;
   --chart-height: 92px;
-  --fragments-width: 368px;
-  --readout-min-width: 8ch;
+  --fragments-width: 352px;
   --aside-max-height: 320px;
   --icon-size: 16px;
   --chevron-size: 6px;

@@ -65,7 +65,7 @@ export function Tempo() {
   const liveSpeed = mode === "ramp" && playing ? tempoText(currentSpeed) : null;
   const values = panelFieldValues(settings, global);
   return (
-    <section className="ytloop-section ytloop-tempo">
+    <section className="ytloop-tempo">
       <div className={SEGMENTED_CLASS}>
         {SPEED_MODES.map((option) => (
           <label key={option} className={SEGMENTED_OPTION_CLASS}>

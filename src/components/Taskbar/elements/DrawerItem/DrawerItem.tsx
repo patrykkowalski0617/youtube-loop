@@ -9,7 +9,7 @@ const ICONS: Record<TabId, { __html: string }> = {
   settings: { __html: SETTINGS_SVG },
 };
 
-export function DrawerItem({ tab, labelled = false }: { tab: TabId; labelled?: boolean }) {
+export function DrawerItem({ tab }: { tab: TabId }) {
   const t = useTranslation();
   const shown = useDrawerStore((s) => s.open && s.tab === tab);
   const name = t.side.tabs[tab];
@@ -26,7 +26,6 @@ export function DrawerItem({ tab, labelled = false }: { tab: TabId; labelled?: b
       }}
     >
       <span aria-hidden="true" dangerouslySetInnerHTML={ICONS[tab]} />
-      {labelled ? <span className="ytloop-task-label">{name}</span> : null}
     </button>
   );
 }

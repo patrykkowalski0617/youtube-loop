@@ -9,6 +9,7 @@ import { DrawerItem } from "./elements/DrawerItem";
 import { HistoryControls } from "./elements/HistoryControls";
 import { TempoControl } from "./elements/TempoControl";
 import { WindowControls } from "./elements/WindowControls";
+import { useTaskbarClearance } from "./hooks";
 
 const MAXED_CLASS = "is-maxed";
 
@@ -21,6 +22,7 @@ export function Taskbar() {
   const ref = useRef<HTMLElement>(null);
   useClassToggle(ref, MAXED_CLASS, atTarget);
   useBurst(ref, atTarget);
+  useTaskbarClearance(ref);
   const onVideo = watching && mounted;
   return (
     <nav ref={ref} id="ytloop-taskbar" lang={language} aria-label={t.windows.taskbar}>
@@ -34,7 +36,7 @@ export function Taskbar() {
         </>
       ) : null}
       <div className="ytloop-task-group">
-        <DrawerItem tab="saved" labelled />
+        <DrawerItem tab="saved" />
         <DrawerItem tab="stats" />
         <DrawerItem tab="settings" />
       </div>

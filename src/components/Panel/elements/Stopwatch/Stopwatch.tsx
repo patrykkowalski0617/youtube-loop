@@ -50,7 +50,7 @@ export function Stopwatch() {
     flashAdded();
   };
   return (
-    <section className="ytloop-section ytloop-stopwatch">
+    <section className="ytloop-stopwatch">
       <div className="ytloop-marks">
         <Mark
           edge="start"
