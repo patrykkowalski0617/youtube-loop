@@ -35,13 +35,13 @@ window of its own, never a child of the taskbar.
 
 ## Plan
 
-| id  | what                                                        | state |
-| --- | ----------------------------------------------------------- | ----- |
-| U1  | This rule, recorded                                         | done  |
-| U2  | Full speed as a lamp key inside the fixed tempo             | done  |
-| U3  | Finish, material and elevation tokens; package elevations   | done  |
-| U4  | Chassis: windows, taskbar, tempo flyout, drawer             | done  |
-| U5  | Fragments window: keys, wells, readouts, list, transport    | done  |
-| U6  | Drawer contents: saved videos, tags, settings, statistics   | done  |
-| U7  | Timeline, shape window and anything still flat              | done  |
-| U8  | The package's colours, once it exposes `--fretboard-color-` |       |
+| id  | what                                                         | state |
+| --- | ------------------------------------------------------------ | ----- |
+| U1  | This rule, recorded                                          | done  |
+| U2  | Full speed as a lamp key inside the fixed tempo              | done  |
+| U3  | Finish, material and elevation tokens; package elevations    | done  |
+| U4  | Chassis: windows, taskbar, tempo flyout, drawer              | done  |
+| U5  | Fragments window: keys, wells, readouts, list, transport     | done  |
+| U6  | Drawer contents: saved videos, tags, settings, statistics    | done  |
+| U7  | Timeline, shape window and anything still flat               | done  |
+| U8  | The package's colours, once it exposes `--instrument-color-` | done  |

@@ -1,0 +1,16 @@
+.ytloop-chord-dial,
+.ytloop-window-shape {
+  --instrument-color-background: var(--c-ink-850);
+  --instrument-color-background-strong: var(--c-ink-850);
+  --instrument-color-sheet: var(--c-ink-850);
+  --instrument-color-foreground: var(--c-ink-50);
+  --instrument-color-muted-foreground: color-mix(in oklab, var(--c-ink-50) 80%, var(--c-ink-850));
+  --instrument-color-void: var(--c-ink-950);
+  --instrument-color-role-tonic: var(--c-lamp-blue);
+  --instrument-color-role-subdominant: var(--c-lamp-green);
+  --instrument-color-role-dominant: var(--c-brand);
+  --instrument-color-tone-guide: var(--c-lamp-amber);
+  --instrument-color-tone-color: var(--c-lamp-violet);
+  --instrument-color-tone-avoid: var(--c-brand-dark);
+  --instrument-color-warn: var(--c-brand);
+}
