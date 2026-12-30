@@ -15,6 +15,8 @@ export function ShapeEditor({ pointId, state }: { pointId: string; state: Fretbo
         baseChordKey={chordKeyOf(state.baseChordKey)}
         selected={selectedShapeOf(state)}
         language={language}
+        surface={false}
+        showTitle={false}
         onShapePick={({ shapeKey, offset }) => {
           setPointState(pointId, { ...state, shape: { shapeKey, offset } });
         }}

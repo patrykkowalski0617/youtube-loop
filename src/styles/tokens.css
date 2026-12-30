@@ -81,7 +81,6 @@
   --fretboard-elevation: var(--elevation-resting);
   --chord-dial-elevation: var(--elevation-floating);
   --chord-dial-switch-elevation: var(--elevation-floating);
-  --shape-picker-elevation: 0 0 transparent;
   --shape-selector-elevation: var(--elevation-key);
   --shape-selector-pressed-elevation: var(--elevation-key-down);
 
