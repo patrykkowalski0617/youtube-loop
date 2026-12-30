@@ -27,6 +27,12 @@ hardware, not flat web panels. The dial and the fretboard from
 `styles/hardware.css` is the only place that gives a surface, key or well its
 material; component stylesheets keep the layout.
 
+## Layers
+
+From the bottom: the page overlay (fretboard), windows (the one last touched on
+top), the side drawer, the taskbar. Anything that behaves as a window is a
+window of its own, never a child of the taskbar.
+
 ## Plan
 
 | id  | what                                                        | state |
