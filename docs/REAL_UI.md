@@ -23,6 +23,9 @@ hardware, not flat web panels. The dial and the fretboard from
   either raised, casting a shadow around itself, or pressed, with the shadow
   inside: never both, and no glow spills outwards. A window that is running but
   minimised stays raised with an accent lower edge.
+- Keys come in two materials. Bone is what plays or acts: transport, points,
+  drawers, history and the buttons inside windows. Graphite shows or hides a
+  panel. Bone is also the material of the note pucks and the piano's white keys.
 - A new control has the height, type size and key material of its neighbours.
 - Readouts are lit digits in a well.
 - One finish in both YouTube themes: hardware does not change colour with the

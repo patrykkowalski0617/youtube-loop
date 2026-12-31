@@ -20,7 +20,9 @@
   border-radius: var(--radius-sm);
   background: var(--timeline-fill);
   color-scheme: var(--timeline-scheme);
-  box-shadow: 0 0 3px var(--timeline-shade);
+  box-shadow:
+    0 0 0 1px var(--timeline-outline),
+    0 0 3px var(--timeline-shade);
   cursor: pointer;
   pointer-events: auto;
   transition: background var(--duration-fast) var(--ease-out);
@@ -171,7 +173,9 @@
   width: var(--point-size);
   height: var(--point-size);
   background: var(--timeline-fill-hover);
-  box-shadow: 0 0 3px var(--timeline-shade);
+  box-shadow:
+    0 0 0 1px var(--timeline-outline),
+    0 0 3px var(--timeline-shade);
   rotate: 45deg;
   transition: scale var(--duration-fast) var(--ease-out);
 }

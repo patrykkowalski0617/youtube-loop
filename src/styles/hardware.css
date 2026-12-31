@@ -3,7 +3,7 @@
 .ytloop-drawer,
 #ytloop-drawer .ytloop-lang-menu {
   border: 1px solid;
-  border-color: var(--edge-raised);
+  border-color: var(--chassis-rim);
   background: var(--chassis);
 }
 
@@ -131,7 +131,6 @@
   color: var(--fg);
 }
 
-#ytloop-taskbar .ytloop-transport-btn[aria-pressed="true"],
 #ytloop-taskbar .ytloop-tempo-button {
   color: var(--display-ink);
 }
@@ -158,4 +157,43 @@
   border: 1px dashed var(--fg-faint);
   background: var(--well);
   box-shadow: var(--elevation-well);
+}
+
+#ytloop-taskbar .ytloop-task:not([data-task], .ytloop-tempo-button),
+#ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn,
+.ytloop-window .ytloop-icon-btn,
+.ytloop-drawer .ytloop-icon-btn,
+.ytloop-window .ytloop-advance,
+.ytloop-window .ytloop-lap,
+.ytloop-window .ytloop-aside-dock .ytloop-dock-btn,
+#ytloop-drawer .ytloop-account-btn,
+#ytloop-drawer .ytloop-saved-undo-btn,
+#ytloop-drawer .ytloop-undo-record {
+  --key: var(--bone-key);
+  --key-down: var(--bone-key-down);
+  --edge-raised: var(--bone-edge-raised);
+  --edge-sunken: var(--bone-edge-sunken);
+  --elevation-key: var(--bone-elevation);
+  --elevation-key-down: var(--bone-elevation-down);
+  --fg: var(--bone-ink);
+  --fg-muted: var(--bone-ink);
+  --fg-faint: var(--bone-ink);
+  --display-ink: var(--bone-ink);
+
+  color: var(--bone-ink);
+}
+
+#ytloop-taskbar .ytloop-task[data-task] {
+  --key: var(--graphite-key);
+  --key-down: var(--graphite-key-down);
+  --edge-raised: var(--graphite-edge-raised);
+  --elevation-key: var(--graphite-elevation);
+  --elevation-key-down: var(--graphite-elevation-down);
+  --fg-muted: var(--fg);
+}
+
+#ytloop-taskbar .ytloop-tempo-button {
+  --key: var(--well);
+  --key-down: var(--well);
+  --elevation-key: var(--elevation-well);
 }
