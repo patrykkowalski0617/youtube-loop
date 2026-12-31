@@ -213,6 +213,8 @@
   --chord-dial-width: 360px;
   --window-top: 360px;
   --masthead-height: 56px;
+  --fretboard-wood-inset: 18px;
+  --fretboard-numbers-height: 16px;
   --taskbar-clearance: 72px;
   --tempo-key-width: 12ch;
   --shape-window-width: 288px;
@@ -221,6 +223,7 @@
   --z-markers: 30;
   --z-timeline: 31;
   --z-page-overlay: 2000;
+  --z-over-masthead: 2021;
   --z-window: 2147000000;
   --z-drawer: 2147200000;
   --z-taskbar: 2147400000;

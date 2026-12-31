@@ -9,8 +9,28 @@
   margin-inline: auto;
 }
 
+#ytloop-instrument:has([data-fb-content]) {
+  top: calc(var(--masthead-height) - var(--fretboard-wood-inset) - var(--fretboard-numbers-height));
+}
+
 @media (min-width: 1024px) {
-  #ytloop-instrument {
-    top: calc(var(--masthead-height) - var(--space-2));
+  #ytloop-instrument:has([data-fb-content]) {
+    top: calc(var(--masthead-height) - var(--fretboard-wood-inset));
   }
+}
+
+#ytloop-instrument[data-over-masthead] {
+  z-index: var(--z-over-masthead);
+}
+
+#ytloop-instrument[data-over-masthead]:has([data-fb-content]) {
+  pointer-events: none;
+}
+
+#ytloop-instrument[data-over-masthead] [data-fb-content] > div > div {
+  pointer-events: auto;
+}
+
+#ytloop-instrument[data-over-masthead] [data-fb-content] > div:first-child {
+  visibility: hidden;
 }

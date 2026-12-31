@@ -4,6 +4,7 @@ export * from "./useHostNode";
 export * from "./useKeyShield";
 export * from "./useLanguage";
 export * from "./useLoopedGroup";
+export * from "./useMastheadCoverable";
 export * from "./useOutsidePointerDown";
 export * from "./usePlayerStore";
 export * from "./usePointInForce";
