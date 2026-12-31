@@ -21,6 +21,7 @@ export const BaseChordMarker = styled.div`
   pointer-events: none;
   z-index: 21;
   ${baseChordMarkerSurface}
+  display: var(--instrument-chord-marker, block);
 `;
 
 export const Fret = styled.div<{

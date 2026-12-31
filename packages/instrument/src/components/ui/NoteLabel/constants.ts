@@ -20,3 +20,5 @@ export const noteCommon = css`
   height: 22px;
   line-height: 22px;
 `;
+
+export const MARK_RING_PROPERTY = "--instrument-mark-ring";

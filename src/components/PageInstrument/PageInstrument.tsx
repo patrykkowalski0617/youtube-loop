@@ -28,6 +28,7 @@ const PianoBoard = lazy(() =>
 const SURFACE_ID = "ytloop-instrument-surface";
 const INSTRUMENT_ID = "ytloop-instrument";
 const OVER_MASTHEAD_ATTRIBUTE = "data-over-masthead";
+const CHIP_PREVIEW_ATTRIBUTE = "data-chip-preview";
 
 export function PageInstrument() {
   const node = useSurfaceNode(document.body, SURFACE_ID, INSTRUMENT_ID);
@@ -48,7 +49,8 @@ export function PageInstrument() {
   const role = displayOf(shownState)?.role;
   useLayoutEffect(() => {
     node?.toggleAttribute(OVER_MASTHEAD_ATTRIBUTE, coverable);
-  }, [node, coverable]);
+    node?.toggleAttribute(CHIP_PREVIEW_ATTRIBUTE, chordPreviewed);
+  }, [node, coverable, chordPreviewed]);
   if (!node || !mounted) return null;
   const doors = [back, front].filter((id) => id !== null);
   return createPortal(

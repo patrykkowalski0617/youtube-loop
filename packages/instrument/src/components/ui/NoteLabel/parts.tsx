@@ -9,6 +9,7 @@ import {
   GHOST_LABEL_STRENGTH,
   LEAD_ARROW_HALF_WIDTH,
   LEAD_ARROW_HEIGHT,
+  MARK_RING_PROPERTY,
   noteCommon,
   SWELL_SCALE,
 } from "./constants";
@@ -22,7 +23,7 @@ const frameShape = css`
 `;
 
 const insetRing = (frameColor: string) =>
-  `inset 0 0 0 ${notePill.frame} ${frameColor}`;
+  `inset 0 0 0 var(${MARK_RING_PROPERTY}, ${notePill.frame}) ${frameColor}`;
 
 const markFrame = (frameColor: string) => css`
   ${frameShape}
