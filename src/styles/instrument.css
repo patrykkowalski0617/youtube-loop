@@ -1,16 +1,53 @@
+#ytloop-instrument,
 .ytloop-chord-dial,
 .ytloop-window-shape {
   --instrument-color-background: var(--c-ink-850);
   --instrument-color-background-strong: var(--c-ink-850);
   --instrument-color-sheet: var(--c-ink-850);
-  --instrument-color-foreground: var(--c-ink-50);
-  --instrument-color-muted-foreground: color-mix(in oklab, var(--c-ink-50) 80%, var(--c-ink-850));
+  --instrument-color-foreground: var(--c-bone-glaze);
+  --instrument-color-muted-foreground: color-mix(in oklab, var(--c-bone-50) 80%, var(--c-ink-850));
   --instrument-color-void: var(--c-ink-950);
+  --instrument-color-primary: var(--c-bone-500);
+  --instrument-color-secondary: var(--c-graphite-600);
+  --instrument-color-brand: var(--c-lamp-amber);
+  --instrument-color-brand-active: var(--c-ember-ink);
+  --instrument-color-led: var(--c-ember-ink);
+  --instrument-color-hover-glow: var(--c-bone-500);
+  --instrument-color-ember: var(--c-ember);
+  --instrument-color-ember-dark: var(--c-ember-deep);
+  --instrument-color-ember-hot: var(--c-ember-ink);
+  --instrument-color-ember-glow: var(--c-ember-dim);
+  --instrument-color-caution: var(--c-lamp-amber);
+  --instrument-color-caution-foreground: var(--c-bone-900);
+  --instrument-color-info: var(--c-tempo);
+  --instrument-color-info-foreground: var(--c-bone-50);
+  --instrument-color-base-chord: var(--c-lamp-blue);
   --instrument-color-role-tonic: var(--c-lamp-blue);
   --instrument-color-role-subdominant: var(--c-lamp-green);
   --instrument-color-role-dominant: var(--c-brand);
+  --instrument-color-tone-perfect: var(--c-bone-glaze);
   --instrument-color-tone-guide: var(--c-lamp-amber);
   --instrument-color-tone-color: var(--c-lamp-violet);
   --instrument-color-tone-avoid: var(--c-brand-dark);
   --instrument-color-warn: var(--c-brand);
+  --instrument-color-warn-foreground: var(--c-bone-50);
+  --fretboard-instrument: var(--c-bone-100);
+  --fretboard-shared-foreground: var(--c-bone-glaze);
+  --fretboard-shared-white: var(--c-bone-glaze);
+  --fretboard-shared-background: var(--c-ink-850);
+  --fretboard-shared-accent: var(--c-lamp-amber);
+  --fretboard-shared-warn: var(--c-brand);
+  --fretboard-shared-shine: var(--c-ember-dim);
+  --fretboard-shared-shine-glow: var(--c-ember-deep);
+  --fretboard-nut-highlight: var(--c-bone-300);
+  --fretboard-nut-mid: var(--c-bone-500);
+  --fretboard-box-marker-glow-hot: var(--c-ember);
+  --fretboard-box-marker-glow-soft: color-mix(in oklab, var(--c-ember) 40%, transparent);
+  --piano-metal: var(--c-graphite-500);
+  --fretboard-marker-surface: var(--c-graphite-900);
+  --fretboard-marker-border: color-mix(in oklab, var(--c-bone-500) 60%, transparent);
+  --fretboard-marker-inner-shadow: var(--c-black);
+  --fretboard-marker-inner-light: color-mix(in oklab, var(--c-bone-100) 45%, transparent);
+  --fretboard-marker-inner-glow: color-mix(in oklab, var(--c-bone-300) 16%, transparent);
+  --fretboard-marker-rim: color-mix(in oklab, var(--c-black) 62%, transparent);
 }
