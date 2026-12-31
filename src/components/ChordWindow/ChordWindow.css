@@ -8,6 +8,10 @@
   min-height: calc(var(--chord-dial-width) + var(--space-4));
 }
 
+.ytloop-chord-dial[data-leaving] {
+  pointer-events: none;
+}
+
 .ytloop-chord-dial[hidden] {
   display: none;
 }

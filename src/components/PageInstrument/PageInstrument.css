@@ -4,26 +4,19 @@
   right: 0;
   left: 0;
   z-index: var(--z-page-overlay);
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
-}
-
-#ytloop-instrument:has([data-fb-content]) {
-  top: calc(var(--masthead-height) - var(--fretboard-wood-inset) - var(--fretboard-numbers-height));
-}
-
-@media (min-width: 1024px) {
-  #ytloop-instrument:has([data-fb-content]) {
-    top: calc(var(--masthead-height) - var(--fretboard-wood-inset));
-  }
 }
 
 #ytloop-instrument[data-over-masthead] {
   z-index: var(--z-over-masthead);
 }
 
-#ytloop-instrument[data-over-masthead]:has([data-fb-content]) {
+#ytloop-instrument:has([data-moving]) {
+  z-index: var(--z-page-overlay);
+  perspective: var(--door-perspective);
+  perspective-origin: 50% 0;
+}
+
+#ytloop-instrument[data-over-masthead] .ytloop-door:has([data-fb-content]) {
   pointer-events: none;
 }
 

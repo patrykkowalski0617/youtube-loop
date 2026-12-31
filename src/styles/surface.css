@@ -11,6 +11,7 @@
 @import "../components/Timeline/Timeline.css";
 @import "../components/PackageSurface/PackageSurface.css";
 @import "../components/PageInstrument/PageInstrument.css";
+@import "../components/PageInstrument/elements/InstrumentDoor/InstrumentDoor.css";
 @import "../components/ChordWindow/ChordWindow.css";
 @import "../components/ShapeWindow/ShapeWindow.css";
 @import "./segmented.css";

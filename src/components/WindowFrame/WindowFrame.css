@@ -45,6 +45,10 @@
   }
 }
 
+.ytloop-window[data-leaving] {
+  pointer-events: none;
+}
+
 .ytloop-window * {
   box-sizing: border-box;
 }

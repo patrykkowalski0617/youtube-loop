@@ -1,6 +1,7 @@
 export * from "./useDragHandle";
 export * from "./useFlash";
 export * from "./useHostNode";
+export * from "./useInstrumentDoors";
 export * from "./useKeyShield";
 export * from "./useLanguage";
 export * from "./useLoopedGroup";

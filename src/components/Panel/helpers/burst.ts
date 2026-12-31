@@ -2,10 +2,6 @@ import { burstGeometry } from "@/core";
 
 const BURST_CLASS = "ytloop-burst";
 const REACH_PROPERTY = "--burst-reach";
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-
-export const prefersReducedMotion = (): boolean =>
-  typeof window.matchMedia === "function" && window.matchMedia(REDUCED_MOTION).matches;
 
 export function removeBurst(panel: HTMLElement): void {
   panel.querySelector(`.${BURST_CLASS}`)?.remove();

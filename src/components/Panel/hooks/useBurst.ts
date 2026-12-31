@@ -1,7 +1,8 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 
+import { prefersReducedMotion } from "@/components/ui";
 import { burstFires } from "@/core";
-import { fireBurst, prefersReducedMotion, removeBurst } from "../helpers";
+import { fireBurst, removeBurst } from "../helpers";
 
 export function useBurst(ref: RefObject<HTMLElement | null>, atTarget: boolean): void {
   const known = useRef<boolean | null>(null);

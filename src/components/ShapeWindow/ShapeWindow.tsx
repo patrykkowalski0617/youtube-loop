@@ -23,13 +23,15 @@ export function ShapeWindow() {
       closable
       title={t.windows.names.shape}
     >
-      {shown && point?.state ? (
-        <Suspense fallback={null}>
-          <ShapeEditor pointId={point.id} state={point.state} />
-        </Suspense>
-      ) : (
-        <p className="ytloop-loading">{hint}</p>
-      )}
+      {(present) =>
+        present && point?.state ? (
+          <Suspense fallback={null}>
+            <ShapeEditor pointId={point.id} state={point.state} />
+          </Suspense>
+        ) : (
+          <p className="ytloop-loading">{hint}</p>
+        )
+      }
     </WindowFrame>
   );
 }

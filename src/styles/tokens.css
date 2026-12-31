@@ -4,6 +4,12 @@
   inherits: false;
 }
 
+@property --ytloop-door {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 :root {
   --color-scheme: dark;
   --c-brand: oklch(0.631 0.255 23.6);
@@ -204,6 +210,11 @@
   --hover-light: 1.12;
   --duration-base: 220ms;
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --duration-door: 620ms;
+  --ease-door-down: cubic-bezier(0.3, 0.7, 0.25, 1);
+  --ease-door-up: cubic-bezier(0.55, 0, 0.3, 1);
+  --door-perspective: 800px;
+  --door-shade: 0.55;
   --ease-burst: cubic-bezier(0.34, 0.12, 0.2, 1);
   --ease-burst-fade: cubic-bezier(0.5, 0, 0.85, 0.4);
 

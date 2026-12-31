@@ -7,7 +7,7 @@ import { closeWindow, setWindowMode } from "@/player";
 import { raiseWindow, useWindowStackStore } from "@/store";
 
 import { WINDOW_HEAD_CLASS } from "./helpers";
-import { useWindowPlacement } from "./hooks";
+import { useGenie, useWindowPlacement } from "./hooks";
 
 const MINIMIZE_ICON = { __html: MINIMIZE_SVG };
 const CLOSE_ICON = { __html: CLOSE_SVG };
@@ -21,7 +21,7 @@ interface WindowFrameProps {
   headId?: string;
   closable?: boolean;
   windowRef?: RefObject<HTMLDivElement | null>;
-  children: ReactNode;
+  children: ReactNode | ((present: boolean) => ReactNode);
 }
 
 export function WindowFrame(props: WindowFrameProps) {
@@ -32,6 +32,7 @@ export function WindowFrame(props: WindowFrameProps) {
   const ownRef = useRef<HTMLDivElement>(null);
   const ref = props.windowRef ?? ownRef;
   const startDrag = useWindowPlacement(id, ref, shown);
+  const present = useGenie(ref, id, shown);
   const name = t.windows.names[id];
   return (
     <div
@@ -40,7 +41,8 @@ export function WindowFrame(props: WindowFrameProps) {
       className={joinClasses("ytloop-window", `ytloop-window-${id}`)}
       data-window={id}
       lang={language}
-      hidden={!shown}
+      hidden={!present}
+      data-leaving={(present && !shown) || undefined}
       style={{ "--ytloop-stack": depth } as CSSProperties}
       onMouseDown={startDrag}
       onPointerDownCapture={() => {
@@ -71,7 +73,7 @@ export function WindowFrame(props: WindowFrameProps) {
           />
         ) : null}
       </header>
-      {children}
+      {typeof children === "function" ? children(present) : children}
     </div>
   );
 }

@@ -1,0 +1,56 @@
+.ytloop-door {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.ytloop-door:not([data-leaving]) {
+  z-index: var(--z-raised);
+}
+
+.ytloop-door:has([data-fb-content]) {
+  margin-top: calc(-1 * (var(--fretboard-wood-inset) + var(--fretboard-numbers-height)));
+}
+
+@media (min-width: 1024px) {
+  .ytloop-door:has([data-fb-content]) {
+    margin-top: calc(-1 * var(--fretboard-wood-inset));
+  }
+}
+
+.ytloop-door[data-moving] {
+  transform: translateY(calc((cos(var(--ytloop-door)) - 1) * 100%)) rotateX(var(--ytloop-door));
+  transform-origin: 50% 100%;
+  filter: brightness(calc(1 - sin(var(--ytloop-door)) * var(--door-shade)));
+  animation: ytloop-door-down var(--duration-door) var(--ease-door-down) both;
+  pointer-events: none;
+}
+
+.ytloop-door[data-leaving] {
+  animation-name: ytloop-door-up;
+  animation-timing-function: var(--ease-door-up);
+}
+
+@keyframes ytloop-door-down {
+  from {
+    --ytloop-door: 90deg;
+  }
+
+  to {
+    --ytloop-door: 0deg;
+  }
+}
+
+@keyframes ytloop-door-up {
+  from {
+    --ytloop-door: 0deg;
+  }
+
+  to {
+    --ytloop-door: 90deg;
+  }
+}
