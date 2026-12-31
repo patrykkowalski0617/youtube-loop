@@ -124,6 +124,8 @@
   --chord-dial-plate-backdrop: var(--glass-backdrop);
   --chord-dial-note-ring: var(--glass-plate);
   --chord-dial-chip-base: color-mix(in oklab, var(--fg) 9%, var(--bg));
+  --chord-dial-note-size: var(--text-title);
+  --chord-dial-plate-outline: color-mix(in oklab, var(--fg) 26%, transparent);
   --fretboard-markers-plate-backdrop: var(--glass-backdrop);
   --fretboard-markers-plate: var(--glass-sheen), color-mix(in oklab, var(--bg) 68%, transparent);
   --fretboard-markers-puck: var(--bone-key);
