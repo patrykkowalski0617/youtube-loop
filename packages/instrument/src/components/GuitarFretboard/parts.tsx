@@ -33,6 +33,8 @@ const fretboardCrown = `linear-gradient(
   ${blackShadow(0.13)} 100%
 )`;
 
+const GLOW_ROOM = "40px";
+
 const neckDepth = `var(${NECK_DEPTH_PROPERTY}, 0px)`;
 const neckOverlap = `min(${NECK_BACK_OVERLAP}, ${neckDepth})`;
 
@@ -46,6 +48,12 @@ export const FretboardNotScrollableWrapper = styled.div`
 
 export const InstrumentScrollWrapper = styled.div`
   overflow-x: auto;
+  padding-block: ${GLOW_ROOM};
+  margin-block: -${GLOW_ROOM};
+  pointer-events: none;
+  > * {
+    pointer-events: var(--instrument-hit, auto);
+  }
   scrollbar-width: none;
   position: relative;
   z-index: 2;

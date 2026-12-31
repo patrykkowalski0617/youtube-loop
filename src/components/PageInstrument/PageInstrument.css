@@ -17,6 +17,7 @@
 
 #ytloop-instrument[data-over-masthead] .ytloop-door:has([data-fb-content]) {
   pointer-events: none;
+  --instrument-hit: none;
 }
 
 :where(#ytloop-instrument[data-over-masthead] [data-fb-neck]),
