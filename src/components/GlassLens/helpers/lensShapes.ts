@@ -16,7 +16,9 @@ const BAR_END_SHARE = BAR_HEIGHT / BAR_WIDTH;
 const BAR_SIDE_SHARE = 0.35;
 const DISC_FLAT_SHARE = 0.62;
 const DISC_CLEAR_SHARE = 0.72;
-const DISC_RADIUS = DIAL_MAX_SIZE / 2;
+const PLATE_RADIUS_SHARE = 0.3774;
+const DISC_CENTRE = DIAL_MAX_SIZE / 2;
+const DISC_RADIUS = DIAL_MAX_SIZE * PLATE_RADIUS_SHARE;
 const NO_BEND = "rgb(128,128,0)";
 const SCREEN = ' style="mix-blend-mode:screen"';
 
@@ -34,11 +36,13 @@ const fill = (id: string, extra = ""): string =>
 const ramp = (id: string, vertical: boolean, stops: string[]): string =>
   `<linearGradient id="${id}"${vertical ? ' x2="0" y2="1"' : ""}>${stops.join("")}</linearGradient>`;
 
-const radial = (id: string, stops: string[]): string =>
-  `<radialGradient id="${id}">${stops.join("")}</radialGradient>`;
+const radial = (id: string, stops: string[]): string => {
+  const centred = `cx="${DISC_CENTRE}" cy="${DISC_CENTRE}" r="${DISC_RADIUS}"`;
+  return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" ${centred}>${stops.join("")}</radialGradient>`;
+};
 
 const circle = (id: string): string =>
-  `<circle cx="${DISC_RADIUS}" cy="${DISC_RADIUS}" r="${DISC_RADIUS}" fill="url(#${id})"/>`;
+  `<circle cx="${DISC_CENTRE}" cy="${DISC_CENTRE}" r="${DISC_RADIUS}" fill="url(#${id})"/>`;
 
 const bendRamp = (id: string, vertical: boolean, edge: number, high: string, rest: string) =>
   ramp(id, vertical, [stop(0, high), stop(edge, rest), stop(1 - edge, rest), stop(1, "black")]);
@@ -65,7 +69,7 @@ const discShape: LensShape = {
   ]),
   rim: svgUrl(DIAL_MAX_SIZE, DIAL_MAX_SIZE, [
     radial("r", [stop(DISC_CLEAR_SHARE, "white", 0), stop(1, "white")]),
-    circle("r"),
+    fill("r"),
   ]),
 };
 

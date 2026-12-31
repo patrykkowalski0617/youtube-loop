@@ -25,6 +25,7 @@ export function ChordEditor({ point, keyInForce, onFaceGrab }: ChordEditorProps)
       <ChordDial
         musicKey={musicKeyOf(keyInForce ?? undefined)}
         mode={turnedMode ?? savedMode ?? DEFAULT_MODE}
+        plateShape="lobed"
         showDiatonicModes
         language={language}
         events={{
