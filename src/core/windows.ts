@@ -4,6 +4,7 @@ export const WINDOW_IDS = ["fragments", "fretboard", "piano", "tempo", "chord", 
 
 export type WindowId = (typeof WINDOW_IDS)[number];
 export const DOCKED_IDS = ["fragments", "fretboard", "piano", "tempo"] as const;
+export const PICKER_IDS: readonly WindowId[] = ["chord", "shape"];
 export const TASK_ITEM_IDS = ["fragments", "fretboard", "piano"] as const;
 
 export type WindowMode = "open" | "minimized" | "closed";

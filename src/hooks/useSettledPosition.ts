@@ -13,7 +13,10 @@ export function useSettledPosition(
       if (ref.current) settle(ref.current);
     };
     window.addEventListener("resize", follow);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(follow);
+    if (ref.current) observer?.observe(ref.current);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("resize", follow);
     };
   }, [ref, settle]);

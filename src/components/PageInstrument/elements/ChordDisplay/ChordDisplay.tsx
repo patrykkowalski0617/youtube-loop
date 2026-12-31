@@ -1,5 +1,8 @@
+import { useLayoutEffect, useRef } from "react";
+
 import { displayOf } from "@/components/PackageSurface";
 import { ADD_POINT_SVG } from "@/components/ui";
+import { registerPickerAnchor } from "@/components/WindowFrame";
 import { useLanguage, usePlayerStore, usePointInForce, useTranslation } from "@/hooks";
 import { addPointAndPick, togglePickerFor } from "@/player";
 import { type PickerKind, usePickerStore } from "@/store";
@@ -24,8 +27,10 @@ export function ChordDisplay({ top }: { top: number }) {
     else addPointAndPick();
   };
   const press = (kind: PickerKind) => pick(text ? kind : "chord");
+  const dockRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => registerPickerAnchor(dockRef.current), []);
   return (
-    <div className="ytloop-chord-dock" lang={language} style={{ top }}>
+    <div ref={dockRef} className="ytloop-chord-dock" lang={language} style={{ top }}>
       <div className="ytloop-display ytloop-tint" data-role={text?.role}>
         <button
           className="ytloop-display-chord"
