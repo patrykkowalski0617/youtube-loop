@@ -15,7 +15,6 @@ export * from "./usePresence";
 export * from "./useSettledPosition";
 export * from "./useShownFragments";
 export * from "./useSurfaceNode";
-export * from "./useTaskbarPress";
 export * from "./useTranslation";
 export * from "./useWatchPage";
 export * from "./useWindowShown";

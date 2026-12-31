@@ -1,6 +1,7 @@
 import { FRAGMENTS_SVG, FRETBOARD_SVG, PIANO_SVG, TEMPO_SVG } from "@/components/ui";
 import { type DOCKED_IDS } from "@/core";
-import { usePlayerStore, useTaskbarPress, useTranslation } from "@/hooks";
+import { usePlayerStore, useTranslation } from "@/hooks";
+import { toggleWindow } from "@/player";
 import { usePanelStore } from "@/store";
 
 type DockedId = (typeof DOCKED_IDS)[number];
@@ -18,7 +19,6 @@ export function TaskbarItem({ id, label }: { id: DockedId; label?: string }) {
   const mode = usePlayerStore((s) => s.global.windows[id].mode);
   const state = active ? mode : "closed";
   const name = t.windows.names[id];
-  const press = useTaskbarPress(id);
   return (
     <button
       className="ytloop-task"
@@ -26,8 +26,8 @@ export function TaskbarItem({ id, label }: { id: DockedId; label?: string }) {
       data-state={state}
       aria-pressed={state === "open"}
       title={name}
-      onClick={(event) => {
-        press(event.detail);
+      onClick={() => {
+        toggleWindow(id);
       }}
     >
       <span aria-hidden="true" dangerouslySetInnerHTML={ICONS[id]} />

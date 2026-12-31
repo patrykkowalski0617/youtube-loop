@@ -8,17 +8,18 @@ export function activateExtension(): void {
   if (!panelState().visible) showPanelWindow();
 }
 
-export const isWindowShown = (id: WindowId): boolean =>
+const isWindowShown = (id: WindowId): boolean =>
   panelState().visible && playerState().global.windows[id].mode === "open";
 
-export function focusWindow(id: WindowId): void {
+function focusWindow(id: WindowId): void {
   if (!isWindowShown(id)) setWindowMode(id, "open");
   raiseWindow(id);
   activateExtension();
 }
 
-export function minimizeWindow(id: WindowId): void {
-  setWindowMode(id, "minimized");
+export function toggleWindow(id: WindowId): void {
+  if (isWindowShown(id)) setWindowMode(id, "minimized");
+  else focusWindow(id);
 }
 
 const windowsIn = (mode: WindowMode): WindowId[] =>
