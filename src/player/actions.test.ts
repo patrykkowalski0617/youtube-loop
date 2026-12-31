@@ -26,6 +26,7 @@ import { flushAsync } from "../testing/flush";
 
 import {
   addTagTo,
+  adoptPulledData,
   advanceSegment,
   loadEntry,
   loadEntryFragment,
@@ -407,6 +408,23 @@ describe("loading", () => {
     expect(playerState().stats.seconds).toBe(PLAYED_SECONDS);
     expect(playerState().statsUndo).toBeNull();
     expect(playerState().markHistory).toEqual(emptyHistory());
+  });
+
+  it("keeps the climbed speed when synced data changes nothing about the pass", async () => {
+    await loadForVideo(VIDEO_ID);
+    setPlayerState({ currentSpeed: LOOPER_SPEED });
+    await adoptPulledData();
+    expect(playerState().currentSpeed).toBe(LOOPER_SPEED);
+  });
+
+  it("restarts the pass when synced data brings another tempo", async () => {
+    await loadForVideo(VIDEO_ID);
+    setPlayerState({ currentSpeed: LOOPER_SPEED });
+    await chrome.storage.local.set({
+      [videoSettingsKey(VIDEO_ID)]: { ...playerState().settings, speedStart: SPEED_MAX },
+    });
+    await adoptPulledData();
+    expect(playerState().currentSpeed).toBe(SPEED_MAX);
   });
 
   it("resets to defaults for a page without a video", async () => {

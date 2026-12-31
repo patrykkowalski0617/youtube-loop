@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { speedModeFlags, speedModeOf } from "./speedMode";
+import { defaultVideoSettings } from "./settings";
+import { playsTheSame, speedModeFlags, speedModeOf } from "./speedMode";
 
 describe("speedModeOf", () => {
   it("reads the mode out of the stored flags", () => {
@@ -25,5 +26,13 @@ describe("speedModeFlags", () => {
     for (const mode of ["off", "fixed", "ramp"] as const) {
       expect(speedModeOf(speedModeFlags(mode))).toBe(mode);
     }
+  });
+});
+
+describe("playsTheSame", () => {
+  it("ignores what a pass does not depend on and notices what it does", () => {
+    const settings = defaultVideoSettings();
+    expect(playsTheSame(settings, { ...settings, tags: ["blues"] })).toBe(true);
+    expect(playsTheSame(settings, { ...settings, speedStep: 0.1 })).toBe(false);
   });
 });

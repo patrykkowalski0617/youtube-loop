@@ -1,5 +1,6 @@
 import { mountApp } from "../App";
 import {
+  adoptPulledData,
   attachVideo,
   hasMarks,
   loadForVideo,
@@ -49,7 +50,7 @@ function watchPulledData(): void {
   runtime.onMessage.addListener((message: unknown) => {
     if ((message as SyncMessage | undefined)?.type !== SYNC_MESSAGE.pulled) return;
     if (!isWatchPage()) return;
-    void loadForVideo(getVideoId()).then(() => {
+    void adoptPulledData().then(() => {
       noteSavedChanged();
     });
   });

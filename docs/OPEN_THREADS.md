@@ -18,6 +18,7 @@ Stable ids; never renumber. Closed items move to the bottom with the date.
 | T22 | `t` is a proxy over the active dictionary, so a string captured at module scope would freeze in the language loaded first.                                 | Only `panelTemplate` did that, and it now reads inside the builder; nothing enforces the rule for new code.                | A label stops following the language switch.                             |
 | T26 | `components/Panel`, `panelStore` and `panelIds` keep the name of the loop window, which no longer exists.                                                  | A pure rename, and the change that removed the window was already large.                                                   | The next change to these modules.                                        |
 | T27 | The chord dial's chips no longer change place, so `useChipAngles`, the stored `chipAngles` and the sliding check in `packages/instrument` animate nothing. | Removing the degree chips was the change asked for; the leftover does no harm.                                             | The next change to the dial.                                             |
+| T28 | Every wake-up of the service worker runs a full sync and tells the tabs that data arrived, even when nothing was pulled.                                   | The tabs no longer restart anything on it; what is left is extra Firestore reads.                                          | Sync gets slow, or the read quota starts to matter.                      |
 
 ## Closed
 

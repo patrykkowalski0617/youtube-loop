@@ -16,6 +16,7 @@ import {
   type PanelSpot,
   patchWindows,
   pickVideoSettings,
+  playsTheSame,
   renamedTagNames,
   renamedTags,
   roundToStep,
@@ -376,6 +377,21 @@ export async function loadForVideo(videoId: string | null): Promise<void> {
   if (playerState().videoId !== videoId) return;
   setPlayerState({ stats });
   applySettings(settings, false);
+  followPoints(currentVideoTime());
+}
+
+export async function adoptPulledData(): Promise<void> {
+  const { videoId } = playerState();
+  if (!videoId) return;
+  const [stats, settings] = await Promise.all([
+    loadVideoStats(videoId),
+    loadVideoSettings(videoId),
+  ]);
+  if (playerState().videoId !== videoId) return;
+  setPlayerState({ stats });
+  if (playsTheSame(playerState().settings, settings)) updateSettings(settings);
+  else applySettings(settings, false);
+  forgetReachedPoint();
   followPoints(currentVideoTime());
 }
 
