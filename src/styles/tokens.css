@@ -96,11 +96,7 @@
   --chord-dial-plate: var(--glass-plate);
   --chord-dial-plate-backdrop: var(--glass-backdrop);
   --chord-dial-note-ring: var(--glass-plate);
-  --chord-dial-chip-base: color-mix(
-    in oklab,
-    color-mix(in oklab, var(--fg) 9%, var(--bg)) 86%,
-    transparent
-  );
+  --chord-dial-chip-base: color-mix(in oklab, var(--fg) 9%, var(--bg));
   --fretboard-markers-plate: var(--glass-plate);
   --fretboard-markers-plate-backdrop: var(--glass-backdrop);
   --fretboard-markers-plate-edge: var(--glass-edge), var(--elevation-floating);
