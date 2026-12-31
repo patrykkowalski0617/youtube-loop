@@ -1,45 +1,4 @@
-.ytloop-lamp {
-  position: relative;
-  border: 2px solid;
-  border-color: var(--plastic-rim);
-  border-radius: var(--radius-sm);
-  background: var(--plastic-face);
-  box-shadow: var(--plastic-elevation);
-  color: var(--bone-ink);
-}
-
-.ytloop-lamp[data-role] {
-  background:
-    radial-gradient(
-      56% 82% at 50% 50%,
-      var(--lamp),
-      color-mix(in oklab, var(--lamp) 60%, transparent) 45%,
-      transparent
-    ),
-    var(--plastic-face);
-  box-shadow:
-    var(--plastic-elevation),
-    0 0 12px color-mix(in oklab, var(--lamp) 24%, transparent);
-}
-
-.ytloop-lamp::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--plastic-holes);
-  background-position:
-    0 0,
-    0 1px;
-  background-size: var(--plastic-pitch) var(--plastic-pitch);
-  pointer-events: none;
-}
-
-.ytloop-lamp > * {
-  position: relative;
-  z-index: var(--z-raised);
-}
-
-.ytloop-lamp,
+.ytloop-tint,
 .ytloop-shape-glass {
   --lamp: transparent;
 }
@@ -54,4 +13,11 @@
 
 [data-role="dominant"] {
   --lamp: var(--lamp-dominant);
+}
+
+.ytloop-tint[data-role] {
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--lamp) 30%, transparent),
+    color-mix(in oklab, var(--lamp) 30%, transparent)
+  );
 }

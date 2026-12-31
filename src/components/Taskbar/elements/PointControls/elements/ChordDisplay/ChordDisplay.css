@@ -1,28 +1,38 @@
 #ytloop-taskbar .ytloop-display {
   display: flex;
+  height: var(--control-height-lg);
+  border: 1px solid;
+  border-color: var(--graphite-edge-raised);
+  border-radius: var(--radius-sm);
+  background-color: var(--c-graphite-700);
+  box-shadow: var(--graphite-elevation);
 }
 
 #ytloop-taskbar .ytloop-display > button {
+  display: flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
   overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--c-bone-glaze);
+  font-family: var(--font);
+  font-size: var(--text-body);
   white-space: nowrap;
+  cursor: pointer;
 }
 
 #ytloop-taskbar .ytloop-display > .ytloop-display-chord {
   justify-content: space-between;
-  gap: var(--space-2);
   width: calc(var(--display-key-width) + var(--display-chord-width));
-  padding: 0 var(--space-1) 0 var(--space-2);
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  border-right-color: var(--edge-shade);
 }
 
 #ytloop-taskbar .ytloop-display > .ytloop-display-shape {
   width: var(--display-shape-width);
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-left-color: var(--edge-light);
+  border-left: 1px solid color-mix(in oklab, var(--c-bone-glaze) 22%, transparent);
 }
 
 #ytloop-taskbar .ytloop-display-key {
@@ -30,23 +40,42 @@
   text-overflow: ellipsis;
 }
 
-#ytloop-taskbar .ytloop-display-chord .ytloop-display-lamp {
+#ytloop-taskbar .ytloop-display-name {
   display: flex;
   flex: none;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
   gap: var(--space-1);
   width: var(--display-chord-width);
-  height: calc(100% - 2 * var(--space-1));
 }
 
-#ytloop-taskbar .ytloop-display-lamp b {
+#ytloop-taskbar .ytloop-display-name b {
   font-size: var(--text-title);
 }
 
-#ytloop-taskbar .ytloop-display-lamp i {
+#ytloop-taskbar .ytloop-display-name i {
   font-size: var(--text-micro);
   font-style: normal;
+}
+
+@media (hover: hover) {
+  #ytloop-taskbar .ytloop-display > button:not(:disabled):hover {
+    background: var(--state-hover);
+  }
+}
+
+#ytloop-taskbar .ytloop-display > button[aria-expanded="true"] {
+  box-shadow: var(--elevation-well);
+}
+
+#ytloop-taskbar .ytloop-display > button:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
+#ytloop-taskbar .ytloop-display > button:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: -2px;
 }
 
 @media (max-width: 599px) {
@@ -54,7 +83,7 @@
     width: calc(var(--display-key-width-narrow) + var(--display-chord-width-narrow));
   }
 
-  #ytloop-taskbar .ytloop-display-chord .ytloop-display-lamp {
+  #ytloop-taskbar .ytloop-display-name {
     width: var(--display-chord-width-narrow);
   }
 

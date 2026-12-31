@@ -123,18 +123,18 @@
     </button>
   </div>
   <div class="ytloop-task-group">
-    <div class="ytloop-display">
-      <button aria-expanded="false" class="ytloop-display-chord ytloop-point-key ytloop-task" disabled title="Choose the key and chord">
+    <div class="ytloop-display ytloop-tint">
+      <button aria-expanded="false" class="ytloop-display-chord" disabled title="Choose the key and chord">
         <span class="ytloop-display-key">
           "Key"
         </span>
-        <span class="ytloop-display-lamp ytloop-lamp">
+        <span class="ytloop-display-name">
           <b>
             "—"
           </b>
         </span>
       </button>
-      <button aria-expanded="false" class="ytloop-display-shape ytloop-point-key ytloop-task" disabled title="Choose the shape">
+      <button aria-expanded="false" class="ytloop-display-shape" disabled title="Choose the shape">
         "Shape"
       </button>
     </div>

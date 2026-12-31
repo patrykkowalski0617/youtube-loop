@@ -45,7 +45,7 @@ export function ShapeWindow() {
       {present && point?.state && text ? (
         <>
           <GlassLens shape="tile" />
-          <header className={`${WINDOW_HEAD_CLASS} ytloop-lamp`} data-role={text.role}>
+          <header className={`${WINDOW_HEAD_CLASS} ytloop-tint`} data-role={text.role}>
             <b>{text.chord}</b>
             {text.numeral ? <i>{text.numeral}</i> : null}
             <span>{t.display.shape}</span>

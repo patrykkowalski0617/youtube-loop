@@ -19,22 +19,22 @@ export function ChordDisplay() {
     if (point) togglePickerFor(kind, point.id);
   };
   return (
-    <div className="ytloop-display">
+    <div className="ytloop-display ytloop-tint" data-role={text?.role}>
       <button
-        className="ytloop-task ytloop-point-key ytloop-display-chord"
+        className="ytloop-display-chord"
         title={t.display.pickChord}
         aria-expanded={opened === "chord"}
         disabled={!point}
         onClick={open("chord")}
       >
         <span className="ytloop-display-key">{key ?? t.display.key}</span>
-        <span className="ytloop-display-lamp ytloop-lamp" data-role={text?.role}>
+        <span className="ytloop-display-name">
           <b>{text?.chord ?? NOTHING}</b>
           {text?.numeral ? <i>{text.numeral}</i> : null}
         </span>
       </button>
       <button
-        className="ytloop-task ytloop-point-key ytloop-display-shape"
+        className="ytloop-display-shape"
         title={t.display.pickShape}
         aria-expanded={opened === "shape"}
         disabled={!text}
