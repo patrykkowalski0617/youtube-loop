@@ -27,7 +27,7 @@
   pointer-events: none;
 }
 
-#ytloop-instrument[data-over-masthead] [data-fb-content] > div > div {
+:where(#ytloop-instrument[data-over-masthead] [data-fb-content] > div > div) {
   pointer-events: auto;
 }
 
