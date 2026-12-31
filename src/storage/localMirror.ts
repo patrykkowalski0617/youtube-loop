@@ -11,6 +11,7 @@ import { readAll, readKey, removeKeys, writeKeys } from "./chromeStorage";
 import {
   SAVED_LIST_KEY,
   SYNC_META_KEY,
+  videoEditedKey,
   videoIdFromSettingsKey,
   videoIdFromStatsKey,
   videoSettingsKey,
@@ -21,6 +22,7 @@ export interface LocalVideoRecord {
   settings: VideoSettings;
   stats: VideoStats;
   saved: SavedEntry | null;
+  editedAt?: number | null;
 }
 
 export interface SyncMeta {
@@ -47,6 +49,8 @@ export async function saveSyncMeta(meta: SyncMeta): Promise<void> {
   await writeKeys({ [SYNC_META_KEY]: meta });
 }
 
+const asTime = (raw: unknown): number | null => (typeof raw === "number" ? raw : null);
+
 export async function loadAllVideos(): Promise<LocalVideoRecord[]> {
   const all = await readAll();
   const saved = new Map(
@@ -68,11 +72,12 @@ export async function loadAllVideos(): Promise<LocalVideoRecord[]> {
     settings: normalizeVideoSettings(all[videoSettingsKey(videoId)]),
     stats: normalizeStats(all[videoStatsKey(videoId)]),
     saved: saved.get(videoId) ?? null,
+    editedAt: asTime(all[videoEditedKey(videoId)]),
   }));
 }
 
 export async function purgeVideoRecord(videoId: string): Promise<void> {
-  await removeKeys([videoSettingsKey(videoId), videoStatsKey(videoId)]);
+  await removeKeys([videoSettingsKey(videoId), videoStatsKey(videoId), videoEditedKey(videoId)]);
   const meta = await loadSyncMeta();
   const videos = withoutKeys(meta.videos, [videoId]);
   const removed = meta.removed.includes(videoId) ? meta.removed : [...meta.removed, videoId];

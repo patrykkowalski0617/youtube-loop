@@ -7,7 +7,7 @@ import {
 } from "../core";
 
 import { readAll, readKey, readKeys, writeKeys } from "./chromeStorage";
-import { videoIdFromStatsKey, videoStatsKey } from "./keys";
+import { videoEditedKey, videoIdFromStatsKey, videoStatsKey } from "./keys";
 import { loadSavedList } from "./repositories";
 
 export async function loadVideoStats(videoId: string): Promise<VideoStats> {
@@ -15,7 +15,7 @@ export async function loadVideoStats(videoId: string): Promise<VideoStats> {
 }
 
 export async function saveVideoStats(videoId: string, stats: VideoStats): Promise<void> {
-  await writeKeys({ [videoStatsKey(videoId)]: stats });
+  await writeKeys({ [videoStatsKey(videoId)]: stats, [videoEditedKey(videoId)]: Date.now() });
 }
 
 export async function loadPlayedSummaries(

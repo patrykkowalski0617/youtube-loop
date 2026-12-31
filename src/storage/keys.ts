@@ -9,6 +9,8 @@ export const videoStatsKey = (videoId: string): string => `${PREFIX}stat:${video
 
 export const SYNC_META_KEY = `${PREFIX}sync`;
 
+export const videoEditedKey = (videoId: string): string => `${PREFIX}edited:${videoId}`;
+
 const STATS_INFIX = "stat:";
 const RESERVED_SUFFIXES = ["settings", "saved", "tags", "sync"];
 

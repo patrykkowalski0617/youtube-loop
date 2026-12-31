@@ -12,7 +12,7 @@ import {
 
 import { currentUid, firestore } from "./firebase";
 import { deleteRemoteVideo, fetchRemoteVideos, pushRemoteVideo } from "./firestoreVideos";
-import { fromRemoteVideo, mergeSavedList, pickWinner, toRemoteVideo } from "./merge";
+import { fromRemoteVideo, localStamp, mergeSavedList, pickWinner, toRemoteVideo } from "./merge";
 
 interface SyncContext {
   uid: string;
@@ -35,9 +35,9 @@ async function context(): Promise<SyncContext | null> {
 
 export async function runFullSync(): Promise<number | null> {
   const db = firestore();
+  const now = Date.now();
   const ctx = await context();
   if (!db || !ctx) return null;
-  const now = Date.now();
   const ids = new Set([...ctx.local.keys(), ...Object.keys(ctx.remote)]);
   const pulledEntries: SavedEntry[] = [];
   const removed = new Set(ctx.meta.removed);
@@ -50,14 +50,14 @@ export async function runFullSync(): Promise<number | null> {
     const local = ctx.local.get(videoId);
     const hasRemote = videoId in ctx.remote;
     const remote = hasRemote ? fromRemoteVideo(videoId, ctx.remote[videoId]) : null;
-    const localUpdatedAt = local ? (ctx.meta.videos[videoId] ?? now) : null;
+    const localUpdatedAt = local ? localStamp(local.editedAt, ctx.meta.videos[videoId], now) : null;
     const winner = pickWinner(localUpdatedAt, remote?.updatedAt ?? null);
 
     if (winner === "remote" && remote) {
       await writeVideoRecord(remote);
       if (remote.saved) pulledEntries.push(remote.saved);
       videos[videoId] = remote.updatedAt;
-    } else if (local) {
+    } else if (local && winner === "local") {
       const updatedAt = localUpdatedAt ?? now;
       await pushRemoteVideo(db, ctx.uid, videoId, toRemoteVideo(local, updatedAt));
       videos[videoId] = updatedAt;
@@ -75,9 +75,9 @@ export async function pushVideos(videoIds: string[]): Promise<number | null> {
   const db = firestore();
   const uid = currentUid();
   if (!db || !uid || !videoIds.length) return null;
+  const now = Date.now();
   const [meta, records] = await Promise.all([loadSyncMeta(), loadAllVideos()]);
   const byId = new Map(records.map((r) => [r.videoId, r]));
-  const now = Date.now();
   const videos = { ...meta.videos };
   const removed = new Set(meta.removed);
   const dropped: string[] = [];

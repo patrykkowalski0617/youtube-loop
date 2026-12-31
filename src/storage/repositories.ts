@@ -18,6 +18,7 @@ import {
   GLOBAL_SETTINGS_KEY,
   SAVED_LIST_KEY,
   TAGS_KEY,
+  videoEditedKey,
   videoIdFromSettingsKey,
   videoSettingsKey,
 } from "./keys";
@@ -28,7 +29,10 @@ export async function loadVideoSettings(videoId: string): Promise<VideoSettings>
 }
 
 export async function saveVideoSettings(videoId: string, s: VideoSettings): Promise<void> {
-  await writeKeys({ [videoSettingsKey(videoId)]: pickVideoSettings(s) });
+  await writeKeys({
+    [videoSettingsKey(videoId)]: pickVideoSettings(s),
+    [videoEditedKey(videoId)]: Date.now(),
+  });
 }
 
 export async function loadGlobalSettings(): Promise<GlobalSettings> {
@@ -51,10 +55,13 @@ export async function renameTagEverywhere(from: string, to: string): Promise<voi
   const all = await readAll();
   const updates: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(all)) {
-    if (!videoIdFromSettingsKey(key)) continue;
+    const videoId = videoIdFromSettingsKey(key);
+    if (!videoId) continue;
     const settings = normalizeVideoSettings(value);
     const tags = renamedTagNames(settings.tags, from, to);
-    if (tags !== settings.tags) updates[key] = { ...settings, tags };
+    if (tags === settings.tags) continue;
+    updates[key] = { ...settings, tags };
+    updates[videoEditedKey(videoId)] = Date.now();
   }
   const list = await loadSavedList();
   const renamed = list.map((entry) => {

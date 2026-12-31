@@ -4,7 +4,7 @@ import { defaultVideoSettings, type SavedEntry } from "../core";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
 import { SAVED_LIST_KEY, SYNC_META_KEY, videoSettingsKey, videoStatsKey } from "./keys";
-import { loadSyncMeta } from "./localMirror";
+import { loadAllVideos, loadSyncMeta } from "./localMirror";
 import {
   loadSavedList,
   loadUsedTagNames,
@@ -12,6 +12,7 @@ import {
   removeSavedEntry,
   renameTagEverywhere,
   saveEntryTags,
+  saveVideoSettings,
 } from "./repositories";
 
 const OTHER_VIDEO = "other-video";
@@ -137,5 +138,23 @@ describe("removeSavedEntry", () => {
     const meta = await loadSyncMeta();
     expect(meta.removed).toEqual([TAGGED_VIDEO]);
     expect(meta.videos).toEqual({});
+  });
+});
+
+describe("edit stamps", () => {
+  beforeEach(() => {
+    installChromeMock({});
+  });
+
+  afterEach(() => {
+    uninstallChromeMock();
+  });
+
+  it("dates a video when its settings are saved, and forgets the date with the video", async () => {
+    await saveVideoSettings("stamped", defaultVideoSettings());
+    const [record] = await loadAllVideos();
+    expect(record?.editedAt).toEqual(expect.any(Number));
+    await removeSavedEntry("stamped");
+    expect(await loadAllVideos()).toEqual([]);
   });
 });

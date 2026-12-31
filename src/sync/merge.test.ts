@@ -4,6 +4,7 @@ import { defaultVideoSettings, emptyStats, type SavedEntry } from "../core";
 
 import {
   fromRemoteVideo,
+  localStamp,
   type LocalVideo,
   mergeSavedList,
   pickWinner,
@@ -37,13 +38,23 @@ describe("pickWinner", () => {
     expect(pickWinner(OLDER, NEWER)).toBe("remote");
   });
 
-  it("prefers remote on a tie, so a pull is idempotent", () => {
-    expect(pickWinner(OLDER, OLDER)).toBe("remote");
+  it("leaves both sides alone on a tie, so nothing is overwritten", () => {
+    expect(pickWinner(OLDER, OLDER)).toBe("same");
   });
 
   it("falls back to whichever side exists", () => {
     expect(pickWinner(OLDER, null)).toBe("local");
     expect(pickWinner(null, OLDER)).toBe("remote");
+  });
+});
+
+describe("localStamp", () => {
+  it("dates a video by its newest edit, so an edit beats the copy pushed before it", () => {
+    expect(pickWinner(localStamp(NEWER, OLDER, NEWER), OLDER)).toBe("local");
+  });
+
+  it("dates a video nobody has stamped as of now", () => {
+    expect(localStamp(null, undefined, NEWER)).toBe(NEWER);
   });
 });
 

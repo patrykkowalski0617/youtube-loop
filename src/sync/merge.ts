@@ -23,13 +23,20 @@ export interface LocalVideo {
   saved: SavedEntry | null;
 }
 
-export type Winner = "local" | "remote";
+export type Winner = "local" | "remote" | "same";
 
 export function pickWinner(localUpdatedAt: number | null, remoteUpdatedAt: number | null): Winner {
   if (remoteUpdatedAt == null) return "local";
   if (localUpdatedAt == null) return "remote";
+  if (localUpdatedAt === remoteUpdatedAt) return "same";
   return localUpdatedAt > remoteUpdatedAt ? "local" : "remote";
 }
+
+export const localStamp = (
+  editedAt: number | null | undefined,
+  syncedAt: number | undefined,
+  now: number,
+): number => Math.max(editedAt ?? 0, syncedAt ?? 0) || now;
 
 export function toRemoteVideo(local: LocalVideo, updatedAt: number): RemoteVideo {
   return {
