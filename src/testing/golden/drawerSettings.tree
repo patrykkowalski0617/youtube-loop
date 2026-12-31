@@ -7,7 +7,7 @@
       "✕"
     </button>
   </div>
-  <div class="ytloop-drawer-body" id="ytloop-drawer-body">
+  <div class="ytloop-drawer-body ytloop-scroll" id="ytloop-drawer-body">
     <div class="ytloop-setting-rows">
       <div class="ytloop-setting-field">
         <button aria-expanded="false" aria-haspopup="listbox" aria-label="Language" class="ytloop-setting-row" title="Change the language of this extension" type="button">

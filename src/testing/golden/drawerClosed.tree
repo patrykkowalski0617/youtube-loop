@@ -7,5 +7,5 @@
       "✕"
     </button>
   </div>
-  <div class="ytloop-drawer-body" id="ytloop-drawer-body" />
+  <div class="ytloop-drawer-body ytloop-scroll" id="ytloop-drawer-body" />
 </div>

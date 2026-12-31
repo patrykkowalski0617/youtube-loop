@@ -244,6 +244,7 @@ export const pl: Dictionary = {
     edges: (first: string, last: string) => `${first}x → ${last}x`,
   },
   fragments: {
+    list: "Zapisane fragmenty",
     heading: "Fragmenty",
     empty: "Brak fragmentów. Zaznacz początek i koniec, potem zapisz.",
     draft: "Niezapisany",

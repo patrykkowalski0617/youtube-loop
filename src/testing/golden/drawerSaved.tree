@@ -7,7 +7,7 @@
       "✕"
     </button>
   </div>
-  <div class="ytloop-drawer-body" id="ytloop-drawer-body">
+  <div class="ytloop-drawer-body ytloop-scroll" id="ytloop-drawer-body">
     <div class="ytloop-drawer-filter">
       <input class="ytloop-drawer-search" id="ytloop-drawer-search" placeholder="Search titles, tags and notes" type="search" value .value="" />
       <div class="ytloop-drawer-sort">

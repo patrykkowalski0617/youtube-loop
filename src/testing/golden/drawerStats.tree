@@ -7,7 +7,7 @@
       "✕"
     </button>
   </div>
-  <div class="ytloop-drawer-body" id="ytloop-drawer-body">
+  <div class="ytloop-drawer-body ytloop-scroll" id="ytloop-drawer-body">
     <div class="ytloop-tab-controls">
       <div class="ytloop-segmented">
         <button class="selected ytloop-segmented-btn">

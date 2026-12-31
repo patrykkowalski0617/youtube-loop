@@ -5,6 +5,7 @@ import {
   useFragmentMarks,
 } from "@/components/NoteEditor";
 import { type LanePlacement } from "@/core";
+import { BarRemove } from "../BarRemove";
 import { BarShell } from "../BarShell";
 
 const BAR_CLASS = "ytloop-timeline-bar";
@@ -30,7 +31,10 @@ export function TimelineBar({ placement, duration }: TimelineBarProps) {
       {marks.editingHere ? (
         <NoteEditor />
       ) : (
-        <span className="ytloop-timeline-label">{marks.draft ?? fragment.comment}</span>
+        <>
+          <span className="ytloop-timeline-label">{marks.draft ?? fragment.comment}</span>
+          <BarRemove fragmentId={fragment.id} />
+        </>
       )}
     </BarShell>
   );

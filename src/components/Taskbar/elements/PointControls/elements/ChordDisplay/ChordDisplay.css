@@ -26,8 +26,10 @@
 }
 
 #ytloop-taskbar .ytloop-display > .ytloop-display-chord {
-  justify-content: space-between;
-  width: calc(var(--display-key-width) + var(--display-chord-width));
+  flex-direction: column;
+  gap: 0;
+  width: var(--display-chord-width);
+  line-height: 1.1;
 }
 
 #ytloop-taskbar .ytloop-display > .ytloop-display-shape {
@@ -36,7 +38,9 @@
 }
 
 #ytloop-taskbar .ytloop-display-key {
+  max-width: 100%;
   overflow: hidden;
+  font-size: var(--text-micro);
   text-overflow: ellipsis;
 }
 
@@ -46,7 +50,6 @@
   align-items: baseline;
   justify-content: center;
   gap: var(--space-1);
-  width: var(--display-chord-width);
 }
 
 #ytloop-taskbar .ytloop-display-name b {
@@ -80,11 +83,8 @@
 
 @media (max-width: 599px) {
   #ytloop-taskbar .ytloop-display > .ytloop-display-chord {
-    width: calc(var(--display-key-width-narrow) + var(--display-chord-width-narrow));
-  }
-
-  #ytloop-taskbar .ytloop-display-name {
     width: var(--display-chord-width-narrow);
+    padding: 0 var(--space-1);
   }
 
   #ytloop-taskbar .ytloop-display > .ytloop-display-shape {

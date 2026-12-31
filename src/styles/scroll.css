@@ -1,0 +1,21 @@
+.ytloop-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ytloop-scroll::-webkit-scrollbar {
+  width: var(--space-2);
+}
+
+.ytloop-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ytloop-scroll::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-pill);
+  background: var(--scroll-thumb);
+}
+
+.ytloop-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}

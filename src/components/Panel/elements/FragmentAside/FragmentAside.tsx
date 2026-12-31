@@ -10,6 +10,7 @@ import { panelIds } from "../../helpers";
 import { usePanelFlash } from "../../hooks";
 import { DraftRow } from "../DraftRow";
 import { FragmentRow } from "../FragmentRow";
+import { ListToggle } from "../ListToggle";
 import { Stopwatch } from "../Stopwatch";
 
 const DOCK_CLASS = "ytloop-aside-dock";
@@ -19,6 +20,7 @@ export function FragmentAside() {
   const fragments = usePlayerStore((s) => s.settings.fragments);
   const shown = useShownFragments();
   const open = useWindowShown("fragments");
+  const listOpen = usePlayerStore((s) => s.global.fragmentListOpen);
   const flashes = usePanelStore((s) => s.flashes);
   const ref = useRef<HTMLDivElement>(null);
   usePanelFlash(ref, flashes);
@@ -45,7 +47,8 @@ export function FragmentAside() {
       }
     >
       <Stopwatch />
-      <ul id={panelIds.fragList} className="ytloop-fragment-list">
+      <ListToggle listId={panelIds.fragList} />
+      <ul id={panelIds.fragList} className="ytloop-fragment-list ytloop-scroll" hidden={!listOpen}>
         {shown.length ? (
           shown.map((fragment) =>
             isDraftFragment(fragment) ? (

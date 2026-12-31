@@ -216,16 +216,16 @@
   --ease-pick-up: cubic-bezier(0.4, 0, 1, 1);
   --held-tilt: 5deg;
   --desk-perspective: 900px;
-  --display-key-width: 80px;
-  --display-key-width-narrow: 64px;
   --display-chord-width: 104px;
-  --display-chord-width-narrow: 88px;
+  --display-chord-width-narrow: 96px;
   --display-shape-width: 136px;
   --display-shape-width-narrow: 96px;
   --picker-width: 288px;
   --picker-list-height: min(360px, 56vh);
   --radius-glass: 24px;
   --glow-under: 0 8px 18px -3px;
+  --scroll-thumb: color-mix(in oklab, var(--fg) 22%, transparent);
+  --scroll-thumb-hover: color-mix(in oklab, var(--fg) 40%, transparent);
   --lamp-tonic: var(--c-lamp-blue);
   --lamp-subdominant: var(--c-lamp-green);
   --lamp-dominant: color-mix(in oklab, var(--c-brand) 75%, var(--c-bone-50));
@@ -285,6 +285,7 @@
   --fretboard-numbers-height: 16px;
   --taskbar-clearance: 72px;
   --tempo-key-width: 10ch;
+  --task-key-width: 106px;
   --shape-window-width: 288px;
 
   --z-raised: 1;

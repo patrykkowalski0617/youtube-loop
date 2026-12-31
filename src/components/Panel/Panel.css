@@ -226,8 +226,48 @@
   max-height: var(--aside-max-height);
   margin: calc(-1 * var(--fragment-hover-glow-blur));
   padding: var(--fragment-hover-glow-blur);
-  overflow-y: auto;
   list-style: none;
+}
+
+.ytloop-window .ytloop-fragment-list[hidden] {
+  display: none;
+}
+
+.ytloop-window .ytloop-list-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: inherit;
+  font-size: var(--text-body);
+  cursor: pointer;
+}
+
+.ytloop-window .ytloop-list-toggle span {
+  display: inline-flex;
+}
+
+.ytloop-window .ytloop-list-toggle svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  transition: rotate var(--duration-base) var(--ease-out);
+}
+
+.ytloop-window .ytloop-list-toggle[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .ytloop-window .ytloop-list-toggle:hover {
+    background: var(--state-hover);
+    color: var(--fg);
+  }
 }
 
 .ytloop-window .ytloop-fragment-list .ytloop-empty {

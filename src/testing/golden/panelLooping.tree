@@ -42,7 +42,17 @@
       </svg>
     </button>
   </section>
-  <ul class="ytloop-fragment-list" id="ytloop-frag-list">
+  <button aria-controls="ytloop-frag-list" aria-expanded="false" class="ytloop-list-toggle">
+    <span>
+      "Saved fragments"
+    </span>
+    <span aria-hidden="true">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z" fill="currentColor" />
+      </svg>
+    </span>
+  </button>
+  <ul class="ytloop-fragment-list ytloop-scroll" hidden id="ytloop-frag-list">
     <li class="is-draft ytloop-fragment-row" data-id="draft">
       <div class="ytloop-fragment-load" role="note" tabindex="-1">
         <span class="ytloop-fragment-range">
@@ -116,7 +126,7 @@
     <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="piano" title="Piano">
       <span aria-hidden="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <path d="M3 4h18v16H3zm2 2v12h3v-5H7V6zm5 0v7H9v5h6v-5h-1V6zm6 0v7h-1v5h4V6z" fill="currentColor" />
+          <path d="M3 4h18v16H3zm2 2v12h14V6h-3v7h-2V6h-4v7H8V6z" fill="currentColor" />
         </svg>
       </span>
       <span class="ytloop-task-label">

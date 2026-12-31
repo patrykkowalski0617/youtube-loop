@@ -15,7 +15,6 @@
   min-width: var(--timeline-bar);
   height: var(--timeline-bar);
   padding: 0;
-  overflow: hidden;
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--timeline-fill);
@@ -26,6 +25,47 @@
   cursor: pointer;
   pointer-events: auto;
   transition: background var(--duration-fast) var(--ease-out);
+}
+
+#ytloop-timeline .ytloop-bar-remove {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--timeline-fill-hover);
+  filter: drop-shadow(0 0 2px var(--timeline-outline));
+  cursor: pointer;
+  translate: 0 -50%;
+  visibility: hidden;
+}
+
+#ytloop-timeline .ytloop-bar-remove svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+#ytloop-timeline .ytloop-bar-remove:focus-visible {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  #ytloop-timeline .ytloop-timeline-bar:hover {
+    z-index: var(--z-raised);
+  }
+
+  #ytloop-timeline .ytloop-timeline-bar:hover .ytloop-bar-remove {
+    visibility: visible;
+  }
+
+  #ytloop-timeline .ytloop-bar-remove:hover {
+    color: var(--c-brand);
+  }
 }
 
 #ytloop-timeline .ytloop-timeline-label {

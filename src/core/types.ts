@@ -106,4 +106,5 @@ export interface GlobalSettings {
   lastInstrument: WindowId;
   sweptWindows: WindowId[];
   showIntervals: boolean;
+  fragmentListOpen: boolean;
 }

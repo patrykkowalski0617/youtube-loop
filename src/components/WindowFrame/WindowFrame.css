@@ -23,10 +23,13 @@
 
 .ytloop-window-fragments {
   bottom: calc(anchor(--ytloop-dock-fragments top, 0px) + var(--space-3));
-  left: clamp(
-    var(--space-4),
-    anchor(--ytloop-dock-fragments center, 0px) - var(--fragments-width) / 2,
-    100vw - var(--fragments-width) - var(--space-4)
+  left: var(
+    --ytloop-dock-left,
+    clamp(
+      var(--space-4),
+      anchor(--ytloop-dock-fragments center, 0px) - var(--fragments-width) / 2,
+      100vw - var(--fragments-width) - var(--space-4)
+    )
   );
   width: var(--fragments-width);
   max-height: calc(100vh - var(--taskbar-clearance) - var(--space-4));
@@ -34,10 +37,13 @@
 
 .ytloop-window-tempo {
   bottom: calc(anchor(--ytloop-dock-tempo top, 0px) + var(--space-3));
-  left: clamp(
-    var(--space-4),
-    anchor(--ytloop-dock-tempo center, 0px) - var(--panel-width) / 2 - var(--space-4),
-    100vw - var(--panel-width) - 3 * var(--space-4)
+  left: var(
+    --ytloop-dock-left,
+    clamp(
+      var(--space-4),
+      anchor(--ytloop-dock-tempo center, 0px) - var(--panel-width) / 2 - var(--space-4),
+      100vw - var(--panel-width) - 3 * var(--space-4)
+    )
   );
   width: calc(var(--panel-width) + 2 * var(--space-4));
 }

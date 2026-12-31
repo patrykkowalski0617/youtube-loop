@@ -50,7 +50,7 @@ export function TagEditor({ videoId, names, onDone }: TagEditorProps) {
           close(true);
         }}
       />
-      <div className="ytloop-tag-options" hidden={!matches.length}>
+      <div className="ytloop-tag-options ytloop-scroll" hidden={!matches.length}>
         {matches.map((tag) => (
           <button
             key={tag.name}

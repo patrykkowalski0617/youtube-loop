@@ -1,6 +1,7 @@
 export * from "./burst";
 export * from "./classNames";
 export * from "./constants";
+export * from "./dockArrangement";
 export * from "./fragments";
 export * from "./group";
 export * from "./history";

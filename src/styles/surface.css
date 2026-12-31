@@ -18,6 +18,7 @@
 @import "./lamp.css";
 @import "../components/Taskbar/elements/PointControls/elements/ChordDisplay/ChordDisplay.css";
 @import "./segmented.css";
+@import "./scroll.css";
 @import "./stats.css";
 @import "./hardware.css";
 @import "./instrument.css";

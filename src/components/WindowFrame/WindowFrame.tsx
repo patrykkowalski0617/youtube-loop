@@ -6,7 +6,7 @@ import { setWindowMode } from "@/player";
 import { raiseWindow, useWindowStackStore } from "@/store";
 
 import { WindowHead } from "./elements/WindowHead";
-import { useWindowPlacement } from "./hooks";
+import { useDockArrangement, useWindowPlacement } from "./hooks";
 
 interface WindowFrameProps {
   id: WindowId;
@@ -27,6 +27,7 @@ export function WindowFrame(props: WindowFrameProps) {
   const ownRef = useRef<HTMLDivElement>(null);
   const ref = props.windowRef ?? ownRef;
   const startDrag = useWindowPlacement(id, ref, shown);
+  useDockArrangement(id, ref, shown);
   const { present, phase, rest } = usePresence(shown);
   const name = t.windows.names[id];
   return (

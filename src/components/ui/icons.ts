@@ -35,9 +35,11 @@ export const TIMER_SVG = svg(
 export const PLUS_SVG = svg("M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z");
 
 export const FRETBOARD_SVG = svg("M2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2zM7 6h1v12H7zm8 0h1v12h-1z");
-export const PIANO_SVG = svg("M3 4h18v16H3zm2 2v12h3v-5H7V6zm5 0v7H9v5h6v-5h-1V6zm6 0v7h-1v5h4V6z");
+export const PIANO_SVG = svg("M3 4h18v16H3zm2 2v12h14V6h-3v7h-2V6h-4v7H8V6z");
 
 export const MINIMIZE_SVG = svg("M6 17h12v2H6z");
+
+export const CHEVRON_SVG = svg("M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z");
 
 export const TEMPO_SVG = svg(
   "M12 4a10 10 0 0 0-8.66 15h17.32A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.42 11H4.58A8 8 0 0 1 12 6zm4.5 2.5-5.6 4.1a1.5 1.5 0 1 0 2.1 2.1z",

@@ -8,9 +8,19 @@
           <span class="ytloop-timeline-label">
             "chorus"
           </span>
+          <button aria-label="Remove fragment" class="ytloop-bar-remove" title="Remove fragment">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
         <div class="hovered ytloop-timeline-bar" data-id="sub" role="button" style="--ytloop-lane: 1; left: 10%; width: 5%" tabindex="0" title="Double-click to add a note · Right-click to select">
           <span class="ytloop-timeline-label" />
+          <button aria-label="Remove fragment" class="ytloop-bar-remove" title="Remove fragment">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
         <div class="is-draft ytloop-timeline-bar" data-id="draft" role="note" style="--ytloop-lane: 1; left: 25%; width: 50%" tabindex="-1">
           <span class="ytloop-timeline-label">
@@ -19,6 +29,11 @@
         </div>
         <div class="ytloop-timeline-bar" data-id="later" role="button" style="--ytloop-lane: 0; left: 60%; width: 10%" tabindex="0" title="Double-click to add a note · Right-click to select">
           <span class="ytloop-timeline-label" />
+          <button aria-label="Remove fragment" class="ytloop-bar-remove" title="Remove fragment">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
       </div>
     </#shadow-root>

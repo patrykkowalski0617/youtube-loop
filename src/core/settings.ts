@@ -38,6 +38,7 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   lastInstrument: "fretboard",
   sweptWindows: [],
   showIntervals: false,
+  fragmentListOpen: false,
 });
 
 const numberOr = (v: unknown, fallback: number): number =>
@@ -75,6 +76,7 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     lang: typeof r.lang === "string" ? r.lang : d.lang,
     windows: normalizeWindows(r.windows, { x: r.panelX, y: r.panelY }),
     showIntervals: booleanOr(r.showIntervals, d.showIntervals),
+    fragmentListOpen: booleanOr(r.fragmentListOpen, d.fragmentListOpen),
     lastInstrument: normalizeInstrument(r.lastInstrument),
     sweptWindows: normalizeWindowIds(r.sweptWindows),
   };

@@ -145,6 +145,10 @@ export function setTail(value: number): void {
   persistGlobal();
 }
 
+export function setFragmentListOpen(fragmentListOpen: boolean): void {
+  updateGlobal({ fragmentListOpen });
+}
+
 export function setShowIntervals(showIntervals: boolean): void {
   updateGlobal({ showIntervals });
   persistGlobal();

@@ -80,6 +80,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+#ytloop-taskbar [data-task="fragments"],
+#ytloop-taskbar [data-task="tempo"],
+#ytloop-taskbar [data-task="fretboard"],
+#ytloop-taskbar [data-task="piano"] {
+  width: var(--task-key-width);
+}
+
 #ytloop-taskbar [data-task="fragments"] {
   anchor-name: --ytloop-dock-fragments;
 }
@@ -100,6 +107,13 @@
   #ytloop-taskbar .ytloop-task {
     min-width: var(--control-height);
     padding: 0 var(--space-1);
+  }
+
+  #ytloop-taskbar [data-task="fragments"],
+  #ytloop-taskbar [data-task="fretboard"],
+  #ytloop-taskbar [data-task="piano"],
+  #ytloop-taskbar [data-task="tempo"] {
+    width: auto;
   }
 
   #ytloop-taskbar .ytloop-task:not([data-task="tempo"]) span.ytloop-task-label {

@@ -332,7 +332,6 @@
   gap: var(--space-1);
   width: 100%;
   max-height: var(--tag-options-height);
-  overflow-y: auto;
 }
 
 .ytloop-tag-option {

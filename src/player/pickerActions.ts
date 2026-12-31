@@ -1,5 +1,5 @@
 import { INSTRUMENT_IDS } from "../core";
-import { closePicker, openPicker, type PickerKind, pickerStore } from "../store";
+import { closePicker, openPicker, type PickerKind, pickerStore, raiseWindow } from "../store";
 
 import { setWindowMode } from "./actions";
 import { addPointAtCurrentTime } from "./pointActions";
@@ -13,6 +13,7 @@ function pickFor(kind: PickerKind, pointId: string): void {
     setWindowMode(lastInstrument, "open");
   }
   openPicker(kind, pointId);
+  raiseWindow(kind);
 }
 
 export function togglePickerFor(kind: PickerKind, pointId: string): void {

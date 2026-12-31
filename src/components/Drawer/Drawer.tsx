@@ -48,7 +48,7 @@ export function Drawer() {
           {t.common.close}
         </button>
       </div>
-      <div id={DRAWER_BODY_ID} className="ytloop-drawer-body">
+      <div id={DRAWER_BODY_ID} className="ytloop-drawer-body ytloop-scroll">
         {visited ? <Body /> : null}
       </div>
     </div>

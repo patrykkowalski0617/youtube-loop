@@ -60,7 +60,6 @@
   gap: var(--space-4);
   padding-top: var(--space-3);
   padding-right: var(--space-3);
-  overflow-y: auto;
   scrollbar-gutter: stable;
 }
 
