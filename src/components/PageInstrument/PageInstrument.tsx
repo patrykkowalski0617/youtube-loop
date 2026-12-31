@@ -13,7 +13,9 @@ import {
 } from "@/hooks";
 import { usePanelStore, usePickerStore } from "@/store";
 
+import { ChordDisplay } from "./elements/ChordDisplay";
 import { InstrumentDoor } from "./elements/InstrumentDoor";
+import { useElementBottom } from "./hooks";
 
 const FretboardBoard = lazy(() =>
   import("./elements/FretboardBoard").then((m) => ({ default: m.FretboardBoard })),
@@ -42,6 +44,7 @@ export function PageInstrument() {
     ? "all"
     : (shownState?.targetNoteIndices ?? DEFAULT_TARGET_NOTE_INDICES);
   const coverable = useMastheadCoverable();
+  const [measure, bottom] = useElementBottom();
   const role = displayOf(shownState)?.role;
   useLayoutEffect(() => {
     node?.toggleAttribute(OVER_MASTHEAD_ATTRIBUTE, coverable);
@@ -49,30 +52,34 @@ export function PageInstrument() {
   if (!node || !mounted) return null;
   const doors = [back, front].filter((id) => id !== null);
   return createPortal(
-    doors.map((id) => (
-      <Suspense key={id} fallback={null}>
-        <InstrumentDoor
-          instrument={id}
-          leaving={id === back}
-          moving={id === back || moving}
-          role={role}
-          onRest={() => {
-            rest(id);
-          }}
-        >
-          {id === "fretboard" ? (
-            <FretboardBoard
-              key={point?.id ?? "blank"}
-              point={point}
-              preview={preview}
-              targets={targets}
-            />
-          ) : (
-            <PianoBoard point={point} preview={preview} targets={targets} />
-          )}
-        </InstrumentDoor>
-      </Suspense>
-    )),
+    <>
+      {doors.map((id) => (
+        <Suspense key={id} fallback={null}>
+          <InstrumentDoor
+            instrument={id}
+            leaving={id === back}
+            moving={id === back || moving}
+            role={role}
+            measure={id === back ? undefined : measure}
+            onRest={() => {
+              rest(id);
+            }}
+          >
+            {id === "fretboard" ? (
+              <FretboardBoard
+                key={point?.id ?? "blank"}
+                point={point}
+                preview={preview}
+                targets={targets}
+              />
+            ) : (
+              <PianoBoard point={point} preview={preview} targets={targets} />
+            )}
+          </InstrumentDoor>
+        </Suspense>
+      ))}
+      {shown ? <ChordDisplay top={bottom} /> : null}
+    </>,
     node,
   );
 }

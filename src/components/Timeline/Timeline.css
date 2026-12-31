@@ -63,6 +63,15 @@
     visibility: visible;
   }
 
+  #ytloop-timeline .ytloop-point-slot:hover {
+    z-index: var(--z-raised);
+  }
+
+  #ytloop-timeline .ytloop-point-slot:hover .ytloop-bar-remove {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
   #ytloop-timeline .ytloop-bar-remove:hover {
     color: var(--c-brand);
   }
@@ -191,10 +200,21 @@
   color: var(--timeline-draft-line);
 }
 
-#ytloop-timeline .ytloop-point {
-  display: flex;
+#ytloop-timeline .ytloop-point-slot {
   position: absolute;
   top: calc(100% + var(--point-drop));
+  width: var(--point-hit);
+  height: var(--point-hit);
+  translate: -50% 0;
+}
+
+#ytloop-timeline .ytloop-point-slot:has(.is-dragging) {
+  z-index: var(--z-raised);
+}
+
+#ytloop-timeline .ytloop-point {
+  display: flex;
+  position: relative;
   align-items: center;
   justify-content: center;
   width: var(--point-hit);
@@ -206,11 +226,9 @@
   cursor: pointer;
   pointer-events: auto;
   touch-action: none;
-  translate: -50% 0;
 }
 
 #ytloop-timeline .ytloop-point.is-dragging {
-  z-index: var(--z-raised);
   cursor: grabbing;
 }
 

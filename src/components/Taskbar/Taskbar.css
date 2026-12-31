@@ -93,8 +93,7 @@
 @media (max-width: 599px) {
   #ytloop-taskbar,
   #ytloop-taskbar .ytloop-history,
-  #ytloop-taskbar .ytloop-task-group,
-  #ytloop-taskbar .ytloop-display {
+  #ytloop-taskbar .ytloop-task-group {
     gap: 0;
   }
 

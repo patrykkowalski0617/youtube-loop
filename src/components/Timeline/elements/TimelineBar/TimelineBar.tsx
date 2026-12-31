@@ -5,6 +5,8 @@ import {
   useFragmentMarks,
 } from "@/components/NoteEditor";
 import { type LanePlacement } from "@/core";
+import { useTranslation } from "@/hooks";
+import { removeFragment } from "@/player";
 import { BarRemove } from "../BarRemove";
 import { BarShell } from "../BarShell";
 
@@ -17,6 +19,7 @@ interface TimelineBarProps {
 }
 
 export function TimelineBar({ placement, duration }: TimelineBarProps) {
+  const t = useTranslation();
   const { fragment } = placement;
   const [marks, hover] = useFragmentMarks(fragment, "timeline");
   const gestures = useFragmentGestures(fragment, "timeline");
@@ -33,7 +36,12 @@ export function TimelineBar({ placement, duration }: TimelineBarProps) {
       ) : (
         <>
           <span className="ytloop-timeline-label">{marks.draft ?? fragment.comment}</span>
-          <BarRemove fragmentId={fragment.id} />
+          <BarRemove
+            label={t.fragments.remove}
+            onRemove={() => {
+              removeFragment(fragment.id);
+            }}
+          />
         </>
       )}
     </BarShell>

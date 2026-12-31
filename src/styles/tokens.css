@@ -222,9 +222,9 @@
   --ease-pick-up: cubic-bezier(0.4, 0, 1, 1);
   --held-tilt: 5deg;
   --desk-perspective: 900px;
-  --display-chord-width: 104px;
-  --display-chord-width-narrow: 96px;
-  --display-shape-width: 136px;
+  --display-chord-width: 232px;
+  --display-chord-width-narrow: 176px;
+  --display-shape-width: 168px;
   --display-shape-width-narrow: 96px;
   --picker-width: 288px;
   --picker-list-height: min(360px, 56vh);

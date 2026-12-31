@@ -16,7 +16,7 @@
 @import "../components/ShapeWindow/ShapeWindow.css";
 @import "./motion.css";
 @import "./lamp.css";
-@import "../components/Taskbar/elements/PointControls/elements/ChordDisplay/ChordDisplay.css";
+@import "../components/PageInstrument/elements/ChordDisplay/ChordDisplay.css";
 @import "./segmented.css";
 @import "./scroll.css";
 @import "./stats.css";

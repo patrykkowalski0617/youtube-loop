@@ -7,7 +7,6 @@ import { usePanelStore } from "@/store";
 
 import { DrawerItem } from "./elements/DrawerItem";
 import { HistoryControls } from "./elements/HistoryControls";
-import { PointControls } from "./elements/PointControls";
 import { TempoControl } from "./elements/TempoControl";
 import { TempoFlyout } from "./elements/TempoFlyout";
 import { WindowControls } from "./elements/WindowControls";
@@ -36,7 +35,6 @@ export function Taskbar() {
               <TempoControl />
               <WindowControls />
             </div>
-            <PointControls />
           </>
         ) : null}
         <div className="ytloop-task-group">

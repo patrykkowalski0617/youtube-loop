@@ -137,33 +137,6 @@
     </button>
   </div>
   <div class="ytloop-task-group">
-    <div class="ytloop-display ytloop-tint">
-      <button aria-expanded="false" class="ytloop-display-chord" disabled title="Choose the key and chord">
-        <span class="ytloop-display-key">
-          "Key"
-        </span>
-        <span class="ytloop-display-name">
-          <b>
-            "—"
-          </b>
-        </span>
-      </button>
-      <button aria-expanded="false" class="ytloop-display-shape" disabled title="Choose the shape">
-        "Shape"
-      </button>
-    </div>
-    <button aria-label="Add a point at the current time (P)" class="ytloop-point-key ytloop-task" id="ytloop-point-add" title="Add a point at the current time (P)">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path d="M8 4 1 11l7 7 7-7zm10-1h2v3h3v2h-3v3h-2V8h-3V6h3z" fill="currentColor" />
-      </svg>
-    </button>
-    <button aria-label="Remove point" class="ytloop-point-key ytloop-task" disabled id="ytloop-point-remove" title="Remove point">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor" />
-      </svg>
-    </button>
-  </div>
-  <div class="ytloop-task-group">
     <button aria-label="Saved videos" aria-pressed="false" class="ytloop-task" data-drawer-tab="saved" data-state="closed" title="Saved videos">
       <span aria-hidden="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">

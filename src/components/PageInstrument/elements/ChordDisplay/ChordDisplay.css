@@ -1,5 +1,17 @@
-#ytloop-taskbar .ytloop-display {
+#ytloop-instrument .ytloop-chord-dock {
   display: flex;
+  position: absolute;
+  right: 0;
+  left: 0;
+  justify-content: center;
+  margin-top: var(--space-2);
+  pointer-events: none;
+  transition: top var(--duration-door) var(--ease-door-down);
+}
+
+#ytloop-instrument .ytloop-display {
+  display: flex;
+  pointer-events: auto;
   height: var(--control-height-lg);
   border: 1px solid;
   border-color: var(--graphite-edge-raised);
@@ -8,7 +20,7 @@
   box-shadow: var(--graphite-elevation);
 }
 
-#ytloop-taskbar .ytloop-display > button {
+#ytloop-instrument .ytloop-display > button {
   display: flex;
   flex: none;
   align-items: center;
@@ -25,26 +37,22 @@
   cursor: pointer;
 }
 
-#ytloop-taskbar .ytloop-display > .ytloop-display-chord {
-  flex-direction: column;
-  gap: 0;
+#ytloop-instrument .ytloop-display > .ytloop-display-chord {
   width: var(--display-chord-width);
-  line-height: 1.1;
 }
 
-#ytloop-taskbar .ytloop-display > .ytloop-display-shape {
+#ytloop-instrument .ytloop-display > .ytloop-display-shape {
   width: var(--display-shape-width);
   border-left: 1px solid color-mix(in oklab, var(--c-bone-glaze) 22%, transparent);
 }
 
-#ytloop-taskbar .ytloop-display-key {
-  max-width: 100%;
+#ytloop-instrument .ytloop-display-key {
+  min-width: 0;
   overflow: hidden;
-  font-size: var(--text-micro);
   text-overflow: ellipsis;
 }
 
-#ytloop-taskbar .ytloop-display-name {
+#ytloop-instrument .ytloop-display-name {
   display: flex;
   flex: none;
   align-items: baseline;
@@ -52,42 +60,52 @@
   gap: var(--space-1);
 }
 
-#ytloop-taskbar .ytloop-display-name b {
+#ytloop-instrument .ytloop-display-name b {
   font-size: var(--text-title);
 }
 
-#ytloop-taskbar .ytloop-display-name i {
+#ytloop-instrument .ytloop-display-name i {
   font-size: var(--text-micro);
   font-style: normal;
 }
 
+#ytloop-instrument .ytloop-display > .ytloop-display-add {
+  width: var(--control-height-lg);
+  border-left: 1px solid color-mix(in oklab, var(--c-bone-glaze) 22%, transparent);
+}
+
+#ytloop-instrument .ytloop-display-add svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
 @media (hover: hover) {
-  #ytloop-taskbar .ytloop-display > button:not(:disabled):hover {
+  #ytloop-instrument .ytloop-display > button:not(:disabled):hover {
     background: var(--state-hover);
   }
 }
 
-#ytloop-taskbar .ytloop-display > button[aria-expanded="true"] {
+#ytloop-instrument .ytloop-display > button[aria-expanded="true"] {
   box-shadow: var(--elevation-well);
 }
 
-#ytloop-taskbar .ytloop-display > button:disabled {
+#ytloop-instrument .ytloop-display > button:disabled {
   opacity: var(--disabled-opacity);
   cursor: default;
 }
 
-#ytloop-taskbar .ytloop-display > button:focus-visible {
+#ytloop-instrument .ytloop-display > button:focus-visible {
   outline: 2px solid var(--accent-ring);
   outline-offset: -2px;
 }
 
 @media (max-width: 599px) {
-  #ytloop-taskbar .ytloop-display > .ytloop-display-chord {
+  #ytloop-instrument .ytloop-display > .ytloop-display-chord {
     width: var(--display-chord-width-narrow);
     padding: 0 var(--space-1);
   }
 
-  #ytloop-taskbar .ytloop-display > .ytloop-display-shape {
+  #ytloop-instrument .ytloop-display > .ytloop-display-shape {
     width: var(--display-shape-width-narrow);
   }
 }

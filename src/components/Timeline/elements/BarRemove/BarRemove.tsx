@@ -1,8 +1,6 @@
 import { type MouseEvent } from "react";
 
 import { TRASH_SVG } from "@/components/ui";
-import { useTranslation } from "@/hooks";
-import { removeFragment } from "@/player";
 
 const TRASH_ICON = { __html: TRASH_SVG };
 
@@ -11,16 +9,15 @@ const swallow = (e: MouseEvent): void => {
   e.stopPropagation();
 };
 
-export function BarRemove({ fragmentId }: { fragmentId: string }) {
-  const t = useTranslation();
+export function BarRemove({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
     <button
       className="ytloop-bar-remove"
-      title={t.fragments.remove}
-      aria-label={t.fragments.remove}
+      title={label}
+      aria-label={label}
       onClick={(e) => {
         swallow(e);
-        removeFragment(fragmentId);
+        onRemove();
       }}
       onDoubleClick={swallow}
       onContextMenu={swallow}

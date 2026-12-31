@@ -151,7 +151,7 @@
   box-shadow: var(--elevation-well);
 }
 
-#ytloop-taskbar .ytloop-task:not([data-task], .ytloop-point-key),
+#ytloop-taskbar .ytloop-task:not([data-task]),
 .ytloop-window .ytloop-icon-btn,
 .ytloop-drawer .ytloop-icon-btn,
 .ytloop-window .ytloop-advance,
@@ -174,7 +174,7 @@
   color: var(--bone-ink);
 }
 
-#ytloop-taskbar .ytloop-task:is([data-task], .ytloop-point-key) {
+#ytloop-taskbar .ytloop-task[data-task] {
   --key: var(--graphite-key);
   --key-down: var(--graphite-key-down);
   --edge-raised: var(--graphite-edge-raised);

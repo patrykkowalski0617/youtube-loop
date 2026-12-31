@@ -40,7 +40,7 @@ export function usePointDrag(point: FretPoint, duration: number) {
         grip.current = {
           originTime: point.time,
           originX: e.clientX,
-          width: e.currentTarget.parentElement?.getBoundingClientRect().width ?? 0,
+          width: e.currentTarget.parentElement?.parentElement?.getBoundingClientRect().width ?? 0,
           duration,
           time: null,
         };

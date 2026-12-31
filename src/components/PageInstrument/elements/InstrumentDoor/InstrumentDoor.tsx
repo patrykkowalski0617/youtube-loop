@@ -9,6 +9,7 @@ interface InstrumentDoorProps {
   leaving: boolean;
   moving: boolean;
   role?: string | undefined;
+  measure?: ((element: HTMLElement | null) => void) | undefined;
   onRest: () => void;
   children: ReactNode;
 }
@@ -18,11 +19,13 @@ export function InstrumentDoor({
   leaving,
   moving,
   role,
+  measure,
   onRest,
   children,
 }: InstrumentDoorProps) {
   return (
     <div
+      ref={measure}
       className="ytloop-door"
       data-instrument={instrument}
       data-leaving={leaving || undefined}
