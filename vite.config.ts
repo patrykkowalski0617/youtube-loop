@@ -7,6 +7,7 @@ import babel from "@rolldown/plugin-babel";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 
 import manifest from "./manifest.json" with { type: "json" };
+import { singleModuleInstance } from "./scripts/singleModuleInstance.mjs";
 
 const RELEASE_DIR = "release";
 const DEV_PORT = 5190;
@@ -21,6 +22,7 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     crx({ manifest }),
+    singleModuleInstance(),
     zipPack({
       inDir: "dist",
       outDir: RELEASE_DIR,
