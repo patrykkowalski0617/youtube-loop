@@ -25,6 +25,9 @@ export const ENTRANCE_PROPERTY = {
   strip: "--fretboard-strip-animation",
 } as const;
 
+export const NECK_DEPTH_PROPERTY = "--fretboard-neck-depth";
+export const NECK_BACK_OVERLAP = "8px";
+
 export const NUMBERS_VISIBILITY_PROPERTY = "--fretboard-numbers-visibility";
 
 export const FRET_NUMBERS_ROW_HEIGHT = "16px";

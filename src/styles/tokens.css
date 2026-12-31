@@ -4,6 +4,12 @@
   inherits: false;
 }
 
+@property --fretboard-neck-depth {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+
 @property --ytloop-door {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -232,7 +238,10 @@
   --elevation-held: 12px 20px 32px -8px var(--shadow-cast), 4px 8px 12px var(--shadow-contact);
   --ease-door-down: cubic-bezier(0.3, 0.7, 0.25, 1);
   --ease-door-up: cubic-bezier(0.55, 0, 0.3, 1);
-  --door-perspective: 800px;
+  --door-eye: 800;
+  --door-perspective: calc(var(--door-eye) * 1px);
+  --door-neck-depth: 28px;
+  --door-face-depth: 18px;
   --door-shade: 0.55;
   --door-fade: 1.414;
   --ease-burst: cubic-bezier(0.34, 0.12, 0.2, 1);

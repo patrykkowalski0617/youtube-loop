@@ -7,6 +7,8 @@ import {
   FRETBOARD_BOTTOM_CLIP,
   FRETBOARD_TOP_CLIP,
   FRETBOARD_WIDTH,
+  NECK_BACK_OVERLAP,
+  NECK_DEPTH_PROPERTY,
   numberOfFrets,
   WOOD_BRIGHTNESS,
   WOOD_SATURATION,
@@ -30,6 +32,9 @@ const fretboardCrown = `linear-gradient(
   ${blackShadow(0.06)} 82%,
   ${blackShadow(0.13)} 100%
 )`;
+
+const neckDepth = `var(${NECK_DEPTH_PROPERTY}, 0px)`;
+const neckOverlap = `min(${NECK_BACK_OVERLAP}, ${neckDepth})`;
 
 export const FretboardNotScrollableWrapper = styled.div`
   ${packageRoot}
@@ -146,6 +151,24 @@ export const Fretboard = styled.div`
       inset 0 -14px 20px -12px ${blackShadow(0.7)},
       inset 14px 0 26px -14px ${blackShadow(0.65)},
       inset -14px 0 26px -14px ${blackShadow(0.5)};
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(100% - ${fretboardBottomClip} - ${neckOverlap});
+    height: calc(${neckDepth} + ${neckOverlap});
+    right: calc(${fretboardRPadding} - 15px);
+    left: 10px;
+    border-radius: 0 0 14px 14px / 0 0 100% 100%;
+    background: linear-gradient(
+      ${guitarColor.wood.sheenLow},
+      ${guitarColor.wood.base} 35%,
+      ${guitarColor.wood.headstock} 75%,
+      ${blackShadow(1)}
+    );
+    pointer-events: none;
   }
 `;
 

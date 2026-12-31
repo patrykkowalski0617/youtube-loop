@@ -13,8 +13,6 @@
 
 #ytloop-instrument:has([data-moving]) {
   z-index: var(--z-page-overlay);
-  perspective: var(--door-perspective);
-  perspective-origin: 50% 0;
 }
 
 #ytloop-instrument[data-over-masthead] .ytloop-door:has([data-fb-content]) {

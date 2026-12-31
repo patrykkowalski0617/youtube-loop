@@ -6,7 +6,7 @@ import * as S from "./parts";
 
 import { usePianoKeys } from "./hooks";
 
-import { PianoKey } from "./elements";
+import { PianoFaces, PianoKey } from "./elements";
 
 import type { PianoProps } from "./types";
 
@@ -19,7 +19,8 @@ export function Piano(props: PianoProps): JSX.Element {
     <S.Root>
       <S.Stand>
         <S.Scroll ref={scrollRef}>
-          <S.Body>
+          <S.Deck>
+            <S.Body>
             <S.TopShadow />
             <S.SideShadow $side="left" />
             <S.SideShadow $side="right" />
@@ -29,6 +30,8 @@ export function Piano(props: PianoProps): JSX.Element {
               ))}
             </S.Keys>
           </S.Body>
+            <PianoFaces keys={keys} />
+          </S.Deck>
         </S.Scroll>
       </S.Stand>
     </S.Root>
