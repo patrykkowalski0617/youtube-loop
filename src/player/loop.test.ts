@@ -369,13 +369,4 @@ describe("the repetition counter", () => {
     expect(playerState().repsLeft).toBe(2);
     expect(video.currentTime).toBe(LOOP_START);
   });
-
-  it("never stops an endless loop", () => {
-    updateSettings({ loopReps: 0 });
-    const video = useFakeVideo({ paused: false, currentTime: MID_LOOP });
-    armReps();
-    playToEnd(video);
-    expect(playerState().repsLeft).toBeNull();
-    expect(video.paused).toBe(false);
-  });
 });

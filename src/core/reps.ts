@@ -1,9 +1,9 @@
-import { ENDLESS_LOOP_REPS, MAX_LOOP_REPS } from "./constants";
+import { MAX_LOOP_REPS, MIN_LOOP_REPS } from "./constants";
 import { clampSpeed, nextRampSpeed, sameSpeed, type SpeedRamp } from "./speed";
 import { type VideoSettings } from "./types";
 
 export const clampReps = (reps: number): number =>
-  Math.min(MAX_LOOP_REPS, Math.max(ENDLESS_LOOP_REPS, Math.round(reps)));
+  Math.min(MAX_LOOP_REPS, Math.max(MIN_LOOP_REPS, Math.round(reps)));
 
 export function rampPasses(current: number, ramp: SpeedRamp): number {
   const target = clampSpeed(ramp.target);
@@ -16,7 +16,7 @@ export function rampPasses(current: number, ramp: SpeedRamp): number {
   return passes;
 }
 
-export function freshReps(settings: VideoSettings, currentSpeed: number): number | null {
+export function freshReps(settings: VideoSettings, currentSpeed: number): number {
   if (settings.speedEnabled) {
     return rampPasses(currentSpeed, {
       start: settings.speedStart,
@@ -24,5 +24,5 @@ export function freshReps(settings: VideoSettings, currentSpeed: number): number
       step: settings.speedStep,
     });
   }
-  return settings.loopReps === ENDLESS_LOOP_REPS ? null : settings.loopReps;
+  return settings.loopReps;
 }

@@ -119,11 +119,24 @@
   touch-action: none;
 }
 
+#ytloop-taskbar .ytloop-loop-icon {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  mask-image: radial-gradient(
+    circle at top left,
+    transparent var(--loop-count-cut),
+    var(--fg) var(--loop-count-cut)
+  );
+}
+
 #ytloop-taskbar .ytloop-loop-count {
   position: absolute;
   top: var(--space-1);
   left: var(--space-1);
-  font-size: var(--text-micro);
+  font-size: var(--text-body);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1;

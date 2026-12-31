@@ -14,10 +14,8 @@ describe("rampPasses", () => {
 });
 
 describe("freshReps", () => {
-  it("takes the set count, or none for an endless loop", () => {
-    const settings = defaultVideoSettings();
-    expect(freshReps(settings, 1)).toBe(3);
-    expect(freshReps({ ...settings, loopReps: 0 }, 1)).toBeNull();
+  it("takes the set count", () => {
+    expect(freshReps(defaultVideoSettings(), 1)).toBe(3);
   });
 
   it("takes as many as the ramp needs while it runs", () => {
@@ -28,7 +26,7 @@ describe("freshReps", () => {
 
 describe("clampReps", () => {
   it("keeps a whole number in range", () => {
-    expect(clampReps(-2)).toBe(0);
+    expect(clampReps(-2)).toBe(1);
     expect(clampReps(4.6)).toBe(5);
     expect(clampReps(500)).toBe(99);
   });

@@ -33,7 +33,7 @@ export interface PlayerState {
   playing: boolean;
   docked: boolean;
   currentSpeed: number;
-  repsLeft: number | null;
+  repsLeft: number;
   repsBeforeRamp: number | null;
 }
 

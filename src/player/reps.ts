@@ -11,5 +11,5 @@ export const repsSpent = (): boolean => playerState().repsLeft === 0;
 
 export function countPass(): void {
   const { repsLeft } = playerState();
-  if (repsLeft !== null) setPlayerState({ repsLeft: Math.max(0, repsLeft - 1) });
+  setPlayerState({ repsLeft: Math.max(0, repsLeft - 1) });
 }

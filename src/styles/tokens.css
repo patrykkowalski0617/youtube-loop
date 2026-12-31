@@ -222,6 +222,7 @@
   --ease-pick-up: cubic-bezier(0.4, 0, 1, 1);
   --held-tilt: 5deg;
   --desk-perspective: 900px;
+  --loop-count-cut: 19px;
   --display-chord-width: 232px;
   --display-chord-width-narrow: 176px;
   --display-shape-width: 168px;

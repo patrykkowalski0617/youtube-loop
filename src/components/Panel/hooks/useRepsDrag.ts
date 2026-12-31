@@ -1,8 +1,9 @@
 import { type KeyboardEvent, type PointerEvent, useRef } from "react";
 
 import {
-  ENDLESS_LOOP_REPS,
+  freshReps,
   MAX_LOOP_REPS,
+  MIN_LOOP_REPS,
   nudgeValue,
   SCRUB_DEAD_ZONE_PX,
   scrubValue,
@@ -13,20 +14,21 @@ import { setLoopReps } from "@/player";
 const PRIMARY_BUTTON = 0;
 const REPS_STEP = 1;
 const ARROWS: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 };
-const REPS_RANGE = { min: ENDLESS_LOOP_REPS, max: MAX_LOOP_REPS };
+const REPS_RANGE = { min: MIN_LOOP_REPS, max: MAX_LOOP_REPS };
 
 export function useRepsDrag() {
-  const repsLeft = usePlayerStore((s) => s.repsLeft);
+  const shown = usePlayerStore((s) =>
+    s.repsLeft > 0 ? s.repsLeft : freshReps(s.settings, s.settings.speedStart),
+  );
   const grip = useRef<{ originY: number; base: number } | null>(null);
   const dragged = useRef(false);
-  const shown = repsLeft ?? ENDLESS_LOOP_REPS;
 
   const release = (): void => {
     grip.current = null;
   };
 
   return {
-    repsLeft,
+    shown,
     consumeDrag: (): boolean => {
       const was = dragged.current;
       dragged.current = false;
