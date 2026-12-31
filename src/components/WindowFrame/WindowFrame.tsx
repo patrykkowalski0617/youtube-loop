@@ -2,12 +2,12 @@ import { type CSSProperties, type ReactNode, type RefObject, useRef } from "reac
 
 import { CLOSE_SVG, MINIMIZE_SVG } from "@/components/ui";
 import { joinClasses, type WindowId } from "@/core";
-import { useLanguage, useTranslation } from "@/hooks";
+import { useLanguage, usePresence, useTranslation } from "@/hooks";
 import { closeWindow, setWindowMode } from "@/player";
 import { raiseWindow, useWindowStackStore } from "@/store";
 
 import { WINDOW_HEAD_CLASS } from "./helpers";
-import { useGenie, useWindowPlacement } from "./hooks";
+import { useWindowPlacement } from "./hooks";
 
 const MINIMIZE_ICON = { __html: MINIMIZE_SVG };
 const CLOSE_ICON = { __html: CLOSE_SVG };
@@ -32,7 +32,7 @@ export function WindowFrame(props: WindowFrameProps) {
   const ownRef = useRef<HTMLDivElement>(null);
   const ref = props.windowRef ?? ownRef;
   const startDrag = useWindowPlacement(id, ref, shown);
-  const present = useGenie(ref, id, shown);
+  const { present, phase, rest } = usePresence(shown);
   const name = t.windows.names[id];
   return (
     <div
@@ -42,7 +42,11 @@ export function WindowFrame(props: WindowFrameProps) {
       data-window={id}
       lang={language}
       hidden={!present}
-      data-leaving={(present && !shown) || undefined}
+      data-motion
+      data-phase={phase}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) rest();
+      }}
       style={{ "--ytloop-stack": depth } as CSSProperties}
       onMouseDown={startDrag}
       onPointerDownCapture={() => {

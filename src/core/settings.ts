@@ -9,7 +9,7 @@ import { normalizeFragments } from "./fragments";
 import { normalizePoints } from "./points";
 import { normalizeTagNames } from "./tags";
 import { type GlobalSettings, type VideoSettings } from "./types";
-import { defaultWindows, normalizeWindows } from "./windows";
+import { defaultWindows, normalizeSpot, normalizeWindows } from "./windows";
 
 export const defaultVideoSettings = (): VideoSettings => ({
   start: null,
@@ -30,6 +30,7 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   tail: DEFAULT_TAIL_SECONDS,
   lang: null,
   windows: defaultWindows(),
+  tempoSpot: null,
   showIntervals: false,
 });
 
@@ -68,6 +69,7 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     lang: typeof r.lang === "string" ? r.lang : d.lang,
     windows: normalizeWindows(r.windows, { x: r.panelX, y: r.panelY }),
     showIntervals: booleanOr(r.showIntervals, d.showIntervals),
+    tempoSpot: normalizeSpot(r.tempoSpot),
   };
 }
 

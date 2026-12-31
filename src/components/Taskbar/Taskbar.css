@@ -12,7 +12,6 @@
   width: fit-content;
   max-width: calc(100vw - 2 * var(--space-4));
   margin-inline: auto;
-  anchor-name: --ytloop-taskbar;
   padding: var(--space-1);
   border-radius: var(--radius-md);
   color-scheme: var(--color-scheme);
@@ -109,11 +108,22 @@
   }
 }
 
+#ytloop-taskbar [data-task="fragments"] {
+  anchor-name: --ytloop-dock-fragments;
+}
+
+#ytloop-taskbar .ytloop-tempo-button {
+  anchor-name: --ytloop-dock-tempo;
+}
+
 .ytloop-window.ytloop-flyout {
-  bottom: calc(anchor(top) + var(--space-2));
-  left: max(var(--space-4), anchor(left));
+  bottom: calc(anchor(--ytloop-dock-tempo top, 0px) + var(--space-3));
+  left: clamp(
+    var(--space-4),
+    anchor(--ytloop-dock-tempo left, 0px),
+    100vw - var(--panel-width) - 3 * var(--space-4)
+  );
   width: calc(var(--panel-width) + 2 * var(--space-4));
-  position-anchor: --ytloop-taskbar;
 }
 
 @media (max-width: 599px) {

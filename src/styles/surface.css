@@ -14,6 +14,7 @@
 @import "../components/PageInstrument/elements/InstrumentDoor/InstrumentDoor.css";
 @import "../components/ChordWindow/ChordWindow.css";
 @import "../components/ShapeWindow/ShapeWindow.css";
+@import "./motion.css";
 @import "./segmented.css";
 @import "./stats.css";
 @import "./hardware.css";

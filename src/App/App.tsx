@@ -15,11 +15,11 @@ export function App() {
       <ProgressMarkers />
       <Timeline />
       <Drawer />
+      <Taskbar />
       <Panel />
       <PageInstrument />
       <ChordWindow />
       <ShapeWindow />
-      <Taskbar />
     </>
   );
 }

@@ -22,9 +22,14 @@
 }
 
 .ytloop-window-fragments {
-  top: var(--window-top);
-  right: var(--space-6);
+  bottom: calc(anchor(--ytloop-dock-fragments top, 0px) + var(--space-3));
+  left: clamp(
+    var(--space-4),
+    anchor(--ytloop-dock-fragments left, 0px),
+    100vw - var(--fragments-width) - var(--space-4)
+  );
   width: var(--fragments-width);
+  max-height: calc(100vh - var(--taskbar-clearance) - var(--space-4));
 }
 
 .ytloop-window-shape {
@@ -37,16 +42,6 @@
   );
   bottom: var(--taskbar-clearance);
   width: var(--shape-window-width);
-}
-
-@media (max-width: 599px) {
-  .ytloop-window-fragments {
-    right: var(--space-4);
-  }
-}
-
-.ytloop-window[data-leaving] {
-  pointer-events: none;
 }
 
 .ytloop-window * {

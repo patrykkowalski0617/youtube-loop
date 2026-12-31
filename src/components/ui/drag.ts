@@ -42,8 +42,6 @@ export function beginDrag(
   const rect = node.getBoundingClientRect();
   const offX = grab.clientX - rect.left;
   const offY = grab.clientY - rect.top;
-  node.style.right = "auto";
-  node.style.bottom = "auto";
   const controller = new AbortController();
   const { signal } = controller;
   window.addEventListener(

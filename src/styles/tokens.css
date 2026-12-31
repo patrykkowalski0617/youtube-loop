@@ -211,6 +211,13 @@
   --duration-base: 220ms;
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --duration-door: 620ms;
+  --duration-set-down: 150ms;
+  --duration-pick-up: 120ms;
+  --ease-set-down: cubic-bezier(0.45, 0, 0.75, 0.7);
+  --ease-pick-up: cubic-bezier(0.4, 0, 1, 1);
+  --held-tilt: 5deg;
+  --desk-perspective: 900px;
+  --elevation-held: 12px 20px 32px -8px var(--shadow-cast), 4px 8px 12px var(--shadow-contact);
   --ease-door-down: cubic-bezier(0.3, 0.7, 0.25, 1);
   --ease-door-up: cubic-bezier(0.55, 0, 0.3, 1);
   --door-perspective: 800px;
@@ -261,7 +268,6 @@
 
   --package-text: 16px;
   --chord-dial-width: 360px;
-  --window-top: 360px;
   --masthead-height: 56px;
   --fretboard-wood-inset: 18px;
   --fretboard-numbers-height: 16px;

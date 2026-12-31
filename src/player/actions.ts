@@ -46,6 +46,7 @@ import {
   saveVideoSettings,
   stageSettingsForNavigation,
 } from "../storage";
+import { type StackId } from "../store";
 import { getVideoTitle, watchUrl } from "../youtube";
 
 import { cancelTail, resetLoopRate, seekToStart, stopPass } from "./loop";
@@ -201,8 +202,14 @@ export function setWindowMode(id: WindowId, mode: WindowMode): void {
   persistGlobal();
 }
 
-export function moveWindow(id: WindowId, spot: PanelSpot): void {
-  updateWindow(id, { spot });
+export const windowSpot = (id: StackId): PanelSpot | null => {
+  const { global } = playerState();
+  return id === "tempo" ? global.tempoSpot : global.windows[id].spot;
+};
+
+export function moveWindow(id: StackId, spot: PanelSpot | null): void {
+  if (id === "tempo") updateGlobal({ tempoSpot: spot });
+  else updateWindow(id, { spot });
 }
 
 export function persistWindows(): void {

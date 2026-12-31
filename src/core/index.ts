@@ -2,7 +2,6 @@ export * from "./burst";
 export * from "./classNames";
 export * from "./constants";
 export * from "./fragments";
-export * from "./genie";
 export * from "./group";
 export * from "./history";
 export * from "./ids";

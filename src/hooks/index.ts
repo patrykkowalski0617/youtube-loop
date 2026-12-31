@@ -9,6 +9,7 @@ export * from "./useMastheadCoverable";
 export * from "./useOutsidePointerDown";
 export * from "./usePlayerStore";
 export * from "./usePointInForce";
+export * from "./usePresence";
 export * from "./useSettledPosition";
 export * from "./useShownFragments";
 export * from "./useSurfaceNode";

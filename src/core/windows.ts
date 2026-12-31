@@ -44,7 +44,7 @@ type Loose = Record<string, unknown>;
 const asObject = (value: unknown): Loose =>
   typeof value === "object" && value !== null ? (value as Loose) : {};
 
-function normalizeSpot(raw: unknown): PanelSpot | null {
+export function normalizeSpot(raw: unknown): PanelSpot | null {
   const { x, y } = asObject(raw);
   return typeof x === "number" && typeof y === "number"
     ? { x: normalizeSpotValue(x), y: normalizeSpotValue(y) }

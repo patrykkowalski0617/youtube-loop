@@ -1,4 +1,4 @@
-<div class="ytloop-window ytloop-window-fragments" data-window="fragments" hidden id="ytloop-frag-aside" lang="en" style="--ytloop-stack: 0">
+<div class="ytloop-window ytloop-window-fragments" data-motion="true" data-window="fragments" hidden id="ytloop-frag-aside" lang="en" style="--ytloop-stack: 0">
   <header class="ytloop-head" id="ytloop-drag">
     <span class="ytloop-brand">
       "Fragments"
@@ -183,7 +183,12 @@
     </button>
   </div>
 </nav>
-<div class="ytloop-flyout ytloop-window" hidden id="ytloop-tempo-flyout" style="--ytloop-stack: 5">
+<div class="ytloop-flyout ytloop-window" data-motion="true" hidden id="ytloop-tempo-flyout" style="--ytloop-stack: 5">
+  <header class="ytloop-head">
+    <span class="ytloop-brand">
+      "Speed"
+    </span>
+  </header>
   <section class="ytloop-tempo">
     <div class="ytloop-segmented">
       <label class="ytloop-segmented-btn">

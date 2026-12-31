@@ -1,9 +1,9 @@
 import { type CSSProperties, lazy, Suspense, useRef } from "react";
 
 import { GlassLens } from "@/components/GlassLens";
-import { useGenie, useWindowPlacement } from "@/components/WindowFrame";
+import { useWindowPlacement } from "@/components/WindowFrame";
 import { keyInForce } from "@/core";
-import { usePointInForce, useWindowShown } from "@/hooks";
+import { usePointInForce, usePresence, useWindowShown } from "@/hooks";
 import { raiseWindow, usePanelStore, useWindowStackStore } from "@/store";
 
 const isDialFace = (): boolean => true;
@@ -19,7 +19,7 @@ export function ChordWindow() {
   const { points, index, point } = usePointInForce();
   const ref = useRef<HTMLDivElement>(null);
   const startDrag = useWindowPlacement("chord", ref, mounted && shown, isDialFace);
-  const present = useGenie(ref, "chord", mounted && shown);
+  const { present, phase, rest } = usePresence(mounted && shown);
   if (!mounted) return null;
   return (
     <div
@@ -27,7 +27,11 @@ export function ChordWindow() {
       id="ytloop-chord"
       className="ytloop-chord-dial"
       hidden={!present}
-      data-leaving={(present && !shown) || undefined}
+      data-motion
+      data-phase={phase}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) rest();
+      }}
       style={{ "--ytloop-stack": depth } as CSSProperties}
       onPointerDownCapture={() => {
         raiseWindow("chord");
