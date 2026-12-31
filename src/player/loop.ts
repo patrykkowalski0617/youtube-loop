@@ -7,6 +7,7 @@ import {
 
 import { followPoints } from "./pointTracking";
 import { abandonPass, addGap, completeRep, practiceTick } from "./practice";
+import { armReps, countPass, repsSpent } from "./reps";
 import { NEUTRAL_SPEED, type PlayState, runtime } from "./runtime";
 import { applySpeed, resetSpeed, stepSpeed } from "./speed";
 import { isLooping, playerState, speedActive } from "./store";
@@ -87,11 +88,21 @@ export function stopPlayback(): void {
   requestPlayState("pause");
 }
 
+export function restartSpentRun(): void {
+  const { video } = runtime;
+  if (!video || !isLooping(playerState()) || !repsSpent()) return;
+  resetSpeed();
+  armReps();
+  if (speedActive()) applySpeed();
+  if (atLoopEnd(video)) seekToStart();
+}
+
 /** @internal */
 export function resumePlayback(): void {
   const { video } = runtime;
   if (!video) return;
   cancelTail();
+  restartSpentRun();
   if (isLooping(playerState()) && atLoopEnd(video)) restartLoop();
   requestPlayState("play");
 }
@@ -100,6 +111,7 @@ export function playFromStart(): void {
   if (!runtime.video) return;
   cancelTail();
   resetSpeed();
+  armReps();
   if (isLooping(playerState()) && speedActive()) applySpeed();
   seekToStart();
   requestPlayState("play");
@@ -166,7 +178,13 @@ export function onTimeUpdate(): void {
   if (video.playbackRate > 0)
     runtime.loopRateMin = Math.min(runtime.loopRateMin, video.playbackRate);
   if (atLoopEnd(video)) {
+    if (repsSpent()) return;
     completeLoopPass();
+    countPass();
+    if (repsSpent()) {
+      requestPlayState("pause");
+      return;
+    }
     const tail = global.tail > 0 ? global.tail : 0;
     if (tail > 0) startTail(tail);
     else restartLoop();

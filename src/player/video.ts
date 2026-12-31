@@ -1,7 +1,7 @@
 import { knownDuration } from "../core";
 import { getVideoElement } from "../youtube";
 
-import { onTimeUpdate } from "./loop";
+import { onTimeUpdate, restartSpentRun } from "./loop";
 import { followPoints } from "./pointTracking";
 import { markPaused, markResumed } from "./practice";
 import { runtime } from "./runtime";
@@ -25,6 +25,7 @@ const notePlaying = (): void => {
 };
 
 const onPlay = (): void => {
+  restartSpentRun();
   markResumed();
   notePlaying();
 };

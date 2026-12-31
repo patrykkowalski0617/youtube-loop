@@ -1,6 +1,7 @@
 import { createStore } from "zustand/vanilla";
 
 import {
+  DEFAULT_LOOP_REPS,
   defaultGlobalSettings,
   defaultVideoSettings,
   emptyHistory,
@@ -32,6 +33,8 @@ export interface PlayerState {
   playing: boolean;
   docked: boolean;
   currentSpeed: number;
+  repsLeft: number | null;
+  repsBeforeRamp: number | null;
 }
 
 export const playerStore = createStore<PlayerState>()(() => ({
@@ -48,6 +51,8 @@ export const playerStore = createStore<PlayerState>()(() => ({
   playing: false,
   docked: true,
   currentSpeed: NEUTRAL_SPEED,
+  repsLeft: DEFAULT_LOOP_REPS,
+  repsBeforeRamp: null,
 }));
 
 export const playerState = (): PlayerState => playerStore.getState();

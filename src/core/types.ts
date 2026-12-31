@@ -48,6 +48,7 @@ export interface VideoSettings {
   speedStart: number;
   speedTarget: number;
   speedStep: number;
+  loopReps: number;
   fragments: Fragment[];
   points: FretPoint[];
   tags: string[];

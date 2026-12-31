@@ -21,6 +21,7 @@ export const pl: Dictionary = {
     tempo: "Tempo",
     title: "Loop Fragments",
     enable: "Zapętl fragment",
+    loopCount: (count: string) => `Powtórzenia: ${count}. Przeciągnij w górę lub w dół`,
     start: "Początek",
     end: "Koniec",
     advanceTitle: "Zacznij 1 sekundę przed końcem i przesuń koniec o 5 sekund dalej",

@@ -3,6 +3,7 @@ export const en = {
     tempo: "Speed",
     title: "Loop Fragments",
     enable: "Loop the segment",
+    loopCount: (count: string) => `Repetitions: ${count}. Drag up or down to change`,
     start: "Start",
     end: "End",
     advanceTitle: "Start 1 second before the end and move the end 5 seconds later",

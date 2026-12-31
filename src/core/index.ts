@@ -12,6 +12,7 @@ export * from "./markerLayout";
 export * from "./panelPosition";
 export * from "./points";
 export * from "./records";
+export * from "./reps";
 export * from "./savedSearch";
 export * from "./savedSort";
 export * from "./scrub";

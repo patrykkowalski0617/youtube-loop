@@ -19,6 +19,7 @@ import {
   togglePlayback,
 } from "./loop";
 import { resetPractice } from "./practice";
+import { armReps } from "./reps";
 import { NEUTRAL_SPEED, runtime } from "./runtime";
 import { resetSpeed } from "./speed";
 import { playerState, setPlayerState, updateGlobal, updateSettings } from "./store";
@@ -60,6 +61,7 @@ function resetLoop(): void {
   runtime.loopRateMin = Number.POSITIVE_INFINITY;
   resetPractice();
   resetSpeed();
+  armReps();
 }
 
 beforeEach(() => {
@@ -336,5 +338,44 @@ describe("onTimeUpdate", () => {
     onTimeUpdate();
     expect(playerState().stats.reps).toBe(1);
     expect(playerState().stats.bestTempo).toBe(0);
+  });
+});
+
+describe("the repetition counter", () => {
+  const playToEnd = (video: { paused: boolean; currentTime: number }): void => {
+    video.paused = false;
+    video.currentTime = LOOP_END;
+    onTimeUpdate();
+  };
+
+  it("counts down and stops the video after the last pass", () => {
+    updateSettings({ loopReps: 2 });
+    const video = useFakeVideo({ paused: false, currentTime: MID_LOOP });
+    armReps();
+    playToEnd(video);
+    expect(playerState().repsLeft).toBe(1);
+    expect(video.currentTime).toBe(LOOP_START);
+    playToEnd(video);
+    expect(playerState().repsLeft).toBe(0);
+    expect(video.paused).toBe(true);
+    expect(video.currentTime).toBe(LOOP_END);
+  });
+
+  it("starts a fresh run when a spent loop is played again", () => {
+    updateSettings({ loopReps: 2 });
+    const video = useFakeVideo({ currentTime: LOOP_END });
+    setPlayerState({ repsLeft: 0 });
+    resumePlayback();
+    expect(playerState().repsLeft).toBe(2);
+    expect(video.currentTime).toBe(LOOP_START);
+  });
+
+  it("never stops an endless loop", () => {
+    updateSettings({ loopReps: 0 });
+    const video = useFakeVideo({ paused: false, currentTime: MID_LOOP });
+    armReps();
+    playToEnd(video);
+    expect(playerState().repsLeft).toBeNull();
+    expect(video.paused).toBe(false);
   });
 });

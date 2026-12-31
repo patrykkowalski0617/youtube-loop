@@ -108,10 +108,15 @@
         <path d="M5 5h2v14H5zm4 0v14l11-7z" fill="currentColor" />
       </svg>
     </button>
-    <button aria-label="Loop the segment" aria-pressed="false" class="ytloop-loop-toggle ytloop-task ytloop-transport-btn" id="ytloop-enable" title="Loop the segment">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" fill="currentColor" />
-      </svg>
+    <button aria-description="Repetitions: 3. Drag up or down to change" aria-label="Loop the segment" aria-pressed="false" class="ytloop-loop-toggle ytloop-task ytloop-transport-btn" id="ytloop-enable" title="Loop the segment. Repetitions: 3. Drag up or down to change">
+      <span aria-hidden="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" fill="currentColor" />
+        </svg>
+      </span>
+      <span aria-hidden="true" class="ytloop-loop-count">
+        "3"
+      </span>
     </button>
   </div>
   <div class="ytloop-task-group">

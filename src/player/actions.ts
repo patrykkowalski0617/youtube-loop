@@ -1,4 +1,5 @@
 import {
+  clampReps,
   clampSpeed,
   DEFAULT_CONST_SPEED,
   DEFAULT_SPEED_START,
@@ -17,6 +18,7 @@ import {
   patchWindows,
   pickVideoSettings,
   playsTheSame,
+  rampPasses,
   renamedTagNames,
   renamedTags,
   roundToStep,
@@ -53,9 +55,11 @@ import { getVideoTitle, watchUrl } from "../youtube";
 import { cancelTail, resetLoopRate, seekToStart, stopPass } from "./loop";
 import { followPoints, forgetReachedPoint } from "./pointTracking";
 import { endPractice, undoLastRep } from "./practice";
+import { armReps } from "./reps";
 import { runtime } from "./runtime";
 import { applySpeed, applySpeedMode, releaseSpeed, resetSpeed } from "./speed";
 import {
+  currentRamp,
   isLooping,
   noteSavedChanged,
   playerState,
@@ -90,6 +94,7 @@ export function setEnabled(enabled: boolean): void {
     cancelTail();
     releaseSpeed();
   } else if (speedActive()) applySpeedIfEnabled();
+  armReps();
   commit();
 }
 
@@ -114,11 +119,13 @@ const atTimeStep = (value: number | null): number | null =>
 
 export function setStart(value: number | null): void {
   updateSettings({ start: atTimeStep(value) });
+  armReps();
   commit();
 }
 
 export function setEnd(value: number | null): void {
   updateSettings({ end: atTimeStep(value) });
+  armReps();
   commit();
 }
 
@@ -138,6 +145,7 @@ export function advanceSegment(): void {
   const next = followingSegment(playerState().settings.end, runtime.video?.duration ?? Number.NaN);
   if (!next) return;
   updateSettings({ start: atTimeStep(next.start), end: atTimeStep(next.end) });
+  armReps();
   commit();
 }
 
@@ -155,10 +163,39 @@ export function setShowIntervals(showIntervals: boolean): void {
   persistGlobal();
 }
 
+function carryRepsAcrossRamp(wasRamp: boolean): void {
+  const { settings, repsLeft, repsBeforeRamp } = playerState();
+  if (settings.speedEnabled === wasRamp) {
+    armReps();
+    return;
+  }
+  if (!wasRamp) {
+    setPlayerState({ repsBeforeRamp: repsLeft });
+    armReps();
+    return;
+  }
+  if (repsBeforeRamp === null) armReps();
+  else setPlayerState({ repsLeft: repsBeforeRamp, repsBeforeRamp: null });
+}
+
 export function setSpeedMode(mode: SpeedMode): void {
+  const wasRamp = playerState().settings.speedEnabled;
   updateSettings(speedModeFlags(mode));
   persistSettings();
   applySpeedMode();
+  carryRepsAcrossRamp(wasRamp);
+}
+
+export function setLoopReps(value: number): void {
+  const { settings, currentSpeed } = playerState();
+  const reps = clampReps(value);
+  if (settings.speedEnabled) {
+    setPlayerState({ repsLeft: Math.max(reps, rampPasses(currentSpeed, currentRamp())) });
+    return;
+  }
+  updateSettings({ loopReps: reps });
+  armReps();
+  commit();
 }
 
 export function setConstSpeed(value: number): void {
@@ -171,6 +208,7 @@ export function setConstSpeed(value: number): void {
 export function setSpeedStart(value: number): void {
   updateSettings({ speedStart: Number.isFinite(value) ? clampSpeed(value) : DEFAULT_SPEED_START });
   if (playerState().settings.speedEnabled) applySpeedIfEnabled();
+  armReps();
   commit();
 }
 
@@ -178,11 +216,13 @@ export function setSpeedTarget(value: number): void {
   updateSettings({
     speedTarget: Number.isFinite(value) ? clampSpeed(value) : DEFAULT_SPEED_TARGET,
   });
+  if (playerState().settings.speedEnabled) armReps();
   commit();
 }
 
 export function setSpeedStep(value: number): void {
   updateSettings({ speedStep: Number.isFinite(value) && value > 0 ? value : DEFAULT_SPEED_STEP });
+  if (playerState().settings.speedEnabled) armReps();
   commit();
 }
 
@@ -302,6 +342,7 @@ export function loadFragment(f: Fragment): void {
   stopPass();
   updateSettings({ start: f.start, end: f.end, enabled: true });
   cancelTail();
+  armReps();
   if (runtime.video) {
     seekToStart();
     if (speedActive()) {
@@ -321,6 +362,7 @@ export function loopRange(start: number, end: number): void {
     seekToStart();
   }
   if (video && speedActive()) applySpeedIfEnabled();
+  armReps();
   commit();
 }
 
@@ -335,6 +377,8 @@ function applySettings(next: VideoSettings, keepMarksIfPresent: boolean): void {
   resetSpeed();
   if (isLooping(playerState()) && speedActive()) applySpeed();
   else releaseSpeed();
+  setPlayerState({ repsBeforeRamp: null });
+  armReps();
 }
 
 export async function loadEntry(e: SavedEntry, startSeconds?: number): Promise<boolean> {

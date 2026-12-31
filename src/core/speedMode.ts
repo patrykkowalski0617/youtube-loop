@@ -14,6 +14,7 @@ const PASS_KEYS = [
   "speedStart",
   "speedTarget",
   "speedStep",
+  "loopReps",
 ] as const satisfies readonly (keyof VideoSettings)[];
 
 export const playsTheSame = (a: VideoSettings, b: VideoSettings): boolean =>

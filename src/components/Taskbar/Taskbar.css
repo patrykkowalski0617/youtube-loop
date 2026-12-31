@@ -114,3 +114,19 @@
     display: none;
   }
 }
+
+#ytloop-taskbar .ytloop-loop-toggle {
+  position: relative;
+  touch-action: none;
+}
+
+#ytloop-taskbar .ytloop-loop-count {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
+}

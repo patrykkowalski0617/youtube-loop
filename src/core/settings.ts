@@ -1,5 +1,6 @@
 import {
   DEFAULT_CONST_SPEED,
+  DEFAULT_LOOP_REPS,
   DEFAULT_SPEED_START,
   DEFAULT_SPEED_STEP,
   DEFAULT_SPEED_TARGET,
@@ -7,6 +8,7 @@ import {
 } from "./constants";
 import { normalizeFragments } from "./fragments";
 import { normalizePoints } from "./points";
+import { clampReps } from "./reps";
 import { normalizeTagNames } from "./tags";
 import { type GlobalSettings, type VideoSettings } from "./types";
 import {
@@ -26,6 +28,7 @@ export const defaultVideoSettings = (): VideoSettings => ({
   speedStart: DEFAULT_SPEED_START,
   speedTarget: DEFAULT_SPEED_TARGET,
   speedStep: DEFAULT_SPEED_STEP,
+  loopReps: DEFAULT_LOOP_REPS,
   fragments: [],
   points: [],
   tags: [],
@@ -61,6 +64,7 @@ export function normalizeVideoSettings(raw: unknown): VideoSettings {
     speedStart: numberOr(r.speedStart, d.speedStart),
     speedTarget: numberOr(r.speedTarget, d.speedTarget),
     speedStep: numberOr(r.speedStep, d.speedStep),
+    loopReps: clampReps(numberOr(r.loopReps, d.loopReps)),
     fragments: normalizeFragments(r.fragments),
     points: normalizePoints(r.points),
     tags: normalizeTagNames(r.tags),
@@ -93,6 +97,7 @@ export function pickVideoSettings(s: VideoSettings): VideoSettings {
     speedStart: s.speedStart,
     speedTarget: s.speedTarget,
     speedStep: s.speedStep,
+    loopReps: s.loopReps,
     fragments: s.fragments,
     points: s.points,
     tags: s.tags,
