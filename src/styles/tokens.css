@@ -99,9 +99,7 @@
   --chord-dial-chip-base: color-mix(in oklab, var(--fg) 9%, var(--bg));
   --fretboard-markers-plate: var(--glass-plate);
   --fretboard-markers-plate-backdrop: var(--glass-backdrop);
-  --fretboard-markers-plate-edge: var(--glass-edge), var(--elevation-floating);
-  --fretboard-markers-rest-opacity: 1;
-  --fretboard-markers-foreground: var(--c-ink-950);
+  --fretboard-markers-foreground: var(--c-ink-50);
   --shape-selector-elevation: var(--elevation-key);
   --shape-selector-pressed-elevation: var(--elevation-key-down);
 

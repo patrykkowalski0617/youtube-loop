@@ -72,7 +72,7 @@ const discShape: LensShape = {
 const barShape: LensShape = {
   width: BAR_WIDTH,
   height: BAR_HEIGHT,
-  bend: { red: 18, green: 14, blue: 10 },
+  bend: { red: 15, green: 13, blue: 11 },
   map: svgUrl(BAR_WIDTH, BAR_HEIGHT, [
     bendRamp("x", false, BAR_END_SHARE, "red", "rgb(128,0,0)"),
     bendRamp("y", true, BAR_SIDE_SHARE, "lime", "rgb(0,128,0)"),
