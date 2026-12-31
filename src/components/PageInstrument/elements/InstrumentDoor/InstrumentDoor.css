@@ -28,17 +28,32 @@
   }
 }
 
-.ytloop-door[data-moving] {
+.ytloop-door:not([data-instrument="fretboard"])[data-moving] {
   transform: translateY(calc((cos(var(--ytloop-door)) - 1) * 100%)) rotateX(var(--ytloop-door));
   transform-origin: 50% 100%;
   filter: brightness(calc(1 - sin(var(--ytloop-door)) * var(--door-shade)));
   animation: ytloop-door-down var(--duration-door) var(--ease-door-down) both;
-  pointer-events: none;
 }
 
-.ytloop-door[data-leaving] {
+.ytloop-door:not([data-instrument="fretboard"])[data-leaving] {
   animation-name: ytloop-door-up;
   animation-timing-function: var(--ease-door-up);
+}
+
+.ytloop-door[data-instrument="fretboard"][data-moving] {
+  --fretboard-board-animation: ytloop-neck-down var(--duration-door) linear backwards;
+  --fretboard-board-transform-origin: 50% 100%;
+  --fretboard-strip-animation: ytloop-strip-down var(--duration-door) var(--ease-door-down)
+    backwards;
+}
+
+.ytloop-door[data-instrument="fretboard"][data-leaving] {
+  --fretboard-board-animation: ytloop-neck-up var(--duration-door) linear forwards;
+  --fretboard-strip-animation: ytloop-strip-up var(--duration-door) var(--ease-door-up) forwards;
+}
+
+.ytloop-door[data-moving] {
+  pointer-events: none;
 }
 
 @keyframes ytloop-door-down {
@@ -58,5 +73,83 @@
 
   to {
     --ytloop-door: 90deg;
+  }
+}
+
+@keyframes ytloop-neck-down {
+  0% {
+    transform: perspective(var(--door-perspective)) translateY(-100%) rotateX(90deg);
+    filter: brightness(calc(1 - 1 * var(--door-shade)));
+  }
+
+  10% {
+    transform: perspective(var(--door-perspective)) translateY(-50%) rotateX(60deg);
+    filter: brightness(calc(1 - 0.87 * var(--door-shade)));
+  }
+
+  28% {
+    transform: perspective(var(--door-perspective)) translateY(-13%) rotateX(30deg);
+    filter: brightness(calc(1 - 0.5 * var(--door-shade)));
+  }
+
+  55% {
+    transform: perspective(var(--door-perspective)) translateY(-1%) rotateX(9deg);
+    filter: brightness(calc(1 - 0.16 * var(--door-shade)));
+  }
+
+  100% {
+    transform: perspective(var(--door-perspective)) translateY(0%) rotateX(0deg);
+    filter: brightness(calc(1 - 0 * var(--door-shade)));
+  }
+}
+
+@keyframes ytloop-neck-up {
+  0% {
+    transform: perspective(var(--door-perspective)) translateY(0%) rotateX(0deg);
+    filter: brightness(calc(1 - 0 * var(--door-shade)));
+  }
+
+  45% {
+    transform: perspective(var(--door-perspective)) translateY(-1%) rotateX(9deg);
+    filter: brightness(calc(1 - 0.16 * var(--door-shade)));
+  }
+
+  72% {
+    transform: perspective(var(--door-perspective)) translateY(-13%) rotateX(30deg);
+    filter: brightness(calc(1 - 0.5 * var(--door-shade)));
+  }
+
+  90% {
+    transform: perspective(var(--door-perspective)) translateY(-50%) rotateX(60deg);
+    filter: brightness(calc(1 - 0.87 * var(--door-shade)));
+  }
+
+  100% {
+    transform: perspective(var(--door-perspective)) translateY(-100%) rotateX(90deg);
+    filter: brightness(calc(1 - 1 * var(--door-shade)));
+  }
+}
+
+@keyframes ytloop-strip-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-3))) scale(1.03);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ytloop-strip-up {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-3))) scale(1.03);
   }
 }

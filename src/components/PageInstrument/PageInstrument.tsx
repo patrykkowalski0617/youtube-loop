@@ -45,6 +45,7 @@ export function PageInstrument() {
     doors.map((id) => (
       <Suspense key={id} fallback={null}>
         <InstrumentDoor
+          instrument={id}
           leaving={id === back}
           moving={id === back || moving}
           role={role}
