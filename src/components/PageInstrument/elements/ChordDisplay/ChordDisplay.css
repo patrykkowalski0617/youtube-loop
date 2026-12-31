@@ -10,14 +10,28 @@
 }
 
 #ytloop-instrument .ytloop-display {
+  --chord-glass: var(--chord-glass-smoke);
   display: flex;
+  height: var(--chord-bar-height);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background:
+    var(--glass-sheen), color-mix(in oklab, var(--chord-glass) var(--chord-glass-body), transparent);
+  backdrop-filter: var(--chord-glass-backdrop);
+  box-shadow: var(--glass-edge), var(--elevation-floating);
   pointer-events: auto;
-  height: var(--control-height-lg);
-  border: 1px solid;
-  border-color: var(--graphite-edge-raised);
-  border-radius: var(--radius-sm);
-  background-color: var(--c-graphite-700);
-  box-shadow: var(--graphite-elevation);
+}
+
+#ytloop-instrument .ytloop-display[data-role] {
+  --chord-glass: color-mix(
+    in oklab,
+    var(--lamp, transparent) var(--chord-glass-dye),
+    var(--chord-glass-smoke)
+  );
+  box-shadow:
+    var(--glass-edge),
+    var(--elevation-floating),
+    var(--glow-under) color-mix(in oklab, var(--lamp, transparent) 40%, transparent);
 }
 
 #ytloop-instrument .ytloop-display > button {
@@ -32,18 +46,21 @@
   background: transparent;
   color: var(--c-bone-glaze);
   font-family: var(--font);
-  font-size: var(--text-body);
+  font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+  text-shadow: 0 1px 2px var(--shadow-cast);
   white-space: nowrap;
   cursor: pointer;
 }
 
 #ytloop-instrument .ytloop-display > .ytloop-display-chord {
-  width: var(--display-chord-width);
+  padding-left: var(--space-4);
+  width: var(--display-segment-width);
 }
 
 #ytloop-instrument .ytloop-display > .ytloop-display-shape {
-  width: var(--display-shape-width);
-  border-left: 1px solid color-mix(in oklab, var(--c-bone-glaze) 22%, transparent);
+  width: var(--display-segment-width);
+  border-left: 1px solid color-mix(in oklab, var(--c-bone-glaze) 30%, transparent);
 }
 
 #ytloop-instrument .ytloop-display-key {
@@ -61,17 +78,18 @@
 }
 
 #ytloop-instrument .ytloop-display-name b {
-  font-size: var(--text-title);
+  font-size: var(--text-readout);
 }
 
 #ytloop-instrument .ytloop-display-name i {
-  font-size: var(--text-micro);
+  font-size: var(--text-body);
   font-style: normal;
 }
 
 #ytloop-instrument .ytloop-display > .ytloop-display-add {
-  width: var(--control-height-lg);
-  border-left: 1px solid color-mix(in oklab, var(--c-bone-glaze) 22%, transparent);
+  width: var(--chord-bar-height);
+  padding-right: var(--space-1);
+  border-left: 1px solid color-mix(in oklab, var(--c-bone-glaze) 30%, transparent);
 }
 
 #ytloop-instrument .ytloop-display-add svg {
@@ -81,7 +99,7 @@
 
 @media (hover: hover) {
   #ytloop-instrument .ytloop-display > button:not(:disabled):hover {
-    background: var(--state-hover);
+    background: color-mix(in oklab, var(--c-bone-glaze) 14%, transparent);
   }
 }
 
@@ -101,11 +119,11 @@
 
 @media (max-width: 599px) {
   #ytloop-instrument .ytloop-display > .ytloop-display-chord {
-    width: var(--display-chord-width-narrow);
+    width: var(--display-segment-width-narrow);
     padding: 0 var(--space-1);
   }
 
   #ytloop-instrument .ytloop-display > .ytloop-display-shape {
-    width: var(--display-shape-width-narrow);
+    width: var(--display-segment-width-narrow);
   }
 }

@@ -8,10 +8,23 @@
   margin: 0 auto;
 }
 
-.ytloop-door[data-role] {
-  --role-glow: color-mix(in oklab, var(--lamp, transparent) 80%, transparent);
-  --fretboard-elevation: var(--elevation-resting), var(--glow-under) var(--role-glow);
-  --piano-elevation: var(--elevation-resting), var(--glow-under) var(--role-glow);
+.ytloop-door[data-role]::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-4) var(--space-3);
+  z-index: var(--z-behind);
+  border-radius: var(--radius-glass);
+  box-shadow: var(--glow-under) color-mix(in oklab, var(--lamp, transparent) 40%, transparent);
+  pointer-events: none;
+  transition: opacity var(--duration-door) var(--ease-door-down);
+}
+
+.ytloop-door[data-role][data-instrument="fretboard"]::before {
+  bottom: calc(var(--space-6) + var(--space-4));
+}
+
+.ytloop-door[data-role][data-moving]::before {
+  opacity: 0;
 }
 
 .ytloop-door:not([data-leaving]) {

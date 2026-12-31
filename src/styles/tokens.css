@@ -223,14 +223,17 @@
   --held-tilt: 5deg;
   --desk-perspective: 900px;
   --loop-count-cut: 19px;
-  --display-chord-width: 232px;
-  --display-chord-width-narrow: 176px;
-  --display-shape-width: 168px;
-  --display-shape-width-narrow: 96px;
+  --chord-bar-height: 40px;
+  --chord-glass-smoke: var(--c-graphite-900);
+  --chord-glass-dye: 38%;
+  --chord-glass-body: 76%;
+  --chord-glass-backdrop: blur(10px) saturate(1.7);
+  --display-segment-width: 240px;
+  --display-segment-width-narrow: 152px;
   --picker-width: 288px;
   --picker-list-height: min(360px, 56vh);
   --radius-glass: 24px;
-  --glow-under: 0 8px 18px -3px;
+  --glow-under: 0 16px 72px -6px;
   --scroll-thumb: color-mix(in oklab, var(--fg) 22%, transparent);
   --scroll-thumb-hover: color-mix(in oklab, var(--fg) 40%, transparent);
   --lamp-tonic: var(--c-lamp-blue);
@@ -298,6 +301,7 @@
   --tempo-key-width: 10ch;
   --task-key-width: 106px;
   --shape-window-width: 288px;
+  --z-behind: -1;
 
   --z-raised: 1;
   --z-markers: 30;
