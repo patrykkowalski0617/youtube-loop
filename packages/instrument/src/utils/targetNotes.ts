@@ -1,0 +1,6 @@
+const THIRD_IN_CHORD = 1;
+const SEVENTH_IN_CHORD = 3;
+export const DEFAULT_TARGET_NOTE_INDICES: number[] = [
+  THIRD_IN_CHORD,
+  SEVENTH_IN_CHORD,
+];

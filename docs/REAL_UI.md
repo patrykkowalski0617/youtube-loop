@@ -3,7 +3,7 @@
 The extension looks like real musical equipment: synthesizers and studio
 hardware, not flat web panels. The dial and the fretboard from
 `@patryk/instrument` set the bar; their design language is in
-`guitar-shape-lib/docs/design-language.md`.
+`docs/design-language.md`.
 
 ## Rules
 

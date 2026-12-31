@@ -1,0 +1,77 @@
+import { NOTES_SHARP } from "#data";
+import {
+  createNoteClassifier,
+  getAvailableShapePitchClasses,
+  getBaseChordPitchClasses,
+  getEnharmonicNoteName,
+  getNotes,
+  resolveShapeSelection,
+} from "#utils";
+
+import type { PianoKeyModel, PianoProps } from "../types";
+
+type PianoKeysParams = Required<PianoProps>;
+
+export const getPianoKeys = ({
+  state,
+  firstNoteId,
+  numberOfKeys,
+  showIntervals,
+  showCandidates,
+}: PianoKeysParams): PianoKeyModel[] => {
+  const { unifiedMusicKeysDataKey: musicKey, baseChordDataKey } = state;
+  const [firstNote, firstOctave] = firstNoteId.split("-");
+
+  const chordPitchClasses =
+    musicKey && baseChordDataKey
+      ? getBaseChordPitchClasses(musicKey, baseChordDataKey)
+      : new Set<number>();
+
+  const selection = resolveShapeSelection(state);
+  const classify =
+    selection &&
+    createNoteClassifier({
+      ...selection,
+      customShapePitchClasses: state.customShapePitchClasses,
+      availableShapePitchClasses:
+        showCandidates && musicKey && baseChordDataKey
+          ? getAvailableShapePitchClasses(musicKey, baseChordDataKey)
+          : undefined,
+    });
+
+  return getNotes({
+    firstNote: firstNote as (typeof NOTES_SHARP)[number],
+    firstOctave: Number(firstOctave),
+    length: numberOfKeys,
+  }).map((note) => {
+    const pitchClass = NOTES_SHARP.indexOf(
+      note.sharpNoteName as (typeof NOTES_SHARP)[number],
+    );
+    const found = classify?.(pitchClass);
+
+    const isShapeNote = found?.isShapeNote ?? false;
+    const isKeyNote = found?.isInKeyTonality ?? false;
+    const noteName = musicKey
+      ? getEnharmonicNoteName(note, musicKey)
+      : note.sharpNoteName;
+    const interval = isShapeNote
+      ? found?.intervalName
+      : found?.keyIntervalName;
+
+    return {
+      noteId: note.noteId,
+      keyName: note.sharpNoteName,
+      isWhite: !note.isEnharmonic,
+      isChordNote: chordPitchClasses.has(pitchClass),
+      label:
+        isShapeNote || isKeyNote
+          ? ((showIntervals ? interval : null) ?? noteName)
+          : null,
+      isShapeNote,
+      isKeyNote,
+      isAvoidNote: found?.isAvoidNote ?? false,
+      isCandidate:
+        !isShapeNote && !isKeyNote && (found?.isAvailableShapeNote ?? false),
+    };
+  });
+};

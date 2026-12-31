@@ -48,15 +48,18 @@ through its folder (`../core`), never through a deep path.
 
 ## The instrument package
 
-`@patryk/instrument` is linked from the sibling `guitar-shape-lib` repository.
+`packages/instrument` is `@patryk/instrument` (neck, piano, chord dial, theory),
+an npm workspace of this repository. It was copied from `guitar-shape-lib` at
+commit 06bb2754 and is developed here; that repository is never edited or
+consulted for changes.
 
-- Do not edit that repository from here. Only the session that builds the package
-  changes it: ask that session, and tell the user what you asked for.
-- A look the user wants here is set here, as values of the package's custom
-  properties in `src/styles/tokens.css`. Never override the package's internal
-  styles.
-- When the package has no property for it, ask for one. Unset, it must leave the
-  package's default look unchanged.
+- It keeps its own conventions (styled-components, `#` imports, its own test
+  setup). The rules below for `src/` apply to code you write in it, but the
+  structure check, ESLint, Prettier and knip do not read it.
+- `npm test` runs its tests after ours; `npm run typecheck` emits its types.
+- Our look is still set as values of its custom properties in
+  `src/styles/tokens.css` where a property exists. Where one does not, change
+  the package.
 
 ## Writing code
 

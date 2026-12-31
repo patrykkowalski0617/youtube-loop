@@ -10,7 +10,7 @@ import { noComments } from "./scripts/eslint/noComments.js";
 const COMPONENT_MAX_LINES = 150;
 
 export default tseslint.config(
-  { ignores: ["dist/", "release/", "coverage/", "node_modules/", "docs/fixtures/"] },
+  { ignores: ["dist/", "release/", "coverage/", "node_modules/", "docs/fixtures/", "packages/"] },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,

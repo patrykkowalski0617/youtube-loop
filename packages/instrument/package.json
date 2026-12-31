@@ -1,0 +1,35 @@
+{
+  "name": "@patryk/instrument",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./theory": "./src/theory.ts",
+    "./ui": "./src/ui.ts",
+    "./fretboard": "./src/fretboard.ts",
+    "./piano": "./src/piano.ts",
+    "./dial": "./src/dial.ts",
+    "./dialFootprint": "./src/dialFootprint.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "imports": {
+    "#*": [
+      "./src/*",
+      "./src/*.ts",
+      "./src/*.tsx",
+      "./src/*/index.ts"
+    ]
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.16",
+    "@radix-ui/react-popover": "^1.1.15",
+    "zustand": "^5.0.9"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "styled-components": "^6.3.5"
+  }
+}
