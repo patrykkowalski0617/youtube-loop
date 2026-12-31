@@ -33,6 +33,7 @@ export function FretboardBoard({ point }: { point: FretPoint | null }) {
         editable={false}
         shapeSelector={false}
         positionStrip="pucks"
+        rangePlate
         showIntervals={showIntervals}
         language={language}
         woodTexture={chrome.runtime.getURL(DEFAULT_WOOD_TEXTURE)}
