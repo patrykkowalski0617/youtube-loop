@@ -1,3 +1,5 @@
+import { realpathSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import zipPack from "vite-plugin-zip-pack";
@@ -14,9 +16,12 @@ const DEV_PORT = 5190;
 
 export const SHARED_DEPENDENCIES = ["react", "react-dom", "styled-components", "zustand"];
 
-export const SOURCE_ALIAS = { "@": fileURLToPath(new URL("./src", import.meta.url)) };
+export const PROJECT_ROOT = realpathSync.native(fileURLToPath(new URL(".", import.meta.url)));
+
+export const SOURCE_ALIAS = { "@": join(PROJECT_ROOT, "src") };
 
 export default defineConfig({
+  root: PROJECT_ROOT,
   resolve: { alias: SOURCE_ALIAS, dedupe: SHARED_DEPENDENCIES },
   plugins: [
     react(),
