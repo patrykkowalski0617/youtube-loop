@@ -22,3 +22,5 @@ export const noteCommon = css`
 `;
 
 export const MARK_RING_PROPERTY = "--instrument-mark-ring";
+
+export const MARK_GLOW = { near: "6px", far: "12px" } as const;

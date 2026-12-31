@@ -33,7 +33,7 @@ const fretboardCrown = `linear-gradient(
   ${blackShadow(0.13)} 100%
 )`;
 
-const GLOW_ROOM = "40px";
+const GLOW_ROOM = "16px";
 
 const neckDepth = `var(${NECK_DEPTH_PROPERTY}, 0px)`;
 const neckOverlap = `min(${NECK_BACK_OVERLAP}, ${neckDepth})`;
