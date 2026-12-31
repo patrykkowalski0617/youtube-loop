@@ -152,7 +152,7 @@
 #ytloop-timeline .ytloop-point {
   display: flex;
   position: absolute;
-  top: 100%;
+  top: calc(100% + var(--point-drop));
   align-items: center;
   justify-content: center;
   width: var(--point-hit);
