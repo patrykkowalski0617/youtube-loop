@@ -1,6 +1,7 @@
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 
+import { displayOf } from "@/components/PackageSurface";
 import {
   useInstrumentDoors,
   useMastheadCoverable,
@@ -8,7 +9,7 @@ import {
   useSurfaceNode,
   useWindowShown,
 } from "@/hooks";
-import { usePanelStore } from "@/store";
+import { usePanelStore, usePickerStore } from "@/store";
 
 import { InstrumentDoor } from "./elements/InstrumentDoor";
 
@@ -32,7 +33,9 @@ export function PageInstrument() {
   const { point } = usePointInForce();
   const shown = fretboard ? "fretboard" : piano ? "piano" : null;
   const { front, back, moving, rest } = useInstrumentDoors(shown);
+  const preview = usePickerStore((s) => s.preview);
   const coverable = useMastheadCoverable();
+  const role = displayOf(preview ?? point?.state ?? null)?.role;
   useLayoutEffect(() => {
     node?.toggleAttribute(OVER_MASTHEAD_ATTRIBUTE, coverable);
   }, [node, coverable]);
@@ -44,14 +47,15 @@ export function PageInstrument() {
         <InstrumentDoor
           leaving={id === back}
           moving={id === back || moving}
+          role={role}
           onRest={() => {
             rest(id);
           }}
         >
           {id === "fretboard" ? (
-            <FretboardBoard key={point?.id ?? "blank"} point={point} />
+            <FretboardBoard key={point?.id ?? "blank"} point={point} preview={preview} />
           ) : (
-            <PianoBoard point={point} />
+            <PianoBoard state={preview ?? point?.state ?? null} />
           )}
         </InstrumentDoor>
       </Suspense>

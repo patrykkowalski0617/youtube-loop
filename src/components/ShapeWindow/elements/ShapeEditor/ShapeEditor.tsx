@@ -5,6 +5,7 @@ import { chordKeyOf, musicKeyOf, selectedShapeOf } from "@/components/PackageSur
 import { type FretboardState } from "@/core";
 import { useLanguage } from "@/hooks";
 import { setPointState } from "@/player";
+import { closePicker, previewState } from "@/store";
 
 export function ShapeEditor({ pointId, state }: { pointId: string; state: FretboardState }) {
   const language = useLanguage();
@@ -19,6 +20,12 @@ export function ShapeEditor({ pointId, state }: { pointId: string; state: Fretbo
         showTitle={false}
         onShapePick={({ shapeKey, offset }) => {
           setPointState(pointId, { ...state, shape: { shapeKey, offset } });
+          closePicker();
+        }}
+        onShapePreview={(pick) => {
+          previewState(
+            pick && { ...state, shape: { shapeKey: pick.shapeKey, offset: pick.offset } },
+          );
         }}
       />
     </PackageSurface>

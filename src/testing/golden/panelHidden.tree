@@ -6,7 +6,7 @@
         "0"
       </span>
     </span>
-    <button aria-label="Minimize: Fragments" class="ytloop-icon-btn ytloop-minimize" title="Minimize: Fragments">
+    <button aria-label="Minimize: Fragments" class="ytloop-minimize" title="Minimize: Fragments">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M6 17h12v2H6z" fill="currentColor" />
       </svg>
@@ -67,30 +67,25 @@
       </svg>
     </button>
   </div>
-  <button aria-controls="ytloop-tempo-flyout" aria-expanded="false" aria-label="Speed" class="ytloop-task ytloop-tempo-button" id="ytloop-tempo-button" title="Speed">
-    "1.00×"
-  </button>
   <div class="ytloop-task-group">
-    <button aria-label="Add a point at the current time (P)" class="ytloop-task" id="ytloop-point-add" title="Add a point at the current time (P)">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path d="M8 4 1 11l7 7 7-7zm10-1h2v3h3v2h-3v3h-2V8h-3V6h3z" fill="currentColor" />
-      </svg>
-    </button>
-    <button aria-label="Remove point" class="ytloop-task" disabled id="ytloop-point-remove" title="Remove point">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path d="M8 4 1 11l7 7 7-7zm7 2h8v2h-8z" fill="currentColor" />
-      </svg>
-    </button>
-    <div class="ytloop-note-labels ytloop-segmented">
-      <button class="selected ytloop-segmented-btn" title="Show note names">
+    <div class="ytloop-note-labels">
+      <button aria-pressed="true" class="ytloop-task" title="Show note names">
         "C"
       </button>
-      <button class="ytloop-segmented-btn" title="Show intervals">
+      <button aria-pressed="false" class="ytloop-task" title="Show intervals">
         "1"
       </button>
     </div>
-  </div>
-  <div class="ytloop-task-group">
+    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="tempo" title="Speed">
+      <span aria-hidden="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M12 4a10 10 0 0 0-8.66 15h17.32A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.42 11H4.58A8 8 0 0 1 12 6zm4.5 2.5-5.6 4.1a1.5 1.5 0 1 0 2.1 2.1z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="ytloop-task-label">
+        "1.00×"
+      </span>
+    </button>
     <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="fragments" title="Fragments">
       <span aria-hidden="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
@@ -121,29 +116,36 @@
         "Piano"
       </span>
     </button>
-    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="chord" title="Chord">
-      <span aria-hidden="true">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor" />
-        </svg>
-      </span>
-      <span class="ytloop-task-label">
-        "Chord"
-      </span>
-    </button>
-    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="shape" title="Shape">
-      <span aria-hidden="true">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <path d="M5 4h4v4H5zm10 3h4v4h-4zM5 16h4v4H5zm10-2h4v4h-4z" fill="currentColor" />
-        </svg>
-      </span>
-      <span class="ytloop-task-label">
-        "Shape"
-      </span>
-    </button>
     <button aria-label="Minimize all windows" class="ytloop-minimize-all ytloop-task" disabled title="Minimize all windows">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M4 18h16v2H4zm7-14h2v8.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4 3.6 3.6z" fill="currentColor" />
+      </svg>
+    </button>
+  </div>
+  <div class="ytloop-task-group">
+    <div class="ytloop-display">
+      <button aria-expanded="false" class="ytloop-display-chord ytloop-point-key ytloop-task" disabled title="Choose the key and chord">
+        <span class="ytloop-display-key">
+          "Key"
+        </span>
+        <span class="ytloop-display-lamp ytloop-lamp">
+          <b>
+            "—"
+          </b>
+        </span>
+      </button>
+      <button aria-expanded="false" class="ytloop-display-shape ytloop-point-key ytloop-task" disabled title="Choose the shape">
+        "Shape"
+      </button>
+    </div>
+    <button aria-label="Add a point at the current time (P)" class="ytloop-point-key ytloop-task" id="ytloop-point-add" title="Add a point at the current time (P)">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M8 4 1 11l7 7 7-7zm10-1h2v3h3v2h-3v3h-2V8h-3V6h3z" fill="currentColor" />
+      </svg>
+    </button>
+    <button aria-label="Remove point" class="ytloop-point-key ytloop-task" disabled id="ytloop-point-remove" title="Remove point">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor" />
       </svg>
     </button>
   </div>
@@ -183,11 +185,16 @@
     </button>
   </div>
 </nav>
-<div class="ytloop-flyout ytloop-window" data-motion="true" hidden id="ytloop-tempo-flyout" style="--ytloop-stack: 5">
+<div class="ytloop-window ytloop-window-tempo" data-motion="true" data-window="tempo" hidden id="ytloop-tempo-flyout" lang="en" style="--ytloop-stack: 3">
   <header class="ytloop-head">
     <span class="ytloop-brand">
       "Speed"
     </span>
+    <button aria-label="Minimize: Speed" class="ytloop-minimize" title="Minimize: Speed">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M6 17h12v2H6z" fill="currentColor" />
+      </svg>
+    </button>
   </header>
   <section class="ytloop-tempo">
     <div class="ytloop-segmented">

@@ -1,6 +1,6 @@
 #ytloop-instrument,
 .ytloop-chord-dial,
-.ytloop-window-shape {
+.ytloop-shape-glass {
   --instrument-color-background: var(--c-ink-850);
   --instrument-color-background-strong: var(--c-ink-850);
   --instrument-color-sheet: var(--c-ink-850);

@@ -1,8 +1,11 @@
 import { normalizeSpotValue, type PanelSpot } from "./panelPosition";
 
-export const WINDOW_IDS = ["fragments", "fretboard", "piano", "chord", "shape"] as const;
+export const WINDOW_IDS = ["fragments", "fretboard", "piano", "tempo", "chord", "shape"] as const;
 
 export type WindowId = (typeof WINDOW_IDS)[number];
+export const DOCKED_IDS = ["fragments", "fretboard", "piano", "tempo"] as const;
+export const TASK_ITEM_IDS = ["fragments", "fretboard", "piano"] as const;
+
 export type WindowMode = "open" | "minimized" | "closed";
 
 export interface WindowPrefs {
@@ -12,7 +15,7 @@ export interface WindowPrefs {
 
 export type WindowLayout = Record<WindowId, WindowPrefs>;
 
-const INSTRUMENT_IDS: readonly WindowId[] = ["fretboard", "piano"];
+export const INSTRUMENT_IDS: readonly WindowId[] = ["fretboard", "piano"];
 
 export function patchWindows(
   windows: WindowLayout,
@@ -35,6 +38,7 @@ export const defaultWindows = (): WindowLayout => ({
   fragments: prefs("open"),
   fretboard: prefs("open"),
   piano: prefs("closed"),
+  tempo: prefs("closed"),
   chord: prefs("closed"),
   shape: prefs("closed"),
 });
@@ -44,7 +48,14 @@ type Loose = Record<string, unknown>;
 const asObject = (value: unknown): Loose =>
   typeof value === "object" && value !== null ? (value as Loose) : {};
 
-export function normalizeSpot(raw: unknown): PanelSpot | null {
+export function normalizeInstrument(raw: unknown): WindowId {
+  return INSTRUMENT_IDS.find((id) => id === raw) ?? "fretboard";
+}
+
+export const normalizeWindowIds = (raw: unknown): WindowId[] =>
+  Array.isArray(raw) ? WINDOW_IDS.filter((id) => raw.includes(id)) : [];
+
+function normalizeSpot(raw: unknown): PanelSpot | null {
   const { x, y } = asObject(raw);
   return typeof x === "number" && typeof y === "number"
     ? { x: normalizeSpotValue(x), y: normalizeSpotValue(y) }

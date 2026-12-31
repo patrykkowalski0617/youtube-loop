@@ -4,13 +4,14 @@ import { ChordDial } from "@patryk/instrument/dial";
 import type { DiatonicMode } from "@patryk/instrument/theory";
 
 import { PackageSurface } from "@/components/PackageSurface";
-import { DEFAULT_MODE, musicKeyOf, stateOfPick } from "@/components/PackageSurface";
+import { chordKeyOf, DEFAULT_MODE, musicKeyOf, stateOfPick } from "@/components/PackageSurface";
 import { type FretPoint } from "@/core";
 import { useLanguage } from "@/hooks";
 import { setChordHere } from "@/player";
+import { closePicker, previewState } from "@/store";
 
 interface ChordEditorProps {
-  point: FretPoint | null;
+  point: FretPoint;
   keyInForce: string | null;
   onFaceGrab: (event: PointerEvent<HTMLDivElement>) => void;
 }
@@ -18,7 +19,7 @@ interface ChordEditorProps {
 export function ChordEditor({ point, keyInForce, onFaceGrab }: ChordEditorProps) {
   const language = useLanguage();
   const [turnedMode, setTurnedMode] = useState<DiatonicMode | null>(null);
-  const state = point?.state ?? null;
+  const state = point.state;
   const savedMode = state?.mode as DiatonicMode | undefined;
   return (
     <PackageSurface>
@@ -28,9 +29,14 @@ export function ChordEditor({ point, keyInForce, onFaceGrab }: ChordEditorProps)
         plateShape="lobed"
         showDiatonicModes
         language={language}
+        selectedChord={chordKeyOf(state?.baseChordKey)}
         events={{
           onChordPick: (pick) => {
-            setChordHere(point?.id ?? null, stateOfPick(pick, state?.range ?? null));
+            setChordHere(point.id, stateOfPick(pick, state?.range ?? null));
+            closePicker();
+          },
+          onChordPreview: (pick) => {
+            previewState(pick && stateOfPick(pick, state?.range ?? null));
           },
           onModeChange: setTurnedMode,
           onFaceGrab,

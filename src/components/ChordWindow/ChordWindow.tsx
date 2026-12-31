@@ -3,8 +3,10 @@ import { type CSSProperties, lazy, Suspense, useRef } from "react";
 import { GlassLens } from "@/components/GlassLens";
 import { useWindowPlacement } from "@/components/WindowFrame";
 import { keyInForce } from "@/core";
-import { usePointInForce, usePresence, useWindowShown } from "@/hooks";
+import { usePicker, usePickerDismiss, usePresence } from "@/hooks";
 import { raiseWindow, usePanelStore, useWindowStackStore } from "@/store";
+
+const OPENERS = ".ytloop-display";
 
 const isDialFace = (): boolean => true;
 
@@ -13,14 +15,15 @@ const ChordEditor = lazy(() =>
 );
 
 export function ChordWindow() {
-  const mounted = usePanelStore((s) => s.mounted);
-  const shown = useWindowShown("chord");
+  const visible = usePanelStore((s) => s.visible);
   const depth = useWindowStackStore((s) => s.order.indexOf("chord"));
-  const { points, index, point } = usePointInForce();
+  const picker = usePicker("chord");
+  const shown = visible && picker.shown;
+  const { point, points, index } = picker;
   const ref = useRef<HTMLDivElement>(null);
-  const startDrag = useWindowPlacement("chord", ref, mounted && shown, isDialFace);
-  const { present, phase, rest } = usePresence(mounted && shown);
-  if (!mounted) return null;
+  const startDrag = useWindowPlacement("chord", ref, shown, isDialFace);
+  const { present, phase, rest } = usePresence(shown);
+  usePickerDismiss(ref, shown, OPENERS);
   return (
     <div
       ref={ref}
@@ -37,16 +40,18 @@ export function ChordWindow() {
         raiseWindow("chord");
       }}
     >
-      <GlassLens shape="disc" />
-      {present ? (
-        <Suspense fallback={null}>
-          <ChordEditor
-            key={point?.id ?? "blank"}
-            point={point}
-            keyInForce={point ? keyInForce(points, index) : null}
-            onFaceGrab={startDrag}
-          />
-        </Suspense>
+      {present && point ? (
+        <>
+          <GlassLens shape="disc" />
+          <Suspense fallback={null}>
+            <ChordEditor
+              key={point.id}
+              point={point}
+              keyInForce={keyInForce(points, index)}
+              onFaceGrab={startDrag}
+            />
+          </Suspense>
+        </>
       ) : null}
     </div>
   );

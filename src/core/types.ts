@@ -1,5 +1,4 @@
-import { type PanelSpot } from "./panelPosition";
-import type { WindowLayout } from "./windows";
+import type { WindowId, WindowLayout } from "./windows";
 
 export interface Fragment {
   id: string;
@@ -104,6 +103,7 @@ export interface GlobalSettings {
   tail: number;
   lang: string | null;
   windows: WindowLayout;
-  tempoSpot: PanelSpot | null;
+  lastInstrument: WindowId;
+  sweptWindows: WindowId[];
   showIntervals: boolean;
 }

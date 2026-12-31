@@ -69,78 +69,40 @@
   outline-offset: 1px;
 }
 
-#ytloop-taskbar .ytloop-tempo-button {
-  flex: none;
-  width: var(--tempo-key-width);
-  color: var(--fg);
-  font-weight: var(--weight-bold);
-  font-variant-numeric: tabular-nums;
-}
-
-#ytloop-taskbar .ytloop-note-labels.ytloop-segmented {
+#ytloop-taskbar .ytloop-note-labels {
+  display: flex;
   gap: var(--space-1);
-  height: var(--control-height-lg);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
 }
 
-#ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn {
-  min-width: var(--control-height-lg);
-  font-size: var(--text-body);
-  transition:
-    box-shadow var(--duration-base) var(--ease-out),
-    filter var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out);
-}
-
-#ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn:not(.selected) {
-  border-color: var(--edge-raised);
-  background: var(--key);
-  box-shadow: var(--elevation-key);
-  color: var(--fg-muted);
-}
-
-@media (hover: hover) {
-  #ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn:hover {
-    filter: brightness(var(--hover-light));
-  }
+#ytloop-taskbar [data-task="tempo"] .ytloop-task-label {
+  justify-content: center;
+  width: var(--tempo-key-width);
+  font-variant-numeric: tabular-nums;
 }
 
 #ytloop-taskbar [data-task="fragments"] {
   anchor-name: --ytloop-dock-fragments;
 }
 
-#ytloop-taskbar .ytloop-tempo-button {
+#ytloop-taskbar [data-task="tempo"] {
   anchor-name: --ytloop-dock-tempo;
-}
-
-.ytloop-window.ytloop-flyout {
-  bottom: calc(anchor(--ytloop-dock-tempo top, 0px) + var(--space-3));
-  left: clamp(
-    var(--space-4),
-    anchor(--ytloop-dock-tempo left, 0px),
-    100vw - var(--panel-width) - 3 * var(--space-4)
-  );
-  width: calc(var(--panel-width) + 2 * var(--space-4));
 }
 
 @media (max-width: 599px) {
   #ytloop-taskbar,
   #ytloop-taskbar .ytloop-history,
   #ytloop-taskbar .ytloop-task-group,
-  #ytloop-taskbar .ytloop-note-labels.ytloop-segmented {
+  #ytloop-taskbar .ytloop-display,
+  #ytloop-taskbar .ytloop-note-labels {
     gap: 0;
   }
 
-  #ytloop-taskbar .ytloop-task,
-  #ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn {
+  #ytloop-taskbar .ytloop-task {
     min-width: var(--control-height);
     padding: 0 var(--space-1);
   }
 
-  #ytloop-taskbar .ytloop-task span.ytloop-task-label {
+  #ytloop-taskbar .ytloop-task:not([data-task="tempo"]) span.ytloop-task-label {
     display: none;
   }
 }

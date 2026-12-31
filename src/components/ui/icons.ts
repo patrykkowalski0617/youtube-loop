@@ -34,22 +34,16 @@ export const TIMER_SVG = svg(
 
 export const PLUS_SVG = svg("M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z");
 
-export const CLOSE_SVG = svg(
-  "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z",
-);
-
 export const FRETBOARD_SVG = svg("M2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2zM7 6h1v12H7zm8 0h1v12h-1z");
 export const PIANO_SVG = svg("M3 4h18v16H3zm2 2v12h3v-5H7V6zm5 0v7H9v5h6v-5h-1V6zm6 0v7h-1v5h4V6z");
 
 export const MINIMIZE_SVG = svg("M6 17h12v2H6z");
 
-export const FRAGMENTS_SVG = svg("M3 5h12v3H3zm6 5.5h12v3H9zM5 16h10v3H5z");
-
-export const CHORD_SVG = svg(
-  "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+export const TEMPO_SVG = svg(
+  "M12 4a10 10 0 0 0-8.66 15h17.32A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.42 11H4.58A8 8 0 0 1 12 6zm4.5 2.5-5.6 4.1a1.5 1.5 0 1 0 2.1 2.1z",
 );
 
-export const SHAPE_SVG = svg("M5 4h4v4H5zm10 3h4v4h-4zM5 16h4v4H5zm10-2h4v4h-4z");
+export const FRAGMENTS_SVG = svg("M3 5h12v3H3zm6 5.5h12v3H9zM5 16h10v3H5z");
 
 export const SAVED_SVG = svg("M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z");
 
@@ -66,5 +60,3 @@ export const MINIMIZE_ALL_SVG = svg(
 export const RESTORE_ALL_SVG = svg("M4 18h16v2H4zm7-4V5.8L7.4 9.4 6 8l6-6 6 6-1.4 1.4L13 5.8V14z");
 
 export const ADD_POINT_SVG = svg("M8 4 1 11l7 7 7-7zm10-1h2v3h3v2h-3v3h-2V8h-3V6h3z");
-
-export const REMOVE_POINT_SVG = svg("M8 4 1 11l7 7 7-7zm7 2h8v2h-8z");

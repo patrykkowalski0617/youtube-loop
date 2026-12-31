@@ -1,12 +1,12 @@
 import { type RefObject, useCallback } from "react";
 
 import { type Grab } from "@/components/ui";
+import { type WindowId } from "@/core";
 import { useDragHandle, useSettledPosition } from "@/hooks";
-import { type StackId } from "@/store";
 import { beginWindowDrag, isWindowHandle, settleWindow } from "../helpers";
 
 export function useWindowPlacement(
-  id: StackId,
+  id: WindowId,
   ref: RefObject<HTMLElement | null>,
   shown: boolean,
   isHandle: (target: EventTarget | null) => boolean = isWindowHandle,

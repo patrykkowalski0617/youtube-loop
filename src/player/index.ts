@@ -2,6 +2,7 @@ export * from "./actions";
 export * from "./fragmentActions";
 export * from "./loop";
 export * from "./marks";
+export * from "./pickerActions";
 export * from "./pointActions";
 export * from "./pointTracking";
 export * from "./practice";

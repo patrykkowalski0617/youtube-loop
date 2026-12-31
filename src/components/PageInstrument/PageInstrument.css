@@ -8,6 +8,7 @@
 
 #ytloop-instrument[data-over-masthead] {
   z-index: var(--z-over-masthead);
+  --fretboard-numbers-visibility: hidden;
 }
 
 #ytloop-instrument:has([data-moving]) {
@@ -20,10 +21,7 @@
   pointer-events: none;
 }
 
-:where(#ytloop-instrument[data-over-masthead] [data-fb-content] > div > div) {
+:where(#ytloop-instrument[data-over-masthead] [data-fb-neck]),
+:where(#ytloop-instrument[data-over-masthead] [data-fb-strip]) {
   pointer-events: auto;
-}
-
-#ytloop-instrument[data-over-masthead] [data-fb-content] > div:first-child {
-  visibility: hidden;
 }

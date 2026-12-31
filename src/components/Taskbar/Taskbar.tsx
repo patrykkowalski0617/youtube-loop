@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import { Transport, useBurst, useClassToggle } from "@/components/Panel";
 import { useLanguage, usePlayerStore, useTranslation, useWatchPage } from "@/hooks";
@@ -7,6 +7,7 @@ import { usePanelStore } from "@/store";
 
 import { DrawerItem } from "./elements/DrawerItem";
 import { HistoryControls } from "./elements/HistoryControls";
+import { NoteLabels } from "./elements/NoteLabels";
 import { PointControls } from "./elements/PointControls";
 import { TempoControl } from "./elements/TempoControl";
 import { TempoFlyout } from "./elements/TempoFlyout";
@@ -25,7 +26,6 @@ export function Taskbar() {
   useClassToggle(ref, MAXED_CLASS, atTarget);
   useBurst(ref, atTarget);
   useTaskbarClearance(ref);
-  const [tempoOpen, setTempoOpen] = useState(false);
   const onVideo = watching && mounted;
   return (
     <>
@@ -33,16 +33,12 @@ export function Taskbar() {
         {onVideo ? (
           <>
             <Transport />
-            <TempoControl
-              open={tempoOpen}
-              onToggle={() => {
-                setTempoOpen(!tempoOpen);
-              }}
-            />
-            <PointControls />
             <div className="ytloop-task-group">
+              <NoteLabels />
+              <TempoControl />
               <WindowControls />
             </div>
+            <PointControls />
           </>
         ) : null}
         <div className="ytloop-task-group">
@@ -52,7 +48,7 @@ export function Taskbar() {
         </div>
         {onVideo ? <HistoryControls /> : null}
       </nav>
-      {onVideo ? <TempoFlyout open={tempoOpen} /> : null}
+      {onVideo ? <TempoFlyout /> : null}
     </>
   );
 }

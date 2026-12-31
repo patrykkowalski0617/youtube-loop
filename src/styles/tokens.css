@@ -150,7 +150,6 @@
   --shape-selector-elevation: var(--elevation-key);
   --shape-selector-pressed-elevation: var(--elevation-key-down);
 
-  --edge-minimized: color-mix(in oklab, var(--accent) 55%, var(--edge-shade));
   --undo-fill: color-mix(in oklab, var(--fg) 13%, var(--bg));
   --section-bg: color-mix(in oklab, var(--fg) 5%, var(--bg));
   --draft-bg: color-mix(in oklab, var(--section-bg) 45%, transparent);
@@ -217,6 +216,33 @@
   --ease-pick-up: cubic-bezier(0.4, 0, 1, 1);
   --held-tilt: 5deg;
   --desk-perspective: 900px;
+  --display-key-width: 80px;
+  --display-key-width-narrow: 64px;
+  --display-chord-width: 104px;
+  --display-chord-width-narrow: 88px;
+  --display-shape-width: 136px;
+  --display-shape-width-narrow: 96px;
+  --picker-width: 288px;
+  --picker-list-height: min(360px, 56vh);
+  --radius-glass: 24px;
+  --plastic-face: linear-gradient(170deg, var(--c-bone-50), var(--c-bone-300));
+  --plastic-rim: var(--c-bone-50) var(--c-bone-500) var(--c-bone-600) var(--c-bone-50);
+  --plastic-elevation: 0 2px 3px var(--shadow-cast);
+  --plastic-pitch: 6px;
+  --plastic-holes:
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--c-black) 16%, transparent) 0 0.8px,
+      transparent 1.3px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--c-bone-glaze) 40%, transparent) 0 0.8px,
+      transparent 1.4px
+    );
+  --lamp-tonic: var(--c-lamp-blue);
+  --lamp-subdominant: var(--c-lamp-green);
+  --lamp-dominant: color-mix(in oklab, var(--c-brand) 75%, var(--c-bone-50));
   --elevation-held: 12px 20px 32px -8px var(--shadow-cast), 4px 8px 12px var(--shadow-contact);
   --ease-door-down: cubic-bezier(0.3, 0.7, 0.25, 1);
   --ease-door-up: cubic-bezier(0.55, 0, 0.3, 1);
@@ -246,7 +272,7 @@
 
   --timeline-bar: 16px;
   --timeline-lane-gap: 3px;
-  --timeline-offset: 14px;
+  --timeline-offset: 24px;
   --timeline-edit-width: 170px;
   --timeline-scheme: only light;
   --timeline-outline: color-mix(in oklab, var(--c-ink-950) 80%, transparent);
@@ -263,7 +289,7 @@
 
   --point-hit: 18px;
   --point-size: 10px;
-  --point-drop: calc(var(--timeline-offset) + var(--space-3));
+  --point-drop: var(--space-1);
   --point-active-scale: 1.3;
 
   --package-text: 16px;
@@ -272,12 +298,12 @@
   --fretboard-wood-inset: 18px;
   --fretboard-numbers-height: 16px;
   --taskbar-clearance: 72px;
-  --tempo-key-width: 12ch;
+  --tempo-key-width: 10ch;
   --shape-window-width: 288px;
 
   --z-raised: 1;
   --z-markers: 30;
-  --z-timeline: 31;
+  --z-timeline: 60;
   --z-page-overlay: 2000;
   --z-over-masthead: 2021;
   --z-window: 2147000000;

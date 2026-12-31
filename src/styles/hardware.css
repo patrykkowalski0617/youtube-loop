@@ -119,20 +119,12 @@
   filter: brightness(var(--press-light));
 }
 
-#ytloop-taskbar .ytloop-task[data-state="minimized"] {
-  border-bottom-color: var(--edge-minimized);
-}
-
 #ytloop-taskbar
   .ytloop-task:is([data-state="open"], [aria-expanded="true"], [aria-pressed="true"]) {
   border-color: var(--edge-sunken);
   background: var(--key-down);
   box-shadow: var(--elevation-key-down);
   color: var(--fg);
-}
-
-#ytloop-taskbar .ytloop-tempo-button {
-  color: var(--display-ink);
 }
 
 .ytloop-window .ytloop-field input,
@@ -159,8 +151,7 @@
   box-shadow: var(--elevation-well);
 }
 
-#ytloop-taskbar .ytloop-task:not([data-task], .ytloop-tempo-button),
-#ytloop-taskbar .ytloop-note-labels .ytloop-segmented-btn,
+#ytloop-taskbar .ytloop-task:not([data-task], .ytloop-point-key),
 .ytloop-window .ytloop-icon-btn,
 .ytloop-drawer .ytloop-icon-btn,
 .ytloop-window .ytloop-advance,
@@ -183,17 +174,11 @@
   color: var(--bone-ink);
 }
 
-#ytloop-taskbar .ytloop-task[data-task] {
+#ytloop-taskbar .ytloop-task:is([data-task], .ytloop-point-key) {
   --key: var(--graphite-key);
   --key-down: var(--graphite-key-down);
   --edge-raised: var(--graphite-edge-raised);
   --elevation-key: var(--graphite-elevation);
   --elevation-key-down: var(--graphite-elevation-down);
   --fg-muted: var(--fg);
-}
-
-#ytloop-taskbar .ytloop-tempo-button {
-  --key: var(--well);
-  --key-down: var(--well);
-  --elevation-key: var(--elevation-well);
 }

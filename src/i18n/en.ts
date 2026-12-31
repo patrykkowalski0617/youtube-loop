@@ -284,6 +284,14 @@ export const en = {
     chordFirst: "Choose a chord for this point first.",
     marker: (time: string) => `Fretboard point at ${time}`,
   },
+  display: {
+    key: "Key",
+    shape: "Shape",
+    major: "major",
+    minor: "minor",
+    pickChord: "Choose the key and chord",
+    pickShape: "Choose the shape",
+  },
   windows: {
     minimizeAll: "Minimize all windows",
     restoreAll: "Restore windows",
@@ -293,6 +301,7 @@ export const en = {
     names: {
       fragments: "Fragments",
       fretboard: "Fretboard",
+      tempo: "Speed",
       piano: "Piano",
       chord: "Chord",
       shape: "Shape",

@@ -1,0 +1,64 @@
+#ytloop-taskbar .ytloop-display {
+  display: flex;
+}
+
+#ytloop-taskbar .ytloop-display > button {
+  flex: none;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#ytloop-taskbar .ytloop-display > .ytloop-display-chord {
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: calc(var(--display-key-width) + var(--display-chord-width));
+  padding: 0 var(--space-1) 0 var(--space-2);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right-color: var(--edge-shade);
+}
+
+#ytloop-taskbar .ytloop-display > .ytloop-display-shape {
+  width: var(--display-shape-width);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left-color: var(--edge-light);
+}
+
+#ytloop-taskbar .ytloop-display-key {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#ytloop-taskbar .ytloop-display-chord .ytloop-display-lamp {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: var(--display-chord-width);
+  height: calc(100% - 2 * var(--space-1));
+}
+
+#ytloop-taskbar .ytloop-display-lamp b {
+  font-size: var(--text-title);
+}
+
+#ytloop-taskbar .ytloop-display-lamp i {
+  font-size: var(--text-micro);
+  font-style: normal;
+}
+
+@media (max-width: 599px) {
+  #ytloop-taskbar .ytloop-display > .ytloop-display-chord {
+    width: calc(var(--display-key-width-narrow) + var(--display-chord-width-narrow));
+  }
+
+  #ytloop-taskbar .ytloop-display-chord .ytloop-display-lamp {
+    width: var(--display-chord-width-narrow);
+  }
+
+  #ytloop-taskbar .ytloop-display > .ytloop-display-shape {
+    width: var(--display-shape-width-narrow);
+  }
+}

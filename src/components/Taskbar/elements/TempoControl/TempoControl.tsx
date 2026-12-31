@@ -1,28 +1,10 @@
-import { usePlayerStore, useTranslation } from "@/hooks";
-import { activateExtension } from "@/player";
-import { raiseWindow } from "@/store";
-import { TEMPO_BUTTON_ID, TEMPO_FLYOUT_ID, tempoLabel } from "../../helpers";
+import { usePlayerStore } from "@/hooks";
+import { tempoLabel } from "../../helpers";
+import { TaskbarItem } from "../TaskbarItem";
 
-export function TempoControl({ open, onToggle }: { open: boolean; onToggle: () => void }) {
-  const t = useTranslation();
+export function TempoControl() {
   const settings = usePlayerStore((s) => s.settings);
   const playing = usePlayerStore((s) => s.playing);
   const currentSpeed = usePlayerStore((s) => s.currentSpeed);
-  return (
-    <button
-      id={TEMPO_BUTTON_ID}
-      className="ytloop-task ytloop-tempo-button"
-      title={t.panel.tempo}
-      aria-label={t.panel.tempo}
-      aria-expanded={open}
-      aria-controls={TEMPO_FLYOUT_ID}
-      onClick={() => {
-        activateExtension();
-        raiseWindow("tempo");
-        onToggle();
-      }}
-    >
-      {tempoLabel(settings, playing, currentSpeed)}
-    </button>
-  );
+  return <TaskbarItem id="tempo" label={tempoLabel(settings, playing, currentSpeed)} />;
 }

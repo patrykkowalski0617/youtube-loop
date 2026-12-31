@@ -1,42 +1,31 @@
-import { Segmented } from "@/components/Segmented";
-import { ADD_POINT_SVG, REMOVE_POINT_SVG } from "@/components/ui";
+import { ADD_POINT_SVG, TRASH_SVG } from "@/components/ui";
 import { usePlayerStore, usePointInForce, useTranslation } from "@/hooks";
-import { activateExtension, addPointAtCurrentTime, removePoint, setShowIntervals } from "@/player";
+import { addPointAndPick, removePoint } from "@/player";
+
+import { ChordDisplay } from "./elements/ChordDisplay";
 
 const ADD_ICON = { __html: ADD_POINT_SVG };
-const REMOVE_ICON = { __html: REMOVE_POINT_SVG };
-
-const NOTES = "notes";
-const INTERVALS = "intervals";
-
-const add = (): void => {
-  activateExtension();
-  addPointAtCurrentTime();
-};
+const REMOVE_ICON = { __html: TRASH_SVG };
 
 export function PointControls() {
   const t = useTranslation();
   const ready = usePlayerStore((s) => s.duration !== null);
   const { point } = usePointInForce();
-  const showIntervals = usePlayerStore((s) => s.global.showIntervals);
-  const choices = [
-    { value: NOTES, label: t.fretboard.noteNamesKey, title: t.fretboard.noteNames },
-    { value: INTERVALS, label: t.fretboard.intervalsKey, title: t.fretboard.intervals },
-  ];
   return (
     <div className="ytloop-task-group">
+      <ChordDisplay />
       <button
         id="ytloop-point-add"
-        className="ytloop-task"
+        className="ytloop-task ytloop-point-key"
         title={t.fretboard.addPointTitle}
         aria-label={t.fretboard.addPointTitle}
         disabled={!ready}
-        onClick={add}
+        onClick={addPointAndPick}
         dangerouslySetInnerHTML={ADD_ICON}
       />
       <button
         id="ytloop-point-remove"
-        className="ytloop-task"
+        className="ytloop-task ytloop-point-key"
         title={t.fretboard.removePoint}
         aria-label={t.fretboard.removePoint}
         disabled={!point}
@@ -44,14 +33,6 @@ export function PointControls() {
           if (point) removePoint(point.id);
         }}
         dangerouslySetInnerHTML={REMOVE_ICON}
-      />
-      <Segmented
-        className="ytloop-note-labels"
-        choices={choices}
-        current={showIntervals ? INTERVALS : NOTES}
-        onPick={(value) => {
-          setShowIntervals(value === INTERVALS);
-        }}
       />
     </div>
   );

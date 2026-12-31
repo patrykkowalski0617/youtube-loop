@@ -1,8 +1,12 @@
-import { lazy, Suspense } from "react";
+import { type CSSProperties, lazy, Suspense, useRef } from "react";
 
-import { WindowFrame } from "@/components/WindowFrame";
-import { usePointInForce, useTranslation, useWindowShown } from "@/hooks";
-import { usePanelStore } from "@/store";
+import { GlassLens } from "@/components/GlassLens";
+import { displayOf } from "@/components/PackageSurface";
+import { useWindowPlacement, WINDOW_HEAD_CLASS } from "@/components/WindowFrame";
+import { usePicker, usePickerDismiss, usePresence, useTranslation } from "@/hooks";
+import { raiseWindow, usePanelStore, useWindowStackStore } from "@/store";
+
+const OPENERS = ".ytloop-display";
 
 const ShapeEditor = lazy(() =>
   import("./elements/ShapeEditor").then((m) => ({ default: m.ShapeEditor })),
@@ -10,28 +14,47 @@ const ShapeEditor = lazy(() =>
 
 export function ShapeWindow() {
   const t = useTranslation();
-  const mounted = usePanelStore((s) => s.mounted);
-  const shown = useWindowShown("shape");
-  const { point } = usePointInForce();
-  if (!mounted) return null;
-  const hint = point ? t.fretboard.chordFirst : t.fretboard.pickPoint;
+  const visible = usePanelStore((s) => s.visible);
+  const depth = useWindowStackStore((s) => s.order.indexOf("shape"));
+  const picker = usePicker("shape");
+  const shown = visible && picker.shown;
+  const { point } = picker;
+  const ref = useRef<HTMLDivElement>(null);
+  const startDrag = useWindowPlacement("shape", ref, shown);
+  const { present, phase, rest } = usePresence(shown);
+  usePickerDismiss(ref, shown, OPENERS);
+  const text = displayOf(point?.state ?? null);
   return (
-    <WindowFrame
-      id="shape"
-      elementId="ytloop-shape"
-      shown={shown}
-      closable
-      title={t.windows.names.shape}
+    <div
+      ref={ref}
+      id="ytloop-shape"
+      className="ytloop-shape-glass"
+      data-role={text?.role}
+      hidden={!present}
+      data-motion
+      data-phase={phase}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) rest();
+      }}
+      style={{ "--ytloop-stack": depth } as CSSProperties}
+      onMouseDown={startDrag}
+      onPointerDownCapture={() => {
+        raiseWindow("shape");
+      }}
     >
-      {(present) =>
-        present && point?.state ? (
+      {present && point?.state && text ? (
+        <>
+          <GlassLens shape="tile" />
+          <header className={`${WINDOW_HEAD_CLASS} ytloop-lamp`} data-role={text.role}>
+            <b>{text.chord}</b>
+            {text.numeral ? <i>{text.numeral}</i> : null}
+            <span>{t.display.shape}</span>
+          </header>
           <Suspense fallback={null}>
             <ShapeEditor pointId={point.id} state={point.state} />
           </Suspense>
-        ) : (
-          <p className="ytloop-loading">{hint}</p>
-        )
-      }
-    </WindowFrame>
+        </>
+      ) : null}
+    </div>
   );
 }

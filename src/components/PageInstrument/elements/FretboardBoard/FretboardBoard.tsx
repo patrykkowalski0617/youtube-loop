@@ -9,17 +9,22 @@ import {
 import { GlassLens } from "@/components/GlassLens";
 import { PackageSurface } from "@/components/PackageSurface";
 import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";
-import { type FretPoint } from "@/core";
+import { type FretboardState, type FretPoint } from "@/core";
 import { useLanguage, usePlayerStore } from "@/hooks";
 import { setPointState } from "@/player";
 
 import { useDraggedRange } from "./hooks";
 
-export function FretboardBoard({ point }: { point: FretPoint | null }) {
+interface FretboardBoardProps {
+  point: FretPoint | null;
+  preview: FretboardState | null;
+}
+
+export function FretboardBoard({ point, preview }: FretboardBoardProps) {
   const language = useLanguage();
   const showIntervals = usePlayerStore((s) => s.global.showIntervals);
   const [controller] = useState(createFretboardController);
-  const state = point?.state ?? null;
+  const state = preview ?? point?.state ?? null;
   const { draft, drag } = useDraggedRange((range) => {
     if (point && state) setPointState(point.id, { ...state, range });
   });

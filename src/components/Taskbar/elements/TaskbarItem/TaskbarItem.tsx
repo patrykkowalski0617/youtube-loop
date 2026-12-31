@@ -1,23 +1,24 @@
-import { CHORD_SVG, FRAGMENTS_SVG, FRETBOARD_SVG, PIANO_SVG, SHAPE_SVG } from "@/components/ui";
-import { type WindowId } from "@/core";
-import { usePlayerStore, useTranslation } from "@/hooks";
-import { toggleWindow } from "@/player";
+import { FRAGMENTS_SVG, FRETBOARD_SVG, PIANO_SVG, TEMPO_SVG } from "@/components/ui";
+import { type DOCKED_IDS } from "@/core";
+import { usePlayerStore, useTaskbarPress, useTranslation } from "@/hooks";
 import { usePanelStore } from "@/store";
 
-const ICONS: Record<WindowId, { __html: string }> = {
+type DockedId = (typeof DOCKED_IDS)[number];
+
+const ICONS: Record<DockedId, { __html: string }> = {
   fragments: { __html: FRAGMENTS_SVG },
   fretboard: { __html: FRETBOARD_SVG },
   piano: { __html: PIANO_SVG },
-  chord: { __html: CHORD_SVG },
-  shape: { __html: SHAPE_SVG },
+  tempo: { __html: TEMPO_SVG },
 };
 
-export function TaskbarItem({ id }: { id: WindowId }) {
+export function TaskbarItem({ id, label }: { id: DockedId; label?: string }) {
   const t = useTranslation();
   const active = usePanelStore((s) => s.visible);
   const mode = usePlayerStore((s) => s.global.windows[id].mode);
   const state = active ? mode : "closed";
   const name = t.windows.names[id];
+  const press = useTaskbarPress(id);
   return (
     <button
       className="ytloop-task"
@@ -25,12 +26,12 @@ export function TaskbarItem({ id }: { id: WindowId }) {
       data-state={state}
       aria-pressed={state === "open"}
       title={name}
-      onClick={() => {
-        toggleWindow(id);
+      onClick={(event) => {
+        press(event.detail);
       }}
     >
       <span aria-hidden="true" dangerouslySetInnerHTML={ICONS[id]} />
-      <span className="ytloop-task-label">{name}</span>
+      <span className="ytloop-task-label">{label ?? name}</span>
     </button>
   );
 }

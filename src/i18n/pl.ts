@@ -302,6 +302,14 @@ export const pl: Dictionary = {
     chordFirst: "Najpierw wybierz akord dla tego punktu.",
     marker: (time: string) => `Punkt gryfu w ${time}`,
   },
+  display: {
+    key: "tonacja",
+    shape: "kształt",
+    major: "dur",
+    minor: "moll",
+    pickChord: "Wybierz tonację i akord",
+    pickShape: "Wybierz kształt",
+  },
   windows: {
     minimizeAll: "Zminimalizuj wszystkie okna",
     restoreAll: "Przywróć okna",
@@ -311,6 +319,7 @@ export const pl: Dictionary = {
     names: {
       fragments: "Fragmenty",
       fretboard: "Gryf",
+      tempo: "Tempo",
       piano: "Pianino",
       chord: "Akord",
       shape: "Kształt",

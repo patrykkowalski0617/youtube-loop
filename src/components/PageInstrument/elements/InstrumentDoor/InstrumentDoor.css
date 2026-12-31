@@ -8,6 +8,21 @@
   margin: 0 auto;
 }
 
+.ytloop-door[data-role]::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: var(--space-6);
+  left: var(--space-6);
+  height: var(--space-6);
+  background: radial-gradient(
+    50% 100% at 50% 0,
+    color-mix(in oklab, var(--lamp, transparent) 55%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
 .ytloop-door:not([data-leaving]) {
   z-index: var(--z-raised);
 }

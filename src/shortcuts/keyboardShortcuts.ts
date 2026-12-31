@@ -1,6 +1,6 @@
 import { findShortcut, type KeyPress, type ShortcutAction } from "../core";
 import {
-  addPointAtCurrentTime,
+  addPointAndPick,
   playerState,
   redoMarks,
   runtime,
@@ -22,7 +22,7 @@ const SHORTCUT_HANDLERS: Record<ShortcutAction, () => void> = {
   addFragment: saveCurrent,
   setStart: setStartFromVideo,
   setEnd: setEndFromVideo,
-  addPoint: addPointAtCurrentTime,
+  addPoint: addPointAndPick,
   undo: undoMarks,
   redo: redoMarks,
 };

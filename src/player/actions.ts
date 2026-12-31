@@ -9,6 +9,7 @@ import {
   emptyStats,
   followingSegment,
   type Fragment,
+  INSTRUMENT_IDS,
   keptTags,
   normalizeTagName,
   normalizeVideoSettings,
@@ -46,7 +47,6 @@ import {
   saveVideoSettings,
   stageSettingsForNavigation,
 } from "../storage";
-import { type StackId } from "../store";
 import { getVideoTitle, watchUrl } from "../youtube";
 
 import { cancelTail, resetLoopRate, seekToStart, stopPass } from "./loop";
@@ -195,6 +195,7 @@ function applyStoredLanguage(): void {
 function updateWindow(id: WindowId, patch: Partial<WindowPrefs>): void {
   const { windows } = playerState().global;
   updateGlobal({ windows: patchWindows(windows, id, patch) });
+  if (patch.mode === "open" && INSTRUMENT_IDS.includes(id)) updateGlobal({ lastInstrument: id });
 }
 
 export function setWindowMode(id: WindowId, mode: WindowMode): void {
@@ -202,14 +203,8 @@ export function setWindowMode(id: WindowId, mode: WindowMode): void {
   persistGlobal();
 }
 
-export const windowSpot = (id: StackId): PanelSpot | null => {
-  const { global } = playerState();
-  return id === "tempo" ? global.tempoSpot : global.windows[id].spot;
-};
-
-export function moveWindow(id: StackId, spot: PanelSpot | null): void {
-  if (id === "tempo") updateGlobal({ tempoSpot: spot });
-  else updateWindow(id, { spot });
+export function moveWindow(id: WindowId, spot: PanelSpot | null): void {
+  updateWindow(id, { spot });
 }
 
 export function persistWindows(): void {

@@ -1,16 +1,12 @@
 import { type CSSProperties, type ReactNode, type RefObject, useRef } from "react";
 
-import { CLOSE_SVG, MINIMIZE_SVG } from "@/components/ui";
 import { joinClasses, type WindowId } from "@/core";
 import { useLanguage, usePresence, useTranslation } from "@/hooks";
-import { closeWindow, setWindowMode } from "@/player";
+import { setWindowMode } from "@/player";
 import { raiseWindow, useWindowStackStore } from "@/store";
 
-import { WINDOW_HEAD_CLASS } from "./helpers";
+import { WindowHead } from "./elements/WindowHead";
 import { useWindowPlacement } from "./hooks";
-
-const MINIMIZE_ICON = { __html: MINIMIZE_SVG };
-const CLOSE_ICON = { __html: CLOSE_SVG };
 
 interface WindowFrameProps {
   id: WindowId;
@@ -19,13 +15,12 @@ interface WindowFrameProps {
   title: ReactNode;
   actions?: ReactNode;
   headId?: string;
-  closable?: boolean;
   windowRef?: RefObject<HTMLDivElement | null>;
-  children: ReactNode | ((present: boolean) => ReactNode);
+  children: ReactNode;
 }
 
 export function WindowFrame(props: WindowFrameProps) {
-  const { id, elementId, shown, title, actions, headId, closable, children } = props;
+  const { id, elementId, shown, title, actions, headId, children } = props;
   const t = useTranslation();
   const language = useLanguage();
   const depth = useWindowStackStore((s) => s.order.indexOf(id));
@@ -53,31 +48,16 @@ export function WindowFrame(props: WindowFrameProps) {
         raiseWindow(id);
       }}
     >
-      <header className={WINDOW_HEAD_CLASS} id={headId}>
-        <span className="ytloop-brand">{title}</span>
-        {actions}
-        <button
-          className="ytloop-icon-btn ytloop-minimize"
-          title={t.windows.minimize(name)}
-          aria-label={t.windows.minimize(name)}
-          onClick={() => {
-            setWindowMode(id, "minimized");
-          }}
-          dangerouslySetInnerHTML={MINIMIZE_ICON}
-        />
-        {closable ? (
-          <button
-            className="ytloop-icon-btn"
-            title={t.windows.close(name)}
-            aria-label={t.windows.close(name)}
-            onClick={() => {
-              closeWindow(id);
-            }}
-            dangerouslySetInnerHTML={CLOSE_ICON}
-          />
-        ) : null}
-      </header>
-      {typeof children === "function" ? children(present) : children}
+      <WindowHead
+        id={headId}
+        name={name}
+        title={title}
+        actions={actions}
+        onMinimize={() => {
+          setWindowMode(id, "minimized");
+        }}
+      />
+      {children}
     </div>
   );
 }

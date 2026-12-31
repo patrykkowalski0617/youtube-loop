@@ -1,6 +1,6 @@
 import { DIAL_MAX_SIZE } from "@patryk/instrument/dialFootprint";
 
-export type LensShapeName = "disc" | "bar";
+export type LensShapeName = "disc" | "bar" | "tile";
 
 interface LensShape {
   width: number;
@@ -14,6 +14,9 @@ const BAR_WIDTH = 1365;
 const BAR_HEIGHT = 28;
 const BAR_END_SHARE = BAR_HEIGHT / BAR_WIDTH;
 const BAR_SIDE_SHARE = 0.35;
+const TILE_WIDTH = 288;
+const TILE_HEIGHT = 420;
+const TILE_EDGE = 32;
 const DISC_FLAT_SHARE = 0.62;
 const DISC_CLEAR_SHARE = 0.72;
 const PLATE_RADIUS_SHARE = 0.4622;
@@ -73,22 +76,50 @@ const discShape: LensShape = {
   ]),
 };
 
-const barShape: LensShape = {
-  width: BAR_WIDTH,
-  height: BAR_HEIGHT,
-  bend: { red: 15, green: 13, blue: 11 },
-  map: svgUrl(BAR_WIDTH, BAR_HEIGHT, [
-    bendRamp("x", false, BAR_END_SHARE, "red", "rgb(128,0,0)"),
-    bendRamp("y", true, BAR_SIDE_SHARE, "lime", "rgb(0,128,0)"),
+interface SlabSpec {
+  width: number;
+  height: number;
+  endShare: number;
+  sideShare: number;
+  bend: LensShape["bend"];
+}
+
+const slabShape = ({ width, height, endShare, sideShare, bend }: SlabSpec): LensShape => ({
+  width,
+  height,
+  bend,
+  map: svgUrl(width, height, [
+    bendRamp("x", false, endShare, "red", "rgb(128,0,0)"),
+    bendRamp("y", true, sideShare, "lime", "rgb(0,128,0)"),
     fill("x"),
     fill("y", SCREEN),
   ]),
-  rim: svgUrl(BAR_WIDTH, BAR_HEIGHT, [
-    rimRamp("x", false, BAR_END_SHARE),
-    rimRamp("y", true, BAR_SIDE_SHARE),
+  rim: svgUrl(width, height, [
+    rimRamp("x", false, endShare),
+    rimRamp("y", true, sideShare),
     fill("x"),
     fill("y"),
   ]),
-};
+});
 
-export const LENS_SHAPES: Record<LensShapeName, LensShape> = { disc: discShape, bar: barShape };
+const barShape = slabShape({
+  width: BAR_WIDTH,
+  height: BAR_HEIGHT,
+  endShare: BAR_END_SHARE,
+  sideShare: BAR_SIDE_SHARE,
+  bend: { red: 15, green: 13, blue: 11 },
+});
+
+const tileShape = slabShape({
+  width: TILE_WIDTH,
+  height: TILE_HEIGHT,
+  endShare: TILE_EDGE / TILE_WIDTH,
+  sideShare: TILE_EDGE / TILE_HEIGHT,
+  bend: { red: 30, green: 26, blue: 22 },
+});
+
+export const LENS_SHAPES: Record<LensShapeName, LensShape> = {
+  disc: discShape,
+  bar: barShape,
+  tile: tileShape,
+};
