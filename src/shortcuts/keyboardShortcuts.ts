@@ -7,6 +7,7 @@ import {
   saveCurrent,
   setEndFromVideo,
   setStartFromVideo,
+  tapBeat,
   toggleEnabled,
   toggleLoopPlayback,
   undoMarks,
@@ -23,6 +24,7 @@ const SHORTCUT_HANDLERS: Record<ShortcutAction, () => void> = {
   setStart: setStartFromVideo,
   setEnd: setEndFromVideo,
   addPoint: addPointAndPick,
+  tapBeat,
   undo: undoMarks,
   redo: redoMarks,
 };

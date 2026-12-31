@@ -1,4 +1,5 @@
 import {
+  type BeatDivision,
   clampReps,
   clampSpeed,
   DEFAULT_CONST_SPEED,
@@ -52,7 +53,9 @@ import {
 } from "../storage";
 import { getVideoTitle, watchUrl } from "../youtube";
 
+import { forgetTaps } from "./beatActions";
 import { cancelTail, resetLoopRate, seekToStart, stopPass } from "./loop";
+import { setClicking } from "./metronome";
 import { followPoints, forgetReachedPoint } from "./pointTracking";
 import { endPractice, undoLastRep } from "./practice";
 import { armReps } from "./reps";
@@ -160,6 +163,11 @@ export function setFragmentListOpen(fragmentListOpen: boolean): void {
 
 export function setShowIntervals(showIntervals: boolean): void {
   updateGlobal({ showIntervals });
+  persistGlobal();
+}
+
+export function setBeatDivision(beatDivision: BeatDivision): void {
+  updateGlobal({ beatDivision });
   persistGlobal();
 }
 
@@ -372,7 +380,8 @@ function applySettings(next: VideoSettings, keepMarksIfPresent: boolean): void {
   const fragments =
     keepMarksIfPresent && current.fragments.length ? current.fragments : next.fragments;
   const points = keepMarksIfPresent && current.points.length ? current.points : next.points;
-  setPlayerState({ settings: { ...next, fragments, points } });
+  const grid = keepMarksIfPresent ? (current.grid ?? next.grid) : next.grid;
+  setPlayerState({ settings: { ...next, fragments, points, grid } });
   cancelTail();
   resetSpeed();
   if (isLooping(playerState()) && speedActive()) applySpeed();
@@ -400,11 +409,14 @@ export async function loadEntryFragment(e: SavedEntry, f: Fragment): Promise<boo
 
 export async function loadForVideo(videoId: string | null): Promise<void> {
   endPractice();
+  forgetTaps();
+  setClicking(false);
   setPlayerState({
     videoId,
     activePointId: null,
     statsUndo: null,
     markHistory: emptyHistory(),
+    beatTask: { kind: "idle" },
     settings: normalizeVideoSettings(null),
     stats: emptyStats(),
   });

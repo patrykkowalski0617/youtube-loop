@@ -12,6 +12,7 @@ import {
 } from "@/core";
 import { useLoopedGroup, useSurfaceNode } from "@/hooks";
 import { useStripPosition } from "../../hooks";
+import { BeatTicks } from "../BeatTicks";
 import { DraftBar } from "../DraftBar";
 import { PointMarkers } from "../PointMarkers";
 import { TimelineBar } from "../TimelineBar";
@@ -56,6 +57,7 @@ export function TimelineStrip({ player, duration, fragments, shown }: TimelineSt
         const key = draft ? `${id}-${start}-${end}` : id;
         return <Bar key={key} placement={placement} duration={duration} />;
       })}
+      <BeatTicks duration={duration} />
       <PointMarkers duration={duration} />
       <SelectionDock className={DOCK_CLASS} style={dockStyle} />
     </>,

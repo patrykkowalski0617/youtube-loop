@@ -1,4 +1,13 @@
-import { canRedo, canUndo, type Fragment, type FretPoint, recorded, redone, undone } from "../core";
+import {
+  type BeatGrid,
+  canRedo,
+  canUndo,
+  type Fragment,
+  type FretPoint,
+  recorded,
+  redone,
+  undone,
+} from "../core";
 
 import { persistToSaved } from "./actions";
 import { followPoints, forgetReachedPoint } from "./pointTracking";
@@ -8,11 +17,12 @@ import { playerState, setPlayerState, updateSettings } from "./store";
 export interface Marks {
   fragments: Fragment[];
   points: FretPoint[];
+  grid: BeatGrid | null;
 }
 
 const currentMarks = (): Marks => {
-  const { fragments, points } = playerState().settings;
-  return { fragments, points };
+  const { fragments, points, grid } = playerState().settings;
+  return { fragments, points, grid };
 };
 
 const timingOf = (points: FretPoint[]): string => points.map((p) => `${p.id}@${p.time}`).join();
@@ -29,7 +39,11 @@ function applyMarks(next: Marks, createSaved: boolean): void {
 export function commitMarks(patch: Partial<Marks>, createSaved: boolean): void {
   const current = currentMarks();
   const next = { ...current, ...patch };
-  if (next.fragments !== current.fragments || next.points !== current.points) {
+  const changed =
+    next.fragments !== current.fragments ||
+    next.points !== current.points ||
+    next.grid !== current.grid;
+  if (changed) {
     setPlayerState({ markHistory: recorded(playerState().markHistory, current) });
   }
   applyMarks(next, createSaved);

@@ -19,6 +19,13 @@ import {
 import type { Marks } from "./marks";
 import { NEUTRAL_SPEED } from "./runtime";
 
+export type BeatFailure = "reload" | "stalled" | "tooLong" | "ad" | "failed";
+
+export type BeatTask =
+  | { kind: "idle" }
+  | { kind: "working"; fraction: number }
+  | { kind: "failed"; reason: BeatFailure };
+
 export interface PlayerState {
   videoId: string | null;
   settings: VideoSettings;
@@ -33,6 +40,9 @@ export interface PlayerState {
   playing: boolean;
   docked: boolean;
   currentSpeed: number;
+  beatTask: BeatTask;
+  tapCount: number;
+  clicking: boolean;
   repsLeft: number;
   repsBeforeRamp: number | null;
 }
@@ -51,6 +61,9 @@ export const playerStore = createStore<PlayerState>()(() => ({
   playing: false,
   docked: true,
   currentSpeed: NEUTRAL_SPEED,
+  beatTask: { kind: "idle" },
+  tapCount: 0,
+  clicking: false,
   repsLeft: DEFAULT_LOOP_REPS,
   repsBeforeRamp: null,
 }));
@@ -79,8 +92,8 @@ export const speedActive = (): boolean => {
 };
 
 export const hasMarks = (): boolean => {
-  const { fragments, points } = playerState().settings;
-  return fragments.length > 0 || points.length > 0;
+  const { fragments, points, grid } = playerState().settings;
+  return fragments.length > 0 || points.length > 0 || grid !== null;
 };
 
 const rampOf = (settings: VideoSettings) => ({

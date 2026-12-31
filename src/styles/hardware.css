@@ -39,6 +39,7 @@
 
 .ytloop-window .ytloop-mark,
 .ytloop-window .ytloop-field input,
+.ytloop-window .ytloop-beat-readout,
 #ytloop-drawer .ytloop-drawer-search,
 .ytloop-tag-input,
 #ytloop-drawer .ytloop-chart-track,
@@ -128,6 +129,7 @@
 }
 
 .ytloop-window .ytloop-field input,
+.ytloop-window .ytloop-beat-readout,
 .ytloop-window .ytloop-readout {
   color: var(--display-ink);
 }

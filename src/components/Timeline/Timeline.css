@@ -200,6 +200,24 @@
   color: var(--timeline-draft-line);
 }
 
+#ytloop-timeline .ytloop-beat-ticks {
+  position: absolute;
+  top: calc(100% + var(--point-drop));
+  left: 0;
+  width: 100%;
+  height: var(--point-hit);
+  overflow: visible;
+  color-scheme: var(--timeline-scheme);
+  filter: drop-shadow(0 0 1px var(--timeline-outline));
+}
+
+#ytloop-timeline .ytloop-beat-ticks path {
+  fill: none;
+  stroke: var(--timeline-fill-hover);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
 #ytloop-timeline .ytloop-point-slot {
   position: absolute;
   top: calc(100% + var(--point-drop));

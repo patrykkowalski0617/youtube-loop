@@ -1,7 +1,7 @@
 import { type PointerEvent, useRef, useState } from "react";
 
-import { type FretPoint } from "@/core";
-import { movePoint } from "@/player";
+import { type FretPoint, snappedTime } from "@/core";
+import { movePoint, playerState } from "@/player";
 import { draggedTime, type PointDragSpan } from "../helpers";
 
 const DRAG_THRESHOLD_PX = 3;
@@ -49,7 +49,9 @@ export function usePointDrag(point: FretPoint, duration: number) {
         const held = grip.current;
         if (!held) return;
         if (held.time === null && Math.abs(e.clientX - held.originX) < DRAG_THRESHOLD_PX) return;
-        held.time = draggedTime(held, e.clientX);
+        const free = draggedTime(held, e.clientX);
+        const { settings, global } = playerState();
+        held.time = e.altKey ? free : snappedTime(settings.grid, free, global.beatDivision);
         dragged.current = true;
         setDraggedTo(held.time);
       },

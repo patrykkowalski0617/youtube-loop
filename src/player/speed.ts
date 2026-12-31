@@ -55,7 +55,8 @@ export function applySpeedMode(): void {
 
 export function onRateChange(): void {
   const { video } = runtime;
-  if (!video || video.playbackRate <= 0 || isOwnRate(video.playbackRate)) return;
+  if (!video || runtime.listening) return;
+  if (video.playbackRate <= 0 || isOwnRate(video.playbackRate)) return;
   runtime.externalSpeed = video.playbackRate;
   if (!isLooping(playerState()) || !speedActive()) return;
   if (!sameSpeed(video.playbackRate, playerState().currentSpeed)) applySpeed();

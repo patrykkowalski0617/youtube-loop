@@ -5,8 +5,10 @@ import { useLanguage, usePlayerStore, useTranslation, useWatchPage } from "@/hoo
 import { atSpeedTarget } from "@/player";
 import { usePanelStore } from "@/store";
 
+import { BeatFlyout } from "./elements/BeatFlyout";
 import { DrawerItem } from "./elements/DrawerItem";
 import { HistoryControls } from "./elements/HistoryControls";
+import { TaskbarItem } from "./elements/TaskbarItem";
 import { TempoControl } from "./elements/TempoControl";
 import { TempoFlyout } from "./elements/TempoFlyout";
 import { WindowControls } from "./elements/WindowControls";
@@ -33,6 +35,7 @@ export function Taskbar() {
             <Transport />
             <div className="ytloop-task-group">
               <TempoControl />
+              <TaskbarItem id="beat" />
               <WindowControls />
             </div>
           </>
@@ -45,6 +48,7 @@ export function Taskbar() {
         {onVideo ? <HistoryControls /> : null}
       </nav>
       {onVideo ? <TempoFlyout /> : null}
+      {onVideo ? <BeatFlyout /> : null}
     </>
   );
 }

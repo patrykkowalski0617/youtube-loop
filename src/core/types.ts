@@ -33,6 +33,13 @@ export interface FretPoint {
   state: FretboardState | null;
 }
 
+export type BeatDivision = 1 | 2 | 4 | 8;
+
+export interface BeatGrid {
+  beats: number[];
+  downbeats: number[];
+}
+
 export interface Tag {
   name: string;
   hue: number;
@@ -51,6 +58,7 @@ export interface VideoSettings {
   loopReps: number;
   fragments: Fragment[];
   points: FretPoint[];
+  grid: BeatGrid | null;
   tags: string[];
 }
 
@@ -109,5 +117,6 @@ export interface GlobalSettings {
   lastInstrument: WindowId;
   sweptWindows: WindowId[];
   showIntervals: boolean;
+  beatDivision: BeatDivision;
   fragmentListOpen: boolean;
 }

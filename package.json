@@ -66,6 +66,7 @@
   "dependencies": {
     "@patryk/instrument": "*",
     "firebase": "^12.19.0",
+    "onnxruntime-web": "^1.31.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "styled-components": "^6.7.0",

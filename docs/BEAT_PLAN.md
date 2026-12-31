@@ -3,7 +3,7 @@
 Goal: the extension pins chord changes to the right place in a video. Nearest goal: it can
 hear the video and find the beat.
 
-Status: proposed on 2026-12-29, not started.
+Status: S1 to S3 built on 2026-12-31 (v3.33.0), waiting for the user's check. See As built.
 
 ## P1. Hearing the audio
 
@@ -55,3 +55,31 @@ S1 failing moves S3 to A3. S2 can start with audio captured by A3 and does not w
 | U6  | How long B1 and B2 take on one song.                                                          | S2         |
 
 Protected (DRM) videos are out of scope.
+
+## As built
+
+| id  | what was chosen                                                                                                   |
+| --- | ----------------------------------------------------------------------------------------------------------------- |
+| K1  | A2 works: the page-world script keeps what the player appends, the video is sought to the end while paused.       |
+| K2  | B2 with the official `small0` checkpoint exported to ONNX (`src/audio/beat.onnx`, MIT), in an extension iframe.   |
+| K3  | The model's peak picking is replaced by tempo tracking; one constant tempo is used when it fits nearly as well.   |
+| K4  | Ads are told apart by the duration each audio stream declares: the player reports the video's id while one plays. |
+| K5  | Points snap to beats when added or dragged; Alt drags freely.                                                     |
+| K6  | The grid is divided evenly between beats: 1, 2, 4 or 8 parts (1/4 to 1/32). Snapping and the click follow it.     |
+| K7  | The page-world script is built as `.iife.ts`: the ordinary loader imports it late, after audio can be appended.   |
+| K8  | The analyzer frame is a transparent pixel: Chrome starves a `hidden` cross-origin frame and decoding took ~100x.  |
+
+The division is a user preference, not part of a video's grid. Parts are not detected in the
+recording, so swing and triplet feel are not followed: a ternary song needs a 3-part division,
+which is not there yet. Chords change on a beat far more often than between beats, so 1/4 is
+the default.
+
+Checked in headless Chrome against a local stand-in for the watch page, feeding a recorded
+306 s audio stream through MediaSource. Not checked on youtube.com itself: a browser that
+announces automation stops buffering there after about a minute.
+
+The model was exported with `torch.onnx.export` (opset 17, legacy exporter, input `spect`
+of shape 1 x 1500 x 128, outputs `beat` and `downbeat` after a sigmoid). `core/logMel.ts`
+reproduces the checkpoint's spectrogram and `core/modelChunks.ts` its chunking.
+
+Still open: S4 and S5 (chords), and tests for the new modules once the behaviour is confirmed.

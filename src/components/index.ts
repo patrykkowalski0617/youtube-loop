@@ -1,5 +1,6 @@
 export * from "./AccountRow";
 export * from "./BarList";
+export * from "./BeatPanel";
 export * from "./Chart";
 export * from "./ChordWindow";
 export * from "./Drawer";

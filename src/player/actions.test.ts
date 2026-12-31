@@ -400,7 +400,7 @@ describe("loading", () => {
   it("loads the settings and the stats of a video and resets its history", async () => {
     setPlayerState({
       statsUndo: emptyStats(),
-      markHistory: { ...emptyHistory(), past: [{ fragments: [FRAGMENT], points: [] }] },
+      markHistory: { ...emptyHistory(), past: [{ fragments: [FRAGMENT], points: [], grid: null }] },
     });
     await loadForVideo(VIDEO_ID);
     expect(playerState().videoId).toBe(VIDEO_ID);

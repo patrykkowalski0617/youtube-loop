@@ -11,6 +11,7 @@ export interface Runtime {
   desiredPlayState: PlayState | null;
   loopRateMin: number;
   reachedPointId: string | null;
+  listening: boolean;
 }
 
 export const runtime: Runtime = {
@@ -22,4 +23,5 @@ export const runtime: Runtime = {
   desiredPlayState: null,
   loopRateMin: Number.POSITIVE_INFINITY,
   reachedPointId: null,
+  listening: false,
 };

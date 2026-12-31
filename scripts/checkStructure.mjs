@@ -9,7 +9,7 @@ const COMPANION_FOLDERS = new Set(["elements", "hooks", "helpers"]);
 const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
 const CAMEL = /^[a-z][A-Za-z0-9]*$/;
 const HOOK = /^use[A-Z][A-Za-z0-9]*$/;
-const STEM_SUFFIXES = [".test", ".d"];
+const STEM_SUFFIXES = [".test", ".d", ".iife"];
 
 const problems = [];
 const report = (path, message) => problems.push(`${relative(".", path)}: ${message}`);

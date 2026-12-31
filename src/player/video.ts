@@ -25,12 +25,14 @@ const notePlaying = (): void => {
 };
 
 const onPlay = (): void => {
+  if (runtime.listening) return;
   restartSpentRun();
   markResumed();
   notePlaying();
 };
 
 const onPause = (): void => {
+  if (runtime.listening) return;
   markPaused();
   notePlaying();
 };

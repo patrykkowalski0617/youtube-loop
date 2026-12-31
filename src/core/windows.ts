@@ -1,9 +1,17 @@
 import { normalizeSpotValue, type PanelSpot } from "./panelPosition";
 
-export const WINDOW_IDS = ["fragments", "fretboard", "piano", "tempo", "chord", "shape"] as const;
+export const WINDOW_IDS = [
+  "fragments",
+  "fretboard",
+  "piano",
+  "tempo",
+  "beat",
+  "chord",
+  "shape",
+] as const;
 
 export type WindowId = (typeof WINDOW_IDS)[number];
-export const DOCKED_IDS = ["fragments", "fretboard", "piano", "tempo"] as const;
+export const DOCKED_IDS = ["fragments", "fretboard", "piano", "tempo", "beat"] as const;
 export const PICKER_IDS: readonly WindowId[] = ["chord", "shape"];
 export const TASK_ITEM_IDS = ["fragments", "fretboard", "piano"] as const;
 
@@ -40,6 +48,7 @@ export const defaultWindows = (): WindowLayout => ({
   fretboard: prefs("open"),
   piano: prefs("closed"),
   tempo: prefs("closed"),
+  beat: prefs("closed"),
   chord: prefs("closed"),
   shape: prefs("closed"),
 });

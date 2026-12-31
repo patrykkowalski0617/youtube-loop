@@ -1,4 +1,4 @@
-import { FRAGMENTS_SVG, FRETBOARD_SVG, PIANO_SVG, TEMPO_SVG } from "@/components/ui";
+import { BEAT_SVG, FRAGMENTS_SVG, FRETBOARD_SVG, PIANO_SVG, TEMPO_SVG } from "@/components/ui";
 import { type DOCKED_IDS } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { toggleWindow } from "@/player";
@@ -11,6 +11,7 @@ const ICONS: Record<DockedId, { __html: string }> = {
   fretboard: { __html: FRETBOARD_SVG },
   piano: { __html: PIANO_SVG },
   tempo: { __html: TEMPO_SVG },
+  beat: { __html: BEAT_SVG },
 };
 
 export function TaskbarItem({ id, label }: { id: DockedId; label?: string }) {

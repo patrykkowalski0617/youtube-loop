@@ -13,6 +13,7 @@ import { singleModuleInstance } from "./scripts/singleModuleInstance.mjs";
 
 const RELEASE_DIR = "release";
 const DEV_PORT = 5190;
+const ANALYZER_PAGE = "src/audio/analyzer.html";
 
 export const SHARED_DEPENDENCIES = ["react", "react-dom", "styled-components", "zustand"];
 
@@ -43,5 +44,6 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     sourcemap: false,
+    rollupOptions: { input: { analyzer: ANALYZER_PAGE } },
   },
 });

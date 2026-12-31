@@ -1,3 +1,4 @@
+import { normalizeDivision, normalizeGrid } from "./beatGrid";
 import {
   DEFAULT_CONST_SPEED,
   DEFAULT_LOOP_REPS,
@@ -31,6 +32,7 @@ export const defaultVideoSettings = (): VideoSettings => ({
   loopReps: DEFAULT_LOOP_REPS,
   fragments: [],
   points: [],
+  grid: null,
   tags: [],
 });
 
@@ -41,6 +43,7 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   lastInstrument: "fretboard",
   sweptWindows: [],
   showIntervals: false,
+  beatDivision: 1,
   fragmentListOpen: false,
 });
 
@@ -67,6 +70,7 @@ export function normalizeVideoSettings(raw: unknown): VideoSettings {
     loopReps: clampReps(numberOr(r.loopReps, d.loopReps)),
     fragments: normalizeFragments(r.fragments),
     points: normalizePoints(r.points),
+    grid: normalizeGrid(r.grid),
     tags: normalizeTagNames(r.tags),
   };
 }
@@ -80,6 +84,7 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     lang: typeof r.lang === "string" ? r.lang : d.lang,
     windows: normalizeWindows(r.windows, { x: r.panelX, y: r.panelY }),
     showIntervals: booleanOr(r.showIntervals, d.showIntervals),
+    beatDivision: normalizeDivision(r.beatDivision),
     fragmentListOpen: booleanOr(r.fragmentListOpen, d.fragmentListOpen),
     lastInstrument: normalizeInstrument(r.lastInstrument),
     sweptWindows: normalizeWindowIds(r.sweptWindows),
@@ -100,6 +105,7 @@ export function pickVideoSettings(s: VideoSettings): VideoSettings {
     loopReps: s.loopReps,
     fragments: s.fragments,
     points: s.points,
+    grid: s.grid,
     tags: s.tags,
   };
 }

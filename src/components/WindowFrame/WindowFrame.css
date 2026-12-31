@@ -48,6 +48,19 @@
   width: calc(var(--panel-width) + 2 * var(--space-4));
 }
 
+.ytloop-window-beat {
+  bottom: calc(anchor(--ytloop-dock-beat top, 0px) + var(--space-3));
+  left: var(
+    --ytloop-dock-left,
+    clamp(
+      var(--space-4),
+      anchor(--ytloop-dock-beat center, 0px) - var(--panel-width) / 2 - var(--space-4),
+      100vw - var(--panel-width) - 3 * var(--space-4)
+    )
+  );
+  width: calc(var(--panel-width) + 2 * var(--space-4));
+}
+
 .ytloop-window * {
   box-sizing: border-box;
 }

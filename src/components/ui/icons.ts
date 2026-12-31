@@ -41,6 +41,10 @@ export const MINIMIZE_SVG = svg("M6 17h12v2H6z");
 
 export const CHEVRON_SVG = svg("M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z");
 
+export const BEAT_SVG = svg(
+  "M9.2 3h5.6l3.7 18h-13zm1.6 2-2.2 11h6.8l-.9-4.6-2.7 3.5-1.4-1.1 3.5-4.5-.8-4.3zM8.2 18l-.2 1h8l-.2-1z",
+);
+
 export const TEMPO_SVG = svg(
   "M12 4a10 10 0 0 0-8.66 15h17.32A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.42 11H4.58A8 8 0 0 1 12 6zm4.5 2.5-5.6 4.1a1.5 1.5 0 1 0 2.1 2.1z",
 );

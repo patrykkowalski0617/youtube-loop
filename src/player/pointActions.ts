@@ -3,6 +3,7 @@ import {
   isOutsideLoop,
   pointNear,
   roundToStep,
+  snappedTime,
   withoutPoint,
   withPoint,
   withPointMoved,
@@ -19,8 +20,9 @@ import { isLooping, playerState } from "./store";
 export function addPointAtCurrentTime(): void {
   const { video } = runtime;
   if (!video) return;
-  const time = roundToStep(video.currentTime);
-  const current = playerState().settings.points;
+  const { settings, global } = playerState();
+  const current = settings.points;
+  const time = snappedTime(settings.grid, roundToStep(video.currentTime), global.beatDivision);
   const next = withPoint(current, time);
   if (next !== current) commitMarks({ points: next }, true);
   const added = pointNear(next, time);

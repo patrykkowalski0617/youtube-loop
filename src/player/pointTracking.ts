@@ -12,7 +12,7 @@ export function forgetReachedPoint(): void {
 }
 
 export function followPoints(time: number | null): void {
-  if (time == null) return;
+  if (time == null || runtime.listening) return;
   const reached = pointAt(playerState().settings.points, time)?.id ?? null;
   if (reached === runtime.reachedPointId) return;
   runtime.reachedPointId = reached;

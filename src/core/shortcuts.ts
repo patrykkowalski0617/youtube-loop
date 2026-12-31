@@ -1,5 +1,5 @@
 export type ShortcutCode =
-  "Space" | "KeyR" | "KeyS" | "KeyP" | "BracketLeft" | "BracketRight" | "KeyZ" | "KeyY";
+  "Space" | "KeyR" | "KeyS" | "KeyP" | "KeyB" | "BracketLeft" | "BracketRight" | "KeyZ" | "KeyY";
 
 export type ShortcutAction =
   | "playFromStart"
@@ -8,6 +8,7 @@ export type ShortcutAction =
   | "setStart"
   | "setEnd"
   | "addPoint"
+  | "tapBeat"
   | "undo"
   | "redo";
 
@@ -39,6 +40,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
   { action: "setStart", chords: [plain("BracketLeft")] },
   { action: "setEnd", chords: [plain("BracketRight")] },
   { action: "addPoint", chords: [plain("KeyP")] },
+  { action: "tapBeat", chords: [plain("KeyB")] },
   { action: "undo", chords: [withCtrl("KeyZ")] },
   { action: "redo", chords: [withCtrl("KeyZ", true), withCtrl("KeyY")] },
 ];

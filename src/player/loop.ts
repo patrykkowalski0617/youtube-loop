@@ -169,7 +169,7 @@ const inLoopPass = (): boolean => {
 export function onTimeUpdate(): void {
   const { video, inTail } = runtime;
   const { settings, global } = playerState();
-  if (!video) return;
+  if (!video || runtime.listening) return;
   followPoints(video.currentTime);
   practiceTick(inLoopPass());
   if (!isLooping(playerState()) || inTail) return;

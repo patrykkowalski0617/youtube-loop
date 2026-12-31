@@ -93,6 +93,16 @@
         "1.00×"
       </span>
     </button>
+    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="beat" title="Beat">
+      <span aria-hidden="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M9.2 3h5.6l3.7 18h-13zm1.6 2-2.2 11h6.8l-.9-4.6-2.7 3.5-1.4-1.1 3.5-4.5-.8-4.3zM8.2 18l-.2 1h8l-.2-1z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="ytloop-task-label">
+        "Beat"
+      </span>
+    </button>
     <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="fragments" title="Fragments">
       <span aria-hidden="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
