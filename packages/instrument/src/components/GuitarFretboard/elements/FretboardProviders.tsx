@@ -1,7 +1,6 @@
 import { type JSX, type ReactNode } from "react";
 
 import {
-  FretboardControllerContext,
   FretboardDisplayContext,
   FretboardEventsContext,
   type FretboardEventsApi,
@@ -9,7 +8,6 @@ import {
   FretboardRangeContext,
   FretboardShapeContext,
 } from "#components/GuitarFretboard/hooks";
-import type { FretboardController } from "#components/GuitarFretboard/helpers/createFretboardController";
 import type {
   FretboardDisplayView,
   FretboardMarks,
@@ -18,7 +16,6 @@ import type {
 } from "#components/GuitarFretboard/types";
 
 interface FretboardProvidersProps {
-  controller: FretboardController;
   state: FretboardShapeState;
   rangeView: FretboardRangeView;
   displayView: FretboardDisplayView;
@@ -28,7 +25,6 @@ interface FretboardProvidersProps {
 }
 
 export function FretboardProviders({
-  controller,
   state,
   rangeView,
   displayView,
@@ -37,7 +33,6 @@ export function FretboardProviders({
   children,
 }: FretboardProvidersProps): JSX.Element {
   return (
-    <FretboardControllerContext.Provider value={controller}>
       <FretboardShapeContext.Provider value={state}>
         <FretboardRangeContext.Provider value={rangeView}>
           <FretboardDisplayContext.Provider value={displayView}>
@@ -49,6 +44,5 @@ export function FretboardProviders({
           </FretboardDisplayContext.Provider>
         </FretboardRangeContext.Provider>
       </FretboardShapeContext.Provider>
-    </FretboardControllerContext.Provider>
   );
 }

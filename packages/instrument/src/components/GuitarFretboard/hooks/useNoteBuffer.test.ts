@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { act, renderHook } from "@testing-library/react";
 
 import type { SegmentRange } from "#types";
@@ -11,12 +11,8 @@ import {
 } from "#test/fretboardHarness";
 
 import { computeBrickGrid } from "../helpers/computeBrickGrid";
-import { createFretboardController } from "../helpers/createFretboardController";
 import type { GeneratedShape } from "./useGeneratedShape";
-import { useNoteBufferSync } from "./useNoteBufferSync";
-
-const show = vi.fn();
-const controller = createFretboardController();
+import { useNoteBuffer } from "./useNoteBuffer";
 
 const grid = computeBrickGrid({
   unifiedMusicKeysDataKey: "C",
@@ -46,8 +42,7 @@ const initial: Props = {
 const mount = () =>
   renderHook(
     ({ shape, range, visibleStrings, editable }: Props) =>
-      useNoteBufferSync(
-        controller,
+      useNoteBuffer(
         shape,
         useFretboardHarness((s) => s.state),
         {
@@ -71,11 +66,7 @@ const mount = () =>
     { initialProps: initial },
   );
 
-const painted = () => show.mock.calls.at(-1)![0];
-
 beforeEach(() => {
-  show.mockClear();
-  controller.setState({ show });
   resetFretboardHarness();
   setHarnessShape({
     unifiedMusicKeysDataKey: "C",
@@ -85,80 +76,57 @@ beforeEach(() => {
   });
 });
 
-describe("useNoteBufferSync", () => {
-  it("paints the neck as soon as the fretboard is shown", () => {
-    mount();
+describe("useNoteBuffer", () => {
+  it("holds the notes on the very first render", () => {
+    const { result } = mount();
 
-    expect(show).toHaveBeenCalledTimes(1);
-    expect(painted().grid).toBe(grid);
+    expect(result.current.grid).toBe(grid);
+    expect(result.current.baseChordKeys.size).toBeGreaterThan(0);
   });
 
-  it("paints what the pickers are currently set to", () => {
-    setHarnessShape({ unifiedMusicKeysDataKey: "A" });
-    mount();
+  it.each<[string, Partial<Props>]>([
+    ["the fret window moves", { range: MOVED }],
+    ["the learner hides some strings", { visibleStrings: [0, 1, 2, 3] }],
+    ["an exercise takes the neck over", { editable: false }],
+    ["the shape is generated anew", { shape: grid.map((row) => [...row]) }],
+  ])("has new notes in the same render when %s", (_, change) => {
+    const { result, rerender } = mount();
+    const before = result.current;
 
-    expect(painted().baseChordKeys.size).toBeGreaterThan(0);
+    rerender({ ...initial, ...change });
+
+    expect(result.current).not.toBe(before);
   });
 
-  it("repaints when the fret window moves", () => {
-    const { rerender } = mount();
-
-    rerender({ ...initial, range: MOVED });
-
-    expect(show).toHaveBeenCalledTimes(2);
-  });
-
-  it("repaints when the learner hides some strings", () => {
-    const { rerender } = mount();
-
-    rerender({ ...initial, visibleStrings: [0, 1, 2, 3] });
-
-    expect(show).toHaveBeenCalledTimes(2);
-  });
-
-  it("repaints when an exercise takes the neck over", () => {
-    const { rerender } = mount();
-
-    rerender({ ...initial, editable: false });
-
-    expect(show).toHaveBeenCalledTimes(2);
-  });
-
-  it("paints for the board as editable or not as it was told", () => {
+  it("marks a doubled note only on an editable board", () => {
     const shapeWide = { start: 5, end: 5 + _4 };
-    const { rerender } = mount();
+    const { result, rerender } = mount();
 
     rerender({ ...initial, range: shapeWide });
-    expect(painted().duplicateNoteId).toBe("E-4");
+    expect(result.current.duplicateNoteId).toBe("E-4");
 
     rerender({ ...initial, range: shapeWide, editable: false });
-    expect(painted().duplicateNoteId).toBeNull();
+    expect(result.current.duplicateNoteId).toBeNull();
   });
 
-  it("repaints on a freshly generated shape", () => {
-    const { rerender } = mount();
-
-    rerender({ ...initial, shape: grid.map((row) => [...row]) });
-
-    expect(show).toHaveBeenCalledTimes(2);
-  });
-
-  it("leaves the buffer to the playback while the sequence is running", () => {
-    const { rerender } = mount();
+  it("holds still while the sequence is running, and catches up after", () => {
+    const { result, rerender } = mount();
     act(() => useFretboardHarness.setState({ isPlaying: true }));
-    show.mockClear();
+    const held = result.current;
 
     rerender({ ...initial, range: MOVED });
+    expect(result.current).toBe(held);
 
-    expect(show).not.toHaveBeenCalled();
+    act(() => useFretboardHarness.setState({ isPlaying: false }));
+    expect(result.current).not.toBe(held);
   });
 
-  it("paints nothing itself while stopped and untouched", () => {
-    mount();
-    show.mockClear();
+  it("stays the same object when only the hover changes", () => {
+    const { result } = mount();
+    const before = result.current;
 
     act(() => setHarnessMarks({ hoverNoteId: "C-4" }));
 
-    expect(show).not.toHaveBeenCalled();
+    expect(result.current).toBe(before);
   });
 });

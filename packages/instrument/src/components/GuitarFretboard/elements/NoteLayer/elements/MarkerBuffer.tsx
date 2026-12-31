@@ -1,4 +1,4 @@
-import { memo, type JSX, type RefObject } from "react";
+import { memo, type JSX } from "react";
 
 import type { NoteBufferPayload } from "#components/GuitarFretboard";
 import * as C from "../../FretboardCell/parts";
@@ -6,15 +6,11 @@ import * as S from "../parts";
 
 interface MarkerBufferProps {
   buffer: NoteBufferPayload;
-  layerRef: RefObject<HTMLDivElement | null>;
 }
 
-function MarkerBufferInner({
-  buffer,
-  layerRef,
-}: MarkerBufferProps): JSX.Element {
+function MarkerBufferInner({ buffer }: MarkerBufferProps): JSX.Element {
   return (
-    <S.MarkerOverlay ref={layerRef}>
+    <S.MarkerOverlay>
       {buffer.grid.map((rowNotes, stringIndex) => (
         <S.NoteRow key={stringIndex}>
           {rowNotes.map((_, fretIndex) => (

@@ -68,12 +68,7 @@ export function PageInstrument() {
             }}
           >
             {id === "fretboard" ? (
-              <FretboardBoard
-                key={point?.id ?? "blank"}
-                point={point}
-                preview={preview}
-                targets={targets}
-              />
+              <FretboardBoard point={point} preview={preview} targets={targets} />
             ) : (
               <PianoBoard point={point} preview={preview} targets={targets} />
             )}

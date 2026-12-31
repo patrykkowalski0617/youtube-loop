@@ -6,14 +6,25 @@ import type { FretboardCoordinate } from "#data";
 import { markToneColor, PLAYED_TONE_PROPERTY } from "#components/ui";
 
 import { createFretboardController } from "../helpers/createFretboardController";
-import type { NoteTone } from "../types";
+import type { NoteBufferPayload, NoteTone } from "../types";
 import { usePlayingNoteHighlight } from "./usePlayingNoteHighlight";
 
 const controller = createFretboardController();
 
-function Board() {
+const payload = (): NoteBufferPayload => ({
+  grid: [],
+  paint: new Map(),
+  hiddenKeys: new Set(),
+  baseChordKeys: new Set(),
+  playableChordKeys: new Set(),
+  duplicateNoteId: null,
+});
+
+const BUFFER = payload();
+
+function Board({ buffer = BUFFER }: { buffer?: NoteBufferPayload }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  usePlayingNoteHighlight(controller, rootRef);
+  usePlayingNoteHighlight(controller, rootRef, buffer);
   return (
     <div ref={rootRef}>
       <div data-note-cell="0-5" />
@@ -25,7 +36,7 @@ function Board() {
 
 function TwoBoards() {
   const rootRef = useRef<HTMLDivElement>(null);
-  usePlayingNoteHighlight(controller, rootRef);
+  usePlayingNoteHighlight(controller, rootRef, BUFFER);
   return (
     <>
       <div ref={rootRef} data-board="own">
@@ -102,7 +113,7 @@ describe("usePlayingNoteHighlight", () => {
     expect(marked(container)).toEqual([]);
   });
 
-  it("lights the played coordinate in every buffer that holds it", () => {
+  it("lights the played coordinate in every cell that holds it", () => {
     const { container } = render(<Board />);
 
     play([0, 5]);
@@ -128,15 +139,15 @@ describe("usePlayingNoteHighlight", () => {
     expect(lit(container)).toEqual([]);
   });
 
-  it("re-asserts the highlight after the buffers repaint", () => {
-    const { container } = render(<Board />);
+  it("re-asserts the highlight after the notes repaint", () => {
+    const { container, rerender } = render(<Board />);
 
     play([1, 7]);
     container
       .querySelectorAll("[data-playing]")
       .forEach((el) => el.removeAttribute("data-playing"));
 
-    act(() => controller.getState().reveal());
+    rerender(<Board buffer={payload()} />);
 
     expect(lit(container)).toEqual(["1-7"]);
   });
@@ -163,7 +174,7 @@ describe("usePlayingNoteHighlight", () => {
     ).toHaveLength(0);
   });
 
-  it("leaves the note lit when something other than the buffers changes", () => {
+  it("leaves the note lit when something other than the notes changes", () => {
     const { container } = render(<Board />);
 
     play([1, 7]);

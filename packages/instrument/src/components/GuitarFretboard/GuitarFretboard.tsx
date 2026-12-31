@@ -15,7 +15,7 @@ import {
   useFretboardScroll,
   useFretboardShapeValue,
   useFretboardViewValues,
-  useNoteBufferSync,
+  useNoteBuffer,
   usePlaybackStableShape,
   usePlayingNoteHighlight,
   useStringRangeDrag,
@@ -78,7 +78,12 @@ export function GuitarFretboard({
     displayView.isPlaying,
     displayView.editable,
   );
-  useNoteBufferSync(controller, generatedShape, state, rangeView, displayView);
+  const noteBuffer = useNoteBuffer(
+    generatedShape,
+    state,
+    rangeView,
+    displayView,
+  );
   const { allBoxes, inRangeBoxes } = useBoxMarkers(
     rangeView.shown,
     state.unifiedMusicKeysDataKey,
@@ -92,11 +97,10 @@ export function GuitarFretboard({
     events.onVisibleStringsChange,
   );
 
-  usePlayingNoteHighlight(controller, scrollRef);
+  usePlayingNoteHighlight(controller, scrollRef, noteBuffer);
 
   return (
     <FretboardProviders
-      controller={controller}
       state={state}
       rangeView={rangeView}
       displayView={displayView}
@@ -129,7 +133,7 @@ export function GuitarFretboard({
                   ))}
                   <S.FretboardShadow />
                   <FretboardDotMarkers />
-                  <NoteLayer />
+                  <NoteLayer buffer={noteBuffer} />
                   {overlay && <S.Overlay>{overlay}</S.Overlay>}
                 </S.Fretboard>
               </S.FretboardWrapper>

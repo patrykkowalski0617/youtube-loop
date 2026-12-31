@@ -1,19 +1,19 @@
-import { useLayoutEffect } from "react";
+import { useMemo } from "react";
 
-import { type FretboardController } from "../helpers/createFretboardController";
 import { noteBufferPayload } from "../helpers/noteBufferPayload";
 import type {
   FretboardDisplayView,
   FretboardRangeView,
   FretboardShapeState,
+  NoteBufferPayload,
   Paint,
 } from "../types";
 import type { GeneratedShape } from "./useGeneratedShape";
+import { useHeldWhile } from "./useHeldWhile";
 
 const NO_PAINT: Paint = new Map();
 
-export const useNoteBufferSync = (
-  controller: FretboardController,
+export const useNoteBuffer = (
   generatedShape: GeneratedShape[][],
   state: FretboardShapeState,
   { shown, played }: FretboardRangeView,
@@ -23,10 +23,9 @@ export const useNoteBufferSync = (
     editable,
     fingeringVariant,
   }: FretboardDisplayView,
-) => {
-  useLayoutEffect(() => {
-    if (isPlaying) return;
-    controller.getState().show(
+): NoteBufferPayload => {
+  const live = useMemo(
+    () =>
       noteBufferPayload(state, generatedShape, NO_PAINT, {
         shown,
         played,
@@ -34,16 +33,16 @@ export const useNoteBufferSync = (
         editable,
         fingeringVariant,
       }),
-    );
-  }, [
-    generatedShape,
-    state,
-    isPlaying,
-    controller,
-    shown,
-    played,
-    visibleStrings,
-    editable,
-    fingeringVariant,
-  ]);
+    [
+      generatedShape,
+      state,
+      shown,
+      played,
+      visibleStrings,
+      editable,
+      fingeringVariant,
+    ],
+  );
+
+  return useHeldWhile(live, isPlaying);
 };

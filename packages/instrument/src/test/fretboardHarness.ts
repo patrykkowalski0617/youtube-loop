@@ -52,7 +52,6 @@ export function FretboardHarness({ children }: { children: ReactNode }) {
   const { rangeView, displayView } = useFretboardViewValues(view);
 
   return createElement(FretboardProviders, {
-    controller: harnessController,
     state: useFretboardShapeValue(state),
     rangeView,
     displayView,

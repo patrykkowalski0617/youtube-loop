@@ -2,8 +2,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { type FretRange } from "@/core";
 
-export function useDraggedRange(save: (range: FretRange) => void) {
-  const [draft, setDraft] = useState<FretRange | null>(null);
+interface Draft {
+  pointId: string | null;
+  range: FretRange;
+}
+
+export function useDraggedRange(pointId: string | null, save: (range: FretRange) => boolean) {
+  const [draft, setDraft] = useState<Draft | null>(null);
   const dragged = useRef<FretRange | null>(null);
   const latestSave = useRef(save);
   useEffect(() => {
@@ -12,7 +17,7 @@ export function useDraggedRange(save: (range: FretRange) => void) {
   useEffect(() => {
     const release = (): void => {
       if (!dragged.current) return;
-      latestSave.current(dragged.current);
+      if (latestSave.current(dragged.current)) setDraft(null);
       dragged.current = null;
     };
     window.addEventListener("pointerup", release);
@@ -22,7 +27,7 @@ export function useDraggedRange(save: (range: FretRange) => void) {
   }, []);
   const drag = (next: FretRange): void => {
     dragged.current = next;
-    setDraft(next);
+    setDraft({ pointId, range: next });
   };
-  return { draft, drag };
+  return { draft: draft?.pointId === pointId ? draft.range : null, drag };
 }

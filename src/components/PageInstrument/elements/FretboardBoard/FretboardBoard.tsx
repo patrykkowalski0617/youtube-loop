@@ -33,8 +33,10 @@ export function FretboardBoard({ point, preview, targets }: FretboardBoardProps)
   const shownRange = state?.range ?? FULL_NECK;
   const paint = getTargetPaint(board, shownRange, targets);
   const editing = useBoardEditing(point, preview);
-  const { draft, drag } = useDraggedRange((range) => {
-    if (point && state) setPointState(point.id, { ...state, range });
+  const { draft, drag } = useDraggedRange(point?.id ?? null, (range) => {
+    if (!point || !state) return false;
+    setPointState(point.id, { ...state, range });
+    return true;
   });
   return (
     <PackageSurface>

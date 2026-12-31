@@ -2,7 +2,6 @@ import styled, { css } from "styled-components";
 
 import { fretboardRPadding } from "../../parts";
 import { borderHalo, keyTonalityHalo, stringMask } from "../../mixins";
-import { HIDDEN_BUFFER_OPACITY } from "./constants";
 
 const overlayGeometry = css`
   position: absolute;
@@ -14,8 +13,6 @@ const overlayGeometry = css`
   flex-direction: column;
   pointer-events: none;
   transform: translateZ(0);
-  will-change: opacity;
-  opacity: ${HIDDEN_BUFFER_OPACITY};
 `;
 
 export const NoteOverlay = styled.div`

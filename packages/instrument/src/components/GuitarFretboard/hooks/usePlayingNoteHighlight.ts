@@ -1,9 +1,9 @@
-import { useEffect, type RefObject } from "react";
+import { useLayoutEffect, type RefObject } from "react";
 
 import { markToneColor, PLAYED_TONE_PROPERTY, PLAYING_MARK_ATTRIBUTE } from "#components/ui";
 
 import { type FretboardController } from "../helpers/createFretboardController";
-import type { NoteTone } from "../types";
+import type { NoteBufferPayload, NoteTone } from "../types";
 
 const PLAYING_ATTRIBUTE = "data-playing";
 
@@ -22,8 +22,9 @@ const dropTheMark = (cell: Element): void => {
 export const usePlayingNoteHighlight = (
   controller: FretboardController,
   rootRef: RefObject<HTMLElement | null>,
+  buffer: NoteBufferPayload,
 ) => {
-  useEffect(() => {
+  useLayoutEffect(() => {
     let currentCell: string | null = null;
     let currentTone: NoteTone | null = null;
 
@@ -68,23 +69,9 @@ export const usePlayingNoteHighlight = (
 
     const unsubscribePlaying = controller.subscribe((s) => s.playing, apply);
 
-    const unsubscribeBuffers = controller.subscribe(
-      (s) => [s.bufferA, s.bufferB, s.frontIsA] as const,
-      () => {
-        const cell = currentCell;
-        const tone = currentTone;
-        currentCell = null;
-        write(cell, tone);
-      },
-      {
-        equalityFn: (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2],
-      },
-    );
-
     return () => {
       unsubscribePlaying();
-      unsubscribeBuffers();
       write(null, null);
     };
-  }, [controller, rootRef]);
+  }, [controller, rootRef, buffer]);
 };

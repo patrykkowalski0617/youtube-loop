@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { Profiler, type ReactElement } from "react";
+import { describe, expect, it, vi } from "vitest";
 import { act, render } from "@testing-library/react";
 
 import { harnessController } from "#test/fretboardHarness";
@@ -68,8 +69,6 @@ const redrawnBy = (change: () => void) => {
   return { ...counts };
 };
 
-beforeEach(() => harnessController.setState({ frontIsA: true }));
-
 describe("GuitarFretboard redraws", { timeout: 30_000 }, () => {
   it("draws nothing again when it is rendered with the same things", () => {
     const view = render(board());
@@ -124,5 +123,60 @@ describe("GuitarFretboard redraws", { timeout: 30_000 }, () => {
           .play({ coordinate: [1, 8], tone: "target" }),
       ),
     ).toEqual({ notes: 0, cells: 0 });
+  });
+});
+
+const NEXT_STATE = { ...STATE, baseChordDataKey: "BaseChord5" } as const;
+
+const commitsOf = (element: ReactElement, next: ReactElement) => {
+  const commits = vi.fn();
+  const profiled = (child: ReactElement) => (
+    <Profiler id="neck" onRender={commits}>
+      {child}
+    </Profiler>
+  );
+  const view = render(profiled(element));
+  const before = view.container.textContent;
+  commits.mockClear();
+
+  view.rerender(profiled(next));
+
+  return {
+    commits: commits.mock.calls.length,
+    text: view.container.textContent,
+    before,
+  };
+};
+
+describe("golden rule: the neck is drawn in one pass", { timeout: 30_000 }, () => {
+  const changes: [string, ReactElement][] = [
+    [
+      "another chord and shape",
+      <GuitarFretboard
+        key="same"
+        controller={harnessController}
+        state={NEXT_STATE}
+        range={RANGE}
+        editable={false}
+        shapeSelector={false}
+      />,
+    ],
+    ["another fret window", board({}, { start: 3, end: 8 })],
+    ["new paint", board({ paint: new Map([["1-8", { tone: "target" }]]) })],
+  ];
+
+  it.each(changes)("commits once for %s", (_, next) => {
+    expect(commitsOf(board(), next).commits).toBe(1);
+  });
+
+  it("shows the new notes in that one commit", () => {
+    const view = render(board({}, { start: 3, end: 8 }));
+    const fresh = view.container.textContent;
+    view.unmount();
+
+    const moved = commitsOf(board(), board({}, { start: 3, end: 8 }));
+
+    expect(moved.text).toBe(fresh);
+    expect(moved.text).not.toBe(moved.before);
   });
 });

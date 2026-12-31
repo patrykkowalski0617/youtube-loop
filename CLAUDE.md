@@ -39,6 +39,24 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 Every folder has an `index.ts` that only re-exports (`export *`). Import a unit
 through its folder (`../core`), never through a deep path.
 
+## Golden rule: the instrument answers in one frame
+
+Absolute, and above every other goal. When playback reaches a point, or
+anything else gives the neck or the piano something to show, all of it is on
+screen at once: one render pass, one commit, before the next paint.
+
+- What is drawn is computed during render from the current state. No
+  `useEffect` or `useLayoutEffect` that sets state or writes a store on the way
+  from a point to the pixels, and no second buffer filled after the first pass.
+- A change of point updates the mounted board. Never remount it (no `key` that
+  changes with the point, chord or shape).
+- No transition, delay, animation, lazy load or async step on the appearance of
+  notes.
+- A callback ref that sets state has a stable identity.
+- Guarded by `packages/instrument/.../GuitarFretboard.renders.test.tsx` and
+  `src/components/PageInstrument/PageInstrument.test.tsx`. A change on this path
+  extends these tests; neither is ever loosened to let a change through.
+
 ## Before you change anything
 
 - Read a file before editing it. Grep for every caller before modifying a function.
