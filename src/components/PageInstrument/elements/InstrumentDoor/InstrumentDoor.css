@@ -32,6 +32,7 @@
   transform: translateY(calc((cos(var(--ytloop-door)) - 1) * 100%)) rotateX(var(--ytloop-door));
   transform-origin: 50% 100%;
   filter: brightness(calc(1 - sin(var(--ytloop-door)) * var(--door-shade)));
+  opacity: calc(cos(var(--ytloop-door)) * var(--door-fade));
   animation: ytloop-door-down var(--duration-door) var(--ease-door-down) both;
 }
 
@@ -78,13 +79,19 @@
 
 @keyframes ytloop-neck-down {
   0% {
+    opacity: 0;
     transform: perspective(var(--door-perspective)) translateY(-100%) rotateX(90deg);
     filter: brightness(calc(1 - 1 * var(--door-shade)));
   }
 
   10% {
+    opacity: 0.67;
     transform: perspective(var(--door-perspective)) translateY(-50%) rotateX(60deg);
     filter: brightness(calc(1 - 0.87 * var(--door-shade)));
+  }
+
+  19% {
+    opacity: 1;
   }
 
   28% {
@@ -119,12 +126,18 @@
     filter: brightness(calc(1 - 0.5 * var(--door-shade)));
   }
 
+  81% {
+    opacity: 1;
+  }
+
   90% {
+    opacity: 0.67;
     transform: perspective(var(--door-perspective)) translateY(-50%) rotateX(60deg);
     filter: brightness(calc(1 - 0.87 * var(--door-shade)));
   }
 
   100% {
+    opacity: 0;
     transform: perspective(var(--door-perspective)) translateY(-100%) rotateX(90deg);
     filter: brightness(calc(1 - 1 * var(--door-shade)));
   }
