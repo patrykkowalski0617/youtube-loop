@@ -1,6 +1,5 @@
 export * from "./useChipAngles";
 export * from "./useChipTints";
-export * from "./useChordDegreeRing";
 export * from "./useChordDial";
 export * from "./useChordDialEvents";
 export * from "./useChordDialView";

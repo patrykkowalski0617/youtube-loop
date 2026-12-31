@@ -1,6 +1,5 @@
 import { type CSSProperties } from "react";
 import { useMediaQuery } from "#hooks";
-import { useTranslation } from "#i18n";
 
 import { DEGREES_PER_POSITION } from "../../constants";
 import { chipAngleOf } from "../../helpers";
@@ -27,7 +26,6 @@ export function OuterRing() {
   const rimmed = useChordDialView().chipRole === "rim";
   const hoveredChordSlot = useHoveredChordSlot();
   const canHover = useMediaQuery("(hover: hover)");
-  const t = useTranslation();
   const { preview, clearPreview } = useChordPreview();
   const isSelected = useSelectedChip();
 
@@ -55,8 +53,8 @@ export function OuterRing() {
         />
       )}
 
-      {chips.map(({ id, slot, label, isBorrowed, degree }, index) => {
-        const selected = !degree && isSelected(id, isBorrowed);
+      {chips.map(({ id, slot, label, isBorrowed }, index) => {
+        const selected = isSelected(id, isBorrowed);
 
         return (
           <S.Chip
@@ -90,9 +88,6 @@ export function OuterRing() {
             onClick={() => onNodeClick?.(id, isBorrowed)}
           >
             <S.ChipLabel>{label}</S.ChipLabel>
-            {degree && (
-              <S.ChipCaption>{t.noteRoles[degree.role]}</S.ChipCaption>
-            )}
           </S.Chip>
         );
       })}

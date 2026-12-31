@@ -1,5 +1,6 @@
 import { type JSX } from "react";
 import type { CellPaint } from "#components/GuitarFretboard/types";
+import { toneColor } from "../tokens";
 import * as S from "./parts";
 import { splitTones } from "./helpers";
 
@@ -30,6 +31,7 @@ export function NoteLabel({
   isStill,
 }: NoteLabelProps): JSX.Element {
   const split = paint ? splitTones(paint) : null;
+  const roleColor = paint?.role ? toneColor[paint.role] : undefined;
   const hasOwnShadow = paint?.tone !== "target" && paint?.tone !== "start";
 
   return (
@@ -37,11 +39,13 @@ export function NoteLabel({
       $topColor={split?.topColor}
       $bottomColor={split?.bottomColor}
       $tone={paint?.tone}
+      $roleColor={roleColor}
       $isPlaying={isPlaying}
       $isStill={isStill}
     >
       <S.Note
         $hasOwnShadow={hasOwnShadow}
+        $roleColor={roleColor}
         $isVisible={isVisible}
         $variant={variant}
         $isAvoidNote={isAvoidNote}

@@ -6,7 +6,6 @@ export * from "./getAvailableShapesForChord";
 export * from "./getBaseChordName";
 export * from "./getBaseChordPitchClasses";
 export * from "./getBaseChordRoleNumName";
-export * from "./getChordDegrees";
 export * from "./getChordRole";
 export * from "./getChordStack";
 export * from "./getEnharmonicNoteName";

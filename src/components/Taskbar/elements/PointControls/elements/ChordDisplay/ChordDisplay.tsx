@@ -40,7 +40,7 @@ export function ChordDisplay() {
         disabled={!text}
         onClick={open("shape")}
       >
-        {text?.shape ?? t.display.shape}
+        {text?.customShape ? t.display.customShape : (text?.shape ?? t.display.shape)}
       </button>
     </div>
   );

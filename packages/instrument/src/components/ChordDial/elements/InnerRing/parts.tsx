@@ -11,7 +11,7 @@ import {
 import { ofDial } from "../../geometry";
 import { centred, disc, orbit, ringTurnsIn } from "../../mixins";
 
-import { MUTED_NOTE_OPACITY, NOTE_RING_INNER_RADIUS } from "./constants";
+import { NOTE_RING_INNER_RADIUS } from "./constants";
 
 const RECESSED_SHADOW = `inset 1px 1px 2px ${color.shadowCast}, inset -1px -1px 0 color-mix(in oklab, ${color.fg} 20%, transparent)`;
 
@@ -97,13 +97,11 @@ export const NoteFace = styled.div<{
   $diameter: number;
   $rotation: number;
   $isKeyRoot: boolean;
-  $isMuted: boolean;
 }>`
   ${disc}
   font-family: ${font.family};
   font-size: var(${DIAL_PROPERTY.noteSize}, ${ofDial(TYPE_RATIO.note)});
   transform: rotate(${({ $rotation }) => $rotation}deg);
-  opacity: ${({ $isMuted }) => ($isMuted ? MUTED_NOTE_OPACITY : 1)};
   transition: opacity ${duration.base} ease;
   ${({ $isKeyRoot }) =>
     $isKeyRoot

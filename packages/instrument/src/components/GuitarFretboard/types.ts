@@ -1,4 +1,5 @@
 import type { FretboardCoordinate, SharpNoteName } from "#data";
+import type { NoteRole } from "#utils";
 import type { RunTone, SegmentRange } from "#types";
 import type { ShapePick } from "#components/ShapePicker/types";
 
@@ -75,6 +76,7 @@ export interface CellPaint {
   tone: NoteTone;
   second?: NoteTone;
   arrow?: PaintArrow;
+  role?: NoteRole;
 }
 
 export type Paint = ReadonlyMap<string, CellPaint>;

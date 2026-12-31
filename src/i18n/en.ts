@@ -288,6 +288,7 @@ export const en = {
   display: {
     key: "Key",
     shape: "Shape",
+    customShape: "Custom",
     major: "major",
     minor: "minor",
     pickChord: "Choose the key and chord",

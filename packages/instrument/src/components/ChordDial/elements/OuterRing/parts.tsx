@@ -10,7 +10,7 @@ import {
 import { ofDial } from "../../geometry";
 import { orbit } from "../../mixins";
 
-import { CHIP_CAPTION_WIDTH, CHIP_ROLE_VAR } from "./constants";
+import { CHIP_ROLE_VAR } from "./constants";
 
 const RIM_RATIO = 0.009;
 const SELECTED_RING_RATIO = 0.008;
@@ -87,13 +87,4 @@ export const Chip = styled.button<{
 
 export const ChipLabel = styled.span`
   line-height: 0.9;
-`;
-
-export const ChipCaption = styled.span`
-  max-width: ${CHIP_CAPTION_WIDTH};
-  font-size: ${ofDial(TYPE_RATIO.chipCaption)};
-  line-height: 1.1;
-  text-align: center;
-  text-wrap: balance;
-  color: var(${DIAL_PROPERTY.chipForeground}, ${color.fgMuted});
 `;

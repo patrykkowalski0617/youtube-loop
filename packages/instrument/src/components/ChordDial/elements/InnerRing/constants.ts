@@ -10,5 +10,3 @@ export const NOTE_ORBIT = {
   $radius: note.radius,
   $diameter: note.diameter,
 };
-
-export const MUTED_NOTE_OPACITY = 0;

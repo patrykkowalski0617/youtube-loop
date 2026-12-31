@@ -192,7 +192,6 @@ export const HUB_PRESS_SCALE = 0.94;
 
 export const TYPE_RATIO = {
   chip: 0.055,
-  chipCaption: 0.026,
   chipGap: 0.006,
   readout: 0.045,
   modeName: 0.038,

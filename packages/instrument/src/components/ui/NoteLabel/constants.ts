@@ -3,6 +3,8 @@ import { color, instrumentElBRadius } from "#components/ui";
 
 export const GHOST_LABEL_STRENGTH = "68%";
 
+export const ROLE_GHOST_STRENGTH = "62%";
+
 export const SWELL_SCALE = 1.2;
 
 export const LEAD_ARROW_HALF_WIDTH = "5px";

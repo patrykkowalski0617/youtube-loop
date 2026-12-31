@@ -1,12 +1,17 @@
+import { type BaseChordDataKey, NOTES_SHARP, type SharpNoteName } from "#data";
 import type { SegmentRange } from "#types";
-import { DEFAULT_TARGET_NOTE_INDICES, resolveTargetSharpNoteNames } from "#utils";
+import {
+  calculateMatrixData,
+  DEFAULT_TARGET_NOTE_INDICES,
+  getNoteRole,
+  mod12,
+  resolveTargetSharpNoteNames,
+} from "#utils";
 
 import type { CellPaint, NoteBufferPayload, Paint } from "../types";
 import { type BrickGridInput, computeBrickGrid } from "./computeBrickGrid";
 
 type Grid = NoteBufferPayload["grid"];
-
-const TARGET: CellPaint = { tone: "target" };
 
 const NO_PAINT: Paint = new Map();
 
@@ -36,10 +41,41 @@ export const targetCellsFrom = (
   return cells;
 };
 
+const scaleCellsFrom = (
+  grid: Grid,
+  range: SegmentRange,
+): ReadonlySet<string> =>
+  new Set(
+    grid
+      .flat()
+      .filter(
+        ({ coordinate: [, fret], isShapeNote, isInKeyTonality }) =>
+          (isShapeNote || isInKeyTonality) &&
+          fret >= range.start &&
+          fret < range.end,
+      )
+      .map(({ coordinate }) => coordinate.join("-")),
+  );
+
+const chromaticOf = (name: SharpNoteName): number =>
+  (NOTES_SHARP as readonly string[]).indexOf(name);
+
+const targetPaintOf = (
+  baseChordDataKey: BaseChordDataKey,
+  rootName: SharpNoteName,
+  name: SharpNoteName,
+): CellPaint => ({
+  tone: "target",
+  role: getNoteRole(
+    baseChordDataKey,
+    mod12(chromaticOf(name) - chromaticOf(rootName)),
+  ),
+});
+
 export const getTargetPaint = (
   state: BrickGridInput & { customShapePitchClasses?: number[] | null },
   range: SegmentRange,
-  targetNoteIndices: number[] = DEFAULT_TARGET_NOTE_INDICES,
+  targetNoteIndices: number[] | "all" = DEFAULT_TARGET_NOTE_INDICES,
 ): Paint => {
   const {
     unifiedMusicKeysDataKey,
@@ -56,17 +92,39 @@ export const getTargetPaint = (
   )
     return NO_PAINT;
 
-  const names = new Set<string>(
-    resolveTargetSharpNoteNames(
-      unifiedMusicKeysDataKey,
-      baseChordDataKey,
-      guitarShapeDataKey,
-      semitoneOffsetFromMajorRoot,
-      targetNoteIndices,
-    ),
-  );
+  const rootName = calculateMatrixData(
+    unifiedMusicKeysDataKey,
+    baseChordDataKey,
+    guitarShapeDataKey,
+    semitoneOffsetFromMajorRoot,
+  ).sharpNoteNames[0];
   const grid = computeBrickGrid(state, { customShapePitchClasses });
-  const cells = targetCellsFrom(grid, names, new Set(), range);
+  const cells =
+    targetNoteIndices === "all"
+      ? scaleCellsFrom(grid, range)
+      : targetCellsFrom(
+          grid,
+          new Set<string>(
+            resolveTargetSharpNoteNames(
+              unifiedMusicKeysDataKey,
+              baseChordDataKey,
+              guitarShapeDataKey,
+              semitoneOffsetFromMajorRoot,
+              targetNoteIndices,
+            ),
+          ),
+          new Set(),
+          range,
+        );
+  const paint = new Map<string, CellPaint>();
+  for (const cell of grid.flat()) {
+    const key = cell.coordinate.join("-");
+    if (rootName && cell.sharpNoteName && cells.has(key))
+      paint.set(
+        key,
+        targetPaintOf(baseChordDataKey, rootName, cell.sharpNoteName),
+      );
+  }
 
-  return new Map([...cells].map((key) => [key, TARGET]));
+  return paint;
 };

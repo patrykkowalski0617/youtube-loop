@@ -1,7 +1,7 @@
 import { ShapePicker } from "@patryk/instrument/dial";
 
 import { PackageSurface } from "@/components/PackageSurface";
-import { chordKeyOf, musicKeyOf, selectedShapeOf } from "@/components/PackageSurface";
+import { chordKeyOf, musicKeyOf, selectedShapeOf, withShape } from "@/components/PackageSurface";
 import { type FretboardState } from "@/core";
 import { useLanguage } from "@/hooks";
 import { setPointState } from "@/player";
@@ -19,13 +19,11 @@ export function ShapeEditor({ pointId, state }: { pointId: string; state: Fretbo
         surface={false}
         showTitle={false}
         onShapePick={({ shapeKey, offset }) => {
-          setPointState(pointId, { ...state, shape: { shapeKey, offset } });
+          setPointState(pointId, withShape(state, shapeKey, offset));
           closePicker();
         }}
         onShapePreview={(pick) => {
-          previewState(
-            pick && { ...state, shape: { shapeKey: pick.shapeKey, offset: pick.offset } },
-          );
+          previewState(pick && withShape(state, pick.shapeKey, pick.offset));
         }}
       />
     </PackageSurface>

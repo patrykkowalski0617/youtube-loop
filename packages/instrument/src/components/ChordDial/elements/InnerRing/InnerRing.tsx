@@ -2,11 +2,7 @@ import { forwardRef, type CSSProperties } from "react";
 import { getModeRootOffset, mod12 } from "#utils";
 
 import { getRingNoteNames } from "../../helpers";
-import {
-  useChordDegreeRing,
-  useChordDial,
-  useChordDialView,
-} from "../../hooks";
+import { useChordDial, useChordDialView } from "../../hooks";
 import * as S from "./parts";
 
 import {
@@ -21,8 +17,6 @@ export const InnerRing = forwardRef<HTMLDivElement>(function InnerRing(_, ref) {
   const onDragStart = useChordDial((s) => s.handleDragStart);
   const onNoteClick = useChordDial((s) => s.handleInnerNoteClick);
   const { mode: activeMode } = useChordDialView();
-  const chordDegrees = useChordDegreeRing();
-  const showsChordDegrees = chordDegrees.size > 0;
 
   const chromaticNotes = getRingNoteNames(innerRingShift);
   const rootPhysicalIndex = getModeRootOffset(activeMode);
@@ -40,8 +34,6 @@ export const InnerRing = forwardRef<HTMLDivElement>(function InnerRing(_, ref) {
         >
           {chromaticNotes.map((note, index) => {
             const physicalIndex = mod12(index + innerRingShift);
-            const isInChordScale = chordDegrees.has(physicalIndex);
-
             return (
               <S.Note
                 key={note}
@@ -52,10 +44,7 @@ export const InnerRing = forwardRef<HTMLDivElement>(function InnerRing(_, ref) {
                 <S.NoteFace
                   $diameter={NOTE_ORBIT.$diameter}
                   $rotation={-rotation}
-                  $isKeyRoot={
-                    !showsChordDegrees && physicalIndex === rootPhysicalIndex
-                  }
-                  $isMuted={showsChordDegrees && !isInChordScale}
+                  $isKeyRoot={physicalIndex === rootPhysicalIndex}
                 >
                   {note}
                 </S.NoteFace>

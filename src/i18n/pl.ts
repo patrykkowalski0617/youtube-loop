@@ -304,6 +304,7 @@ export const pl: Dictionary = {
     marker: (time: string) => `Punkt gryfu w ${time}`,
   },
   display: {
+    customShape: "Własny",
     key: "tonacja",
     shape: "kształt",
     major: "dur",

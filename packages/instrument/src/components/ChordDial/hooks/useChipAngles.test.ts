@@ -3,22 +3,14 @@ import { act, renderHook } from "@testing-library/react";
 
 import { chordDialHarness } from "#test/chordDialHarness";
 import {
-  CHIP_MOVE_MS,
   DEGREES_PER_POSITION,
   IONIAN_ACTIVE_INDICES,
 } from "../constants";
 import { useChipAngles } from "./useChipAngles";
 
-const TONIC_SLOT = 0;
-
 const SEVENTH_SLOT = 11;
 
 const frames: FrameRequestCallback[] = [];
-
-const runFrame = (at: number) => {
-  const pending = frames.splice(0, frames.length);
-  pending.forEach((frame) => frame(at));
-};
 
 let dial = chordDialHarness();
 
@@ -59,26 +51,4 @@ describe("useChipAngles", () => {
     expect(frames).toHaveLength(0);
   });
 
-  it("travels to the moved chip's angle and stops there", () => {
-    renderHook(() => useChipAngles(), { wrapper: dial.wrapper });
-
-    act(() => {
-      dial.store.setState({
-        hoveredChordSlot: TONIC_SLOT,
-        showsBorrowedChords: true,
-      });
-    });
-
-    expect(frames.length).toBeGreaterThan(0);
-
-    act(() => runFrame(CHIP_MOVE_MS / 2));
-    const midway = dial.store.getState().chipAngles[SEVENTH_SLOT];
-
-    act(() => runFrame(CHIP_MOVE_MS));
-    const settled = dial.store.getState().chipAngles[SEVENTH_SLOT];
-
-    expect(midway).not.toBe(SEVENTH_SLOT * DEGREES_PER_POSITION);
-    expect(settled).toBe(10 * DEGREES_PER_POSITION);
-    expect(frames).toHaveLength(0);
-  });
 });

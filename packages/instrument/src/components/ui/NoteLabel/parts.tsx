@@ -10,6 +10,7 @@ import {
   LEAD_ARROW_HALF_WIDTH,
   LEAD_ARROW_HEIGHT,
   noteCommon,
+  ROLE_GHOST_STRENGTH,
   SWELL_SCALE,
 } from "./constants";
 
@@ -67,6 +68,7 @@ export const Note = styled.div<{
   $isVisible: boolean;
   $variant: Variant;
   $hasOwnShadow: boolean;
+  $roleColor?: string;
   $isAvoidNote?: boolean;
   $isActiveNonShapeNote?: boolean;
   $isGhostNote?: boolean;
@@ -147,6 +149,15 @@ export const Note = styled.div<{
       );
     `};
 
+  ${({ $roleColor, $isGhostNote }) =>
+    $roleColor &&
+    css`
+      opacity: 1;
+      color: ${color.void};
+      background-color: ${$isGhostNote
+        ? `color-mix(in oklab, ${$roleColor} ${ROLE_GHOST_STRENGTH}, transparent)`
+        : $roleColor};
+    `};
 `;
 
 export const WarningMark = styled(WarningMarkBase)`
@@ -199,6 +210,7 @@ export const NoteWrapper = styled.div<{
   $topColor?: string;
   $bottomColor?: string;
   $tone?: NoteTone;
+  $roleColor?: string;
   $isPlaying?: boolean;
   $isStill?: boolean;
 }>`
@@ -218,12 +230,12 @@ export const NoteWrapper = styled.div<{
         transform: none;
       }
     `};
-  ${({ $topColor, $bottomColor, $tone }) => {
+  ${({ $topColor, $bottomColor, $tone, $roleColor }) => {
     if ($topColor && $bottomColor) return splitFrame($topColor, $bottomColor);
     if (!$tone) return "";
     if ($tone === "chordA" || $tone === "chordB")
       return glowlessFrame(dimTone(frameColor[$tone]));
-    return markFrame(frameColor[$tone]);
+    return markFrame($roleColor ?? frameColor[$tone]);
   }}
   ${playedFrames}
 `;

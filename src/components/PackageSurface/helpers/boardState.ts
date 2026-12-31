@@ -48,6 +48,7 @@ export function boardStateOf(state: FretboardState | null): FretboardShapeState 
     baseChordDataKey: chordKeyOf(state.baseChordKey),
     guitarShapeDataKey: shape?.shapeKey ?? null,
     semitoneOffsetFromMajorRoot: shape?.offset ?? null,
+    customShapePitchClasses: state.customShapePitchClasses ?? null,
   };
 }
 

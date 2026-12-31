@@ -28,6 +28,7 @@ export interface ChordDisplayText {
   numeral: string;
   role: ChordRole;
   shape: string | null;
+  customShape: boolean;
 }
 
 const rootNoteOf = (musicKey: UnifiedMusicKeysDataKey, mode: DiatonicMode): string => {
@@ -59,5 +60,6 @@ export function displayOf(state: FretboardState | null): ChordDisplayText | null
       ? getChordRole(chordKey, mode)
       : BASE_CHORDS[chordKey].role,
     shape: named && `${named.guitarShapeNoteName} ${named.guitarShapeLabel ?? ""}`,
+    customShape: Boolean(state?.customShapePitchClasses),
   };
 }

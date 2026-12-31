@@ -51,9 +51,17 @@ function normalizeRange(raw: unknown): FretRange | null {
   return typeof start === "number" && typeof end === "number" ? { start, end } : null;
 }
 
+function normalizeNumbers(raw: unknown): number[] | null {
+  return Array.isArray(raw) && raw.every((item) => Number.isInteger(item))
+    ? (raw as number[])
+    : null;
+}
+
 function normalizeState(raw: unknown): FretboardState | null {
   if (!isObject(raw)) return null;
-  const { musicKey, baseChordKey, mode, shape, range } = raw as Loose<FretboardState>;
+  const { musicKey, baseChordKey, mode, shape, range, ...edits } = raw as Loose<FretboardState>;
+  const targetNoteIndices = normalizeNumbers(edits.targetNoteIndices);
+  const customShapePitchClasses = normalizeNumbers(edits.customShapePitchClasses);
   if (typeof musicKey !== "string" || typeof baseChordKey !== "string") return null;
   if (typeof mode !== "string") return null;
   return {
@@ -62,6 +70,8 @@ function normalizeState(raw: unknown): FretboardState | null {
     mode,
     shape: normalizeShape(shape),
     range: normalizeRange(range),
+    ...(targetNoteIndices && { targetNoteIndices }),
+    ...(customShapePitchClasses && { customShapePitchClasses }),
   };
 }
 

@@ -31,36 +31,17 @@ describe("useDialChips", () => {
     expect(result.current.map(({ label }) => label)).toEqual(
       IONIAN_ACTIVE_INDICES.map((slot) => `chord ${slot}`),
     );
-    expect(result.current.every(({ degree }) => degree === null)).toBe(true);
   });
 
-  it("turns into the degrees of the chord being pointed at", () => {
+  it("keeps the chord names while one is pointed at", () => {
     dial.store.setState({ hoveredChordSlot: TONIC_SLOT });
 
     const { result } = renderHook(() => useDialChips(), {
       wrapper: dial.wrapper,
     });
 
-    expect(result.current.map(({ label }) => label)).toEqual([
-      "1",
-      "9",
-      "3",
-      "11",
-      "5",
-      "13",
-      "7",
-    ]);
-  });
-
-  it("keeps the chord under the pointer where it is", () => {
-    dial.store.setState({ hoveredChordSlot: TONIC_SLOT });
-
-    const { result } = renderHook(() => useDialChips(), {
-      wrapper: dial.wrapper,
-    });
-    const tonic = result.current.find(({ id }) => id === TONIC_SLOT);
-
-    expect(tonic?.slot).toBe(TONIC_SLOT);
-    expect(tonic?.label).toBe("1");
+    expect(result.current.map(({ label }) => label)).toEqual(
+      IONIAN_ACTIVE_INDICES.map((slot) => `chord ${slot}`),
+    );
   });
 });

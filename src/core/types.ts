@@ -23,6 +23,8 @@ export interface FretboardState {
   mode: string;
   shape: ShapeChoice | null;
   range: FretRange | null;
+  targetNoteIndices?: number[];
+  customShapePitchClasses?: number[];
 }
 
 export interface FretPoint {
