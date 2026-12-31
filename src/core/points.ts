@@ -3,11 +3,14 @@ import {
   POINT_MIN_GAP_SECONDS,
   SAME_TIME_EPSILON,
   SCRUB_BEFORE_START_TOLERANCE_SECONDS,
+  TIME_ROUNDING_STEP,
 } from "./constants";
 import { newId } from "./ids";
+import { roundToStep } from "./time";
 import { type FretboardState, type FretPoint, type FretRange, type ShapeChoice } from "./types";
 
 const ID_PREFIX = "p";
+const POINT_LANDING_GAP_SECONDS = POINT_MIN_GAP_SECONDS + TIME_ROUNDING_STEP;
 
 const byTime = (a: FretPoint, b: FretPoint): number => a.time - b.time;
 
@@ -21,6 +24,24 @@ export function withPoint(list: FretPoint[], time: number): FretPoint[] {
 
 export const withoutPoint = (list: FretPoint[], id: string): FretPoint[] =>
   list.filter((p) => p.id !== id);
+
+function landingTime(others: FretPoint[], time: number, origin: number): number | null {
+  const taken = pointNear(others, time);
+  if (!taken) return time;
+  const side = (time === taken.time ? origin : time) < taken.time ? -1 : 1;
+  const beside = roundToStep(taken.time + side * POINT_LANDING_GAP_SECONDS);
+  const landing = beside < 0 ? roundToStep(taken.time + POINT_LANDING_GAP_SECONDS) : beside;
+  return pointNear(others, landing) ? null : landing;
+}
+
+export function withPointMoved(list: FretPoint[], id: string, time: number): FretPoint[] {
+  const point = list.find((p) => p.id === id);
+  if (!point) return list;
+  const others = withoutPoint(list, id);
+  const landing = landingTime(others, time, point.time);
+  if (landing === null || landing === point.time) return list;
+  return [...others, { ...point, time: landing }].sort(byTime);
+}
 
 export const pointAt = (list: FretPoint[], time: number): FretPoint | null =>
   list.filter((p) => p.time <= time + SAME_TIME_EPSILON).at(-1) ?? null;

@@ -5,6 +5,7 @@ import {
   roundToStep,
   withoutPoint,
   withPoint,
+  withPointMoved,
   withPointState,
 } from "../core";
 
@@ -28,6 +29,12 @@ export function addPointAtCurrentTime(): void {
 
 export function removePoint(id: string): void {
   commitMarks({ points: withoutPoint(playerState().settings.points, id) }, false);
+}
+
+export function movePoint(id: string, time: number): void {
+  const current = playerState().settings.points;
+  const next = withPointMoved(current, id, time);
+  if (next !== current) commitMarks({ points: next }, false);
 }
 
 export function setPointState(id: string, state: FretboardState): void {

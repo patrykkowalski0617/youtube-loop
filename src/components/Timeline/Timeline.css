@@ -205,14 +205,34 @@
   color-scheme: var(--timeline-scheme);
   cursor: pointer;
   pointer-events: auto;
+  touch-action: none;
   translate: -50% 0;
+}
+
+#ytloop-timeline .ytloop-point.is-dragging {
+  z-index: var(--z-raised);
+  cursor: grabbing;
+}
+
+#ytloop-timeline .ytloop-point-time {
+  position: absolute;
+  top: 100%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--timeline-outline);
+  color: var(--timeline-fill-hover);
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 #ytloop-timeline .ytloop-point::before {
   content: "";
   width: var(--point-size);
   height: var(--point-size);
-  background: var(--timeline-fill-hover);
+  background: var(--lamp, var(--timeline-fill-hover));
   box-shadow:
     0 0 0 1px var(--timeline-outline),
     0 0 3px var(--timeline-shade);
@@ -221,7 +241,10 @@
 }
 
 #ytloop-timeline .ytloop-point.current::before {
-  background: var(--c-brand);
+  box-shadow:
+    0 0 0 2px var(--timeline-fill-hover),
+    0 0 0 3px var(--timeline-outline),
+    0 0 8px var(--lamp, var(--timeline-shade));
   scale: var(--point-active-scale);
 }
 

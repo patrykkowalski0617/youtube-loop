@@ -15,13 +15,13 @@ const currentMarks = (): Marks => {
   return { fragments, points };
 };
 
-const idsOf = (points: FretPoint[]): string => points.map((p) => p.id).join();
+const timingOf = (points: FretPoint[]): string => points.map((p) => `${p.id}@${p.time}`).join();
 
 function applyMarks(next: Marks, createSaved: boolean): void {
-  const before = idsOf(playerState().settings.points);
+  const before = timingOf(playerState().settings.points);
   updateSettings(next);
   void persistToSaved({ ...next }, createSaved);
-  if (idsOf(next.points) === before) return;
+  if (timingOf(next.points) === before) return;
   forgetReachedPoint();
   followPoints(runtime.video?.currentTime ?? null);
 }
