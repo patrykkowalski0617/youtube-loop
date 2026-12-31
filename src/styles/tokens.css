@@ -222,7 +222,7 @@
   --ease-pick-up: cubic-bezier(0.4, 0, 1, 1);
   --held-tilt: 5deg;
   --desk-perspective: 900px;
-  --loop-count-cut: 19px;
+  --loop-count-cut: 17px;
   --chord-bar-height: 40px;
   --chord-glass-smoke: var(--c-graphite-900);
   --chord-glass-dye: 38%;

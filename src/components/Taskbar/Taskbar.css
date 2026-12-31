@@ -123,8 +123,9 @@
   display: flex;
   position: absolute;
   inset: 0;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-1);
   mask-image: radial-gradient(
     circle at top left,
     transparent var(--loop-count-cut),
