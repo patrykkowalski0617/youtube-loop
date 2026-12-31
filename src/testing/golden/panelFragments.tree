@@ -115,14 +115,6 @@
     </button>
   </div>
   <div class="ytloop-task-group">
-    <div class="ytloop-note-labels">
-      <button aria-pressed="true" class="ytloop-task" title="Show note names">
-        "C"
-      </button>
-      <button aria-pressed="false" class="ytloop-task" title="Show intervals">
-        "1"
-      </button>
-    </div>
     <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="tempo" title="Speed">
       <span aria-hidden="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">

@@ -1,6 +1,7 @@
 import { NOTES_SHARP } from "#data";
 import {
   createNoteClassifier,
+  createTargetPainter,
   getAvailableShapePitchClasses,
   getBaseChordPitchClasses,
   getEnharmonicNoteName,
@@ -10,7 +11,13 @@ import {
 
 import type { PianoKeyModel, PianoProps } from "../types";
 
-type PianoKeysParams = Required<PianoProps>;
+type PianoKeysParams = Required<
+  Pick<
+    PianoProps,
+    "state" | "firstNoteId" | "numberOfKeys" | "showIntervals" | "showCandidates"
+  >
+> &
+  Pick<PianoProps, "targetNoteIndices">;
 
 export const getPianoKeys = ({
   state,
@@ -18,6 +25,7 @@ export const getPianoKeys = ({
   numberOfKeys,
   showIntervals,
   showCandidates,
+  targetNoteIndices,
 }: PianoKeysParams): PianoKeyModel[] => {
   const { unifiedMusicKeysDataKey: musicKey, baseChordDataKey } = state;
   const [firstNote, firstOctave] = firstNoteId.split("-");
@@ -38,6 +46,8 @@ export const getPianoKeys = ({
           ? getAvailableShapePitchClasses(musicKey, baseChordDataKey)
           : undefined,
     });
+
+  const paintOf = createTargetPainter(state, targetNoteIndices);
 
   return getNotes({
     firstNote: firstNote as (typeof NOTES_SHARP)[number],
@@ -61,6 +71,7 @@ export const getPianoKeys = ({
     return {
       noteId: note.noteId,
       keyName: note.sharpNoteName,
+      pitchClass,
       isWhite: !note.isEnharmonic,
       isChordNote: chordPitchClasses.has(pitchClass),
       label:
@@ -72,6 +83,11 @@ export const getPianoKeys = ({
       isAvoidNote: found?.isAvoidNote ?? false,
       isCandidate:
         !isShapeNote && !isKeyNote && (found?.isAvailableShapeNote ?? false),
+      paint: paintOf({
+        sharpNoteName: note.sharpNoteName,
+        isShapeNote,
+        isInKeyTonality: isKeyNote,
+      }),
     };
   });
 };

@@ -90,32 +90,36 @@ describe("what a cell reports to the host", () => {
     expect(events.onNotePress).toHaveBeenCalledWith(PRESSED);
   });
 
-  it("asks to switch a shape note off on a single tap", () => {
+  it("asks to retarget a shape note on a single tap", () => {
     const result = cell(true);
 
     act(() => result.current.handleClick());
     act(() => vi.advanceTimersByTime(300));
-
-    expect(events.onNoteToggle).toHaveBeenCalledWith(PRESSED, "disable");
-  });
-
-  it("asks to switch a candidate note on on a single tap", () => {
-    const result = cell(true, { isShapeCell: false, isEnableCandidate: true });
-
-    act(() => result.current.handleClick());
-    act(() => vi.advanceTimersByTime(300));
-
-    expect(events.onNoteToggle).toHaveBeenCalledWith(PRESSED, "enable");
-  });
-
-  it("asks to retarget a shape note on a double tap", () => {
-    const result = cell(true);
-
-    act(() => result.current.handleClick());
-    act(() => result.current.handleClick());
 
     expect(events.onTargetToggle).toHaveBeenCalledWith(PRESSED);
     expect(events.onNoteToggle).not.toHaveBeenCalled();
+  });
+
+  it("asks to switch a shape note off on a double tap", () => {
+    const result = cell(true);
+
+    act(() => result.current.handleClick());
+    act(() => result.current.handleClick());
+
+    expect(events.onNoteToggle).toHaveBeenCalledWith(PRESSED, "disable");
+    expect(events.onTargetToggle).not.toHaveBeenCalled();
+  });
+
+  it("asks to switch a candidate note on on a right click", () => {
+    const result = cell(true, { isShapeCell: false, isEnableCandidate: true });
+    const preventDefault = vi.fn();
+
+    act(() =>
+      result.current.handleContextMenu({ preventDefault } as never),
+    );
+
+    expect(events.onNoteToggle).toHaveBeenCalledWith(PRESSED, "enable");
+    expect(preventDefault).toHaveBeenCalled();
   });
 
   it("asks for nothing while the host has no brick to edit", () => {
@@ -134,7 +138,7 @@ describe("what a cell reports to the host", () => {
     const result = cell(true, { isShapeCell: false, isEnableCandidate: true });
 
     act(() => result.current.handleClick());
-    act(() => result.current.handleClick());
+    act(() => vi.advanceTimersByTime(300));
 
     expect(events.onTargetToggle).not.toHaveBeenCalled();
   });

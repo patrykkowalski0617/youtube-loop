@@ -45,7 +45,6 @@ export function NoteLabel({
     >
       <S.Note
         $hasOwnShadow={hasOwnShadow}
-        $roleColor={roleColor}
         $isVisible={isVisible}
         $variant={variant}
         $isAvoidNote={isAvoidNote}

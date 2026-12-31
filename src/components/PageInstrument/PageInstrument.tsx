@@ -1,6 +1,8 @@
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 
+import { DEFAULT_TARGET_NOTE_INDICES } from "@patryk/instrument/theory";
+
 import { displayOf } from "@/components/PackageSurface";
 import {
   useInstrumentDoors,
@@ -34,8 +36,13 @@ export function PageInstrument() {
   const shown = fretboard ? "fretboard" : piano ? "piano" : null;
   const { front, back, moving, rest } = useInstrumentDoors(shown);
   const preview = usePickerStore((s) => s.preview);
+  const chordPreviewed = usePickerStore((s) => s.open?.kind === "chord" && s.preview !== null);
+  const shownState = preview ?? point?.state ?? null;
+  const targets = chordPreviewed
+    ? "all"
+    : (shownState?.targetNoteIndices ?? DEFAULT_TARGET_NOTE_INDICES);
   const coverable = useMastheadCoverable();
-  const role = displayOf(preview ?? point?.state ?? null)?.role;
+  const role = displayOf(shownState)?.role;
   useLayoutEffect(() => {
     node?.toggleAttribute(OVER_MASTHEAD_ATTRIBUTE, coverable);
   }, [node, coverable]);
@@ -54,9 +61,14 @@ export function PageInstrument() {
           }}
         >
           {id === "fretboard" ? (
-            <FretboardBoard key={point?.id ?? "blank"} point={point} preview={preview} />
+            <FretboardBoard
+              key={point?.id ?? "blank"}
+              point={point}
+              preview={preview}
+              targets={targets}
+            />
           ) : (
-            <PianoBoard state={preview ?? point?.state ?? null} />
+            <PianoBoard point={point} preview={preview} targets={targets} />
           )}
         </InstrumentDoor>
       </Suspense>

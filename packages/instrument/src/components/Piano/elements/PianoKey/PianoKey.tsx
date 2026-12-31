@@ -2,11 +2,17 @@ import { memo } from "react";
 
 import { NoteLabel } from "#components/ui/NoteLabel";
 
-import type { PianoKeyModel } from "../../types";
+import type { PianoEvents, PianoKeyModel } from "../../types";
+import { usePianoKeyPress } from "./usePianoKeyPress";
 
 import * as S from "./parts";
 
-function PianoKeyInner({ model }: { model: PianoKeyModel }) {
+interface PianoKeyProps {
+  model: PianoKeyModel;
+  events: PianoEvents | null;
+}
+
+function PianoKeyInner({ model, events }: PianoKeyProps) {
   const {
     noteId,
     keyName,
@@ -17,8 +23,10 @@ function PianoKeyInner({ model }: { model: PianoKeyModel }) {
     isKeyNote,
     isAvoidNote,
     isCandidate,
+    paint,
   } = model;
   const isGhost = !isShapeNote && isKeyNote;
+  const press = usePianoKeyPress(model, events);
 
   return (
     <S.KeyWrapper
@@ -36,6 +44,8 @@ function PianoKeyInner({ model }: { model: PianoKeyModel }) {
           $isAvoidNote={isAvoidNote}
           $isGhost={isGhost}
           $isCandidate={isCandidate}
+          $isPressable={events !== null}
+          {...press}
         >
           {label !== null && (
             <NoteLabel
@@ -44,6 +54,7 @@ function PianoKeyInner({ model }: { model: PianoKeyModel }) {
               noteLabel={label}
               isGhostNote={isGhost}
               isAvoidNote={isAvoidNote}
+              paint={paint}
             />
           )}
         </S.Chip>
@@ -52,10 +63,8 @@ function PianoKeyInner({ model }: { model: PianoKeyModel }) {
   );
 }
 
-const arePropsEqual = (
-  prev: { model: PianoKeyModel },
-  next: { model: PianoKeyModel },
-): boolean =>
+const arePropsEqual = (prev: PianoKeyProps, next: PianoKeyProps): boolean =>
+  prev.events === next.events &&
   (Object.keys(next.model) as (keyof PianoKeyModel)[]).every(
     (field) => prev.model[field] === next.model[field],
   );

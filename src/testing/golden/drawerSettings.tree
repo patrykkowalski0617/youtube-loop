@@ -39,6 +39,19 @@
     </div>
     <section class="ytloop-stat-section">
       <h4 class="ytloop-stat-heading">
+        "Note labels"
+      </h4>
+      <div class="ytloop-segmented">
+        <button class="selected ytloop-segmented-btn">
+          "Note names"
+        </button>
+        <button class="ytloop-segmented-btn">
+          "Intervals"
+        </button>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
         "Keyboard shortcuts"
       </h4>
       <p class="ytloop-stat-hint">

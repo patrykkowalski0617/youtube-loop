@@ -5,6 +5,7 @@ import { LanguageSelect } from "../LanguageSelect";
 import { ShortcutList } from "../ShortcutList";
 import { StatSection } from "../StatSection";
 
+import { NoteLabelSetting } from "./elements/NoteLabelSetting";
 import { extensionVersion } from "./helpers";
 
 export function SettingsTab() {
@@ -15,6 +16,7 @@ export function SettingsTab() {
       <div className="ytloop-setting-rows">
         <LanguageSelect key={String(open)} />
       </div>
+      <NoteLabelSetting />
       <ShortcutList />
       <StatSection heading={t.settings.accountHeading}>
         <AccountRow />

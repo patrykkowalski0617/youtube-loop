@@ -1,7 +1,20 @@
-import type { NoteId, ShapeSelectionKeys } from "#utils";
+import type { CellPaint } from "#components/GuitarFretboard/types";
+import type { SharpNoteName } from "#data";
+import type { NoteId, ShapeSelectionKeys, TargetChoice } from "#utils";
 
 export interface PianoState extends ShapeSelectionKeys {
   customShapePitchClasses?: number[] | null;
+}
+
+export interface PianoNote {
+  noteId: NoteId;
+  sharpNoteName: SharpNoteName;
+  pitchClass: number;
+}
+
+export interface PianoEvents {
+  onNoteToggle: (note: PianoNote, action: "enable" | "disable") => void;
+  onTargetToggle: (note: PianoNote) => void;
 }
 
 export interface PianoProps {
@@ -10,11 +23,15 @@ export interface PianoProps {
   numberOfKeys?: number;
   showIntervals?: boolean;
   showCandidates?: boolean;
+  targetNoteIndices?: TargetChoice;
+  noteEditing?: boolean;
+  events?: PianoEvents | undefined;
 }
 
 export interface PianoKeyModel {
   noteId: NoteId;
-  keyName: string;
+  keyName: SharpNoteName;
+  pitchClass: number;
   isWhite: boolean;
   isChordNote: boolean;
   label: string | null;
@@ -22,4 +39,5 @@ export interface PianoKeyModel {
   isKeyNote: boolean;
   isAvoidNote: boolean;
   isCandidate: boolean;
+  paint: CellPaint | null;
 }

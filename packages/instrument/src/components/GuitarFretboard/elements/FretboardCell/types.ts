@@ -1,4 +1,4 @@
-import type { TouchEvent } from "react";
+import type { MouseEvent, TouchEvent } from "react";
 import type { SharpNoteName } from "#data";
 import type { GeneratedShape } from "../../hooks";
 
@@ -21,6 +21,7 @@ export interface FretboardCellDisplay {
 
 export interface FretboardCellInteraction {
   handleClick: () => void;
+  handleContextMenu: (event: MouseEvent) => void;
   handleTouchStart: (event: TouchEvent) => void;
   handleTouchMove: (event: TouchEvent) => void;
   handleTouchEnd: () => void;

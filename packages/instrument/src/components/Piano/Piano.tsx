@@ -26,7 +26,11 @@ export function Piano(props: PianoProps): JSX.Element {
             <S.SideShadow $side="right" />
             <S.Keys>
               {keys.map((model) => (
-                <PianoKey key={model.noteId} model={model} />
+                <PianoKey
+                  key={model.noteId}
+                  model={model}
+                  events={props.noteEditing ? (props.events ?? null) : null}
+                />
               ))}
             </S.Keys>
           </S.Body>

@@ -26,6 +26,7 @@ function InteractiveFretboardCell({
   const display = useFretboardCellDisplay(noteObject, isInRange);
   const {
     handleClick,
+    handleContextMenu,
     handleTouchStart,
     handleTouchMove,
     handleTouchEnd,
@@ -38,6 +39,7 @@ function InteractiveFretboardCell({
       onMouseEnter={display.handleMouseEnter}
       onMouseLeave={display.handleMouseLeave}
       onClick={handleClick}
+      onContextMenu={handleContextMenu}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}

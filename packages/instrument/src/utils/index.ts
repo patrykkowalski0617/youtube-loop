@@ -1,5 +1,6 @@
 export * from "./calculateMatrixData";
 export * from "./createNoteClassifier";
+export * from "./createTargetPainter";
 export * from "./diatonicModes";
 export * from "./getAvailableShapePitchClasses";
 export * from "./getAvailableShapesForChord";

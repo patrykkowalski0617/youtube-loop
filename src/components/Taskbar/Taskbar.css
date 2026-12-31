@@ -69,11 +69,6 @@
   outline-offset: 1px;
 }
 
-#ytloop-taskbar .ytloop-note-labels {
-  display: flex;
-  gap: var(--space-1);
-}
-
 #ytloop-taskbar [data-task="tempo"] .ytloop-task-label {
   justify-content: center;
   width: var(--tempo-key-width);
@@ -99,8 +94,7 @@
   #ytloop-taskbar,
   #ytloop-taskbar .ytloop-history,
   #ytloop-taskbar .ytloop-task-group,
-  #ytloop-taskbar .ytloop-display,
-  #ytloop-taskbar .ytloop-note-labels {
+  #ytloop-taskbar .ytloop-display {
     gap: 0;
   }
 

@@ -10,7 +10,6 @@ import {
   LEAD_ARROW_HALF_WIDTH,
   LEAD_ARROW_HEIGHT,
   noteCommon,
-  ROLE_GHOST_STRENGTH,
   SWELL_SCALE,
 } from "./constants";
 
@@ -29,8 +28,8 @@ const markFrame = (frameColor: string) => css`
   ${frameShape}
   box-shadow:
     ${insetRing(frameColor)},
-    0 0 6px color-mix(in oklab, ${frameColor} 50%, transparent),
-    0 0 14px color-mix(in oklab, ${frameColor} 26%, transparent);
+    0 0 15px color-mix(in oklab, ${frameColor} 50%, transparent),
+    0 0 35px color-mix(in oklab, ${frameColor} 26%, transparent);
 `;
 
 const glowlessFrame = (frameColor: string) => css`
@@ -41,8 +40,8 @@ const glowlessFrame = (frameColor: string) => css`
 const splitFrame = (topColor: string, bottomColor: string) => css`
   ${frameShape}
   box-shadow:
-    0 0 6px color-mix(in oklab, ${topColor} 50%, transparent),
-    0 0 14px color-mix(in oklab, ${bottomColor} 40%, transparent);
+    0 0 15px color-mix(in oklab, ${topColor} 50%, transparent),
+    0 0 35px color-mix(in oklab, ${bottomColor} 40%, transparent);
 
   &::before,
   &::after {
@@ -68,7 +67,6 @@ export const Note = styled.div<{
   $isVisible: boolean;
   $variant: Variant;
   $hasOwnShadow: boolean;
-  $roleColor?: string;
   $isAvoidNote?: boolean;
   $isActiveNonShapeNote?: boolean;
   $isGhostNote?: boolean;
@@ -147,16 +145,6 @@ export const Note = styled.div<{
         ${$isAvoidNote ? ghostAvoidColor : color.white} ${GHOST_LABEL_STRENGTH},
         transparent
       );
-    `};
-
-  ${({ $roleColor, $isGhostNote }) =>
-    $roleColor &&
-    css`
-      opacity: 1;
-      color: ${color.void};
-      background-color: ${$isGhostNote
-        ? `color-mix(in oklab, ${$roleColor} ${ROLE_GHOST_STRENGTH}, transparent)`
-        : $roleColor};
     `};
 `;
 

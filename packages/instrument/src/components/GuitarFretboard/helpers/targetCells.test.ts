@@ -1,68 +1,56 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import type { FretboardCoordinate, SharpNoteName } from "#data";
-import type { NoteBufferPayload } from "#components/GuitarFretboard/types";
+import { getPianoKeys } from "#components/Piano/helpers";
+import type { TargetChoice } from "#utils";
 
-import { targetCellsFrom } from "./targetCells";
+import { numberOfFrets } from "../constants";
+import { computeBrickGrid } from "./computeBrickGrid";
+import { getTargetPaint } from "./targetCells";
 
-type GeneratedShape = NoteBufferPayload["grid"][number][number];
+const state = {
+  unifiedMusicKeysDataKey: "C",
+  baseChordDataKey: "BaseChord5",
+  guitarShapeDataKey: "dominant",
+  semitoneOffsetFromMajorRoot: 7,
+} as never;
 
-const cell = (
-  sharpNoteName: SharpNoteName,
-  isShapeNote: boolean,
-  coordinate: FretboardCoordinate,
-): GeneratedShape => ({
-  sharpNoteName,
-  flatNoteName: "C",
-  octaveNumber: 4,
-  isEnharmonic: false,
-  noteId: `${sharpNoteName}-4`,
-  isShapeNote,
-  isAvoidNote: false,
-  intervalName: null,
-  keyIntervalName: null,
-  isInKeyTonality: false,
-  isAvailableShapeNote: false,
-  coordinate,
-});
+const WHOLE_NECK = { start: 0, end: numberOfFrets };
 
-describe("targetCellsFrom()", () => {
-  const range = { start: 0, end: 5 };
-  const targetNames = new Set(["C", "E", "G"]);
-  const nextShapeNames = new Set(["C", "E"]);
+const neckNames = (targets?: TargetChoice) => {
+  const paint = getTargetPaint(state, WHOLE_NECK, targets);
+  return new Set(
+    computeBrickGrid(state)
+      .flat()
+      .filter((cell) => paint.has(cell.coordinate.join("-")))
+      .map((cell) => cell.sharpNoteName),
+  );
+};
 
-  const grid: GeneratedShape[][] = [
-    [cell("C", true, [0, 2]), cell("C", true, [0, 9])],
-    [cell("E", false, [1, 3])],
-    [cell("G", false, [2, 4])],
-    [cell("D", true, [3, 1])],
-  ];
+const pianoNames = (targets: TargetChoice) =>
+  new Set(
+    getPianoKeys({
+      state,
+      firstNoteId: "C-3",
+      numberOfKeys: 24,
+      showIntervals: false,
+      showCandidates: false,
+      targetNoteIndices: targets,
+    })
+      .filter((key) => key.paint)
+      .map((key) => key.keyName),
+  );
 
-  const result = targetCellsFrom(grid, targetNames, nextShapeNames, range);
-
-  it("includes a targeted note that is lit in the current shape", () => {
-    expect(result.has("0-2")).toBe(true);
+describe("getTargetPaint()", () => {
+  it("marks the third and the seventh when nothing is chosen", () => {
+    expect(neckNames()).toEqual(new Set(["B", "F"]));
   });
 
-  it("includes a targeted note that is in the next shape but not lit now", () => {
-    expect(result.has("1-3")).toBe(true);
+  it("marks every note of the scale when all are asked for", () => {
+    expect(neckNames("all").size).toBe(7);
   });
 
-  it("excludes a targeted note that is neither lit nor in the next shape", () => {
-    expect(result.has("2-4")).toBe(false);
-  });
-
-  it("excludes a targeted note outside the range", () => {
-    expect(result.has("0-9")).toBe(false);
-  });
-
-  it("excludes a note that is not targeted", () => {
-    expect(result.has("3-1")).toBe(false);
-  });
-
-  it("returns nothing when there are no targets", () => {
-    expect(targetCellsFrom(grid, new Set(), nextShapeNames, range).size).toBe(
-      0,
-    );
+  it("marks the same notes on the piano as on the neck", () => {
+    expect(pianoNames([1, 3])).toEqual(neckNames([1, 3]));
+    expect(pianoNames("all")).toEqual(neckNames("all"));
   });
 });

@@ -88,8 +88,11 @@ export const Chip = styled.div<{
   $isAvoidNote: boolean;
   $isGhost: boolean;
   $isCandidate: boolean;
+  $isPressable: boolean;
 }>`
   position: absolute;
+  cursor: ${({ $isPressable }) => ($isPressable ? "pointer" : "default")};
+  touch-action: manipulation;
   ${({ $isWhite }) =>
     $isWhite
       ? css`

@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { type MouseEvent, useCallback, useMemo } from "react";
 
 import { useDoubleTapOrHold } from "#hooks";
 import {
@@ -47,7 +47,16 @@ export function useFretboardCellInteraction(
     onTargetToggle(note);
   }, [isCellInteractive, isShapeCell, noteChromatic, note, onTargetToggle]);
 
-  const gesture = useDoubleTapOrHold(handleToggleNote, handleToggleTargetNote);
+  const gesture = useDoubleTapOrHold(handleToggleTargetNote, handleToggleNote);
+
+  const handleContextMenu = useCallback(
+    (event: MouseEvent) => {
+      if (!isCellInteractive) return;
+      event.preventDefault();
+      handleToggleNote();
+    },
+    [isCellInteractive, handleToggleNote],
+  );
 
   const handleClick = useCallback(() => {
     onNotePress(note);
@@ -56,6 +65,7 @@ export function useFretboardCellInteraction(
 
   return {
     handleClick,
+    handleContextMenu,
     handleTouchStart: gesture.handleTouchStart,
     handleTouchMove: gesture.handleTouchMove,
     handleTouchEnd: gesture.handleTouchEnd,

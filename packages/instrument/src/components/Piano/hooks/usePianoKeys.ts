@@ -10,6 +10,7 @@ export const usePianoKeys = ({
   numberOfKeys = DEFAULT_NUMBER_OF_KEYS,
   showIntervals = false,
   showCandidates = false,
+  targetNoteIndices,
 }: PianoProps) =>
   useMemo(
     () =>
@@ -19,6 +20,14 @@ export const usePianoKeys = ({
         numberOfKeys,
         showIntervals,
         showCandidates,
+        ...(targetNoteIndices !== undefined && { targetNoteIndices }),
       }),
-    [state, firstNoteId, numberOfKeys, showIntervals, showCandidates],
+    [
+      state,
+      firstNoteId,
+      numberOfKeys,
+      showIntervals,
+      showCandidates,
+      targetNoteIndices,
+    ],
   );
