@@ -1,11 +1,10 @@
 import { type CSSProperties, lazy, Suspense, useRef } from "react";
 
+import { GlassLens } from "@/components/GlassLens";
 import { useWindowPlacement } from "@/components/WindowFrame";
 import { keyInForce } from "@/core";
 import { usePointInForce, useWindowShown } from "@/hooks";
 import { raiseWindow, usePanelStore, useWindowStackStore } from "@/store";
-
-import { GlassLens } from "./elements/GlassLens";
 
 const isDialFace = (): boolean => true;
 
@@ -32,7 +31,7 @@ export function ChordWindow() {
         raiseWindow("chord");
       }}
     >
-      <GlassLens />
+      <GlassLens shape="disc" />
       {shown ? (
         <Suspense fallback={null}>
           <ChordEditor

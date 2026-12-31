@@ -6,6 +6,7 @@ import {
   GuitarFretboard,
 } from "@patryk/instrument/fretboard";
 
+import { GlassLens } from "@/components/GlassLens";
 import { PackageSurface } from "@/components/PackageSurface";
 import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";
 import { type FretPoint } from "@/core";
@@ -24,6 +25,7 @@ export function FretboardBoard({ point }: { point: FretPoint | null }) {
   });
   return (
     <PackageSurface>
+      <GlassLens shape="bar" />
       <GuitarFretboard
         controller={controller}
         state={boardStateOf(state)}
