@@ -130,6 +130,16 @@
         "Piano"
       </span>
     </button>
+    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="chord" title="Wheel">
+      <span aria-hidden="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="ytloop-task-label">
+        "Wheel"
+      </span>
+    </button>
     <button aria-label="Minimize all windows" class="ytloop-minimize-all ytloop-task" title="Minimize all windows">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M4 18h16v2H4zm7-14h2v8.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4 3.6 3.6z" fill="currentColor" />

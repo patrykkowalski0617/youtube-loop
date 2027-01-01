@@ -27,18 +27,9 @@ interface BoardStageProps {
   points: FretPoint[];
   loop: PlayedLoop | null;
   preview: FretboardState | null;
-  chordPreviewed: boolean;
 }
 
-export function BoardStage({
-  instrument,
-  leaving,
-  slots,
-  points,
-  loop,
-  preview,
-  chordPreviewed,
-}: BoardStageProps) {
+export function BoardStage({ instrument, leaving, slots, points, loop, preview }: BoardStageProps) {
   const fullLook = usePlayerStore((s) => s.global.performance === "full");
   const framesAhead = usePlayerStore((s) => s.global.targetsAhead && s.playing);
   const Board = instrument === "fretboard" ? FretboardBoard : PianoBoard;
@@ -54,10 +45,7 @@ export function BoardStage({
           const state = previewed ?? point?.state ?? null;
           const framed = framesAhead ? followingPoint(points, id, loop) : point;
           const framedState = previewed ?? framed?.state ?? null;
-          const targets =
-            front && chordPreviewed
-              ? "all"
-              : (framedState?.targetNoteIndices ?? DEFAULT_TARGET_NOTE_INDICES);
+          const targets = framedState?.targetNoteIndices ?? DEFAULT_TARGET_NOTE_INDICES;
           return (
             <div
               key={slot}

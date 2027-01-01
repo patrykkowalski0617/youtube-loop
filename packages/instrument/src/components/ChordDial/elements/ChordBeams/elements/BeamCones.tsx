@@ -1,4 +1,4 @@
-import { useHoveredChordSlot } from "#components/ChordDial/hooks";
+import { useChordDialView } from "#components/ChordDial/hooks";
 import {
   BEAM_REACH,
   CONE_ORIGIN_RADIUS,
@@ -23,7 +23,7 @@ interface BeamConesProps {
 }
 
 export function BeamCones({ lamps }: BeamConesProps) {
-  const hoveredSlot = useHoveredChordSlot();
+  const { litSlot } = useChordDialView();
 
   return (
     <>
@@ -32,7 +32,7 @@ export function BeamCones({ lamps }: BeamConesProps) {
           <S.Lamp
             key={slot}
             style={lampVars(variation.intensity, delay)}
-            data-hovered={slot === hoveredSlot ? "" : undefined}
+            data-lit={slot === litSlot ? "" : undefined}
           >
             <path
               d={conePath(
@@ -64,7 +64,7 @@ export function BeamCones({ lamps }: BeamConesProps) {
         <S.Lamp
           key={slot}
           style={lampVars(variation.intensity, delay)}
-          data-hovered={slot === hoveredSlot ? "" : undefined}
+          data-lit={slot === litSlot ? "" : undefined}
           mask={`url(#dialWedge${slot})`}
         >
           <circle

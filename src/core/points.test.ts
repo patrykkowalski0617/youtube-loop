@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { withPointMoved } from "./points";
+import { scaleStateAt, withPointMoved } from "./points";
 
 const POINTS = [
   { id: "a", time: 10, state: null },
@@ -33,5 +33,35 @@ describe("withPointMoved", () => {
   it("changes nothing for an unknown point or the same time", () => {
     expect(withPointMoved(POINTS, "x", 5)).toBe(POINTS);
     expect(withPointMoved(POINTS, "a", 10)).toBe(POINTS);
+  });
+});
+
+describe("scaleStateAt", () => {
+  const stateIn = (musicKey: string) => ({
+    musicKey,
+    baseChordKey: "BaseChord1",
+    mode: "ionian",
+    shape: null,
+    range: null,
+  });
+  const points = [
+    { id: "a", time: 1, state: null },
+    { id: "b", time: 2, state: stateIn("C") },
+    { id: "c", time: 3, state: null },
+    { id: "d", time: 4, state: stateIn("G") },
+  ];
+
+  it("keeps the key of the last chord reached", () => {
+    expect(scaleStateAt(points, 2)?.musicKey).toBe("C");
+    expect(scaleStateAt(points, 3)?.musicKey).toBe("G");
+  });
+
+  it("opens with the first chord's key before any chord is reached", () => {
+    expect(scaleStateAt(points, -1)?.musicKey).toBe("C");
+    expect(scaleStateAt(points, 0)?.musicKey).toBe("C");
+  });
+
+  it("knows no key while there is no chord", () => {
+    expect(scaleStateAt([], -1)).toBeNull();
   });
 });

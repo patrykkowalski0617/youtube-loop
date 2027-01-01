@@ -1,10 +1,9 @@
-import type { ChordDialPick, ShapePick } from "@patryk/instrument/dial";
+import type { ShapePick } from "@patryk/instrument/dial";
 import { type FretboardShapeState, numberOfFrets } from "@patryk/instrument/fretboard";
 import {
   BASE_CHORDS,
   type BaseChordDataKey,
   type DiatonicMode,
-  getDefaultShapeSelection,
   GUITAR_SHAPES,
   type GuitarShapeDataKey,
   UNIFIED_MUSIC_KEYS,
@@ -49,22 +48,5 @@ export function boardStateOf(state: FretboardState | null): FretboardShapeState 
     guitarShapeDataKey: shape?.shapeKey ?? null,
     semitoneOffsetFromMajorRoot: shape?.offset ?? null,
     customShapePitchClasses: state.customShapePitchClasses ?? null,
-  };
-}
-
-export function stateOfPick(
-  { musicKey, baseChordKey, mode }: ChordDialPick,
-  range: FretRange | null,
-): FretboardState {
-  const shape = getDefaultShapeSelection(musicKey, baseChordKey);
-  return {
-    musicKey,
-    baseChordKey,
-    mode,
-    shape: shape && {
-      shapeKey: shape.guitarShapeDataKey,
-      offset: shape.semitoneOffsetFromMajorRoot,
-    },
-    range,
   };
 }

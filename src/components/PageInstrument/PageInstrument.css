@@ -24,8 +24,3 @@
 :where(#ytloop-instrument[data-over-masthead] [data-fb-strip]) {
   pointer-events: auto;
 }
-
-#ytloop-instrument[data-chip-preview] {
-  --instrument-mark-ring: 0px;
-  --instrument-chord-marker: none;
-}

@@ -120,7 +120,6 @@
   --fretboard-elevation: var(--elevation-resting);
   --piano-elevation: var(--elevation-resting);
   --chord-dial-elevation: var(--elevation-floating);
-  --chord-dial-switch-elevation: var(--elevation-floating);
   --glass-sheen: linear-gradient(
     160deg,
     color-mix(in oklab, var(--c-ink-0) 24%, transparent),

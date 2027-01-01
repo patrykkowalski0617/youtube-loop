@@ -1,22 +1,20 @@
 import styled from "styled-components";
-import { color, duration, ease, font, raisedRim } from "#components/ui";
+import { color, font, raisedRim } from "#components/ui";
 
-import { HUB_PRESS_SCALE, LAYER, TYPE_RATIO } from "../../constants";
+import { LAYER, TYPE_RATIO } from "../../constants";
 import { ofDial } from "../../geometry";
 import { centred, disc, hubPressesIn } from "../../mixins";
 
 const NAME_SHARE = 0.84;
 
-export const Hub = styled.button<{ $diameter: number }>`
+export const Hub = styled.div<{ $diameter: number }>`
   ${centred}
   ${disc}
   flex-direction: column;
   z-index: ${LAYER.hub};
-  padding: 0;
-  cursor: pointer;
+  pointer-events: none;
   text-align: center;
   line-height: 1.4;
-  border: none;
   background: linear-gradient(
     160deg,
     color-mix(in oklab, ${color.fg} 20%, ${color.bg}),
@@ -26,21 +24,7 @@ export const Hub = styled.button<{ $diameter: number }>`
   font-family: ${font.family};
   font-weight: ${font.light};
   ${raisedRim}
-  transition:
-    background ${duration.fast} ease,
-    scale ${duration.fast} ${ease.inOut};
   ${hubPressesIn}
-
-  @media (hover: hover) {
-    &:hover {
-      scale: ${HUB_PRESS_SCALE};
-      background: linear-gradient(
-        160deg,
-        color-mix(in oklab, ${color.fg} 28%, ${color.bg}),
-        color-mix(in oklab, ${color.fg} 10%, ${color.bg})
-      );
-    }
-  }
 `;
 
 export const ModeName = styled.span<{ $hubDiameter: number }>`
@@ -63,4 +47,13 @@ export const ChordReadout = styled.span`
   font-size: ${ofDial(TYPE_RATIO.readout)};
   color: ${color.fg};
   white-space: nowrap;
+`;
+
+export const Scale = styled.span<{ $hubDiameter: number }>`
+  display: block;
+  max-width: ${({ $hubDiameter }) => ofDial($hubDiameter * NAME_SHARE)};
+  line-height: 1.15;
+  text-wrap: balance;
+  font-size: ${ofDial(TYPE_RATIO.scale)};
+  color: ${color.fgMuted};
 `;

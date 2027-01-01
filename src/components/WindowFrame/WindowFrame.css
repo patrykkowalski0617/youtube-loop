@@ -87,7 +87,7 @@
   font-weight: var(--weight-bold);
 }
 
-.ytloop-window .ytloop-minimize {
+:is(.ytloop-window, .ytloop-chord-dial) .ytloop-minimize {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -102,13 +102,13 @@
   cursor: pointer;
 }
 
-.ytloop-window .ytloop-minimize svg {
+:is(.ytloop-window, .ytloop-chord-dial) .ytloop-minimize svg {
   width: var(--icon-size);
   height: var(--icon-size);
 }
 
 @media (hover: hover) {
-  .ytloop-window .ytloop-minimize:hover {
+  :is(.ytloop-window, .ytloop-chord-dial) .ytloop-minimize:hover {
     background: var(--state-hover);
     color: var(--fg);
   }

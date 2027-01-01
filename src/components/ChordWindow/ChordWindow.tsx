@@ -1,34 +1,36 @@
 import { type CSSProperties, lazy, Suspense, useRef } from "react";
 
 import { GlassLens } from "@/components/GlassLens";
-import { useWindowPlacement } from "@/components/WindowFrame";
-import { keyInForce } from "@/core";
-import { usePicker, usePickerDismiss, usePresence } from "@/hooks";
-import { raiseWindow, usePanelStore, useWindowStackStore } from "@/store";
-
-const OPENERS = ".ytloop-display";
+import { MinimizeButton, useDockArrangement, useWindowPlacement } from "@/components/WindowFrame";
+import { useLanguage, usePresence, useTranslation, useWindowShown } from "@/hooks";
+import { setWindowMode } from "@/player";
+import { raiseWindow, useWindowStackStore } from "@/store";
 
 const isDialFace = (): boolean => true;
 
-const ChordEditor = lazy(() =>
-  import("./elements/ChordEditor").then((m) => ({ default: m.ChordEditor })),
+const minimize = (): void => {
+  setWindowMode("chord", "minimized");
+};
+
+const ChordFace = lazy(() =>
+  import("./elements/ChordFace").then((m) => ({ default: m.ChordFace })),
 );
 
 export function ChordWindow() {
-  const visible = usePanelStore((s) => s.visible);
+  const t = useTranslation();
+  const language = useLanguage();
   const depth = useWindowStackStore((s) => s.order.indexOf("chord"));
-  const picker = usePicker("chord");
-  const shown = visible && picker.shown;
-  const { point, points, index } = picker;
+  const shown = useWindowShown("chord");
   const ref = useRef<HTMLDivElement>(null);
   const startDrag = useWindowPlacement("chord", ref, shown, isDialFace);
+  useDockArrangement("chord", ref, shown);
   const { present, phase, rest } = usePresence(shown);
-  usePickerDismiss(ref, shown, OPENERS);
   return (
     <div
       ref={ref}
       id="ytloop-chord"
       className="ytloop-chord-dial"
+      lang={language}
       hidden={!present}
       data-motion
       data-phase={phase}
@@ -40,17 +42,13 @@ export function ChordWindow() {
         raiseWindow("chord");
       }}
     >
-      {present && point ? (
+      {present ? (
         <>
           <GlassLens shape="disc" />
           <Suspense fallback={null}>
-            <ChordEditor
-              key={point.id}
-              point={point}
-              keyInForce={keyInForce(points, index)}
-              onFaceGrab={startDrag}
-            />
+            <ChordFace onFaceGrab={startDrag} />
           </Suspense>
+          <MinimizeButton name={t.windows.names.chord} onMinimize={minimize} />
         </>
       ) : null}
     </div>

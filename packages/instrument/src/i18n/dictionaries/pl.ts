@@ -5,8 +5,6 @@ export const pl: Dictionary = {
     and: "i",
   },
   dial: {
-    borrowedChords: "Pożyczone",
-    chordsInKey: "Z tonacji",
     chooseShape: "Wybierz kształt",
     modeLabels: {
       ionian: "Dur (Ionian)",

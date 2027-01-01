@@ -321,7 +321,6 @@ export const pl: Dictionary = {
     shape: "kształt",
     major: "dur",
     minor: "moll",
-    pickChord: "Wybierz tonację i akord",
     pickShape: "Wybierz kształt",
   },
   windows: {
@@ -335,7 +334,7 @@ export const pl: Dictionary = {
       fretboard: "Gryf",
       tempo: "Tempo",
       piano: "Pianino",
-      chord: "Akord",
+      chord: "Koło",
       shape: "Kształt",
     },
   },

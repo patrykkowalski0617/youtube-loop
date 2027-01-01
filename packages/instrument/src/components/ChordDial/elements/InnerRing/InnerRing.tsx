@@ -1,8 +1,9 @@
-import { forwardRef, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { getModeRootOffset, mod12 } from "#utils";
 
+import { DEGREES_PER_POSITION } from "../../constants";
 import { getRingNoteNames } from "../../helpers";
-import { useChordDial, useChordDialView } from "../../hooks";
+import { useChordDialView, usePointerAngle } from "../../hooks";
 import * as S from "./parts";
 
 import {
@@ -11,50 +12,40 @@ import {
   NOTE_RING_INNER_RADIUS,
 } from "./constants";
 
-export const InnerRing = forwardRef<HTMLDivElement>(function InnerRing(_, ref) {
-  const rotation = useChordDial((s) => s.innerRotation);
-  const innerRingShift = useChordDial((s) => s.innerRingShift);
-  const onDragStart = useChordDial((s) => s.handleDragStart);
-  const onNoteClick = useChordDial((s) => s.handleInnerNoteClick);
-  const { mode: activeMode } = useChordDialView();
+export function InnerRing() {
+  const { mode, shift, tonic } = useChordDialView();
+  const rotation = usePointerAngle(shift * DEGREES_PER_POSITION);
 
-  const chromaticNotes = getRingNoteNames(innerRingShift);
-  const rootPhysicalIndex = getModeRootOffset(activeMode);
+  const chromaticNotes = getRingNoteNames(shift);
+  const rootPhysicalIndex = tonic === null ? null : getModeRootOffset(mode);
 
   return (
     <>
       <S.RingTurn>
         <S.NoteRing
-          ref={ref}
           data-note-ring=""
           $diameter={NOTE_RING_DIAMETER}
           $rotation={rotation}
-          onMouseDown={onDragStart ?? undefined}
-          onTouchStart={onDragStart ?? undefined}
         >
-          {chromaticNotes.map((note, index) => {
-            const physicalIndex = mod12(index + innerRingShift);
-            return (
-              <S.Note
-                key={note}
-                {...NOTE_ORBIT}
-                style={{ "--point-index": index } as CSSProperties}
-                onClick={() => onNoteClick?.(index)}
+          {chromaticNotes.map((note, index) => (
+            <S.Note
+              key={index}
+              {...NOTE_ORBIT}
+              style={{ "--point-index": index } as CSSProperties}
+            >
+              <S.NoteFace
+                $diameter={NOTE_ORBIT.$diameter}
+                $rotation={-rotation}
+                $isKeyRoot={mod12(index + shift) === rootPhysicalIndex}
               >
-                <S.NoteFace
-                  $diameter={NOTE_ORBIT.$diameter}
-                  $rotation={-rotation}
-                  $isKeyRoot={physicalIndex === rootPhysicalIndex}
-                >
-                  {note}
-                </S.NoteFace>
-              </S.Note>
-            );
-          })}
+                {note}
+              </S.NoteFace>
+            </S.Note>
+          ))}
         </S.NoteRing>
       </S.RingTurn>
       <S.NoteWell $diameter={NOTE_RING_DIAMETER} />
       <S.NoteWellCore $diameter={NOTE_RING_INNER_RADIUS * 2} />
     </>
   );
-});
+}

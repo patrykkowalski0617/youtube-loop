@@ -1,55 +1,51 @@
 import type { PointerEvent } from "react";
 
-import type { BaseChordDataKey, UnifiedMusicKeysDataKey } from "#data";
+import type {
+  BaseChordDataKey,
+  ChordRole,
+  UnifiedMusicKeysDataKey,
+} from "#data";
 import type { Language } from "#i18n";
 import type { DiatonicMode } from "#utils";
 
-export interface ShiftLabels {
-  outerNoteLabelsMajor: Record<number, string>;
-  outerNoteLabelsMinor: Record<number, string>;
-  farNotelabelsMajor: Record<number, string>;
-  farNoteLabelsMinor: Record<number, string>;
-}
-
-export interface ChordDialPick {
+export interface DialChord {
   musicKey: UnifiedMusicKeysDataKey;
   baseChordKey: BaseChordDataKey;
-  mode: DiatonicMode;
 }
 
-export interface ChordDialEvents {
-  onChordPick?: (pick: ChordDialPick) => void;
-  onChordPreview?: (pick: ChordDialPick | null) => void;
-  onModeChange?: (mode: DiatonicMode) => void;
-  onFaceGrab?: (event: PointerEvent<HTMLDivElement>) => void;
+export interface DialChip {
+  slot: number;
+  label: string;
+  role: ChordRole;
+}
+
+export interface DialReading {
+  mode: DiatonicMode;
+  shift: number;
+  tonic: string | null;
+  chips: DialChip[];
+  litSlot: number | null;
+  chordName: string | null;
 }
 
 export type PlateShape = "round" | "lobed";
 
 export type ChipRole = "glow" | "rim";
 
-export interface ChordDialView {
-  musicKey: UnifiedMusicKeysDataKey | null;
-  mode: DiatonicMode;
-  showDiatonicModes: boolean;
-  faceGrabbable: boolean;
+export interface ChordDialView extends DialReading {
+  certain: boolean;
   plateShape: PlateShape;
   chipRole: ChipRole;
-  selectedChord: BaseChordDataKey | null;
+  onFaceGrab: ((event: PointerEvent<HTMLDivElement>) => void) | undefined;
 }
 
-export interface ChordDialProps extends Omit<
-  ChordDialView,
-  | "showDiatonicModes"
-  | "faceGrabbable"
-  | "plateShape"
-  | "chipRole"
-  | "selectedChord"
-> {
-  showDiatonicModes?: boolean;
+export interface ChordDialProps {
+  musicKey: UnifiedMusicKeysDataKey | null;
+  mode: DiatonicMode;
+  chord?: DialChord | null;
+  certain?: boolean;
   plateShape?: PlateShape;
   chipRole?: ChipRole;
-  selectedChord?: BaseChordDataKey | null;
   language?: Language;
-  events?: ChordDialEvents;
+  onFaceGrab?: (event: PointerEvent<HTMLDivElement>) => void;
 }

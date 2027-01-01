@@ -3,8 +3,6 @@ export const en = {
     and: "and",
   },
   dial: {
-    borrowedChords: "Borrowed",
-    chordsInKey: "In key",
     chooseShape: "Choose shape",
     modeLabels: {
       ionian: "Major (Ionian)",

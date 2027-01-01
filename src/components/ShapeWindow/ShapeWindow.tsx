@@ -16,7 +16,7 @@ export function ShapeWindow() {
   const t = useTranslation();
   const visible = usePanelStore((s) => s.visible);
   const depth = useWindowStackStore((s) => s.order.indexOf("shape"));
-  const picker = usePicker("shape");
+  const picker = usePicker();
   const shown = visible && picker.shown;
   const { point } = picker;
   const ref = useRef<HTMLDivElement>(null);

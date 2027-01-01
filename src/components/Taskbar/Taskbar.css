@@ -78,12 +78,17 @@
 #ytloop-taskbar [data-task="fragments"],
 #ytloop-taskbar [data-task="tempo"],
 #ytloop-taskbar [data-task="fretboard"],
-#ytloop-taskbar [data-task="piano"] {
+#ytloop-taskbar [data-task="piano"],
+#ytloop-taskbar [data-task="chord"] {
   width: var(--task-key-width);
 }
 
 #ytloop-taskbar [data-task="fragments"] {
   anchor-name: --ytloop-dock-fragments;
+}
+
+#ytloop-taskbar [data-task="chord"] {
+  anchor-name: --ytloop-dock-chord;
 }
 
 #ytloop-taskbar [data-task="tempo"] {
@@ -105,6 +110,7 @@
   #ytloop-taskbar [data-task="fragments"],
   #ytloop-taskbar [data-task="fretboard"],
   #ytloop-taskbar [data-task="piano"],
+  #ytloop-taskbar [data-task="chord"],
   #ytloop-taskbar [data-task="tempo"] {
     width: auto;
   }

@@ -1,38 +1,29 @@
 import { useMemo } from "react";
 
-import { chipAngleOf } from "#components/ChordDial/helpers";
-import {
-  useChipTints,
-  useChordDial,
-  useDialChips,
-} from "#components/ChordDial/hooks";
+import { DEGREES_PER_POSITION } from "#components/ChordDial/constants";
+import { useChipTints, useChordDialView } from "#components/ChordDial/hooks";
 
 import { beamVariation, lampDelays, slotAngle } from "../helpers";
 
 export const useChordLamps = () => {
-  const chips = useDialChips();
-  const chipAngles = useChordDial((s) => s.chipAngles);
+  const { chips } = useChordDialView();
   const tints = useChipTints();
 
   const lampCount = chips.length;
 
   const delays = useMemo(() => lampDelays(lampCount, Math.random), [lampCount]);
 
-  const lit = useMemo(
+  return useMemo(
     () =>
-      chips.map(({ id }, index) => ({
-        slot: id,
+      chips.map(({ slot }, index) => ({
+        slot,
         delay: delays[index],
         tint: tints[index],
-        variation: beamVariation(id),
+        variation: beamVariation(slot),
+        angle: slotAngle(slot * DEGREES_PER_POSITION),
       })),
     [chips, delays, tints],
   );
-
-  return lit.map((lamp, index) => ({
-    ...lamp,
-    angle: slotAngle(chipAngleOf(chipAngles, lamp.slot, chips[index].slot)),
-  }));
 };
 
 export type ChordLamp = ReturnType<typeof useChordLamps>[number];

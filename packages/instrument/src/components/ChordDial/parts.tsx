@@ -20,7 +20,6 @@ export const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: ${space._4};
   isolation: isolate;
   padding: ${space._2};
 `;
@@ -36,6 +35,7 @@ export const Dial = styled.div`
   ${dialSettlesIn}
 
   &[data-grabbable] {
+    pointer-events: auto;
     cursor: grab;
     touch-action: none;
   }

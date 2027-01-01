@@ -1,27 +1,19 @@
 import * as S from "../parts";
 
-import {
-  useChordDialView,
-  useDialEntrance,
-  useDialRings,
-  useFaceGrab,
-} from "../hooks";
+import { useChordDialView, useDialEntrance, useFaceGrab } from "../hooks";
 
 import { GROOVE_DIAMETERS } from "../geometry";
-import { BorrowedSwitch } from "./BorrowedSwitch";
-import { ChipAngleDriver } from "./ChipAngleDriver";
-import { CenterToggleButton } from "./CenterToggleButton";
 import { ChordBeams } from "./ChordBeams";
+import { Hub } from "./Hub";
 import { InnerRing } from "./InnerRing";
 import { LobedPlate } from "./LobedPlate";
 import { ModeIndex } from "./ModeIndex";
 import { OuterRing } from "./OuterRing";
 
 export function DialFace() {
-  const { innerRingRef } = useDialRings();
   const entering = useDialEntrance();
   const { grabbable, onPointerDown } = useFaceGrab();
-  const { plateShape, chipRole } = useChordDialView();
+  const { plateShape, chipRole, tonic } = useChordDialView();
   const lobed = plateShape === "lobed";
 
   return (
@@ -39,14 +31,12 @@ export function DialFace() {
             <S.Groove key={diameter} $diameter={diameter} />
           ))
         )}
-        <ChipAngleDriver />
         {chipRole === "glow" && <ChordBeams />}
-        <InnerRing ref={innerRingRef} />
-        <ModeIndex />
+        <InnerRing />
+        {tonic !== null && <ModeIndex />}
         <OuterRing />
-        <CenterToggleButton />
+        <Hub />
       </S.Dial>
-      <BorrowedSwitch />
     </S.Wrapper>
   );
 }

@@ -109,8 +109,10 @@ export function normalizePoints(raw: unknown): FretPoint[] {
     .sort(byTime);
 }
 
-export const keyInForce = (points: FretPoint[], index: number): string | null =>
-  points
-    .slice(0, index + 1)
-    .filter((p) => p.state)
-    .at(-1)?.state?.musicKey ?? null;
+export const scaleStateAt = (points: FretPoint[], index: number): FretboardState | null =>
+  (
+    points
+      .slice(0, index + 1)
+      .filter((p) => p.state)
+      .at(-1) ?? points.find((p) => p.state)
+  )?.state ?? null;

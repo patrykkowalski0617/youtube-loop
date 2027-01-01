@@ -5,7 +5,4 @@ export const CHIP_ORBIT = {
   $diameter: DIAL_GEOMETRY.chord.diameter,
 };
 
-
-export const SETTLED_DEGREES = 0.5;
-
 export const CHIP_ROLE_VAR = "--chip-role";

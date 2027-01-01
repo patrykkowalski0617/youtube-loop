@@ -1,7 +1,6 @@
 import { DEGREES_PER_POSITION } from "../../constants";
 import { DIAL_GEOMETRY } from "../../geometry";
-import { chipAngleOf } from "../../helpers";
-import { useChordDial, useDialChips } from "../../hooks";
+import { useChordDialView } from "../../hooks";
 
 import * as S from "./parts";
 
@@ -14,13 +13,9 @@ const LOBE_RIM = 2 / 30;
 
 export function LobedPlate() {
   const { radius: orbit, diameter: chip } = DIAL_GEOMETRY.chord;
-  const chipAngles = useChordDial((s) => s.chipAngles);
-  const chips = useDialChips();
+  const { chips } = useChordDialView();
   const points = getLobedOutline({
-    lobeAngles: chips.map(
-      ({ id, slot }) =>
-        chipAngleOf(chipAngles, id, slot) ?? slot * DEGREES_PER_POSITION,
-    ),
+    lobeAngles: chips.map(({ slot }) => slot * DEGREES_PER_POSITION),
     plateRadius: orbit + chip * (1 / 2 - PEEK),
     orbitRadius: orbit,
     lobeRadius: chip * (1 / 2 + LOBE_RIM),

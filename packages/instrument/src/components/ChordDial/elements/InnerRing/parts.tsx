@@ -30,10 +30,9 @@ export const NoteRing = styled.div<{ $diameter: number; $rotation: number }>`
   top: 50%;
   left: 50%;
   z-index: ${LAYER.noteRing};
-  pointer-events: auto;
-  cursor: grab;
-  touch-action: none;
+  pointer-events: none;
   transform: translate(-50%, -50%) rotate(${({ $rotation }) => $rotation}deg);
+  transition: transform ${duration.base} ease;
   backdrop-filter: var(${RING_PROPERTY.backdrop}, none);
   background: var(
     ${RING_PROPERTY.body},
@@ -46,10 +45,6 @@ export const NoteRing = styled.div<{ $diameter: number; $rotation: number }>`
     ),
     color-mix(in oklab, ${color.fg} 8%, ${color.bg})
   );
-
-  &:active {
-    cursor: grabbing;
-  }
 `;
 
 export const NoteWell = styled.div<{ $diameter: number }>`
@@ -90,7 +85,6 @@ export const RingTurn = styled.div`
 export const Note = styled.div<{ $radius: number; $diameter: number }>`
   ${orbit}
   background: none;
-  cursor: pointer;
 `;
 
 export const NoteFace = styled.div<{
@@ -102,7 +96,9 @@ export const NoteFace = styled.div<{
   font-family: ${font.family};
   font-size: var(${DIAL_PROPERTY.noteSize}, ${ofDial(TYPE_RATIO.note)});
   transform: rotate(${({ $rotation }) => $rotation}deg);
-  transition: opacity ${duration.base} ease;
+  transition:
+    transform ${duration.base} ease,
+    opacity ${duration.base} ease;
   ${({ $isKeyRoot }) =>
     $isKeyRoot
       ? css`

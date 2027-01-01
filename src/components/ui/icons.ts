@@ -37,6 +37,10 @@ export const PLUS_SVG = svg("M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z");
 export const FRETBOARD_SVG = svg("M2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2zM7 6h1v12H7zm8 0h1v12h-1z");
 export const PIANO_SVG = svg("M3 4h18v16H3zm2 2v12h14V6h-3v7h-2V6h-4v7H8V6z");
 
+export const DIAL_SVG = svg(
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+);
+
 export const MINIMIZE_SVG = svg("M6 17h12v2H6z");
 
 export const CHEVRON_SVG = svg("M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z");

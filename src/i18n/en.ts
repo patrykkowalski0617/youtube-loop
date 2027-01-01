@@ -303,7 +303,6 @@ export const en = {
     customShape: "Custom",
     major: "major",
     minor: "minor",
-    pickChord: "Choose the key and chord",
     pickShape: "Choose the shape",
   },
   windows: {
@@ -317,7 +316,7 @@ export const en = {
       fretboard: "Fretboard",
       tempo: "Speed",
       piano: "Piano",
-      chord: "Chord",
+      chord: "Wheel",
       shape: "Shape",
     },
   },
