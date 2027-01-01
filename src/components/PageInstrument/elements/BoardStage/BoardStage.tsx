@@ -4,7 +4,14 @@ import { DEFAULT_TARGET_NOTE_INDICES } from "@patryk/instrument/theory";
 
 import { GlassLens } from "@/components/GlassLens";
 import { displayOf, PackageSurface } from "@/components/PackageSurface";
-import { type BoardSlots, type FretboardState, type FretPoint, type WindowId } from "@/core";
+import {
+  type BoardSlots,
+  followingPoint,
+  type FretboardState,
+  type FretPoint,
+  type PlayedLoop,
+  type WindowId,
+} from "@/core";
 import { usePlayerStore } from "@/hooks";
 
 const FretboardBoard = lazy(() =>
@@ -18,6 +25,7 @@ interface BoardStageProps {
   leaving: boolean;
   slots: BoardSlots;
   points: FretPoint[];
+  loop: PlayedLoop | null;
   preview: FretboardState | null;
   chordPreviewed: boolean;
 }
@@ -27,10 +35,12 @@ export function BoardStage({
   leaving,
   slots,
   points,
+  loop,
   preview,
   chordPreviewed,
 }: BoardStageProps) {
   const fullLook = usePlayerStore((s) => s.global.performance === "full");
+  const framesAhead = usePlayerStore((s) => s.global.targetsAhead && s.playing);
   const Board = instrument === "fretboard" ? FretboardBoard : PianoBoard;
   return (
     <PackageSurface>
@@ -42,10 +52,12 @@ export function BoardStage({
           const point = points.find((p) => p.id === id) ?? null;
           const previewed = front ? preview : null;
           const state = previewed ?? point?.state ?? null;
+          const framed = framesAhead ? followingPoint(points, id, loop) : point;
+          const framedState = previewed ?? framed?.state ?? null;
           const targets =
             front && chordPreviewed
               ? "all"
-              : (state?.targetNoteIndices ?? DEFAULT_TARGET_NOTE_INDICES);
+              : (framedState?.targetNoteIndices ?? DEFAULT_TARGET_NOTE_INDICES);
           return (
             <div
               key={slot}
@@ -55,7 +67,7 @@ export function BoardStage({
               aria-hidden={front ? undefined : true}
             >
               <Suspense fallback={null}>
-                <Board point={point} preview={previewed} targets={targets} />
+                <Board point={point} preview={previewed} framed={framed} targets={targets} />
               </Suspense>
             </div>
           );

@@ -11,18 +11,27 @@ import { useBoardEditing } from "../../hooks";
 interface PianoBoardProps {
   point: FretPoint | null;
   preview: FretboardState | null;
+  framed: FretPoint | null;
   targets: TargetChoice;
 }
 
-export const PianoBoard = memo(function PianoBoard({ point, preview, targets }: PianoBoardProps) {
-  const editing = useBoardEditing(point, preview);
+export const PianoBoard = memo(function PianoBoard({
+  point,
+  preview,
+  framed,
+  targets,
+}: PianoBoardProps) {
+  const editing = useBoardEditing(point, preview, framed);
+  const framedState = preview ?? framed?.state ?? null;
   const shown = preview ?? point?.state ?? null;
   const showIntervals = usePlayerStore((s) => s.global.showIntervals);
   const state = useMemo(() => boardStateOf(shown), [shown]);
+  const targetState = useMemo(() => boardStateOf(framedState), [framedState]);
   return (
     <>
       <Piano
         state={state}
+        targetState={targetState}
         showIntervals={showIntervals}
         targetNoteIndices={targets}
         noteEditing={editing !== null}

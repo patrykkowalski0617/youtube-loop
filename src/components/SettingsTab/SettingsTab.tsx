@@ -8,6 +8,7 @@ import { StatSection } from "../StatSection";
 import { NeckRangeSetting } from "./elements/NeckRangeSetting";
 import { NoteLabelSetting } from "./elements/NoteLabelSetting";
 import { PerformanceSetting } from "./elements/PerformanceSetting";
+import { TargetsAheadSetting } from "./elements/TargetsAheadSetting";
 import { extensionVersion } from "./helpers";
 
 export function SettingsTab() {
@@ -20,6 +21,7 @@ export function SettingsTab() {
       </div>
       <NoteLabelSetting />
       <NeckRangeSetting />
+      <TargetsAheadSetting />
       <PerformanceSetting />
       <ShortcutList />
       <StatSection heading={t.settings.accountHeading}>

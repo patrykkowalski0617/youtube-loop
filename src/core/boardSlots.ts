@@ -44,3 +44,13 @@ export function upcomingPointId(
   if (next && (end == null || next.time <= end)) return next.id;
   return pointAt(points, loop?.start ?? 0)?.id ?? null;
 }
+
+export function followingPoint(
+  points: FretPoint[],
+  activeId: string | null,
+  loop: PlayedLoop | null,
+): FretPoint | null {
+  if (!loop) return points[points.findIndex((p) => p.id === activeId) + 1] ?? null;
+  const id = upcomingPointId(points, activeId, loop);
+  return points.find((p) => p.id === id) ?? null;
+}

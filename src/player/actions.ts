@@ -175,6 +175,11 @@ export function setSharedRange(sharedRange: boolean): void {
   persistGlobal();
 }
 
+export function setTargetsAhead(targetsAhead: boolean): void {
+  updateGlobal({ targetsAhead });
+  persistGlobal();
+}
+
 export function setNeckRange(neckRange: FretRange): void {
   updateGlobal({ neckRange });
   persistGlobal();

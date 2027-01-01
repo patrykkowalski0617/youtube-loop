@@ -14,18 +14,21 @@ export interface BoardEditing {
 export function useBoardEditing(
   point: FretPoint | null,
   preview: FretboardState | null,
+  framed: FretPoint | null,
 ): BoardEditing | null {
   const state = preview ? null : point?.state;
   if (!point || !state) return null;
-  const save = (next: FretboardState | null): void => {
-    if (next) setPointState(point.id, next);
+  const save = (id: string, next: FretboardState | null): void => {
+    if (next) setPointState(id, next);
   };
   return {
     onNoteToggle: ({ pitchClass }, action) => {
-      if (pitchClass !== null) save(withNoteToggled(state, pitchClass, action));
+      if (pitchClass !== null) save(point.id, withNoteToggled(state, pitchClass, action));
     },
     onTargetToggle: ({ sharpNoteName }) => {
-      if (sharpNoteName) save(withTargetToggled(state, sharpNoteName));
+      if (sharpNoteName && framed?.state) {
+        save(framed.id, withTargetToggled(framed.state, sharpNoteName));
+      }
     },
   };
 }

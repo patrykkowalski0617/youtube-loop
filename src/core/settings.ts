@@ -47,6 +47,7 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   performance: "full",
   sharedRange: false,
   neckRange: null,
+  targetsAhead: true,
 });
 
 const numberOr = (v: unknown, fallback: number): number =>
@@ -91,6 +92,7 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     performance: PERFORMANCE_MODES.find((mode) => mode === r.performance) ?? d.performance,
     sharedRange: booleanOr(r.sharedRange, d.sharedRange),
     neckRange: normalizeRange(r.neckRange),
+    targetsAhead: booleanOr(r.targetsAhead, d.targetsAhead),
   };
 }
 

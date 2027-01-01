@@ -68,6 +68,7 @@ export function PageInstrument() {
             leaving={id === back}
             slots={slots}
             points={points}
+            loop={loop}
             preview={preview}
             chordPreviewed={chordPreviewed}
           />

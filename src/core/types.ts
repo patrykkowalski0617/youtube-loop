@@ -115,4 +115,5 @@ export interface GlobalSettings {
   performance: PerformanceMode;
   sharedRange: boolean;
   neckRange: FretRange | null;
+  targetsAhead: boolean;
 }

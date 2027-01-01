@@ -65,6 +65,19 @@
     </section>
     <section class="ytloop-stat-section">
       <h4 class="ytloop-stat-heading">
+        "Frame the next chord while playing"
+      </h4>
+      <div class="ytloop-segmented">
+        <button class="selected ytloop-segmented-btn">
+          "On"
+        </button>
+        <button class="ytloop-segmented-btn">
+          "Off"
+        </button>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
         "Speed on a slow computer"
       </h4>
       <div class="ytloop-segmented">
