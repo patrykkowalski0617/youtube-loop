@@ -39,6 +39,16 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 Every folder has an `index.ts` that only re-exports (`export *`). Import a unit
 through its folder (`../core`), never through a deep path.
 
+## Screens: computers only
+
+The extension targets laptops and larger screens, not phones or tablets. This
+replaces the global rule about screenshots at 375 and 1440 px.
+
+- Design and check at widths from 1280 to 1920 px.
+- At about 960 px (half of a laptop screen) nothing may break, but it is not
+  polished further.
+- Narrower widths are not checked and no work goes into them.
+
 ## Golden rule: the instrument answers in one frame
 
 Absolute, and above every other goal. When playback reaches a point, or
