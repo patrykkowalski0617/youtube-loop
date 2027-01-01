@@ -24,7 +24,8 @@ export const pl: Dictionary = {
     loopCount: (count: string) => `Powtórzenia: ${count}. Przeciągnij w górę lub w dół`,
     start: "Początek",
     end: "Koniec",
-    advanceTitle: "Zacznij 1 sekundę przed końcem i przesuń koniec o 5 sekund dalej",
+    advanceTitle:
+      "Zaznacz kolejne 5 sekund, a gdy nic nie jest zaznaczone, 5 sekund od tego miejsca",
     setToCurrentTime: (mark: string) => `Ustaw ${mark.toLowerCase()} na bieżący czas`,
     timePlaceholder: "0:00.00",
     gap: "Przerwa (s)",

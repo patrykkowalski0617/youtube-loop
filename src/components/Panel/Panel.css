@@ -193,6 +193,11 @@
 
 .ytloop-window .ytloop-icon-btn svg,
 .ytloop-window .ytloop-now svg,
+.ytloop-window .ytloop-lap:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
 .ytloop-window .ytloop-advance svg,
 .ytloop-window .ytloop-lap svg,
 .ytloop-window .ytloop-fragment-remove svg {
@@ -204,7 +209,7 @@
   .ytloop-window .ytloop-icon-btn:hover,
   .ytloop-window .ytloop-now:hover,
   .ytloop-window .ytloop-advance:enabled:hover,
-  .ytloop-window .ytloop-lap:hover {
+  .ytloop-window .ytloop-lap:enabled:hover {
     background: var(--state-hover);
   }
 }

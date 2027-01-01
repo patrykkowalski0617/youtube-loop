@@ -12,6 +12,7 @@ import {
   type Fragment,
   type FretRange,
   INSTRUMENT_IDS,
+  isMarkedSegment,
   keptTags,
   normalizeTagName,
   normalizeVideoSettings,
@@ -25,6 +26,7 @@ import {
   renamedTags,
   roundToStep,
   type SavedEntry,
+  segmentFrom,
   type SpeedMode,
   speedModeFlags,
   speedModeOf,
@@ -144,7 +146,14 @@ export function setEndFromVideo(): void {
 }
 
 export function advanceSegment(): void {
-  const next = followingSegment(playerState().settings.end, runtime.video?.duration ?? Number.NaN);
+  const { start, end } = playerState().settings;
+  const duration = runtime.video?.duration ?? Number.NaN;
+  const now = currentVideoTime();
+  const next = isMarkedSegment(start, end)
+    ? followingSegment(end, duration)
+    : now == null
+      ? null
+      : segmentFrom(now, duration);
   if (!next) return;
   updateSettings({ start: atTimeStep(next.start), end: atTimeStep(next.end) });
   armReps();

@@ -31,12 +31,12 @@
         </button>
       </div>
     </div>
-    <button aria-label="Start 1 second before the end and move the end 5 seconds later" class="ytloop-advance" disabled id="ytloop-advance" title="Start 1 second before the end and move the end 5 seconds later">
+    <button aria-label="Mark the next 5 seconds, or 5 seconds from here when nothing is marked" class="ytloop-advance" id="ytloop-advance" title="Mark the next 5 seconds, or 5 seconds from here when nothing is marked">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z" fill="currentColor" />
       </svg>
     </button>
-    <button aria-label="Save the video, with the marked fragment if there is one" class="ytloop-lap" id="ytloop-frag-add" title="Save the video, with the marked fragment if there is one">
+    <button aria-label="Save the video, with the marked fragment if there is one" class="ytloop-lap" disabled id="ytloop-frag-add" title="Save the video, with the marked fragment if there is one">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z" fill="currentColor" />
       </svg>

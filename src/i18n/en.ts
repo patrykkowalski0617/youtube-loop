@@ -6,7 +6,7 @@ export const en = {
     loopCount: (count: string) => `Repetitions: ${count}. Drag up or down to change`,
     start: "Start",
     end: "End",
-    advanceTitle: "Start 1 second before the end and move the end 5 seconds later",
+    advanceTitle: "Mark the next 5 seconds, or 5 seconds from here when nothing is marked",
     setToCurrentTime: (mark: string) => `Set ${mark.toLowerCase()} to the current time`,
     timePlaceholder: "0:00.00",
     gap: "Gap (s)",

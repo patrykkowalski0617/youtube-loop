@@ -31,7 +31,7 @@
         </button>
       </div>
     </div>
-    <button aria-label="Start 1 second before the end and move the end 5 seconds later" class="ytloop-advance" id="ytloop-advance" title="Start 1 second before the end and move the end 5 seconds later">
+    <button aria-label="Mark the next 5 seconds, or 5 seconds from here when nothing is marked" class="ytloop-advance" id="ytloop-advance" title="Mark the next 5 seconds, or 5 seconds from here when nothing is marked">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z" fill="currentColor" />
       </svg>

@@ -106,6 +106,13 @@ describe("fragment actions", () => {
     expect(playerState().settings.fragments).toHaveLength(2);
   });
 
+  it("saves the video without a fragment when no range is marked", async () => {
+    const mock = installChromeMock();
+    saveCurrent();
+    await flushAsync();
+    expect(mock.store[SAVED_LIST_KEY]).toEqual([expect.objectContaining({ videoId: VIDEO_ID })]);
+  });
+
   it("records nothing when the marked range is already saved", () => {
     updateSettings({ start: FIRST.start });
     updateSettings({ end: FIRST.end });

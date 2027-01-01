@@ -21,7 +21,6 @@ import {
   setWindowMode,
   updateSettings,
 } from "@/player";
-import { SAVED_LIST_KEY } from "@/storage";
 import { autoOpenPanel, showPanelWindow } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import { panelNode, removePanel, renderPanel, showPanel } from "@/testing/panel";
@@ -169,17 +168,6 @@ describe("Panel", () => {
       vi.advanceTimersByTime(ADDED_FLASH_MS);
     });
     expect(node("ytloop-frag-add").classList.contains("is-added")).toBe(false);
-  });
-
-  it("saves the video without a fragment when no range is marked", async () => {
-    const mock = installChromeMock({ [SAVED_LIST_KEY]: [] });
-    click("ytloop-frag-add");
-    expect(playerState().settings.fragments).toEqual([]);
-    await vi.waitFor(() => {
-      expect(mock.store[SAVED_LIST_KEY]).toEqual([
-        expect.objectContaining({ videoId: VIDEO_ID, fragments: [] }),
-      ]);
-    });
   });
 
   it("plays and pauses with one button that swaps its icon and label", () => {
