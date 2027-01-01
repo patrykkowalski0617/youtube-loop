@@ -301,8 +301,9 @@
   --tempo-key-width: 10ch;
   --task-key-width: 106px;
   --shape-window-width: 288px;
-  --z-behind: -1;
 
+  --standby-opacity: 0.004;
+  --z-behind: -1;
   --z-raised: 1;
   --z-markers: 30;
   --z-timeline: 60;

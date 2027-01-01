@@ -8,7 +8,6 @@ interface InstrumentDoorProps {
   instrument: WindowId;
   leaving: boolean;
   moving: boolean;
-  role?: string | undefined;
   measure?: ((element: HTMLElement | null) => void) | undefined;
   onRest: () => void;
   children: ReactNode;
@@ -18,7 +17,6 @@ export function InstrumentDoor({
   instrument,
   leaving,
   moving,
-  role,
   measure,
   onRest,
   children,
@@ -30,7 +28,6 @@ export function InstrumentDoor({
       data-instrument={instrument}
       data-leaving={leaving || undefined}
       data-moving={moving || undefined}
-      data-role={role}
       onAnimationEnd={(event) => {
         if (DOOR_ANIMATION.test(event.animationName)) onRest();
       }}

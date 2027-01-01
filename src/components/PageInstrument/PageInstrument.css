@@ -11,11 +11,11 @@
   --fretboard-numbers-visibility: hidden;
 }
 
-#ytloop-instrument:has([data-moving]) {
+#ytloop-instrument[data-moving] {
   z-index: var(--z-page-overlay);
 }
 
-#ytloop-instrument[data-over-masthead] .ytloop-door:has([data-fb-content]) {
+#ytloop-instrument[data-over-masthead] .ytloop-door[data-instrument="fretboard"] {
   pointer-events: none;
   --instrument-hit: none;
 }

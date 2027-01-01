@@ -47,12 +47,19 @@ screen at once: one render pass, one commit, before the next paint.
 
 - What is drawn is computed during render from the current state. No
   `useEffect` or `useLayoutEffect` that sets state or writes a store on the way
-  from a point to the pixels, and no second buffer filled after the first pass.
-- A change of point updates the mounted board. Never remount it (no `key` that
+  from a point to the pixels.
+- The point expected next is drawn ahead in a standby board (`useBoardSlots`,
+  `upcomingPointId`), painted but invisible. Reaching it only swaps which board
+  is shown: nothing is rendered, built or restyled inside either. A point
+  nobody expected updates the shown board in one pass.
+- A change of point never remounts a board or a part of it (no `key` that
   changes with the point, chord or shape).
 - No transition, delay, animation, lazy load or async step on the appearance of
-  notes.
+  notes or position markers.
+- No `:has()` on the instrument's ancestors, and no attribute or custom
+  property changed on them at the swap: either restyles the whole neck.
 - A callback ref that sets state has a stable identity.
+- A change on this path is measured with the CPU throttled, not judged by eye.
 - Guarded by `packages/instrument/.../GuitarFretboard.renders.test.tsx` and
   `src/components/PageInstrument/PageInstrument.test.tsx`. A change on this path
   extends these tests; neither is ever loosened to let a change through.

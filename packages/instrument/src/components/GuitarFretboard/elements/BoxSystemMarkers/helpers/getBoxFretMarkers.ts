@@ -7,7 +7,6 @@ interface BoxFretMarker {
 
 export interface BoxFretMarkers {
   markers: BoxFretMarker[];
-  animationKey: string;
   hasInRange: boolean;
 }
 
@@ -16,17 +15,7 @@ export const getBoxFretMarkers = (
   inRangeBoxes: BoxPosition[],
   fretsCount: number,
   range: { start: number; end: number },
-  animationRange?: { start: number; end: number },
 ): BoxFretMarkers => {
-  const animatedIndices = inRangeBoxes
-    .map(({ baseFretIndex }) => baseFretIndex)
-    .filter(
-      (baseFretIndex) =>
-        !animationRange ||
-        (baseFretIndex >= animationRange.start &&
-          baseFretIndex < animationRange.end),
-    );
-
   const fretToBox = new Map<number, string>();
   for (const { boxName, baseFretIndex } of allBoxes) {
     if (!fretToBox.has(baseFretIndex)) {
@@ -48,7 +37,6 @@ export const getBoxFretMarkers = (
 
   return {
     markers,
-    animationKey: animatedIndices.join(","),
     hasInRange,
   };
 };

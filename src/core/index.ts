@@ -1,3 +1,4 @@
+export * from "./boardSlots";
 export * from "./burst";
 export * from "./classNames";
 export * from "./constants";
