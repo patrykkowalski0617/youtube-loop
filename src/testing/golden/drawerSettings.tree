@@ -78,6 +78,19 @@
     </section>
     <section class="ytloop-stat-section">
       <h4 class="ytloop-stat-heading">
+        "Video"
+      </h4>
+      <div class="ytloop-segmented">
+        <button class="selected ytloop-segmented-btn">
+          "On"
+        </button>
+        <button class="ytloop-segmented-btn">
+          "Off"
+        </button>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
         "Speed on a slow computer"
       </h4>
       <div class="ytloop-segmented">
@@ -86,9 +99,6 @@
         </button>
         <button class="ytloop-segmented-btn">
           "Light"
-        </button>
-        <button class="ytloop-segmented-btn">
-          "Sound only"
         </button>
       </div>
     </section>

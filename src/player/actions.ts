@@ -175,6 +175,11 @@ export function setSharedRange(sharedRange: boolean): void {
   persistGlobal();
 }
 
+export function setVideoOff(videoOff: boolean): void {
+  updateGlobal({ videoOff });
+  persistGlobal();
+}
+
 export function setTargetsAhead(targetsAhead: boolean): void {
   updateGlobal({ targetsAhead });
   persistGlobal();

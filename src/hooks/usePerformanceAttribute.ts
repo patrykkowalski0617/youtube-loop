@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react";
 
-import { markPerformance } from "@/youtube";
+import { markPerformance, markVideoOff } from "@/youtube";
 
 import { usePlayerStore } from "./usePlayerStore";
 
@@ -12,4 +12,11 @@ export function usePerformanceAttribute(): void {
       markPerformance(null);
     };
   }, [performance]);
+  const videoOff = usePlayerStore((s) => s.global.videoOff);
+  useLayoutEffect(() => {
+    markVideoOff(videoOff);
+    return () => {
+      markVideoOff(false);
+    };
+  }, [videoOff]);
 }

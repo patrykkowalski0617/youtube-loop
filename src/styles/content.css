@@ -1,10 +1,10 @@
 @import "./tokens.css";
 @import "./playerControls.css";
 
-:root[data-ytloop-perf="audio"] #movie_player video {
+:root[data-ytloop-video-off] #movie_player video {
   opacity: 0;
 }
 
-:root[data-ytloop-perf="audio"] #movie_player {
+:root[data-ytloop-video-off] #movie_player {
   background: var(--c-ink-950);
 }

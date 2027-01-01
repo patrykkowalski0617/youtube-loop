@@ -9,6 +9,7 @@ import { NeckRangeSetting } from "./elements/NeckRangeSetting";
 import { NoteLabelSetting } from "./elements/NoteLabelSetting";
 import { PerformanceSetting } from "./elements/PerformanceSetting";
 import { TargetsAheadSetting } from "./elements/TargetsAheadSetting";
+import { VideoSetting } from "./elements/VideoSetting";
 import { extensionVersion } from "./helpers";
 
 export function SettingsTab() {
@@ -22,6 +23,7 @@ export function SettingsTab() {
       <NoteLabelSetting />
       <NeckRangeSetting />
       <TargetsAheadSetting />
+      <VideoSetting />
       <PerformanceSetting />
       <ShortcutList />
       <StatSection heading={t.settings.accountHeading}>

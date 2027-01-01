@@ -18,7 +18,8 @@ import {
   normalizeWindows,
 } from "./windows";
 
-const PERFORMANCE_MODES = ["full", "light", "audio"] as const;
+const PERFORMANCE_MODES = ["full", "light"] as const;
+const LEGACY_SOUND_ONLY_MODE = "audio";
 
 export const defaultVideoSettings = (): VideoSettings => ({
   start: null,
@@ -48,6 +49,7 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   sharedRange: false,
   neckRange: null,
   targetsAhead: true,
+  videoOff: false,
 });
 
 const numberOr = (v: unknown, fallback: number): number =>
@@ -81,6 +83,7 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
   const d = defaultGlobalSettings();
   if (typeof raw !== "object" || raw === null) return d;
   const r = raw as Partial<Record<keyof GlobalSettings | "panelX" | "panelY", unknown>>;
+  const soundOnly = r.performance === LEGACY_SOUND_ONLY_MODE;
   return {
     tail: numberOr(r.tail, d.tail),
     lang: typeof r.lang === "string" ? r.lang : d.lang,
@@ -89,10 +92,13 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     fragmentListOpen: booleanOr(r.fragmentListOpen, d.fragmentListOpen),
     lastInstrument: normalizeInstrument(r.lastInstrument),
     sweptWindows: normalizeWindowIds(r.sweptWindows),
-    performance: PERFORMANCE_MODES.find((mode) => mode === r.performance) ?? d.performance,
+    performance: soundOnly
+      ? "light"
+      : (PERFORMANCE_MODES.find((mode) => mode === r.performance) ?? d.performance),
     sharedRange: booleanOr(r.sharedRange, d.sharedRange),
     neckRange: normalizeRange(r.neckRange),
     targetsAhead: booleanOr(r.targetsAhead, d.targetsAhead),
+    videoOff: booleanOr(r.videoOff, soundOnly || d.videoOff),
   };
 }
 

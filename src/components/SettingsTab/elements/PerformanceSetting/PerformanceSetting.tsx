@@ -12,7 +12,6 @@ export function PerformanceSetting() {
         choices={[
           { value: "full", label: t.settings.performanceFull },
           { value: "light", label: t.settings.performanceLight },
-          { value: "audio", label: t.settings.performanceAudio },
         ]}
         current={performance}
         onPick={setPerformanceMode}

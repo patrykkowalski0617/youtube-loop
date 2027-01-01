@@ -102,7 +102,7 @@ export interface VideoStats {
   fragments: Record<string, FragmentStats>;
 }
 
-export type PerformanceMode = "full" | "light" | "audio";
+export type PerformanceMode = "full" | "light";
 
 export interface GlobalSettings {
   tail: number;
@@ -116,4 +116,5 @@ export interface GlobalSettings {
   sharedRange: boolean;
   neckRange: FretRange | null;
   targetsAhead: boolean;
+  videoOff: boolean;
 }
