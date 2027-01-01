@@ -1,4 +1,4 @@
-import { memo, useRef, type JSX } from "react";
+import { memo, type JSX } from "react";
 import {
   useFretboardDisplay,
   useFretboardRange,
@@ -6,7 +6,6 @@ import {
 import { FretboardCell } from "../FretboardCell";
 import * as S from "./parts";
 import type { FretboardRowProps } from "./types";
-import { ShineEffect } from "./elements/ShineEffect";
 
 function FretboardRowInner({
   stringIndex,
@@ -15,10 +14,9 @@ function FretboardRowInner({
   const { visibleStrings } = useFretboardDisplay();
   const isVisibleString = visibleStrings.includes(stringIndex);
   const { shown: range } = useFretboardRange();
-  const rowRef = useRef<HTMLDivElement | null>(null);
 
   return (
-    <S.FretboardRow ref={rowRef} $isVisibleString={isVisibleString}>
+    <S.FretboardRow $isVisibleString={isVisibleString}>
       {rowNotes.map((noteObject, fretIndex) => (
         <FretboardCell
           key={`${stringIndex}-${fretIndex}`}
@@ -29,7 +27,6 @@ function FretboardRowInner({
       ))}
       {isVisibleString && <S.StringShadow />}
       <S.NutSlot />
-      <ShineEffect isVisibleString={isVisibleString} rowRef={rowRef} />
     </S.FretboardRow>
   );
 }
