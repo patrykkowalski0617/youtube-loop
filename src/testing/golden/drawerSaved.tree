@@ -43,8 +43,10 @@
               <span class="ytloop-tag-name" title="Rename jazz">
                 "jazz"
               </span>
-              <button class="ytloop-tag-remove" title="Remove jazz">
-                "✕"
+              <button aria-label="Remove jazz" class="ytloop-tag-remove" title="Remove jazz">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                  <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor" />
+                </svg>
               </button>
             </span>
             <button class="ytloop-tag ytloop-tag-add" title="Add a tag to this video">
@@ -56,8 +58,10 @@
           </div>
         </div>
         <img alt class="ytloop-saved-thumb" loading="lazy" src="https://i.ytimg.com/vi/current-video/mqdefault.jpg" />
-        <button class="ytloop-saved-del" title="Remove">
-          "✕"
+        <button aria-label="Remove" class="ytloop-saved-del" title="Remove">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor" />
+          </svg>
         </button>
       </li>
       <li class="ytloop-saved-item">
@@ -75,8 +79,10 @@
           </div>
         </div>
         <img alt class="ytloop-saved-thumb" loading="lazy" src="https://i.ytimg.com/vi/other-video/mqdefault.jpg" />
-        <button class="ytloop-saved-del" title="Remove">
-          "✕"
+        <button aria-label="Remove" class="ytloop-saved-del" title="Remove">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor" />
+          </svg>
         </button>
       </li>
     </ul>

@@ -97,7 +97,7 @@ describe("SavedTags", () => {
 
   it("offers the add chip as the last chip in the row, painted in the tag's hue", () => {
     renderRow([KNOWN_TAG]);
-    expect(chips()).toEqual([`${KNOWN_TAG}✕`, "+ Tag"]);
+    expect(chips()).toEqual([KNOWN_TAG, "+ Tag"]);
     expect(row().lastElementChild?.classList.contains("ytloop-tag-add")).toBe(true);
     const chip = row().querySelector<HTMLElement>(".ytloop-tag");
     expect(chip?.style.getPropertyValue("--ytloop-tag-hue")).toBe(String(KNOWN_HUE));

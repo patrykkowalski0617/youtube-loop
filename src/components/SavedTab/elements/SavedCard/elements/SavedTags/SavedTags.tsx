@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { TagChip } from "@/components/TagChip";
+import { TRASH_SVG } from "@/components/ui";
 import { findTag } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { removeTagFrom } from "@/player";
@@ -9,6 +10,7 @@ import { RenameField } from "./elements/RenameField";
 import { TagEditor } from "./elements/TagEditor";
 
 const UNKNOWN_HUE = 0;
+const TRASH_ICON = { __html: TRASH_SVG };
 
 interface SavedTagsProps {
   videoId: string;
@@ -50,13 +52,13 @@ export function SavedTags({ videoId, names }: SavedTagsProps) {
           <button
             className="ytloop-tag-remove"
             title={t.tags.remove(name)}
+            aria-label={t.tags.remove(name)}
             onClick={(e) => {
               e.stopPropagation();
               void removeTagFrom(videoId, names, name);
             }}
-          >
-            {t.common.close}
-          </button>
+            dangerouslySetInnerHTML={TRASH_ICON}
+          />
         </TagChip>
       ))}
       {adding ? (
