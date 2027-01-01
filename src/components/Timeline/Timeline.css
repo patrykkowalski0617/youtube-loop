@@ -190,6 +190,27 @@
   }
 }
 
+#ytloop-timeline .ytloop-timeline-time {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: 0 2px 8px var(--shadow-cast);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#ytloop-timeline .ytloop-timeline-time.is-raised {
+  bottom: calc(100% + var(--control-height-icon) + var(--space-2));
+}
+
 #ytloop-timeline .ytloop-timeline-bar.is-draft {
   border: 1px dashed var(--timeline-draft-line);
   background: var(--timeline-draft-fill);

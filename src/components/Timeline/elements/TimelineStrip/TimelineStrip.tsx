@@ -13,6 +13,7 @@ import {
 import { useLoopedGroup, useSurfaceNode } from "@/hooks";
 import { useStripPosition } from "../../hooks";
 import { DraftBar } from "../DraftBar";
+import { HoverTime } from "../HoverTime";
 import { PointMarkers } from "../PointMarkers";
 import { TimelineBar } from "../TimelineBar";
 
@@ -58,6 +59,7 @@ export function TimelineStrip({ player, duration, fragments, shown }: TimelineSt
       })}
       <PointMarkers duration={duration} />
       <SelectionDock className={DOCK_CLASS} style={dockStyle} />
+      <HoverTime fragments={fragments} duration={duration} raised={selected.length > 0} />
     </>,
     strip,
   );

@@ -35,6 +35,9 @@
             </svg>
           </button>
         </div>
+        <div class="ytloop-timeline-time" style="left: 10%">
+          "0:20.00 – 0:30.00"
+        </div>
       </div>
     </#shadow-root>
   </div>
