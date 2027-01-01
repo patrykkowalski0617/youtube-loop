@@ -234,6 +234,8 @@
   --picker-list-height: min(360px, 56vh);
   --radius-glass: 24px;
   --glow-under: 0 16px 72px -6px;
+  --glow-under-neck: 0 56px 72px -6px;
+  --ytloop-lite: off;
   --scroll-thumb: color-mix(in oklab, var(--fg) 22%, transparent);
   --scroll-thumb-hover: color-mix(in oklab, var(--fg) 40%, transparent);
   --lamp-tonic: var(--c-lamp-blue);
@@ -312,4 +314,20 @@
   --z-window: 2147000000;
   --z-drawer: 2147200000;
   --z-taskbar: 2147400000;
+}
+
+:root[data-ytloop-perf] {
+  --ytloop-lite: on;
+  --glass-backdrop: none;
+  --glass-plate: color-mix(in oklab, var(--bg) 94%, transparent);
+  --chord-glass-backdrop: none;
+  --chord-glass-body: 96%;
+  --glow-under: 0 0 0 0;
+  --instrument-mark-glow-near: 0px;
+  --instrument-mark-glow-far: 0px;
+  --duration-fast: 1ms;
+  --duration-base: 1ms;
+  --duration-door: 1ms;
+  --duration-set-down: 1ms;
+  --duration-pick-up: 1ms;
 }

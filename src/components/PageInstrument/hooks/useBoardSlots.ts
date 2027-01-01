@@ -2,25 +2,23 @@ import { startTransition, useEffect, useState } from "react";
 
 import { type BoardSlot, type BoardSlots, openingSlots, prepareBoard, showBoard } from "@/core";
 
-const PREPARE_WITHIN_MS = 500;
+const PREPARE_AFTER_MS = 250;
+const PREPARE_WITHIN_MS = 250;
 
 const afterPaintWhenIdle = (task: () => void): (() => void) => {
   let cancel = (): void => undefined;
-  const frame = requestAnimationFrame(() => {
+  const timer = setTimeout(() => {
     if (typeof requestIdleCallback === "undefined") {
-      const timer = setTimeout(task);
-      cancel = () => {
-        clearTimeout(timer);
-      };
+      task();
       return;
     }
     const handle = requestIdleCallback(task, { timeout: PREPARE_WITHIN_MS });
     cancel = () => {
       cancelIdleCallback(handle);
     };
-  });
+  }, PREPARE_AFTER_MS);
   return () => {
-    cancelAnimationFrame(frame);
+    clearTimeout(timer);
     cancel();
   };
 };

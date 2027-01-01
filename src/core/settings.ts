@@ -7,7 +7,7 @@ import {
   DEFAULT_TAIL_SECONDS,
 } from "./constants";
 import { normalizeFragments } from "./fragments";
-import { normalizePoints } from "./points";
+import { normalizePoints, normalizeRange } from "./points";
 import { clampReps } from "./reps";
 import { normalizeTagNames } from "./tags";
 import { type GlobalSettings, type VideoSettings } from "./types";
@@ -17,6 +17,8 @@ import {
   normalizeWindowIds,
   normalizeWindows,
 } from "./windows";
+
+const PERFORMANCE_MODES = ["full", "light", "audio"] as const;
 
 export const defaultVideoSettings = (): VideoSettings => ({
   start: null,
@@ -42,6 +44,9 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   sweptWindows: [],
   showIntervals: false,
   fragmentListOpen: false,
+  performance: "full",
+  sharedRange: false,
+  neckRange: null,
 });
 
 const numberOr = (v: unknown, fallback: number): number =>
@@ -83,6 +88,9 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     fragmentListOpen: booleanOr(r.fragmentListOpen, d.fragmentListOpen),
     lastInstrument: normalizeInstrument(r.lastInstrument),
     sweptWindows: normalizeWindowIds(r.sweptWindows),
+    performance: PERFORMANCE_MODES.find((mode) => mode === r.performance) ?? d.performance,
+    sharedRange: booleanOr(r.sharedRange, d.sharedRange),
+    neckRange: normalizeRange(r.neckRange),
   };
 }
 

@@ -10,12 +10,14 @@ import {
   emptyStats,
   followingSegment,
   type Fragment,
+  type FretRange,
   INSTRUMENT_IDS,
   keptTags,
   normalizeTagName,
   normalizeVideoSettings,
   type PanelSpot,
   patchWindows,
+  type PerformanceMode,
   pickVideoSettings,
   playsTheSame,
   rampPasses,
@@ -160,6 +162,21 @@ export function setFragmentListOpen(fragmentListOpen: boolean): void {
 
 export function setShowIntervals(showIntervals: boolean): void {
   updateGlobal({ showIntervals });
+  persistGlobal();
+}
+
+export function setPerformanceMode(performance: PerformanceMode): void {
+  updateGlobal({ performance });
+  persistGlobal();
+}
+
+export function setSharedRange(sharedRange: boolean): void {
+  updateGlobal({ sharedRange });
+  persistGlobal();
+}
+
+export function setNeckRange(neckRange: FretRange): void {
+  updateGlobal({ neckRange });
   persistGlobal();
 }
 
@@ -351,6 +368,11 @@ export function loadFragment(f: Fragment): void {
     }
   }
   commit();
+}
+
+export function unloadFragment(): void {
+  updateSettings({ start: null, end: null });
+  setEnabled(false);
 }
 
 export function loopRange(start: number, end: number): void {

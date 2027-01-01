@@ -11,7 +11,7 @@ import { type TargetChoice } from "@patryk/instrument/theory";
 import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";
 import { type FretboardState, type FretPoint } from "@/core";
 import { useLanguage, usePlayerStore } from "@/hooks";
-import { setPointState } from "@/player";
+import { setNeckRange, setPointState } from "@/player";
 import { useBoardEditing } from "../../hooks";
 
 import { useDraggedRange } from "./hooks";
@@ -32,10 +32,16 @@ export const FretboardBoard = memo(function FretboardBoard({
   const [controller] = useState(createFretboardController);
   const state = preview ?? point?.state ?? null;
   const board = boardStateOf(state);
-  const shownRange = state?.range ?? FULL_NECK;
+  const sharedRange = usePlayerStore((s) => s.global.sharedRange);
+  const neckRange = usePlayerStore((s) => s.global.neckRange);
+  const shownRange = (sharedRange ? neckRange : state?.range) ?? FULL_NECK;
   const paint = getTargetPaint(board, shownRange, targets);
   const editing = useBoardEditing(point, preview);
   const { draft, drag } = useDraggedRange(point?.id ?? null, (range) => {
+    if (sharedRange) {
+      setNeckRange(range);
+      return true;
+    }
     if (!point || !state) return false;
     setPointState(point.id, { ...state, range });
     return true;

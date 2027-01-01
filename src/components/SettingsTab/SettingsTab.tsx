@@ -5,7 +5,9 @@ import { LanguageSelect } from "../LanguageSelect";
 import { ShortcutList } from "../ShortcutList";
 import { StatSection } from "../StatSection";
 
+import { NeckRangeSetting } from "./elements/NeckRangeSetting";
 import { NoteLabelSetting } from "./elements/NoteLabelSetting";
+import { PerformanceSetting } from "./elements/PerformanceSetting";
 import { extensionVersion } from "./helpers";
 
 export function SettingsTab() {
@@ -17,6 +19,8 @@ export function SettingsTab() {
         <LanguageSelect key={String(open)} />
       </div>
       <NoteLabelSetting />
+      <NeckRangeSetting />
+      <PerformanceSetting />
       <ShortcutList />
       <StatSection heading={t.settings.accountHeading}>
         <AccountRow />

@@ -1,0 +1,20 @@
+@container style(--ytloop-lite: on) {
+  .ytloop-package *,
+  .ytloop-package *::before,
+  .ytloop-package *::after,
+  .ytloop-chord-dock * {
+    backdrop-filter: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+    transition: none !important;
+  }
+
+  .ytloop-slot::before {
+    display: none;
+  }
+
+  #ytloop-taskbar.is-maxed,
+  #ytloop-taskbar.is-maxed::before {
+    animation: none;
+  }
+}

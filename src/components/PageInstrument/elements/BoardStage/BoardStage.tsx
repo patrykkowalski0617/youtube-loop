@@ -5,6 +5,7 @@ import { DEFAULT_TARGET_NOTE_INDICES } from "@patryk/instrument/theory";
 import { GlassLens } from "@/components/GlassLens";
 import { displayOf, PackageSurface } from "@/components/PackageSurface";
 import { type BoardSlots, type FretboardState, type FretPoint, type WindowId } from "@/core";
+import { usePlayerStore } from "@/hooks";
 
 const FretboardBoard = lazy(() =>
   import("../FretboardBoard").then((m) => ({ default: m.FretboardBoard })),
@@ -29,10 +30,11 @@ export function BoardStage({
   preview,
   chordPreviewed,
 }: BoardStageProps) {
+  const fullLook = usePlayerStore((s) => s.global.performance === "full");
   const Board = instrument === "fretboard" ? FretboardBoard : PianoBoard;
   return (
     <PackageSurface>
-      {instrument === "fretboard" ? <GlassLens shape="bar" /> : null}
+      {instrument === "fretboard" && fullLook ? <GlassLens shape="bar" /> : null}
       <div className="ytloop-slots">
         {slots.ids.map((id, slot) => {
           const front = slot === slots.front;

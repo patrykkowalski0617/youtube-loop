@@ -52,6 +52,35 @@
     </section>
     <section class="ytloop-stat-section">
       <h4 class="ytloop-stat-heading">
+        "Fret range on the neck"
+      </h4>
+      <div class="ytloop-segmented">
+        <button class="selected ytloop-segmented-btn">
+          "Each chord its own"
+        </button>
+        <button class="ytloop-segmented-btn">
+          "One for all"
+        </button>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
+        "Speed on a slow computer"
+      </h4>
+      <div class="ytloop-segmented">
+        <button class="selected ytloop-segmented-btn">
+          "Full look"
+        </button>
+        <button class="ytloop-segmented-btn">
+          "Light"
+        </button>
+        <button class="ytloop-segmented-btn">
+          "Sound only"
+        </button>
+      </div>
+    </section>
+    <section class="ytloop-stat-section">
+      <h4 class="ytloop-stat-heading">
         "Keyboard shortcuts"
       </h4>
       <p class="ytloop-stat-hint">

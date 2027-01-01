@@ -66,7 +66,7 @@ function normalizeShape(raw: unknown): ShapeChoice | null {
   return typeof shapeKey === "string" && typeof offset === "number" ? { shapeKey, offset } : null;
 }
 
-function normalizeRange(raw: unknown): FretRange | null {
+export function normalizeRange(raw: unknown): FretRange | null {
   if (!isObject(raw)) return null;
   const { start, end } = raw as Loose<FretRange>;
   return typeof start === "number" && typeof end === "number" ? { start, end } : null;

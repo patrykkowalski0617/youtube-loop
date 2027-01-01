@@ -1,4 +1,4 @@
-import { type MouseEvent } from "react";
+import { memo, type MouseEvent } from "react";
 
 import { displayOf } from "@/components/PackageSurface";
 import { formatTimePrecise, type FretPoint, joinClasses, PERCENT } from "@/core";
@@ -24,7 +24,11 @@ const swallow = (e: MouseEvent): void => {
   e.stopPropagation();
 };
 
-export function PointMarker({ point, duration, active }: PointMarkerProps) {
+export const PointMarker = memo(function PointMarker({
+  point,
+  duration,
+  active,
+}: PointMarkerProps) {
   const t = useTranslation();
   const { draggedTo, consumeDrag, handlers } = usePointDrag(point, duration);
   const time = draggedTo ?? point.time;
@@ -61,4 +65,4 @@ export function PointMarker({ point, duration, active }: PointMarkerProps) {
       )}
     </div>
   );
-}
+});

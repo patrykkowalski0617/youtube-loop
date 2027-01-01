@@ -30,7 +30,8 @@
 }
 
 .ytloop-door[data-instrument="fretboard"] .ytloop-slot[data-role]::before {
-  bottom: calc(var(--space-6) + var(--space-4));
+  bottom: calc(var(--space-6) * 3);
+  box-shadow: var(--glow-under-neck) color-mix(in oklab, var(--lamp, transparent) 40%, transparent);
 }
 
 .ytloop-door[data-moving] .ytloop-slot[data-role]::before {

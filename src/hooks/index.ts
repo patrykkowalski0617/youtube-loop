@@ -7,6 +7,7 @@ export * from "./useLanguage";
 export * from "./useLoopedGroup";
 export * from "./useMastheadCoverable";
 export * from "./useOutsidePointerDown";
+export * from "./usePerformanceAttribute";
 export * from "./usePicker";
 export * from "./usePickerDismiss";
 export * from "./usePlayerStore";

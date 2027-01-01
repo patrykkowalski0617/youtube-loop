@@ -102,6 +102,8 @@ export interface VideoStats {
   fragments: Record<string, FragmentStats>;
 }
 
+export type PerformanceMode = "full" | "light" | "audio";
+
 export interface GlobalSettings {
   tail: number;
   lang: string | null;
@@ -110,4 +112,7 @@ export interface GlobalSettings {
   sweptWindows: WindowId[];
   showIntervals: boolean;
   fragmentListOpen: boolean;
+  performance: PerformanceMode;
+  sharedRange: boolean;
+  neckRange: FretRange | null;
 }

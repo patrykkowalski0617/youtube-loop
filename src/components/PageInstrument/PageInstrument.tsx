@@ -33,6 +33,7 @@ export function PageInstrument() {
   const looping = usePlayerStore(isLooping);
   const start = usePlayerStore((s) => s.settings.start);
   const end = usePlayerStore((s) => s.settings.end);
+  const fullLook = usePlayerStore((s) => s.global.performance === "full");
   const activeId = point?.id ?? null;
   const loop = looping ? { start, end } : null;
   const slots = useBoardSlots(activeId, upcomingPointId(points, activeId, loop));
@@ -44,9 +45,9 @@ export function PageInstrument() {
   const [measure, bottom] = useElementBottom();
   useLayoutEffect(() => {
     node?.toggleAttribute(OVER_MASTHEAD_ATTRIBUTE, coverable);
-    node?.toggleAttribute(CHIP_PREVIEW_ATTRIBUTE, chordPreviewed);
+    node?.toggleAttribute(CHIP_PREVIEW_ATTRIBUTE, chordPreviewed && fullLook);
     node?.toggleAttribute(MOVING_ATTRIBUTE, moving);
-  }, [node, coverable, chordPreviewed, moving]);
+  }, [node, coverable, chordPreviewed, fullLook, moving]);
   if (!node || !mounted) return null;
   const doors = [back, front].filter((id) => id !== null);
   return createPortal(

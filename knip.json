@@ -1,6 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreWorkspaces": ["packages/*"],
-  "entry": ["src/content/index.ts!", "src/background/serviceWorker.ts!"],
+  "entry": [
+    "src/content/index.ts!",
+    "src/background/serviceWorker.ts!",
+    "src/youtube/videoQuality.iife.ts!"
+  ],
   "project": ["src/**/*.{ts,tsx}!", "!src/testing/**!"]
 }
