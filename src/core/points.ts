@@ -101,10 +101,11 @@ export function normalizePoints(raw: unknown): FretPoint[] {
   return raw
     .filter(isObject)
     .flatMap((item) => {
-      const { id, time, state } = item as Loose<FretPoint>;
+      const { id, time, state, ...extras } = item as Loose<FretPoint>;
+      const heard = normalizeNumbers(extras.heard);
       if (typeof time !== "number" || !Number.isFinite(time)) return [];
       const pointId = typeof id === "string" ? id : newId(ID_PREFIX);
-      return [{ id: pointId, time, state: normalizeState(state) }];
+      return [{ id: pointId, time, state: normalizeState(state), ...(heard && { heard }) }];
     })
     .sort(byTime);
 }

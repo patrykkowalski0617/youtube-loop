@@ -21,7 +21,7 @@ export const PianoBoard = memo(function PianoBoard({
   framed,
   targets,
 }: PianoBoardProps) {
-  const editing = useBoardEditing(point, preview, framed);
+  const editing = useBoardEditing(point, preview, framed, targets);
   const framedState = preview ?? framed?.state ?? null;
   const shown = preview ?? point?.state ?? null;
   const showIntervals = usePlayerStore((s) => s.global.showIntervals);

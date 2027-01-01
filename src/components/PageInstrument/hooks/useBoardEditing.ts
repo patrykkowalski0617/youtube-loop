@@ -1,4 +1,4 @@
-import { type toggleTargetNote } from "@patryk/instrument/theory";
+import { type TargetChoice, type toggleTargetNote } from "@patryk/instrument/theory";
 
 import { withNoteToggled, withTargetToggled } from "@/components/PackageSurface";
 import { type FretboardState, type FretPoint } from "@/core";
@@ -15,6 +15,7 @@ export function useBoardEditing(
   point: FretPoint | null,
   preview: FretboardState | null,
   framed: FretPoint | null,
+  targets: TargetChoice,
 ): BoardEditing | null {
   const state = preview ? null : point?.state;
   if (!point || !state) return null;
@@ -27,7 +28,8 @@ export function useBoardEditing(
     },
     onTargetToggle: ({ sharpNoteName }) => {
       if (sharpNoteName && framed?.state) {
-        save(framed.id, withTargetToggled(framed.state, sharpNoteName));
+        const shown = Array.isArray(targets) ? { targetNoteIndices: targets } : {};
+        save(framed.id, withTargetToggled({ ...framed.state, ...shown }, sharpNoteName));
       }
     },
   };

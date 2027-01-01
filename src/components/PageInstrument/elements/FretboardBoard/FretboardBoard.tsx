@@ -39,7 +39,7 @@ export const FretboardBoard = memo(function FretboardBoard({
   const shownRange = (sharedRange ? neckRange : state?.range) ?? FULL_NECK;
   const framedBoard = boardStateOf(preview ?? framed?.state ?? null);
   const paint = getTargetPaint(framedBoard, shownRange, targets);
-  const editing = useBoardEditing(point, preview, framed);
+  const editing = useBoardEditing(point, preview, framed, targets);
   const { draft, drag } = useDraggedRange(point?.id ?? null, (range) => {
     if (sharedRange) {
       setNeckRange(range);

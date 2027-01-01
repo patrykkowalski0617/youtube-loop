@@ -31,6 +31,7 @@ export interface FretPoint {
   id: string;
   time: number;
   state: FretboardState | null;
+  heard?: number[];
 }
 
 export interface Tag {

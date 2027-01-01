@@ -1,9 +1,7 @@
 import { lazy, Suspense } from "react";
 
-import { DEFAULT_TARGET_NOTE_INDICES } from "@patryk/instrument/theory";
-
 import { GlassLens } from "@/components/GlassLens";
-import { displayOf, PackageSurface } from "@/components/PackageSurface";
+import { displayOf, PackageSurface, targetsFor } from "@/components/PackageSurface";
 import {
   type BoardSlots,
   followingPoint,
@@ -45,7 +43,7 @@ export function BoardStage({ instrument, leaving, slots, points, loop, preview }
           const state = previewed ?? point?.state ?? null;
           const framed = framesAhead ? followingPoint(points, id, loop) : point;
           const framedState = previewed ?? framed?.state ?? null;
-          const targets = framedState?.targetNoteIndices ?? DEFAULT_TARGET_NOTE_INDICES;
+          const targets = targetsFor(points, framed, framedState, loop);
           return (
             <div
               key={slot}
