@@ -11,7 +11,7 @@
   cursor: grab;
 }
 
-.ytloop-door[data-dragging] {
+.ytloop-door[data-swappable][data-dragging] {
   z-index: var(--z-over-masthead);
   cursor: grabbing;
   user-select: none;

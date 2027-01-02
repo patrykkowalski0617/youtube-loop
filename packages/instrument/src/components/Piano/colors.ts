@@ -8,4 +8,5 @@ export const pianoColor = {
   dark: `var(--piano-dark, ${dark})`,
   rim: `var(--piano-rim, hsl(0, 0%, 4%))`,
   chipBacking: "var(--piano-chip-backing, hsla(0, 0%, 2%, 0.86))",
+  candidateFrame: `var(--piano-candidate-frame, ${dark})`,
 } as const;
