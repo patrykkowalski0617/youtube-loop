@@ -1,7 +1,6 @@
 export * from "./useDragHandle";
 export * from "./useFlash";
 export * from "./useHostNode";
-export * from "./useInstrumentDoors";
 export * from "./useKeyShield";
 export * from "./useLanguage";
 export * from "./useLoopedGroup";
@@ -15,5 +14,6 @@ export * from "./useSettledPosition";
 export * from "./useShownFragments";
 export * from "./useSurfaceNode";
 export * from "./useTranslation";
+export * from "./useViewShown";
 export * from "./useWatchPage";
 export * from "./useWindowShown";

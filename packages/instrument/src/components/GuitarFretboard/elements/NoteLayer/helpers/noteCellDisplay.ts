@@ -16,6 +16,7 @@ export interface NoteCellState {
   paint: CellPaint | null;
   isInRange: boolean;
   isActive: boolean;
+  isHovered: boolean;
   isVisibleString: boolean;
   isHiddenFingering: boolean;
   isPlayableChordCell: boolean;
@@ -83,7 +84,7 @@ export const noteCellDisplay = (
     ? noteObject.keyIntervalName
     : noteName;
 
-  return {
+  const shown = {
     noteLabel,
     ghostLabel: isGhostNote ? ghostLabel : null,
     isGhostNote,
@@ -105,5 +106,18 @@ export const noteCellDisplay = (
       isActiveNote ||
       isMarkedNote ||
       (state.isVisibleString && (isKeyTonalityCell || isBorderCell)),
+  };
+
+  const hasCapsule =
+    shown.ghostLabel !== null ||
+    (shown.isNoteLabelRendered && shown.isNoteLabelVisible);
+  if (!state.isHovered || hasCapsule) return shown;
+
+  return {
+    ...shown,
+    noteLabel: noteName ?? noteObject.sharpNoteName,
+    isNoteLabelRendered: true,
+    isNoteLabelVisible: true,
+    isRendered: true,
   };
 };

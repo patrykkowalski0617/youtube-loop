@@ -19,6 +19,7 @@ interface NoteBufferProps {
   paint: Paint;
   range: SegmentRange;
   activeNoteIds: ReadonlySet<string>;
+  hoverNoteId: string | null;
 }
 
 function NoteBuffer({
@@ -27,6 +28,7 @@ function NoteBuffer({
   paint,
   range,
   activeNoteIds,
+  hoverNoteId,
 }: NoteBufferProps): JSX.Element {
   const { visibleStrings } = useFretboardDisplay();
 
@@ -44,6 +46,7 @@ function NoteBuffer({
           paint={paint}
           range={range}
           activeNoteIds={activeNoteIds}
+          hoverNoteId={hoverNoteId}
           bufferPaint={buffer.paint}
           playableChordCellKeys={buffer.playableChordKeys}
           duplicateNoteId={buffer.duplicateNoteId}

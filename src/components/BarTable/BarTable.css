@@ -339,12 +339,7 @@
   font-size: var(--text-body);
   line-height: 1.2;
   text-align: left;
-}
-
-.ytloop-window .ytloop-bars-shape > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .ytloop-window .ytloop-bars-shape i {

@@ -6,7 +6,8 @@ import { type TargetChoice } from "@patryk/instrument/theory";
 import { boardStateOf } from "@/components/PackageSurface";
 import { type FretboardState, type FretPoint } from "@/core";
 import { usePlayerStore } from "@/hooks";
-import { useBoardEditing } from "../../hooks";
+import { hoverPitch } from "@/store";
+import { useBoardEditing, useHoveredPitch } from "../../hooks";
 
 interface PianoBoardProps {
   point: FretPoint | null;
@@ -22,6 +23,7 @@ export const PianoBoard = memo(function PianoBoard({
   targets,
 }: PianoBoardProps) {
   const editing = useBoardEditing(point, preview, framed, targets);
+  const hoverNoteId = useHoveredPitch();
   const framedState = preview ?? framed?.state ?? null;
   const shown = preview ?? point?.state ?? null;
   const showIntervals = usePlayerStore((s) => s.global.showIntervals);
@@ -37,6 +39,8 @@ export const PianoBoard = memo(function PianoBoard({
         noteEditing={editing !== null}
         showCandidates={editing !== null}
         events={editing ?? undefined}
+        hoverNoteId={hoverNoteId}
+        onNoteHover={hoverPitch}
       />
     </>
   );

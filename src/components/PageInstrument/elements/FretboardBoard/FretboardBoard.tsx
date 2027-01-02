@@ -12,7 +12,8 @@ import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";
 import { type FretboardState, type FretPoint } from "@/core";
 import { useLanguage, usePlayerStore } from "@/hooks";
 import { setNeckRange, setPointState } from "@/player";
-import { useBoardEditing } from "../../hooks";
+import { hoverPitch } from "@/store";
+import { useBoardEditing, useHoveredPitch } from "../../hooks";
 
 import { useDraggedRange } from "./hooks";
 
@@ -40,6 +41,7 @@ export const FretboardBoard = memo(function FretboardBoard({
   const framedBoard = boardStateOf(preview ?? framed?.state ?? null);
   const paint = getTargetPaint(framedBoard, shownRange, targets);
   const editing = useBoardEditing(point, preview, framed, targets);
+  const hoverNoteId = useHoveredPitch();
   const { draft, drag } = useDraggedRange(point?.id ?? null, (range) => {
     if (sharedRange) {
       setNeckRange(range);
@@ -55,7 +57,7 @@ export const FretboardBoard = memo(function FretboardBoard({
         controller={controller}
         state={board}
         range={draft ?? shownRange}
-        marks={{ paint }}
+        marks={{ paint, hoverNoteId }}
         editable={editing !== null}
         noteEditing={editing !== null}
         shapeSelector={false}
@@ -67,6 +69,7 @@ export const FretboardBoard = memo(function FretboardBoard({
         events={{
           onRangeChange: drag,
           ...editing,
+          onNoteHover: hoverPitch,
         }}
       />
     </>

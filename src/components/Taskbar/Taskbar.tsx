@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { type MouseEvent, useCallback, useRef, useState } from "react";
 
 import { TapeKey } from "@/components/BarTable";
 import { Transport, useBurst, useClassToggle } from "@/components/Panel";
@@ -10,6 +10,7 @@ import { BarsFlyout } from "./elements/BarsFlyout";
 import { DrawerItem } from "./elements/DrawerItem";
 import { HistoryControls } from "./elements/HistoryControls";
 import { TaskbarItem } from "./elements/TaskbarItem";
+import { TaskbarMenu } from "./elements/TaskbarMenu";
 import { TempoControl } from "./elements/TempoControl";
 import { TempoFlyout } from "./elements/TempoFlyout";
 import { WindowControls } from "./elements/WindowControls";
@@ -31,9 +32,24 @@ export function Taskbar() {
     (s) => s.beatTask.kind === "working" && s.global.windows.bars.mode === "minimized",
   );
   const onVideo = watching && mounted;
+  const [menuAt, setMenuAt] = useState<number | null>(null);
+  const closeMenu = useCallback(() => {
+    setMenuAt(null);
+  }, []);
+  const openMenu = (event: MouseEvent<HTMLElement>) => {
+    if (!onVideo) return;
+    event.preventDefault();
+    setMenuAt(event.clientX - event.currentTarget.getBoundingClientRect().left);
+  };
   return (
     <>
-      <nav ref={ref} id="ytloop-taskbar" lang={language} aria-label={t.windows.taskbar}>
+      <nav
+        ref={ref}
+        id="ytloop-taskbar"
+        lang={language}
+        aria-label={t.windows.taskbar}
+        onContextMenu={openMenu}
+      >
         {onVideo ? (
           <>
             <Transport />
@@ -51,6 +67,7 @@ export function Taskbar() {
           <DrawerItem tab="settings" />
         </div>
         {onVideo ? <HistoryControls /> : null}
+        {onVideo && menuAt !== null ? <TaskbarMenu at={menuAt} onClose={closeMenu} /> : null}
       </nav>
       {onVideo ? <TempoFlyout /> : null}
       {onVideo ? <BarsFlyout /> : null}

@@ -15,14 +15,16 @@
         "General"
       </button>
       <button class="ytloop-segmented-btn">
-        "Instruments"
+        "View"
       </button>
     </div>
     <div class="ytloop-setting-rows">
       <div class="ytloop-setting-field">
         <button aria-expanded="false" aria-haspopup="listbox" aria-label="Language" class="ytloop-setting-row" title="Change the language of this extension" type="button">
-          <span class="ytloop-setting-glyph">
-            "◱"
+          <span aria-hidden="true" class="ytloop-setting-glyph">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3.4a15 15 0 0 0-1.4-5.6A8 8 0 0 1 19.9 11zM12 4c.9 0 2.3 2.7 2.5 7h-5C9.7 6.7 11.1 4 12 4zM8.9 5.4A15 15 0 0 0 7.5 11H4.1a8 8 0 0 1 4.8-5.6zM4.1 13h3.4a15 15 0 0 0 1.4 5.6A8 8 0 0 1 4.1 13zm7.9 7c-.9 0-2.3-2.7-2.5-7h5c-.2 4.3-1.6 7-2.5 7zm3.1-1.4a15 15 0 0 0 1.4-5.6h3.4a8 8 0 0 1-4.8 5.6z" fill="currentColor" />
+            </svg>
           </span>
           <span class="ytloop-setting-label">
             "Language"

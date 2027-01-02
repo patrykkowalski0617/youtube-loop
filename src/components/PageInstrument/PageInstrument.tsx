@@ -3,14 +3,14 @@ import { createPortal } from "react-dom";
 
 import { upcomingPointId } from "@/core";
 import {
-  useInstrumentDoors,
   useMastheadCoverable,
   usePlayerStore,
   usePointInForce,
+  usePresence,
   useSurfaceNode,
   useWindowShown,
 } from "@/hooks";
-import { isLooping } from "@/player";
+import { isLooping, swapInstruments } from "@/player";
 import { usePanelStore, usePreviewStore } from "@/store";
 
 import { BoardStage } from "./elements/BoardStage";
@@ -34,8 +34,17 @@ export function PageInstrument() {
   const activeId = point?.id ?? null;
   const loop = looping ? { start, end } : null;
   const slots = useBoardSlots(activeId, upcomingPointId(points, activeId, loop));
-  const shown = fretboard ? "fretboard" : piano ? "piano" : null;
-  const { front, back, moving, rest } = useInstrumentDoors(shown);
+  const neck = usePresence(fretboard);
+  const keys = usePresence(piano);
+  const order = usePlayerStore((s) => s.global.instrumentOrder);
+  const presences = { fretboard: neck, piano: keys };
+  const doors = order.flatMap((id) => {
+    if (id !== "fretboard" && id !== "piano") return [];
+    const presence = presences[id];
+    return presence.present ? [{ id, ...presence }] : [];
+  });
+  const moving = doors.some((door) => door.phase !== undefined);
+  const swappable = fretboard && piano;
   const preview = usePreviewStore((s) => s.preview);
   const coverable = useMastheadCoverable();
   useLayoutEffect(() => {
@@ -43,22 +52,22 @@ export function PageInstrument() {
     node?.toggleAttribute(MOVING_ATTRIBUTE, moving);
   }, [node, coverable, moving]);
   if (!node || !mounted) return null;
-  const doors = [back, front].filter((id) => id !== null);
   return createPortal(
     <>
-      {doors.map((id) => (
+      {doors.map(({ id, phase, rest }, index) => (
         <InstrumentDoor
           key={id}
           instrument={id}
-          leaving={id === back}
-          moving={id === back || moving}
-          onRest={() => {
-            rest(id);
-          }}
+          place={index === 0 ? "top" : "bottom"}
+          swappable={swappable}
+          onSwap={swapInstruments}
+          leaving={phase === "out"}
+          moving={phase !== undefined}
+          onRest={rest}
         >
           <BoardStage
             instrument={id}
-            leaving={id === back}
+            leaving={phase === "out"}
             slots={slots}
             points={points}
             loop={loop}

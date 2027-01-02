@@ -17,27 +17,60 @@ export type WindowLayout = Record<WindowId, WindowPrefs>;
 
 export const INSTRUMENT_IDS: readonly WindowId[] = ["fretboard", "piano"];
 
-export function normalizeInstruments(raw: unknown): WindowId[] {
-  const chosen = Array.isArray(raw) ? INSTRUMENT_IDS.filter((id) => raw.includes(id)) : [];
-  return chosen.length ? chosen : [...INSTRUMENT_IDS];
+export function normalizeView(raw: unknown, instruments?: unknown): WindowId[] {
+  const stored = Array.isArray(raw)
+    ? raw
+    : [...(Array.isArray(instruments) ? instruments : INSTRUMENT_IDS), "chord"];
+  const chosen = TASK_ITEM_IDS.filter((id) => stored.includes(id));
+  return chosen.some((id) => INSTRUMENT_IDS.includes(id))
+    ? chosen
+    : TASK_ITEM_IDS.filter((id) => INSTRUMENT_IDS.includes(id) || chosen.includes(id));
 }
 
-export function toggledInstrument(chosen: WindowId[], id: WindowId): WindowId[] {
-  if (!chosen.includes(id)) return normalizeInstruments([...chosen, id]);
-  return chosen.length > 1 ? chosen.filter((other) => other !== id) : chosen;
+export interface ViewChange {
+  view: WindowId[];
+  open: WindowId | null;
+  close: WindowId | null;
 }
+
+export function toggledView(
+  view: readonly WindowId[],
+  shown: readonly WindowId[],
+  id: WindowId,
+): ViewChange {
+  if (!shown.includes(id)) {
+    return {
+      view: TASK_ITEM_IDS.filter((v) => v === id || view.includes(v)),
+      open: id,
+      close: null,
+    };
+  }
+  const other = INSTRUMENT_IDS.includes(id) ? INSTRUMENT_IDS.find((v) => v !== id) : undefined;
+  const stand = other && !shown.includes(other) ? other : null;
+  return {
+    view: TASK_ITEM_IDS.filter((v) => v !== id && (v === stand || view.includes(v))),
+    open: stand,
+    close: id,
+  };
+}
+
+export function normalizeInstrumentOrder(raw: unknown): WindowId[] {
+  const stored = Array.isArray(raw) ? raw : [];
+  const known = stored.filter((id): id is WindowId => INSTRUMENT_IDS.includes(id as WindowId));
+  return [...new Set([...known, ...INSTRUMENT_IDS])];
+}
+
+export const lowered = (order: readonly WindowId[], id: WindowId): WindowId[] => [
+  ...order.filter((other) => other !== id),
+  id,
+];
 
 export function patchWindows(
   windows: WindowLayout,
   id: WindowId,
   patch: Partial<WindowPrefs>,
 ): WindowLayout {
-  const next = { ...windows, [id]: { ...windows[id], ...patch } };
-  if (patch.mode !== "open" || !INSTRUMENT_IDS.includes(id)) return next;
-  for (const other of INSTRUMENT_IDS) {
-    if (other !== id) next[other] = { ...next[other], mode: "closed" };
-  }
-  return next;
+  return { ...windows, [id]: { ...windows[id], ...patch } };
 }
 
 const MODES: readonly string[] = ["open", "minimized", "closed"];
@@ -57,10 +90,6 @@ type Loose = Record<string, unknown>;
 
 const asObject = (value: unknown): Loose =>
   typeof value === "object" && value !== null ? (value as Loose) : {};
-
-export function normalizeInstrument(raw: unknown): WindowId {
-  return INSTRUMENT_IDS.find((id) => id === raw) ?? "fretboard";
-}
 
 export const normalizeWindowIds = (raw: unknown): WindowId[] =>
   Array.isArray(raw) ? WINDOW_IDS.filter((id) => raw.includes(id)) : [];

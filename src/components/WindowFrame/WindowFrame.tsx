@@ -1,7 +1,8 @@
 import { type CSSProperties, type ReactNode, type RefObject, useRef } from "react";
 
+import { WINDOW_ICONS } from "@/components/ui";
 import { WindowHead } from "@/components/WindowHead";
-import { joinClasses, type WindowId } from "@/core";
+import { type DOCKED_IDS, joinClasses } from "@/core";
 import { useLanguage, usePresence, useTranslation } from "@/hooks";
 import { setWindowMode } from "@/player";
 import { raiseWindow, useWindowStackStore } from "@/store";
@@ -9,7 +10,7 @@ import { raiseWindow, useWindowStackStore } from "@/store";
 import { useDockArrangement, useWindowPlacement } from "./hooks";
 
 interface WindowFrameProps {
-  id: WindowId;
+  id: (typeof DOCKED_IDS)[number];
   elementId: string;
   shown: boolean;
   title: ReactNode;
@@ -50,7 +51,16 @@ export function WindowFrame(props: WindowFrameProps) {
     >
       <WindowHead
         id={headId}
-        title={title}
+        title={
+          <>
+            <span
+              className="ytloop-window-icon"
+              aria-hidden="true"
+              dangerouslySetInnerHTML={WINDOW_ICONS[id]}
+            />
+            {title}
+          </>
+        }
         actions={actions}
         movable
         leave="minimize"

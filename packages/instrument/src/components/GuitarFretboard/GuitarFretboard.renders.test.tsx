@@ -102,6 +102,16 @@ describe("GuitarFretboard redraws", { timeout: 30_000 }, () => {
     expect(redrawn.cells).toBeLessThanOrEqual(6);
   });
 
+  it("rings the hovered pitch wherever it sits on the neck", () => {
+    const view = render(board({ hoverNoteId: "C-4" }));
+    const rings = view.container.querySelectorAll("[data-pitch-ring]");
+
+    expect(rings.length).toBeGreaterThan(1);
+    rings.forEach((ring) =>
+      expect(ring.parentElement?.textContent).not.toBe(""),
+    );
+  });
+
   it("draws only the frets that change sides when the window moves by one", () => {
     const view = render(board());
 

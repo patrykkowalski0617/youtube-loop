@@ -17,10 +17,11 @@ import { type GlobalSettings, type VideoSettings } from "./types";
 import {
   defaultWindows,
   INSTRUMENT_IDS,
-  normalizeInstrument,
-  normalizeInstruments,
+  normalizeInstrumentOrder,
+  normalizeView,
   normalizeWindowIds,
   normalizeWindows,
+  TASK_ITEM_IDS,
 } from "./windows";
 
 const PERFORMANCE_MODES = ["full", "light"] as const;
@@ -47,8 +48,8 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   tail: DEFAULT_TAIL_SECONDS,
   lang: null,
   windows: defaultWindows(),
-  lastInstrument: "fretboard",
-  instruments: [...INSTRUMENT_IDS],
+  instrumentOrder: [...INSTRUMENT_IDS],
+  view: [...TASK_ITEM_IDS],
   sweptWindows: [],
   showIntervals: false,
   fragmentListOpen: false,
@@ -94,7 +95,9 @@ export function normalizeVideoSettings(raw: unknown): VideoSettings {
 export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
   const d = defaultGlobalSettings();
   if (typeof raw !== "object" || raw === null) return d;
-  const r = raw as Partial<Record<keyof GlobalSettings | "panelX" | "panelY", unknown>>;
+  const r = raw as Partial<
+    Record<keyof GlobalSettings | "instruments" | "panelX" | "panelY", unknown>
+  >;
   const soundOnly = r.performance === LEGACY_SOUND_ONLY_MODE;
   return {
     tail: numberOr(r.tail, d.tail),
@@ -102,8 +105,8 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     windows: normalizeWindows(r.windows, { x: r.panelX, y: r.panelY }),
     showIntervals: booleanOr(r.showIntervals, d.showIntervals),
     fragmentListOpen: booleanOr(r.fragmentListOpen, d.fragmentListOpen),
-    lastInstrument: normalizeInstrument(r.lastInstrument),
-    instruments: normalizeInstruments(r.instruments),
+    instrumentOrder: normalizeInstrumentOrder(r.instrumentOrder),
+    view: normalizeView(r.view, r.instruments),
     sweptWindows: normalizeWindowIds(r.sweptWindows),
     performance: soundOnly
       ? "light"

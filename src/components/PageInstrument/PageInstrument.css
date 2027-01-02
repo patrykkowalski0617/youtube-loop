@@ -4,18 +4,22 @@
   right: 0;
   left: 0;
   z-index: var(--z-page-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  pointer-events: none;
 }
 
 #ytloop-instrument[data-over-masthead] {
   z-index: var(--z-over-masthead);
-  --fretboard-numbers-visibility: hidden;
 }
 
 #ytloop-instrument[data-moving] {
   z-index: var(--z-page-overlay);
 }
 
-#ytloop-instrument[data-over-masthead] .ytloop-door[data-instrument="fretboard"] {
+#ytloop-instrument[data-over-masthead] .ytloop-door[data-instrument="fretboard"][data-place="top"] {
+  --fretboard-numbers-visibility: hidden;
   pointer-events: none;
   --instrument-hit: none;
 }

@@ -1,5 +1,6 @@
 import { type KeyboardEvent, useLayoutEffect, useRef, useState } from "react";
 
+import { GLOBE_SVG } from "@/components/ui";
 import { steppedIndex } from "@/core";
 import { useLanguage, useTranslation } from "@/hooks";
 import { type Language, LANGUAGE_LABELS, LANGUAGES } from "@/i18n";
@@ -23,6 +24,8 @@ function focusStep(menu: HTMLElement, from: EventTarget, step: number): void {
   const index = list.findIndex((option) => option === from);
   list[steppedIndex(index, step, list.length)]?.focus();
 }
+
+const GLOBE_ICON = { __html: GLOBE_SVG };
 
 export function LanguageSelect() {
   const t = useTranslation();
@@ -76,7 +79,11 @@ export function LanguageSelect() {
         }}
         onKeyDown={onRowKey}
       >
-        <span className="ytloop-setting-glyph">{t.settings.languageGlyph}</span>
+        <span
+          className="ytloop-setting-glyph"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={GLOBE_ICON}
+        />
         <span className="ytloop-setting-label">{t.settings.languageLabel}</span>
         <span className="ytloop-setting-value" lang={active}>
           {LANGUAGE_LABELS[active]}

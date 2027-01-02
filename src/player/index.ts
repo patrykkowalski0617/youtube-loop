@@ -1,7 +1,6 @@
 export * from "./actions";
 export * from "./chordActions";
 export * from "./fragmentActions";
-export * from "./instrumentActions";
 export * from "./loop";
 export * from "./marks";
 export * from "./pointActions";
@@ -13,4 +12,5 @@ export * from "./runtime";
 export * from "./speed";
 export * from "./store";
 export * from "./video";
+export * from "./viewActions";
 export * from "./windowToggle";

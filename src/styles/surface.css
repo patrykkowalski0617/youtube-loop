@@ -9,6 +9,7 @@
 @import "../components/WindowHead/WindowHead.css";
 @import "../components/Panel/Panel.css";
 @import "../components/Taskbar/Taskbar.css";
+@import "../components/Taskbar/elements/TaskbarMenu/TaskbarMenu.css";
 @import "../components/Timeline/Timeline.css";
 @import "../components/BarTable/BarTable.css";
 @import "../components/BarTable/elements/TapeDeck/TapeDeck.css";

@@ -98,6 +98,7 @@ export const getPianoKeys = ({
       isCandidate:
         !isShapeNote && !isKeyNote && (found?.isAvailableShapeNote ?? false),
       paint,
+      noteName,
     };
   });
 };

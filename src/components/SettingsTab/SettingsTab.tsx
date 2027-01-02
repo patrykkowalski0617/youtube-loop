@@ -4,10 +4,10 @@ import { Segmented } from "@/components/Segmented";
 import { useTranslation } from "@/hooks";
 
 import { GeneralSettings } from "./elements/GeneralSettings";
-import { InstrumentsSetting } from "./elements/InstrumentsSetting";
+import { ViewSetting } from "./elements/ViewSetting";
 import { extensionVersion } from "./helpers";
 
-type Section = "general" | "instruments";
+type Section = "general" | "view";
 
 export function SettingsTab() {
   const t = useTranslation();
@@ -18,12 +18,12 @@ export function SettingsTab() {
         className="ytloop-settings-tabs"
         choices={[
           { value: "general", label: t.settings.generalTab },
-          { value: "instruments", label: t.settings.instrumentsTab },
+          { value: "view", label: t.settings.viewTab },
         ]}
         current={section}
         onPick={setSection}
       />
-      {section === "general" ? <GeneralSettings /> : <InstrumentsSetting />}
+      {section === "general" ? <GeneralSettings /> : <ViewSetting />}
       <p className="ytloop-version">
         {t.panel.title} {t.panel.version(extensionVersion())}
       </p>
