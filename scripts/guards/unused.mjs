@@ -1,6 +1,6 @@
 import postcss from "postcss";
 
-import { reportAgainstBaseline } from "./baseline.mjs";
+import { reportFound } from "./report.mjs";
 import { filesUnder, isCode, SOURCE_ROOTS, textOf } from "./sources.mjs";
 
 const TOKENS = "src/styles/tokens.css";
@@ -62,5 +62,5 @@ export function checkUnused() {
         repeatedSelectorLists(textOf(path)).map((first) => `selector list in ${path}: ${first}`),
       ),
   ];
-  reportAgainstBaseline("unused", found, "Nothing uses it, or the same list of selectors repeats:");
+  reportFound(found, "Nothing uses it, or the same list of selectors repeats:");
 }

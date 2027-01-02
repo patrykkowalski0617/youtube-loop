@@ -21,9 +21,8 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `npm run test:coverage` — fails below the least coverage per folder in `vitest.config.ts`. CI runs it; run it before pushing. The numbers only go up.
 - `npm test` — Vitest once for both suites (`test:app`, `test:instrument`), in the `vmThreads` pool: as isolated as separate processes and about four times faster; `npm run test:watch` for watch mode. "Cannot find module" for a file you have just renamed is a stale cache: `npx vitest --clearCache`.
 
-Known problems the checks still accept are listed in `scripts/baselines/`. These
-lists only get shorter: a new problem is fixed, never added, and an entry that
-no longer applies has to be taken out.
+No check has a list of accepted problems. What a check finds is fixed, never
+suppressed.
 
 ## Layout
 
@@ -43,7 +42,7 @@ no longer applies has to be taken out.
 - `src/i18n/` — every user-visible string, and the formatters that turn statistics into text.
 - `src/styles/` — CSS. `tokens.css` holds every colour and shared measure; other files use `var(--…)` only. `content.css` is the page stylesheet (tokens, `@property`, styles on YouTube's own nodes); `surface.css` lists every stylesheet that renders inside the shadow roots, and a new component stylesheet is added there, not imported by its component.
 - `src/testing/` — helpers used only by tests (a `chrome.*` mock). Never imported by production modules.
-- `scripts/` — the checks (`guards/`, `baselines/`), the knip wrapper, the local ESLint rule (`no-comments`) and the `commit-msg` hook (`hooks/`, switched on by `npm install`).
+- `scripts/` — the checks (`guards/`), the knip wrapper, the local ESLint rule (`no-comments`) and the `commit-msg` hook (`hooks/`, switched on by `npm install`).
 - `docs/` — plan, open threads, things that look removable but are not, and `fixtures/` for reference material no tool reads.
 
 Every folder has an `index.ts` that only re-exports (`export *`). Import a unit

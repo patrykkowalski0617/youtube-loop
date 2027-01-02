@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { basename, dirname } from "node:path";
 
-import { reportAgainstBaseline } from "./baseline.mjs";
+import { reportFound } from "./report.mjs";
 import { filesUnder, isCode, isTest, SOURCE_ROOTS, textOf } from "./sources.mjs";
 
 const LOGIC_FOLDERS =
@@ -21,5 +21,5 @@ export function checkUntested() {
   const untested = SOURCE_ROOTS.flatMap(filesUnder)
     .filter(isCode)
     .filter((path) => needsTest(path, textOf(path)) && !hasTest(path));
-  reportAgainstBaseline("untested", untested, "Logic needs a test file next to it:");
+  reportFound(untested, "Logic needs a test file next to it:");
 }

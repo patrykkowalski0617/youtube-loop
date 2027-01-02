@@ -1,13 +1,30 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { againstBaseline } from "./baseline.mjs";
 import { repeatedIn } from "./repeated.mjs";
+import { reportFound } from "./report.mjs";
 import { isTestOf, needsTest } from "./untested.mjs";
 import { repeatedSelectorLists, unusedClasses, unusedStrings, unusedTokens } from "./unused.mjs";
 
-describe("againstBaseline", () => {
-  it("names what is new and what has been settled", () => {
-    expect(againstBaseline(["b", "c"], ["a", "b"])).toEqual({ added: ["c"], settled: ["a"] });
+describe("reportFound", () => {
+  const exitCode = process.exitCode;
+
+  afterEach(() => {
+    process.exitCode = exitCode;
+    vi.restoreAllMocks();
+  });
+
+  it("fails the check and names every problem once", () => {
+    const error = vi.spyOn(console, "error").mockReturnValue(undefined);
+    reportFound(["b", "a", "b"], "Mend it:");
+    expect(error).toHaveBeenCalledWith("Mend it:\n  a\n  b");
+    expect(process.exitCode).toBe(1);
+  });
+
+  it("is silent when nothing was found", () => {
+    const error = vi.spyOn(console, "error").mockReturnValue(undefined);
+    reportFound([], "Mend it:");
+    expect(error).not.toHaveBeenCalled();
+    expect(process.exitCode).toBe(exitCode);
   });
 });
 

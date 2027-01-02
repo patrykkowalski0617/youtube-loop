@@ -1,4 +1,4 @@
-import { reportAgainstBaseline } from "./baseline.mjs";
+import { reportFound } from "./report.mjs";
 import { filesUnder, isCode, SOURCE_ROOTS, textOf } from "./sources.mjs";
 
 const TOP_LEVEL = /^(?:export )?(?:const|function) (\w+)/;
@@ -34,8 +34,7 @@ const codeUnder = (root) =>
     .map((path) => ({ path, text: textOf(path) }));
 
 export function checkRepeated() {
-  reportAgainstBaseline(
-    "repeated",
+  reportFound(
     SOURCE_ROOTS.flatMap((root) => repeatedIn(codeUnder(root))),
     "The same declaration stands in more than one file, keep one and import it:",
   );
