@@ -25,7 +25,6 @@ export interface DialReading {
   tonic: string | null;
   chips: DialChip[];
   litSlot: number | null;
-  chordName: string | null;
 }
 
 export type PlateShape = "round" | "lobed";
@@ -33,6 +32,7 @@ export type PlateShape = "round" | "lobed";
 export type ChipRole = "glow" | "rim";
 
 export interface ChordDialView extends DialReading {
+  playing: boolean;
   certain: boolean;
   plateShape: PlateShape;
   chipRole: ChipRole;
@@ -44,6 +44,7 @@ export interface ChordDialProps {
   mode: DiatonicMode;
   chord?: DialChord | null;
   certain?: boolean;
+  playing?: boolean;
   plateShape?: PlateShape;
   chipRole?: ChipRole;
   language?: Language;

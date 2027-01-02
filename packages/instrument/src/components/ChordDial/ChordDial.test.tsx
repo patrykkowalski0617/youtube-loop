@@ -17,15 +17,17 @@ describe("ChordDial", () => {
 
   it("follows the chord it is handed in the same render", () => {
     const { container, rerender } = render(
-      <ChordDial musicKey="C" mode="ionian" />,
+      <ChordDial musicKey="C" mode="ionian" playing />,
     );
     expect(lit(container)).toBeNull();
 
-    rerender(<ChordDial musicKey="C" mode="ionian" chord={DOMINANT} />);
+    rerender(
+      <ChordDial musicKey="C" mode="ionian" chord={DOMINANT} playing />,
+    );
 
     expect(lit(container)).toBe("V");
-    expect(screen.getByText("G7")).toBeDefined();
     expect(screen.getByText("C Major")).toBeDefined();
+    expect(screen.queryByText("G7")).toBeNull();
   });
 
   it("marks a scale it is not sure of", () => {

@@ -9,7 +9,7 @@ import { splitLabelAtParenthesis } from "./helpers";
 const UNKNOWN = "—";
 
 export function Hub() {
-  const { mode, tonic, certain, chordName } = useChordDialView();
+  const { mode, tonic, certain } = useChordDialView();
   const t = useTranslation();
 
   const { head, parenthetical } = splitLabelAtParenthesis(
@@ -20,18 +20,9 @@ export function Hub() {
 
   return (
     <S.Hub $diameter={HUB_DIAMETER}>
-      {chordName ? (
-        <>
-          <S.ChordReadout>{chordName}</S.ChordReadout>
-          <S.Scale $hubDiameter={HUB_DIAMETER}>{scale}</S.Scale>
-        </>
-      ) : (
-        <>
-          <S.ModeName $hubDiameter={HUB_DIAMETER}>{scale}</S.ModeName>
-          {tonic !== null && parenthetical && (
-            <S.ModeAlias>{parenthetical}</S.ModeAlias>
-          )}
-        </>
+      <S.ModeName $hubDiameter={HUB_DIAMETER}>{scale}</S.ModeName>
+      {tonic !== null && parenthetical && (
+        <S.ModeAlias>{parenthetical}</S.ModeAlias>
       )}
     </S.Hub>
   );

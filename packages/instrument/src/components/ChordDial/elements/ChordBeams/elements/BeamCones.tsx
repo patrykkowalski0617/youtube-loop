@@ -15,7 +15,7 @@ import {
 } from "../constants";
 import * as S from "../parts";
 
-import { conePath, lampVars, toRadians, warmCore } from "../helpers";
+import { conePath, lampState, lampVars, toRadians, warmCore } from "../helpers";
 import type { ChordLamp } from "../hooks";
 
 interface BeamConesProps {
@@ -23,7 +23,7 @@ interface BeamConesProps {
 }
 
 export function BeamCones({ lamps }: BeamConesProps) {
-  const { litSlot } = useChordDialView();
+  const { litSlot, playing } = useChordDialView();
 
   return (
     <>
@@ -32,7 +32,7 @@ export function BeamCones({ lamps }: BeamConesProps) {
           <S.Lamp
             key={slot}
             style={lampVars(variation.intensity, delay)}
-            data-lit={slot === litSlot ? "" : undefined}
+            {...lampState(slot, litSlot, playing)}
           >
             <path
               d={conePath(
@@ -64,7 +64,7 @@ export function BeamCones({ lamps }: BeamConesProps) {
         <S.Lamp
           key={slot}
           style={lampVars(variation.intensity, delay)}
-          data-lit={slot === litSlot ? "" : undefined}
+          {...lampState(slot, litSlot, playing)}
           mask={`url(#dialWedge${slot})`}
         >
           <circle

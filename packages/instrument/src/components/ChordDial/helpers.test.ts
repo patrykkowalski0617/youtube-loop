@@ -9,14 +9,13 @@ const labelAt = (reading: ReturnType<typeof readDial>, slot: number) =>
   reading.chips.find((chip) => chip.slot === slot)?.label;
 
 describe("readDial", () => {
-  it("lights the function of the chord that plays and names it", () => {
+  it("lights the function of the chord that plays", () => {
     const reading = readDial("C", "ionian", {
       musicKey: "C",
       baseChordKey: "BaseChord5",
     });
 
     expect(reading.litSlot).toBe(DOMINANT_SLOT);
-    expect(reading.chordName).toBe("G7");
     expect(reading.tonic).toBe("C");
   });
 
@@ -33,7 +32,6 @@ describe("readDial", () => {
     });
 
     expect(harmonic.litSlot).toBe(MEDIANT_SLOT);
-    expect(harmonic.chordName).toBe("F7");
     expect(labelAt(harmonic, MEDIANT_SLOT)).toBe("III");
     expect(labelAt(diatonic, DOMINANT_SLOT)).toBeDefined();
   });
@@ -45,7 +43,6 @@ describe("readDial", () => {
     });
 
     expect(reading.litSlot).toBe(MEDIANT_SLOT);
-    expect(reading.chordName).toBe("Em7");
   });
 
   it("lights nothing where the key has no such chord", () => {
@@ -55,7 +52,6 @@ describe("readDial", () => {
     });
 
     expect(reading.litSlot).toBeNull();
-    expect(reading.chordName).toBe("DM7");
   });
 
   it("claims no scale while the key is unknown", () => {
@@ -63,6 +59,5 @@ describe("readDial", () => {
 
     expect(reading.tonic).toBeNull();
     expect(reading.litSlot).toBeNull();
-    expect(reading.chordName).toBeNull();
   });
 });

@@ -14,6 +14,7 @@ export function ChordDial({
   mode,
   chord = null,
   certain = true,
+  playing = false,
   language = "en",
   plateShape = "round",
   chipRole = "glow",
@@ -24,8 +25,16 @@ export function ChordDial({
     [musicKey, mode, chord],
   );
   const view = useMemo(
-    () => ({ ...reading, certain, plateShape, chipRole, onFaceGrab }),
-    [reading, certain, plateShape, chipRole, onFaceGrab],
+    () => ({
+      ...reading,
+      litSlot: playing ? reading.litSlot : null,
+      playing,
+      certain,
+      plateShape,
+      chipRole,
+      onFaceGrab,
+    }),
+    [reading, playing, certain, plateShape, chipRole, onFaceGrab],
   );
 
   return (

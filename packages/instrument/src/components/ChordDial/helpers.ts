@@ -7,7 +7,6 @@ import {
 } from "#data";
 import {
   type DiatonicMode,
-  getBaseChordName,
   getBaseChordRoleNumName,
   getChordRole,
   getModeRootOffset,
@@ -94,11 +93,5 @@ export function readDial(
     tonic: musicKey === null ? null : getModeTonic(shift, mode),
     chips: chipsFor(mode, lit),
     litSlot: lit?.slot ?? null,
-    chordName: chord
-      ? getBaseChordName({
-          baseChordDataKey: chord.baseChordKey,
-          unifiedMusicKeysDataKey: chord.musicKey,
-        })
-      : null,
   };
 }

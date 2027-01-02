@@ -46,4 +46,8 @@ export const Lamp = styled.g`
     --lamp-opacity: min(1, calc(var(--lamp-base) * ${LIT_GAIN}));
     filter: brightness(${LIT_BRIGHTNESS}) saturate(${LIT_SATURATION});
   }
+
+  &[data-dark] {
+    --lamp-opacity: 0;
+  }
 `;

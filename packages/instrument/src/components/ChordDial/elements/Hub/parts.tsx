@@ -41,19 +41,3 @@ export const ModeAlias = styled.span`
   font-size: ${ofDial(TYPE_RATIO.modeAlias)};
   color: ${color.fgMuted};
 `;
-
-export const ChordReadout = styled.span`
-  display: block;
-  font-size: ${ofDial(TYPE_RATIO.readout)};
-  color: ${color.fg};
-  white-space: nowrap;
-`;
-
-export const Scale = styled.span<{ $hubDiameter: number }>`
-  display: block;
-  max-width: ${({ $hubDiameter }) => ofDial($hubDiameter * NAME_SHARE)};
-  line-height: 1.15;
-  text-wrap: balance;
-  font-size: ${ofDial(TYPE_RATIO.scale)};
-  color: ${color.fgMuted};
-`;

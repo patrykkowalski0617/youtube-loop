@@ -11,6 +11,7 @@ export const chordDialHarness = (
 ) => {
   const view: ChordDialView = {
     ...readDial("C", mode, chord),
+    playing: false,
     certain: true,
     plateShape: "round",
     chipRole: "glow",
