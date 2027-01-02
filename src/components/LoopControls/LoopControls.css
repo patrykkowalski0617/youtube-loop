@@ -1,6 +1,6 @@
 .ytloop-window .ytloop-stopwatch {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--space-1);
 }
 
@@ -11,12 +11,19 @@
   min-width: 0;
 }
 
-.ytloop-window .ytloop-mark {
+.ytloop-window .ytloop-mark-field {
   display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ytloop-window .ytloop-mark {
+  display: flex;
   align-items: stretch;
   min-width: 0;
-  height: var(--control-height-lg);
+  height: var(--control-height);
   overflow: hidden;
   padding-left: var(--space-1);
   border-radius: var(--radius-sm);
@@ -28,8 +35,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--control-height-lg);
-  height: var(--control-height-lg);
+  width: var(--control-height);
+  height: var(--control-height);
   padding: 0;
   border-radius: var(--radius-sm);
   color: var(--fg-muted);
@@ -121,7 +128,8 @@
   min-width: 0;
 }
 
-.ytloop-window .ytloop-field span {
+.ytloop-window .ytloop-field span,
+.ytloop-window .ytloop-mark-label {
   color: var(--fg-faint);
   font-size: var(--text-micro);
 }
@@ -242,16 +250,18 @@
   rotate: 180deg;
 }
 
+.ytloop-window .ytloop-list-toggle.is-empty {
+  justify-content: center;
+  margin: 0;
+  color: var(--fg-faint);
+  cursor: default;
+}
+
 @media (hover: hover) {
-  .ytloop-window .ytloop-list-toggle:hover {
+  .ytloop-window .ytloop-list-toggle:not(.is-empty):hover {
     background: var(--state-hover);
     color: var(--fg);
   }
-}
-
-.ytloop-window .ytloop-fragment-list .ytloop-empty {
-  color: var(--fg-faint);
-  font-size: var(--text-micro);
 }
 
 .ytloop-window .ytloop-fragment-row {

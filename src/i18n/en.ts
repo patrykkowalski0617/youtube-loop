@@ -248,7 +248,8 @@ export const en = {
   fragments: {
     heading: "Fragments",
     list: "Saved fragments",
-    empty: "No fragments yet. Mark a start and an end, then save it.",
+    empty: "No fragments yet",
+    emptyHint: "Mark a start and an end, then save it.",
     draft: "Not saved",
     addTitle: "Save the video, with the marked fragment if there is one",
     addNoteOnBar: "Double-click to add a note",

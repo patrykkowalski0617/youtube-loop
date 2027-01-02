@@ -19,21 +19,31 @@
   </header>
   <section class="ytloop-stopwatch">
     <div class="ytloop-marks">
-      <div class="ytloop-mark ytloop-mark-start">
-        <input aria-label="Start" autocomplete="off" class="ytloop-readout" id="ytloop-start" placeholder="0:00.00" spellcheck="false" title="Start" type="text" .value="" />
-        <button aria-label="Set start to the current time" class="ytloop-now" id="ytloop-set-start" title="Set start to the current time">
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-            <path d="M9 1h6v2H9zm10 6.4 1.4-1.4A11 11 0 0 0 19 4.6L17.6 6A9 9 0 1 0 19 7.4zM13 14h-2V8h2z" fill="currentColor" />
-          </svg>
-        </button>
+      <div class="ytloop-mark-field">
+        <span aria-hidden="true" class="ytloop-mark-label">
+          "Start"
+        </span>
+        <div class="ytloop-mark ytloop-mark-start">
+          <input aria-label="Start" autocomplete="off" class="ytloop-readout" id="ytloop-start" placeholder="0:00.00" spellcheck="false" title="Start" type="text" .value="" />
+          <button aria-label="Set start to the current time" class="ytloop-now" id="ytloop-set-start" title="Set start to the current time">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M9 1h6v2H9zm10 6.4 1.4-1.4A11 11 0 0 0 19 4.6L17.6 6A9 9 0 1 0 19 7.4zM13 14h-2V8h2z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <div class="ytloop-mark ytloop-mark-end">
-        <input aria-label="End" autocomplete="off" class="ytloop-readout" id="ytloop-end" placeholder="0:00.00" spellcheck="false" title="End" type="text" .value="" />
-        <button aria-label="Set end to the current time" class="ytloop-now" id="ytloop-set-end" title="Set end to the current time">
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-            <path d="M9 1h6v2H9zm10 6.4 1.4-1.4A11 11 0 0 0 19 4.6L17.6 6A9 9 0 1 0 19 7.4zM13 14h-2V8h2z" fill="currentColor" />
-          </svg>
-        </button>
+      <div class="ytloop-mark-field">
+        <span aria-hidden="true" class="ytloop-mark-label">
+          "End"
+        </span>
+        <div class="ytloop-mark ytloop-mark-end">
+          <input aria-label="End" autocomplete="off" class="ytloop-readout" id="ytloop-end" placeholder="0:00.00" spellcheck="false" title="End" type="text" .value="" />
+          <button aria-label="Set end to the current time" class="ytloop-now" id="ytloop-set-end" title="Set end to the current time">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M9 1h6v2H9zm10 6.4 1.4-1.4A11 11 0 0 0 19 4.6L17.6 6A9 9 0 1 0 19 7.4zM13 14h-2V8h2z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
     <button aria-label="Mark the next 5 seconds, or 5 seconds from here when nothing is marked" class="ytloop-advance" id="ytloop-advance" title="Mark the next 5 seconds, or 5 seconds from here when nothing is marked">
@@ -47,21 +57,10 @@
       </svg>
     </button>
   </section>
-  <button aria-controls="ytloop-frag-list" aria-expanded="false" class="ytloop-list-toggle">
-    <span>
-      "Saved fragments"
-    </span>
-    <span aria-hidden="true">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z" fill="currentColor" />
-      </svg>
-    </span>
-  </button>
-  <ul class="ytloop-fragment-list ytloop-scroll" hidden id="ytloop-frag-list">
-    <li class="ytloop-empty">
-      "No fragments yet. Mark a start and an end, then save it."
-    </li>
-  </ul>
+  <p class="is-empty ytloop-list-toggle" title="Mark a start and an end, then save it.">
+    "No fragments yet"
+  </p>
+  <ul class="ytloop-fragment-list ytloop-scroll" hidden id="ytloop-frag-list" />
   <div class="ytloop-aside-dock-slot" id="ytloop-frag-dock" />
 </div>
 <nav aria-label="Windows" id="ytloop-taskbar" lang="en">

@@ -266,7 +266,8 @@ export const pl: Dictionary = {
   fragments: {
     list: "Zapisane fragmenty",
     heading: "Fragmenty",
-    empty: "Brak fragmentów. Zaznacz początek i koniec, potem zapisz.",
+    empty: "Brak fragmentów",
+    emptyHint: "Zaznacz początek i koniec, potem zapisz.",
     draft: "Niezapisany",
     addTitle: "Zapisz film, razem z zaznaczonym fragmentem, jeśli jest",
     addNoteOnBar: "Kliknij dwukrotnie, aby dodać notatkę",

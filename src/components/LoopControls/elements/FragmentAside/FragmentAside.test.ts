@@ -106,7 +106,7 @@ describe("fragment list", () => {
     inAct(() => {
       updateSettings({ fragments: [] });
     });
-    expect(panel.textContent).toContain("No fragments yet.");
+    expect(panel.textContent).toContain("No fragments yet");
   });
 
   it("loads a fragment on a click and keeps the same rows so a double click can follow", () => {

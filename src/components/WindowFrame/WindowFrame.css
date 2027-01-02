@@ -29,11 +29,11 @@
     --ytloop-dock-left,
     clamp(
       var(--space-4),
-      anchor(--ytloop-dock-fragments center, 0px) - var(--fragments-width) / 2,
-      100vw - var(--fragments-width) - var(--space-4)
+      anchor(--ytloop-dock-fragments center, 0px) - var(--control-window-width) / 2,
+      100vw - var(--control-window-width) - var(--space-4)
     )
   );
-  width: var(--fragments-width);
+  width: var(--control-window-width);
   max-height: calc(100vh - var(--taskbar-clearance) - var(--space-4));
 }
 
@@ -45,11 +45,11 @@
     --ytloop-dock-left,
     clamp(
       var(--space-4),
-      anchor(--ytloop-dock-tempo center, 0px) - var(--panel-width) / 2 - var(--space-4),
-      100vw - var(--panel-width) - 3 * var(--space-4)
+      anchor(--ytloop-dock-tempo center, 0px) - var(--control-window-width) / 2,
+      100vw - var(--control-window-width) - var(--space-4)
     )
   );
-  width: calc(var(--panel-width) + 2 * var(--space-4));
+  width: var(--control-window-width);
 }
 
 .ytloop-window-bars {

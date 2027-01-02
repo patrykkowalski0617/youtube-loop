@@ -46,22 +46,18 @@ export function FragmentAside() {
       }
     >
       <Stopwatch />
-      <ListToggle listId={loopControlIds.fragList} />
+      <ListToggle listId={loopControlIds.fragList} empty={!shown.length} />
       <ul
         id={loopControlIds.fragList}
         className="ytloop-fragment-list ytloop-scroll"
-        hidden={!listOpen}
+        hidden={!listOpen || !shown.length}
       >
-        {shown.length ? (
-          shown.map((fragment) =>
-            isDraftFragment(fragment) ? (
-              <DraftRow key={`${fragment.start}-${fragment.end}`} fragment={fragment} />
-            ) : (
-              <FragmentRow key={fragment.id} fragment={fragment} />
-            ),
-          )
-        ) : (
-          <li className="ytloop-empty">{t.fragments.empty}</li>
+        {shown.map((fragment) =>
+          isDraftFragment(fragment) ? (
+            <DraftRow key={`${fragment.start}-${fragment.end}`} fragment={fragment} />
+          ) : (
+            <FragmentRow key={fragment.id} fragment={fragment} />
+          ),
         )}
       </ul>
       <div id={loopControlIds.fragDock} className="ytloop-aside-dock-slot">

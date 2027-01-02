@@ -186,12 +186,11 @@
   --panel-column-gap: var(--space-2);
   --panel-columns: repeat(var(--panel-column-count), 1fr);
   --section-gap: var(--space-2);
-  --panel-width: 368px;
   --panel-border-width: 1px;
   --drawer-width-wide: 420px;
   --menu-min-width: 160px;
   --chart-height: 92px;
-  --fragments-width: 352px;
+  --control-window-width: 352px;
   --aside-max-height: 320px;
   --icon-size: 16px;
   --chevron-size: 6px;

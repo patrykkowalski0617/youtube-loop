@@ -347,13 +347,13 @@ describe("LoopControls", () => {
     const minimize = (): string | undefined =>
       panel.querySelector<HTMLElement>(".ytloop-minimize")?.title;
     const english = minimize();
-    const empty = fragmentWindow().querySelector(".ytloop-fragment-list")?.textContent;
+    const empty = fragmentWindow().querySelector(".ytloop-list-toggle")?.textContent;
     act(() => {
       setLanguage("pl");
     });
     expect(panel.lang).toBe("pl");
     expect(minimize()).not.toBe(english);
-    expect(fragmentWindow().querySelector(".ytloop-fragment-list")?.textContent).not.toBe(empty);
+    expect(fragmentWindow().querySelector(".ytloop-list-toggle")?.textContent).not.toBe(empty);
   });
 
   describe("position", () => {
