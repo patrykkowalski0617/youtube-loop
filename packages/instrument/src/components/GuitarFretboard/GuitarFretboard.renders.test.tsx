@@ -58,7 +58,6 @@ const board = (marks: Partial<FretboardMarks> = {}, range = RANGE) => (
     range={range}
     marks={marks}
     editable={false}
-    shapeSelector={false}
   />
 );
 
@@ -168,7 +167,6 @@ describe("golden rule: the neck is drawn in one pass", { timeout: 30_000 }, () =
         state={NEXT_STATE}
         range={RANGE}
         editable={false}
-        shapeSelector={false}
       />,
     ],
     ["another fret window", board({}, { start: 3, end: 8 })],
@@ -203,7 +201,6 @@ describe("golden rule: a new chord builds nothing again on the strip", { timeout
         state={{ ...NEXT_STATE, unifiedMusicKeysDataKey: "Eb" }}
         range={RANGE}
         editable={false}
-        shapeSelector={false}
       />,
     );
 

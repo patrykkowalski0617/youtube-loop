@@ -2,8 +2,6 @@ import { type JSX, type ReactNode, useRef } from "react";
 
 import type { StringValidIndex } from "#data";
 import { useDevicePixelGrid, useHorizontalScroll } from "#hooks";
-import type { Language } from "#i18n";
-import { ShapeSelector } from "#components/ShapeSelector";
 
 import * as S from "./parts";
 
@@ -43,8 +41,6 @@ interface GuitarFretboardProps extends FretboardViewProps, FretboardLook {
   state: FretboardShapeState;
   marks?: Partial<FretboardMarks>;
   events?: FretboardEvents;
-  shapeSelector?: boolean;
-  language?: Language;
   overlay?: ReactNode;
   positionStrip?: "flat" | "pucks";
   rangePlate?: boolean;
@@ -57,8 +53,6 @@ export function GuitarFretboard({
   events: givenEvents,
   theme,
   woodTexture,
-  shapeSelector = true,
-  language,
   overlay,
   positionStrip = "flat",
   rangePlate,
@@ -148,13 +142,6 @@ export function GuitarFretboard({
           <S.ScrollSpacer data-fb-spacer="trailing" />
         </S.InstrumentScrollWrapper>
       </S.FretboardNotScrollableWrapper>
-      {shapeSelector && (
-        <ShapeSelector
-          state={state}
-          language={language}
-          onShapePick={events.onShapePick}
-        />
-      )}
     </FretboardProviders>
   );
 }

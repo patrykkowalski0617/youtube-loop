@@ -231,9 +231,6 @@ export const ELEVATION_PROPERTY = {
   fretboard: "--fretboard-elevation",
   piano: "--piano-elevation",
   chordDial: "--chord-dial-elevation",
-  shapePicker: "--shape-picker-elevation",
-  shapeSelector: "--shape-selector-elevation",
-  shapeSelectorPressed: "--shape-selector-pressed-elevation",
 } as const;
 
 const NO_ELEVATION = "0 0 transparent";

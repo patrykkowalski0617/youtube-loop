@@ -1,4 +1,3 @@
-import type { ShapePick } from "@patryk/instrument/dial";
 import { type FretboardShapeState, numberOfFrets } from "@patryk/instrument/fretboard";
 import {
   BASE_CHORDS,
@@ -34,7 +33,9 @@ export const chordKeyOf = (key: string | undefined): BaseChordDataKey | null =>
 const shapeKeyOf = (key: string | undefined): GuitarShapeDataKey | null =>
   key !== undefined && isKeyOf(GUITAR_SHAPES, key) ? key : null;
 
-function selectedShapeOf(state: FretboardState | null): ShapePick | null {
+function selectedShapeOf(
+  state: FretboardState | null,
+): { shapeKey: GuitarShapeDataKey; offset: number } | null {
   const shapeKey = shapeKeyOf(state?.shape?.shapeKey);
   return shapeKey && state?.shape ? { shapeKey, offset: state.shape.offset } : null;
 }

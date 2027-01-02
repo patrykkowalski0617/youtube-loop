@@ -19,7 +19,6 @@ const SILENT: FretboardEventsApi = {
   onNoteToggle: () => {},
   onTargetToggle: () => {},
   onPositionPress: () => {},
-  onShapePick: () => {},
 };
 
 export const FretboardEventsContext = createContext<FretboardEventsApi>(SILENT);
@@ -48,7 +47,6 @@ export const useFretboardEventsValue = (
         latest.current.onNoteToggle?.(note, action),
       onTargetToggle: (note) => latest.current.onTargetToggle?.(note),
       onPositionPress: (start) => latest.current.onPositionPress?.(start),
-      onShapePick: (pick) => latest.current.onShapePick?.(pick),
     }),
     [],
   );

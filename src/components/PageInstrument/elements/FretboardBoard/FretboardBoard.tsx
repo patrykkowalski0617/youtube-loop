@@ -11,7 +11,7 @@ import { type TargetChoice } from "@patryk/instrument/theory";
 import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";
 import { type FretboardState, type FretPoint } from "@/core";
 import { extensionUrl } from "@/extension";
-import { useLanguage, usePlayerStore } from "@/hooks";
+import { usePlayerStore } from "@/hooks";
 import { setNeckRange, setPointState } from "@/player";
 import { hoverPitch } from "@/store";
 import { useBoardEditing, useHoveredPitch } from "../../hooks";
@@ -31,7 +31,6 @@ export const FretboardBoard = memo(function FretboardBoard({
   framed,
   targets,
 }: FretboardBoardProps) {
-  const language = useLanguage();
   const showIntervals = usePlayerStore((s) => s.global.showIntervals);
   const [controller] = useState(createFretboardController);
   const state = preview ?? point?.state ?? null;
@@ -61,11 +60,9 @@ export const FretboardBoard = memo(function FretboardBoard({
         marks={{ paint, hoverNoteId }}
         editable={editing !== null}
         noteEditing={editing !== null}
-        shapeSelector={false}
         positionStrip="pucks"
         rangePlate
         showIntervals={showIntervals}
-        language={language}
         woodTexture={extensionUrl(DEFAULT_WOOD_TEXTURE)}
         events={{
           onRangeChange: drag,

@@ -1,7 +1,7 @@
 # @patryk/instrument
 
-A guitar fretboard, a piano, a chord dial and a shape picker for React, together with the
-music knowledge base they are built on. A project picks a key, a chord and a
+A guitar fretboard, a piano and a chord dial for React, together with the music
+knowledge base they are built on. A project picks a key, a chord and a
 shape; the fretboard shows the matching notes.
 
 The package draws things and reports gestures. It does not play sound, keep
@@ -10,8 +10,6 @@ gesture means, and what happens next, is for the project to decide.
 
 Proprietary — see [LICENSE](LICENSE). No use outside the owner's projects.
 
-- [Requirements](#requirements)
-- [Installing](#installing)
 - [Entries](#entries)
 - [Quick start](#quick-start)
 - [The fretboard](#the-fretboard)
@@ -22,10 +20,8 @@ Proprietary — see [LICENSE](LICENSE). No use outside the owner's projects.
   - [Marks](#marks)
   - [Events](#fretboard-events)
   - [The controller](#the-controller)
-  - [The shape selector](#the-shape-selector)
 - [The piano](#the-piano)
 - [The chord dial](#the-chord-dial)
-- [The shape picker](#the-shape-picker)
 - [Language](#language)
 - [Look](#look)
   - [What the project must provide](#what-the-project-must-provide)
@@ -33,48 +29,11 @@ Proprietary — see [LICENSE](LICENSE). No use outside the owner's projects.
   - [Elevation shadows](#elevation-shadows)
   - [Fretboard palette](#fretboard-palette)
   - [Wood texture](#wood-texture)
-  - [Stacking](#stacking)
 - [Shadow DOM](#shadow-dom)
 - [Music theory](#music-theory)
 - [The design base](#the-design-base)
 - [Testing](#testing)
 - [Behaviour worth knowing](#behaviour-worth-knowing)
-- [Developing the package](#developing-the-package)
-
-## Requirements
-
-| What | Version |
-|---|---|
-| `react`, `react-dom` | `^19.2.0` (peer dependencies) |
-| `styled-components` | `^6.3.5` (peer dependency) |
-| A bundler that compiles TypeScript and imports image files | Vite 7 is what the package is developed with |
-| TypeScript, if the project type-checks | `moduleResolution: "bundler"`, and `vite/client` (or your bundler's equivalent) in `types`, so the `.webp` import type-checks |
-
-The package ships its **TypeScript source**, not a build: every entry points at
-a `.ts` file. It is ESM with `"sideEffects": false`, so whatever a project does
-not import is dropped from its bundle.
-
-Inside the package, modules reach each other through Node subpath imports
-(`#data`, `#utils`, `#components/...`) declared in its own `package.json`. A
-project needs no alias or bundler setting for them.
-
-## Installing
-
-**Inside this repo**, add it as a workspace dependency:
-
-```json
-"dependencies": {
-  "@patryk/instrument": "workspace:*"
-}
-```
-
-The project then uses the package's source directly. Editing the package needs
-no build step, and Fast Refresh works across the boundary.
-
-**Outside this repo** (YouTube Loop) there is no published build yet. Delivery
-is planned as FP-8 in [docs/fretboard-package.md](../../docs/fretboard-package.md):
-a packed, versioned file, or a direct link to `packages/fretboard` while both
-projects live on one machine.
 
 ## Entries
 
@@ -85,7 +44,7 @@ notice.
 |---|---|
 | `@patryk/instrument/fretboard` | `GuitarFretboard`, `createFretboardController`, the fretboard's types, constants, helpers and context hooks |
 | `@patryk/instrument/piano` | `Piano`, its props and state types |
-| `@patryk/instrument/dial` | `ChordDial`, `ShapePicker`, their types, and the `Language` type |
+| `@patryk/instrument/dial` | `ChordDial`, its types, and the `Language` type |
 | `@patryk/instrument/theory` | the music knowledge base and the functions over it |
 | `@patryk/instrument/ui` | the design base: tokens, materials, animations, a few generic components and hooks |
 | `@patryk/instrument/dialFootprint` | `DIAL_MAX_SIZE` alone, so a layout can reserve the dial's space without loading the dial |
@@ -96,13 +55,12 @@ first screen.
 
 ## Quick start
 
-A fretboard, a dial and a picker, wired together with plain React state. This
-is what `apps/playground` does, minus its event log.
+A fretboard and a dial, wired together with plain React state.
 
 ```tsx
 import { useState } from "react";
 
-import { ChordDial, type ShapePick, ShapePicker } from "@patryk/instrument/dial";
+import { ChordDial } from "@patryk/instrument/dial";
 import {
   createFretboardController,
   type FretboardShapeState,
@@ -127,20 +85,13 @@ export function Guitar() {
   const [mode, setMode] = useState<DiatonicMode>("ionian");
   const [range, setRange] = useState<SegmentRange>({ start: 3, end: 8 });
 
-  const pickShape = ({ shapeKey, offset }: ShapePick) =>
-    setState((current) => ({
-      ...current,
-      guitarShapeDataKey: shapeKey,
-      semitoneOffsetFromMajorRoot: offset,
-    }));
-
   return (
     <>
       <GuitarFretboard
         controller={controller}
         state={state}
         range={range}
-        events={{ onRangeChange: setRange, onShapePick: pickShape }}
+        events={{ onRangeChange: setRange }}
       />
       <ChordDial
         musicKey={state.unifiedMusicKeysDataKey}
@@ -158,16 +109,6 @@ export function Guitar() {
           },
           onModeChange: setMode,
         }}
-      />
-      <ShapePicker
-        musicKey={state.unifiedMusicKeysDataKey}
-        baseChordKey={state.baseChordDataKey}
-        selected={
-          state.guitarShapeDataKey && state.semitoneOffsetFromMajorRoot !== null
-            ? { shapeKey: state.guitarShapeDataKey, offset: state.semitoneOffsetFromMajorRoot }
-            : null
-        }
-        onShapePick={pickShape}
       />
     </>
   );
@@ -189,8 +130,7 @@ import { GuitarFretboard } from "@patryk/instrument/fretboard";
 ```
 
 A 25-column neck (the open string plus 24 frets) with six strings, the box
-position strip beneath it, and, by default, the [shape selector](#the-shape-selector).
-It is 1400 px wide (`FRETBOARD_WIDTH`) and scrolls horizontally in a narrower
+position strip beneath it. It is 1400 px wide (`FRETBOARD_WIDTH`) and scrolls horizontally in a narrower
 container.
 
 ### Fretboard props
@@ -217,8 +157,6 @@ container.
 | `theme` | `FretboardTheme` | built-in palette | see [Fretboard palette](#fretboard-palette) |
 | `woodTexture` | `string` (URL) | built-in texture | see [Wood texture](#wood-texture) |
 | `overlay` | `ReactNode` | none | drawn over the neck, across all its frets; it takes no pointer events. Place things by percentage of the neck, `numberOfFrets` wide |
-| `shapeSelector` | `boolean` | `true` | show the [shape selector](#the-shape-selector) |
-| `language` | `Language` | `"en"` | language of the shape selector |
 
 Objects and arrays passed as props should keep their identity between renders
 when their content has not changed (`useState`, `useMemo`, module constants).
@@ -257,7 +195,7 @@ the neck shows no shape.
 - **Stable keys.** Data keys are permanent. A displayed name may change; a key
   never does. That makes them safe to store.
 - **Custom shapes.** `customShapePitchClasses` (0–11, relative to C) replaces
-  the catalogue shape's notes. The selector then reads "Custom shape".
+  the catalogue shape's notes.
 
 ### Ranges
 
@@ -359,7 +297,6 @@ interface FretboardEvents {
   onNoteToggle?: (note: FretboardNote, action: "enable" | "disable") => void;
   onTargetToggle?: (note: FretboardNote) => void;
   onPositionPress?: (start: number) => void;
-  onShapePick?: (pick: ShapePick) => void;
 }
 
 interface FretboardNote {
@@ -384,7 +321,6 @@ and no effect re-subscribes.
 | `onNoteToggle` | with `noteEditing`: a single tap asks to switch the note on or off |
 | `onTargetToggle` | with `noteEditing`: a double tap or a hold asks to make the note a target, or stop |
 | `onPositionPress` | a navigator marker was pressed (see `positions`) |
-| `onShapePick` | a shape was picked in the [shape selector](#the-shape-selector) |
 
 A cell reports gestures, not edits. Whether a toggle changes anything is for
 the project to decide, then reflect in `state` or `marks`.
@@ -448,20 +384,6 @@ it as `controller`. It carries what changes too often to go through React:
   with `grid` from `computeBrickGrid(state)`.
 - **Reading.** `controller.getState()` and `controller.subscribe(selector,
   listener)` are available.
-
-### The shape selector
-
-Beneath the neck, the board shows a raised button naming the current shape
-(e.g. "C M7 Arp"). Pressing it opens a dialog with the [shape picker](#the-shape-picker);
-picking a shape closes the dialog and fires `onShapePick`.
-
-- **When it is disabled.** The button is disabled until `state` has a key and
-  a chord.
-- **Lazy loading.** The picker's list is loaded on first open, so the board is
-  no heavier to show.
-- **Turning it off.** Pass `shapeSelector={false}` when the project changes
-  shapes through its own element. The original app does: its brick is that
-  element.
 
 ## The piano
 
@@ -564,7 +486,6 @@ interface ChordDialEvents {
     `stopPropagation`: the package calls neither. Typically: remember the
     pointer's offset, follow `pointermove` on `window` until `pointerup` or
     `pointercancel`, and apply a transform to an element around the dial.
-    `apps/playground` does exactly that (`useDialDrag`).
   - **With a handler.** The face shows `cursor: grab`, then `grabbing` while
     held, and takes `touch-action: none`, so a touch on the dial does not
     scroll the page. The controls keep their own cursors.
@@ -576,50 +497,6 @@ interface ChordDialEvents {
   hub presses and the lamps flicker on. This plays **once per page load**, on
   the first dial that mounts. A later open shows the dial at rest; a reload
   plays it again. It is skipped entirely under `prefers-reduced-motion`.
-
-## The shape picker
-
-```tsx
-import { ShapePicker } from "@patryk/instrument/dial";
-```
-
-The list of shapes that fit a chord. The board's shape selector shows this same
-list in a dialog. Use it directly to place the list in the project's own panel
-or popover.
-
-| Prop | Type | Default | |
-|---|---|---|---|
-| `musicKey` | `UnifiedMusicKeysDataKey \| null` | — **required** | |
-| `baseChordKey` | `BaseChordDataKey \| null` | — **required** | |
-| `selected` | `ShapePick \| null` | — **required** | the option shown as chosen |
-| `aggregateDuplicates` | `boolean` | `false` | merge options that produce the same notes into one row |
-| `surface` | `boolean` | `true` | `false` draws the list alone: no background, padding, corners or shadow, for a host that has its own panel |
-| `showTitle` | `boolean` | `true` | `false` leaves the heading out, for a host that already titles the panel |
-| `language` | `Language` | `"en"` | |
-| `onShapePick` | `(pick: ShapePick) => void` | none | |
-| `onShapePreview` | `(pick: ShapePick \| null) => void` | none | see below |
-
-`ShapePick` is `{ shapeKey: GuitarShapeDataKey, offset: number }`. The offset
-is the `semitoneOffsetFromMajorRoot` to store in the shape state.
-
-With `onShapePreview` the list reports the shape under the pointer or under
-keyboard focus, and `null` when it is left. The rows then also take focus with
-Tab and are picked with Enter or Space. A touch screen reports nothing on
-hover.
-
-The rows can be drawn as separate keys, for instance on glass. Set these on an
-element around the picker; unset, the list looks as described above.
-
-| Property | |
-|---|---|
-| `--shape-picker-item-background` | a row |
-| `--shape-picker-item-hover-background` | the row under the pointer |
-| `--shape-picker-item-selected-background` | the chosen row, hovered or not |
-| `--shape-picker-item-foreground` | a row's text |
-| `--shape-picker-item-radius` | a row's corners |
-| `--shape-picker-item-shadow` | a row's shadow |
-| `--shape-picker-gap` | the space between rows, and around the list so shadows are not cut |
-| `--shape-picker-max-height` | the list's height before it scrolls, `600px` |
 
 ## Language
 
@@ -646,8 +523,8 @@ real object with a lit edge, a shaded edge and a body. See
   }
   ```
 
-  The property inherits into every element of the package, a shadow root and
-  the shape selector's dialog included. Unset, the package falls back to
+  The property inherits into every element of the package, a shadow root
+  included. Unset, the package falls back to
   `"IBM Plex Sans", sans-serif`.
 
   Either way the package never fetches a font: register the one it draws in
@@ -658,14 +535,11 @@ real object with a lit edge, a shaded edge and a body. See
   may block Google.
 
   The package uses the weights 300 (chord chips, the hub's mode name), 400,
-  500 (the shape picker's title), 700 (note labels, the note count)
+  500, 700 (note labels, the note count)
   and 900 (warning badges). Bring those faces, or a variable font covering
   them. A missing face does not break the layout, but it changes the look:
   the browser draws 300 and 500 with the nearest face it has, usually 400,
-  and fakes 700 and 900 by thickening the 400 strokes. Roboto with all its
-  weights was checked against the playground: nothing is cut or shifts. With
-  only Roboto 400 the light chip labels come out heavier, the shape list's
-  title lighter, and the bold labels synthesised.
+  and fakes 700 and 900 by thickening the 400 strokes.
 - **The elevation shadows** (below), if the elements should stand above the
   page.
 - **A dark page.** The package is drawn for a dark surface
@@ -677,8 +551,7 @@ or `body`, and nothing leaks into the page.
 
 ### Colours
 
-The dial, the shape picker, the shape selector and the neck's labels choose
-colours by **role**. A project may give any role its own value:
+The dial and the neck's labels choose colours by **role**. A project may give any role its own value:
 
 ```css
 .my-dial {
@@ -690,9 +563,6 @@ colours by **role**. A project may give any role its own value:
 - **Scope.** Set a property on `:root` for the whole page, or on any element
   to repaint only what is beneath it. A wrapper around the dial repaints the
   dial and leaves the neck alone.
-- **The shape dialog.** It is portalled out of the board, so on opening it
-  takes over the values in force at the selector button (colours, font and
-  elevations). Wrapping the board is enough; nothing has to be set on `body`.
 - **Shadow DOM.** Works the same inside a shadow root.
 - **Derived shades.** Surfaces, borders, hover states and the bright cores of
   the lamps are mixed from these values, so they follow.
@@ -713,12 +583,12 @@ meaning:
 
 | Property | Used for | Default |
 |---|---|---|
-| `--instrument-color-background` | the ground of panels, the dial and the dialog | neutral 900, `oklch(0.216 0 0)` |
+| `--instrument-color-background` | the ground of panels and the dial | neutral 900, `oklch(0.216 0 0)` |
 | `--instrument-color-background-strong` | a stronger ground | neutral 900 |
 | `--instrument-color-sheet` | sheet surfaces | neutral 900 |
 | `--instrument-color-foreground` | text, and what surfaces, edges and highlights are mixed from | neutral 50, `oklch(0.970 0 0)` |
 | `--instrument-color-muted-foreground` | secondary text | neutral 200, `oklch(0.802 0 0)` |
-| `--instrument-color-void` | the darkest tone: grooves, wells, the dialog's scrim | neutral 950, `oklch(0.132 0 0)` |
+| `--instrument-color-void` | the darkest tone: grooves, wells | neutral 950, `oklch(0.132 0 0)` |
 | `--instrument-color-role-tonic` | tonic chords; the first chord of a two-chord run | blue, `oklch(0.812 0.150 225)` |
 | `--instrument-color-role-subdominant` | subdominant chords | green, `oklch(0.825 0.150 162)` |
 | `--instrument-color-role-dominant` | dominant chords; the second chord of a run | red, `oklch(0.720 0.245 25.5)` |
@@ -738,7 +608,7 @@ meaning:
 | `--instrument-color-ember-glow` | the glow itself | ember, `oklch(0.640 0.196 34.1)` |
 | `--instrument-color-warn` | warnings, and the avoid notes' tint on the neck's labels | red, `oklch(0.678 0.210 26.4)` |
 | `--instrument-color-warn-foreground` | text on `warn` | pale red, `oklch(0.874 0.046 20.4)` |
-| `--instrument-color-caution` | the warning badges of the shape list | amber, `oklch(0.812 0.176 70)` |
+| `--instrument-color-caution` | warning badges | amber, `oklch(0.812 0.176 70)` |
 | `--instrument-color-caution-foreground` | text on `caution` | neutral 950 |
 | `--instrument-color-info` | information | teal, `oklch(0.624 0.106 195.7)` |
 | `--instrument-color-info-foreground` | text on `info` | pale teal, `oklch(0.977 0.006 195.5)` |
@@ -759,14 +629,10 @@ property. When the property is unset, the element casts no shadow.
 | `--piano-elevation` | the piano |
 | `--chord-dial-elevation` | the dial |
 | `--chord-dial-switch-elevation` | the borrowed-chords switch beside the dial |
-| `--shape-picker-elevation` | the shape picker's panel |
-| `--shape-selector-elevation` | the shape selector button, at rest |
-| `--shape-selector-pressed-elevation` | the shape selector button, pressed |
 
 The values are `box-shadow` lists. Set them on `:root`, or on an element
 above the ones they are for. Custom properties
-inherit through a shadow root and into a dialog portalled to `body`, so one
-declaration covers every case. The names are `ELEVATION_PROPERTY` in `/ui`.
+inherit through a shadow root, so one declaration covers every case. The names are `ELEVATION_PROPERTY` in `/ui`.
 
 The values the original app uses:
 
@@ -786,14 +652,6 @@ The values the original app uses:
     0 3px 6px hsl(0 0% 0% / 0.75);
   --chord-dial-elevation: var(--shadow-floating);
   --chord-dial-switch-elevation: var(--shadow-floating);
-  --shape-picker-elevation: var(--shadow-floating);
-  --shape-selector-elevation:
-    0 14px 20px -6px var(--shadow-cast),
-    0 3px 8px var(--shadow-contact),
-    -3px -5px 10px -7px var(--shadow-contact);
-  --shape-selector-pressed-elevation:
-    0 6px 10px -6px var(--shadow-cast),
-    0 1px 3px var(--shadow-contact);
 }
 ```
 
@@ -973,15 +831,9 @@ origin. Inside a browser extension's content script, for example, pass
 `chrome.runtime.getURL("wood.webp")` and list the file in
 `web_accessible_resources`.
 
-### Stacking
-
-The shape selector's dialog uses `zIndex.dialogOverlay` (600) and
-`zIndex.dialog` (601) from `/ui`. A project's own layers that must cover it
-need a higher `z-index`.
-
 ## Shadow DOM
 
-Everything works inside a shadow root (it is how YouTube Loop will embed it).
+Everything works inside a shadow root, which is how YouTube Loop embeds it.
 Point styled-components at the root, and render into it:
 
 ```tsx
@@ -996,14 +848,10 @@ createPortal(
 );
 ```
 
-- **Dialogs.** The shape selector's dialog opens inside the same shadow root,
-  so it keeps its styles.
 - **What you provide.** Register the font on the document, not inside the
   root, and set `--fretboard-font` and the
   [elevation properties](#elevation-shadows) on `:root`; all of them reach
   inside.
-- **Proof.** `apps/playground` renders the board both ways and checks that the
-  two match pixel for pixel.
 
 ## Music theory
 
@@ -1087,7 +935,7 @@ with them to look like the package.
   custom property that replaces it (see
   [What the project must provide](#what-the-project-must-provide)).
 - **Components and hooks**:
-  - `Led`, `WarningMark`, `PickerPopover`
+  - `Led`, `WarningMark`
   - `useMediaQuery`, `useHorizontalScroll`, `useDoubleTapOrHold`,
     `usePersistentBoolean`, `useDevicePixelGrid`, `useSegmentRangeDrag`
 - **The CSS variables themselves** — `PACKAGE_VARIABLES`.
@@ -1120,16 +968,3 @@ with them to look like the package.
 - **No state of its own.** There is no global store and no singleton, except
   the dial's once-per-page entrance flag. Two boards on one page each need
   their own controller.
-
-## Developing the package
-
-- **Where to work.** The package's workbench is `apps/playground` (`pnpm
-  playground`, port 5190). There, the board, the dial and the picker are wired
-  together with an event log, and fixed scenes live under `?scene=…`.
-- **Screenshot tests.** `pnpm screens` compares the scenes with approved
-  screenshots, pixel for pixel. An intended change of look is accepted with
-  `pnpm screens:approve`.
-- **Decisions.** The plan and every decision behind the package (`D-…`) are in
-  [docs/fretboard-package.md](../../docs/fretboard-package.md).
-- **Conventions.** The project's conventions apply here too; see the root
-  `CLAUDE.md`.

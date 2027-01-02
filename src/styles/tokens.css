@@ -152,8 +152,6 @@
   --fretboard-markers-puck-rest-opacity: 0.3;
   --piano-key: var(--c-bone-100);
   --piano-accent: var(--c-bone-100);
-  --shape-selector-elevation: var(--elevation-key);
-  --shape-selector-pressed-elevation: var(--elevation-key-down);
 
   --undo-fill: color-mix(in oklab, var(--fg) 13%, var(--bg));
   --section-bg: color-mix(in oklab, var(--fg) 5%, var(--bg));

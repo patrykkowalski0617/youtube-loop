@@ -1,7 +1,6 @@
 import type { FretboardCoordinate, SharpNoteName } from "#data";
 import type { NoteRole } from "#utils";
 import type { RunTone, SegmentRange } from "#types";
-import type { ShapePick } from "#components/ShapePicker/types";
 
 import type { FretboardTheme } from "./colors";
 import type { BrickGridInput } from "./helpers/computeBrickGrid";
@@ -105,7 +104,6 @@ export interface FretboardEvents {
   onNoteToggle?: (note: FretboardNote, action: "enable" | "disable") => void;
   onTargetToggle?: (note: FretboardNote) => void;
   onPositionPress?: (start: number) => void;
-  onShapePick?: (pick: ShapePick) => void;
 }
 
 export interface FretboardLook {

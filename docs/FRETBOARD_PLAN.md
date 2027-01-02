@@ -31,6 +31,11 @@
   shapes are picked in their own window.
 - The chord dial is bare and fixed at the bottom right.
 
+## Done (v3.68.14)
+
+- The package's shape picker and the selector button that opened it are removed.
+  The app chooses shapes in its own way (`PackageSurface/helpers/shapeChoices`).
+
 ## The piano
 
 The piano shares the place above the video with the fretboard and reads the same
@@ -42,6 +47,5 @@ displays; the range of the neck does not apply to it.
 
 | id   | what                                                    | why it matters here                                                                |
 | ---- | ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| FB8  | The dependency is a `file:` link to a sibling folder.   | `npm ci` in CI has no such folder, so the workflow fails after a push.             |
 | FB9  | The package sizes text in `rem`.                        | The host converts the units. Its typeface is ours, set through `--fretboard-font`. |
 | FB10 | The fret numbers are light text, meant for a dark page. | On YouTube's light theme they can barely be read.                                  |

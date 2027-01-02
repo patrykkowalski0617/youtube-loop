@@ -12,5 +12,4 @@ export const fretboardEventSpies = () =>
     onNoteToggle: vi.fn(),
     onTargetToggle: vi.fn(),
     onPositionPress: vi.fn(),
-    onShapePick: vi.fn(),
   }) satisfies FretboardEventsApi;

@@ -52,12 +52,12 @@ segment over and over.
   windows, with one button that minimizes them all and brings them back; the
   saved videos, statistics and settings, which open in a drawer on the right;
   undo and redo.
-- **Windows** — the fragments (with the loop marks on top), and the shape picker
-  are separate windows: drag them by the header and minimize them.
+- **Windows** — the fragments (with the loop marks on top), the speed and the
+  chord table are separate windows: drag them by the header and minimize them.
   Positions are remembered.
 - **Points and the fretboard**: the add point button on the taskbar (or `P`)
   puts a point on the video timeline, and picking a chord with no point active
-  adds one. The chord dial and the shape picker set what the point shows;
+  adds one. The chord dial and the shapes listed by the chord table set what the point shows;
   playback reaching it, or a click on its marker (which also seeks there), puts
   that on the fretboard, which lies over the video just under YouTube's header and scrolls with the
   page. The fretboard and the dial are shown and hidden from the taskbar. Drag the
