@@ -47,9 +47,7 @@ export const pl: Dictionary = {
     pause: "Wstrzymaj",
     version: (v: string) => `v${v}`,
   },
-  status: {
-    noPractice: "Nic jeszcze nie ćwiczone",
-  },
+  status: {},
   side: {
     close: "Zamknij",
     tabs: {
@@ -316,8 +314,6 @@ export const pl: Dictionary = {
     removePoint: "Usuń punkt",
     noteNames: "Dźwięki",
     intervals: "Interwały",
-    pickPoint: "Kliknij punkt albo odtwórz film do punktu, żeby ustawić jego akord.",
-    chordFirst: "Najpierw wybierz akord dla tego punktu.",
     marker: (time: string) => `Punkt gryfu w ${time}`,
   },
   keys: {
@@ -425,7 +421,6 @@ export const pl: Dictionary = {
     remove: (name: string) => `Usuń ${name}`,
     edit: (name: string) => `Zmień nazwę ${name}`,
     filterBy: (name: string) => `Filtruj po ${name}`,
-    filterHeading: "Filtruj po tagu",
     none: "Brak tagów",
   },
   account: {

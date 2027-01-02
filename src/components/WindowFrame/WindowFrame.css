@@ -87,15 +87,6 @@
   outline-offset: 1px;
 }
 
-.ytloop-window .ytloop-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .ytloop-window .ytloop-version {
   font-size: var(--text-micro);
   font-weight: var(--weight-normal);

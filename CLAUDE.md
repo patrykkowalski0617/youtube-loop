@@ -14,7 +14,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `npm run check:quick` — the same static checks, but only the tests related to uncommitted changes. For use while working, never instead of the full check.
 - `npm run structure` — `scripts/checkStructure.mjs`: file and folder naming, hooks only in `hooks/`, component folder shape.
 - `npm run deadcode` — knip in production mode: unused files, exports and dependencies. An export used only by its test is marked `/** @internal */`.
-- `npm run css:compare -- <before.css> <after.css>` — `scripts/compareCss.mjs`: fails if a build lost or gained a rule, or reordered two rules that compete for the same element and property. Run it on the built stylesheet whenever CSS moves.
+- `npm run css:compare -- <before.css> <after.css>` — `scripts/compareCss.mjs`: fails if a build lost or gained a declaration, or reordered two that compete for the same element and property. Run it on the built stylesheet whenever CSS moves.
 - `npm run guards` — `scripts/checkGuards.mjs`: logic without a test file, the same declaration in several files, unused tokens, classes and texts.
 - `npm run layers` — dependency-cruiser: no import cycles, each folder imports only what its layer allows (`.dependency-cruiser.js`).
 - `npm run copies` — jscpd: the share of copied code stays under the limit in `.jscpd.json`.

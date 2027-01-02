@@ -54,7 +54,6 @@
   --bg: var(--c-ink-850);
   --fg: var(--c-ink-50);
   --accent: var(--c-brand-soft);
-  --accent-strong: var(--c-brand);
   --tempo: var(--c-tempo-light);
 
   --fg-muted: color-mix(in oklab, var(--fg) 62%, var(--bg));
@@ -62,7 +61,6 @@
   --surface: color-mix(in oklab, var(--fg) 5%, var(--bg));
   --surface-sunken: color-mix(in oklab, var(--fg) 9%, var(--bg));
   --border: color-mix(in oklab, var(--fg) 14%, transparent);
-  --border-strong: color-mix(in oklab, var(--fg) 26%, transparent);
   --state-hover: color-mix(in oklab, var(--fg) 8%, transparent);
   --accent-wash: color-mix(in oklab, var(--accent) 12%, transparent);
   --accent-ring: color-mix(in oklab, var(--accent) 45%, transparent);
@@ -126,9 +124,6 @@
     color-mix(in oklab, var(--c-ink-0) 3%, transparent) 46%,
     color-mix(in oklab, var(--c-ink-0) 14%, transparent)
   );
-  --glass-edge:
-    inset 2px 2px 0 color-mix(in oklab, var(--fg) 26%, transparent),
-    inset -2px -2px 0 var(--shadow-cast);
   --glass-plate: var(--glass-sheen), color-mix(in oklab, var(--bg) 22%, transparent);
   --glass-plate-solid: color-mix(in oklab, var(--bg) 94%, transparent);
   --glass-backdrop: url("#ytloop-glass-lens") blur(1px) saturate(1.3);
@@ -163,7 +158,6 @@
   --undo-fill: color-mix(in oklab, var(--fg) 13%, var(--bg));
   --section-bg: color-mix(in oklab, var(--fg) 5%, var(--bg));
   --draft-bg: color-mix(in oklab, var(--section-bg) 45%, transparent);
-  --control-bg: var(--bg);
 
   --space-hair: 2px;
   --space-1: 4px;
@@ -197,7 +191,6 @@
   --section-gap: var(--space-2);
   --panel-width: 368px;
   --panel-border-width: 1px;
-  --drawer-width: 320px;
   --drawer-width-wide: 420px;
   --menu-min-width: 160px;
   --chart-height: 92px;
@@ -351,7 +344,6 @@
   --tape-neon-off: oklch(0.42 0.03 40);
   --tape-tyre: radial-gradient(circle at 32% 28%, var(--c-graphite-500), var(--tape-hollow) 75%);
   --tape-roller-cast: 0 2px 4px color-mix(in oklab, var(--c-black) 60%, transparent);
-  --tape-step: 500ms;
   --tape-digit-step: 900ms;
   --tape-stop: 1600ms;
   --tape-rise: 1000ms;
@@ -376,7 +368,6 @@
   --task-menu-width: 200px;
   --task-key-width: 106px;
   --task-key-width-narrow: 88px;
-  --shape-window-width: 288px;
 
   --standby-opacity: 0.004;
   --z-behind: -1;

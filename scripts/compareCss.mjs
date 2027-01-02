@@ -59,40 +59,43 @@ function rulesOf(path) {
       if (d.type === "decl") declarations.push(`${d.prop}:${d.value}${d.important ? "!" : ""}`);
     });
     for (const selector of selectorsOf(rule.selector))
-      rules.push({
-        key: `${context}|${selector.text}|${declarations.join(";")}`,
-        context,
-        selector,
-        props: new Set(declarations.map((d) => d.split(":")[0])),
-      });
+      for (const declaration of declarations)
+        rules.push({
+          key: `${context}|${selector.text}|${declaration}`,
+          context,
+          selector,
+          prop: declaration.split(":")[0],
+        });
   });
-  return rules;
+  return numbered(rules);
+}
+
+function numbered(rules) {
+  const seen = new Map();
+  return rules.map((rule) => {
+    const nth = (seen.get(rule.key) ?? 0) + 1;
+    seen.set(rule.key, nth);
+    return { ...rule, key: `${rule.key}#${nth}` };
+  });
 }
 
 const before = rulesOf(beforePath);
 const after = rulesOf(afterPath);
 
-const count = (rules) => {
-  const map = new Map();
-  for (const r of rules) map.set(r.key, (map.get(r.key) ?? 0) + 1);
-  return map;
-};
-
 const problems = [];
-const beforeCount = count(before);
-const afterCount = count(after);
-for (const [key, n] of beforeCount)
-  if (afterCount.get(key) !== n) problems.push(`rule count changed: ${key}`);
-for (const [key, n] of afterCount)
-  if (!beforeCount.has(key)) problems.push(`rule added: ${key} (${n})`);
+const positions = new Map(after.map((rule, index) => [rule.key, index]));
+const known = new Set(before.map((rule) => rule.key));
+for (const { key } of before) if (!positions.has(key)) problems.push(`declaration lost: ${key}`);
+for (const { key } of after) if (!known.has(key)) problems.push(`declaration added: ${key}`);
+
+const competing = (a, b) => a === b || a.startsWith(`${b}-`) || b.startsWith(`${a}-`);
 
 const mayMatchSameElement = (a, b) =>
   a.context === b.context &&
   a.selector.specificity === b.selector.specificity &&
-  a.selector.subject.some((token) => b.selector.subject.includes(token)) &&
-  [...a.props].some((prop) => b.props.has(prop));
+  competing(a.prop, b.prop) &&
+  a.selector.subject.some((token) => b.selector.subject.includes(token));
 
-const positions = new Map(after.map((r, index) => [r.key, index]));
 for (let i = 0; i < before.length; i += 1)
   for (let j = i + 1; j < before.length; j += 1) {
     const a = before[i];
@@ -108,4 +111,4 @@ if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`css order guard: ${after.length} rules, same set, no competing pair reordered`);
+console.log(`css order guard: ${after.length} declarations, same set, no competing pair reordered`);

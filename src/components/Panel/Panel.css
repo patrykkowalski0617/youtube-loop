@@ -22,7 +22,8 @@
   border-radius: var(--radius-sm);
 }
 
-.ytloop-window .ytloop-advance {
+.ytloop-window .ytloop-advance,
+.ytloop-window .ytloop-lap {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -36,7 +37,8 @@
   transition: background var(--duration-fast) var(--ease-out);
 }
 
-.ytloop-window .ytloop-advance:disabled {
+.ytloop-window .ytloop-advance:disabled,
+.ytloop-window .ytloop-lap:disabled {
   opacity: var(--disabled-opacity);
   cursor: default;
 }
@@ -82,20 +84,6 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--fg-muted);
-  cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-out);
-}
-
-.ytloop-window .ytloop-lap {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: var(--control-height-lg);
-  height: var(--control-height-lg);
-  padding: 0;
-  border-radius: var(--radius-sm);
   color: var(--fg-muted);
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-out);
@@ -189,11 +177,6 @@
   background: var(--key-down);
   box-shadow: var(--elevation-key-down);
   color: var(--fg);
-}
-
-.ytloop-window .ytloop-lap:disabled {
-  opacity: var(--disabled-opacity);
-  cursor: default;
 }
 
 .ytloop-window .ytloop-icon-btn svg,
@@ -322,9 +305,6 @@
 @media (hover: hover) {
   .ytloop-window .ytloop-fragment-row.hovered {
     box-shadow: 0 0 var(--fragment-hover-glow-blur) var(--fragment-list-glow);
-  }
-
-  .ytloop-window .ytloop-fragment-row.hovered {
     background-image: linear-gradient(var(--state-hover), var(--state-hover));
   }
 

@@ -1,7 +1,3 @@
-.ytloop-tint {
-  --lamp: transparent;
-}
-
 [data-role="tonic"] {
   --lamp: var(--lamp-tonic);
 }
@@ -12,11 +8,4 @@
 
 [data-role="dominant"] {
   --lamp: var(--lamp-dominant);
-}
-
-.ytloop-tint[data-role] {
-  background-image: linear-gradient(
-    color-mix(in oklab, var(--lamp) 30%, transparent),
-    color-mix(in oklab, var(--lamp) 30%, transparent)
-  );
 }

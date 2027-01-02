@@ -29,9 +29,7 @@ export const en = {
     pause: "Pause",
     version: (v: string) => `v${v}`,
   },
-  status: {
-    noPractice: "Nothing played yet",
-  },
+  status: {},
   side: {
     close: "Close",
     tabs: {
@@ -298,8 +296,6 @@ export const en = {
     removePoint: "Remove point",
     noteNames: "Note names",
     intervals: "Intervals",
-    pickPoint: "Click a point or play up to one to set its chord.",
-    chordFirst: "Choose a chord for this point first.",
     marker: (time: string) => `Fretboard point at ${time}`,
   },
   keys: {
@@ -407,7 +403,6 @@ export const en = {
     remove: (name: string) => `Remove ${name}`,
     edit: (name: string) => `Rename ${name}`,
     filterBy: (name: string) => `Filter by ${name}`,
-    filterHeading: "Filter by tag",
     none: "No tags yet",
   },
   account: {

@@ -40,6 +40,11 @@
   border-color: var(--edge-raised);
   background: var(--key);
   box-shadow: var(--elevation-key);
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    filter var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
 }
 
 .ytloop-window .ytloop-mark,
@@ -67,28 +72,6 @@
   border-color: var(--edge-raised);
   background: var(--key);
   box-shadow: var(--elevation-key);
-}
-
-#ytloop-taskbar .ytloop-task,
-.ytloop-window .ytloop-icon-btn,
-.ytloop-drawer .ytloop-icon-btn,
-.ytloop-window .ytloop-advance,
-.ytloop-window .ytloop-lap,
-.ytloop-window .ytloop-aside-dock .ytloop-dock-btn,
-#ytloop-drawer .ytloop-setting-row,
-#ytloop-drawer .ytloop-account-btn,
-#ytloop-drawer .ytloop-saved-undo-btn,
-#ytloop-drawer .ytloop-undo-record,
-#ytloop-drawer .ytloop-shortcut-key,
-.ytloop-tag-add,
-.ytloop-tag-option,
-#ytloop-drawer .ytloop-drawer-sort select,
-.ytloop-window .ytloop-bars-choice select {
-  transition:
-    box-shadow var(--duration-base) var(--ease-out),
-    filter var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out);
 }
 
 @media (hover: hover) {

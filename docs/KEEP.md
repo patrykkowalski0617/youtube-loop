@@ -170,6 +170,10 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   during the drag. `src/youtube/playerControls.ts` adds the class to the player element and
   `src/components/Panel/helpers/scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
   the panel, because YouTube re-renders its own chrome but never strips an unknown class.
+- In `InstrumentDoor.css` the keyframes `ytloop-neck-up` are `ytloop-neck-down` played
+  backwards, written out. Using one set with `animation-direction: reverse` would keep
+  the animation's name, so a door closed while it is still opening would not start its
+  closing animation from the beginning.
 - The taskbar (`is-maxed`) and the fragments window (`ytloop-flash`) get their
   classes with `classList` from `useClassToggle` and `usePanelFlash`, so their
   `className` in React must never change or it would wipe them.

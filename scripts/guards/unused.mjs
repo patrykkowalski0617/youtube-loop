@@ -5,6 +5,7 @@ import { filesUnder, isCode, textOf } from "./sources.mjs";
 
 const TOKENS = "src/styles/tokens.css";
 const DICTIONARY = "src/i18n/en.ts";
+const DICTIONARIES = [DICTIONARY, "src/i18n/pl.ts"];
 const SMALLEST_REPEATED_LIST = 3;
 const YOUTUBE_CLASS = /^ytp-/;
 
@@ -49,7 +50,7 @@ export function repeatedSelectorLists(css) {
 export function checkUnused() {
   const files = [...filesUnder("src"), ...filesUnder("packages/instrument/src")];
   const read = (wanted) => files.filter(wanted).map(textOf).join("\n");
-  const code = read((path) => isCode(path) && !path.startsWith("src/i18n/"));
+  const code = read((path) => isCode(path) && !DICTIONARIES.includes(path));
   const css = read((path) => path.endsWith(".css") && path !== TOKENS);
   const found = [
     ...unusedTokens(textOf(TOKENS), `${css}\n${code}`).map((name) => `token ${name}`),

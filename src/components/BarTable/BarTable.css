@@ -456,16 +456,7 @@
 }
 
 .ytloop-window .ytloop-bars-choice::after {
-  content: "";
-  position: absolute;
-  top: 50%;
   right: var(--space-2);
-  width: var(--chevron-size);
-  height: var(--chevron-size);
-  border-right: var(--chevron-stroke) solid var(--fg-muted);
-  border-bottom: var(--chevron-stroke) solid var(--fg-muted);
-  transform: translateY(-75%) rotate(45deg);
-  pointer-events: none;
 }
 
 .ytloop-window .ytloop-bars-choice select:focus-visible {

@@ -1,8 +1,7 @@
 @container style(--ytloop-lite: on) {
   .ytloop-package *,
   .ytloop-package *::before,
-  .ytloop-package *::after,
-  .ytloop-chord-dock * {
+  .ytloop-package *::after {
     backdrop-filter: none !important;
     filter: none !important;
     text-shadow: none !important;
