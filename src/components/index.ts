@@ -18,7 +18,6 @@ export * from "./StatSection";
 export * from "./StatsTab";
 export * from "./TagChip";
 export * from "./Taskbar";
-export * from "./TestPanel";
 export * from "./TileGrid";
 export * from "./Timeline";
 export * from "./WindowFrame";

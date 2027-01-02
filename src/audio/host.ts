@@ -37,11 +37,16 @@ export function capturedAudio(): Promise<ArrayBuffer> {
   });
 }
 
+export interface AnalysisWatch {
+  signal: AbortSignal;
+  onProgress: (fraction: number) => void;
+  onPulse: (pulse: Uint8Array) => void;
+}
+
 export function analyzeAudio(
   bytes: ArrayBuffer,
   duration: number,
-  onProgress: (fraction: number) => void,
-  onPulse: (pulse: Uint8Array) => void,
+  { signal, onProgress, onPulse }: AnalysisWatch,
 ): Promise<HeardSong> {
   const url = chrome.runtime.getURL(ANALYZER_PATH);
   const origin = new URL(url).origin;
@@ -55,7 +60,12 @@ export function analyzeAudio(
     const finish = (): void => {
       clearTimeout(timer);
       window.removeEventListener("message", onMessage);
+      signal.removeEventListener("abort", stop);
       frame.remove();
+    };
+    const stop = (): void => {
+      finish();
+      reject(new Error("stopped"));
     };
     const wait = (): void => {
       clearTimeout(timer);
@@ -81,6 +91,11 @@ export function analyzeAudio(
         reject(new Error(message.message));
       }
     };
+    if (signal.aborted) {
+      stop();
+      return;
+    }
+    signal.addEventListener("abort", stop, { once: true });
     window.addEventListener("message", onMessage);
     wait();
     document.documentElement.append(frame);

@@ -7,6 +7,8 @@ export * from "./BarRowControls";
 export * from "./BarSearch";
 export * from "./BarSearchNews";
 export * from "./KeyReadout";
+export * from "./OutdatedNotice";
 export * from "./SearchNote";
+export * from "./StopSearch";
 export * from "./TapeDeck";
 export * from "./TapeKey";

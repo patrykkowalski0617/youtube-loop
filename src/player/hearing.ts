@@ -1,5 +1,5 @@
 import { analyzeAudio, capturedAudio, type HeardSong } from "../audio";
-import { hearingPaceOf } from "../core";
+import { hearingPaceOf, unlessStopped } from "../core";
 import { isAdShowing } from "../youtube";
 
 import { persistGlobal } from "./actions";
@@ -38,7 +38,11 @@ export function reportFailure(error: unknown): void {
   report({ kind: "failed", reason: FAILURES[message] ?? "failed" });
 }
 
-async function listen(video: HTMLVideoElement, videoId: string): Promise<ArrayBuffer> {
+async function listen(
+  video: HTMLVideoElement,
+  videoId: string,
+  signal: AbortSignal,
+): Promise<ArrayBuffer> {
   const time = video.currentTime;
   const playing = !video.paused;
   runtime.listening = true;
@@ -50,8 +54,9 @@ async function listen(video: HTMLVideoElement, videoId: string): Promise<ArrayBu
         report({ kind: "working", stage: "listening", fraction: fraction * LISTENING_SHARE });
       },
       () => isCurrent(videoId),
+      signal,
     );
-    return await capturedAudio();
+    return await unlessStopped(capturedAudio(), signal);
   } finally {
     runtime.listening = false;
     if (isCurrent(videoId)) {
@@ -61,15 +66,19 @@ async function listen(video: HTMLVideoElement, videoId: string): Promise<ArrayBu
   }
 }
 
-async function recordingOf(video: HTMLVideoElement, videoId: string): Promise<ArrayBuffer> {
+async function recordingOf(
+  video: HTMLVideoElement,
+  videoId: string,
+  signal: AbortSignal,
+): Promise<ArrayBuffer> {
   if (recording?.videoId !== videoId) {
     if (isAdShowing()) throw new Error("ad");
-    recording = { videoId, bytes: await listen(video, videoId) };
+    recording = { videoId, bytes: await listen(video, videoId, signal) };
   }
   return recording.bytes.slice(0);
 }
 
-export async function songOf(videoId: string): Promise<HeardSong | null> {
+export async function songOf(videoId: string, signal: AbortSignal): Promise<HeardSong | null> {
   if (heard?.videoId === videoId) return heard.song;
   const { video } = runtime;
   if (!video || playerState().duration === null) return null;
@@ -78,12 +87,11 @@ export async function songOf(videoId: string): Promise<HeardSong | null> {
   startProgress();
   const isFresh = recording?.videoId !== videoId;
   const startedAt = performance.now();
-  const bytes = await recordingOf(video, videoId);
+  const bytes = await recordingOf(video, videoId, signal);
   const duration = playerState().duration ?? video.duration;
-  const song = await analyzeAudio(
-    bytes,
-    duration,
-    (fraction) => {
+  const song = await analyzeAudio(bytes, duration, {
+    signal,
+    onProgress: (fraction) => {
       if (isCurrent(videoId))
         report({
           kind: "working",
@@ -91,10 +99,10 @@ export async function songOf(videoId: string): Promise<HeardSong | null> {
           fraction: LISTENING_SHARE + fraction * (1 - LISTENING_SHARE),
         });
     },
-    (pulse) => {
+    onPulse: (pulse) => {
       if (isCurrent(videoId)) showPulse(pulse);
     },
-  );
+  });
   heard = { videoId, song };
   if (isFresh) {
     const known = playerState().global.hearingPace;

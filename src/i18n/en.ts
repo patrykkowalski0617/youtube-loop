@@ -308,6 +308,11 @@ export const en = {
   bars: {
     find: "Find chords",
     findAgain: "Find chords again",
+    outdated: "Chords found by an older recognition",
+    outdatedHint: (minutes: number) =>
+      `A new search may hear them more accurately. It usually takes about ${minutes} min and keeps your corrections.`,
+    notNow: "Not now",
+    stopSearch: "Stop searching",
     foundAgain: "Checked: these are the chords heard in this song",
     findTitle: "Listen to the whole video and recognize its chords",
     failure: {
@@ -354,10 +359,6 @@ export const en = {
     latencyTitle: "Positive: chords change later, negative: earlier",
     latencyUnit: "ms",
     bar: (number: number, time: string, chords: string) => `Bar ${number}, ${time}: ${chords}`,
-  },
-  testing: {
-    title: "For testing only",
-    stale: "Chords found by an older recognition",
   },
   windows: {
     arrange: "Arrange windows",

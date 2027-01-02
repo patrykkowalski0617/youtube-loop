@@ -10,6 +10,7 @@ import {
   emptyHistory,
   type FretPoint,
   type HeardChord,
+  HEARING_VERSION,
   isCorrected,
   withDetectedPoints,
 } from "@/core";
@@ -32,6 +33,7 @@ const ANSWER_MS = 900;
 const grid: BeatGrid = {
   beats: Array.from({ length: BARS * BEATS_PER_BAR }, (_, i) => i),
   downbeats: Array.from({ length: BARS }, (_, i) => i * BEATS_PER_BAR),
+  heard: { version: HEARING_VERSION, phrase: 0, rows: [] },
 };
 
 const points: FretPoint[] = withDetectedPoints(
@@ -174,6 +176,33 @@ describe("BarTable chord correction", () => {
     act(redoMarks);
     expect(playerState().rowStarts).toEqual([THIRD_BAR * BEATS_PER_BAR]);
     expect(names()).toEqual(UNTOUCHED);
+  });
+
+  it("tells about an older recognition before searching again", () => {
+    const heard = { version: HEARING_VERSION - 1, phrase: 0, rows: [] };
+    act(() => {
+      setPlayerState({
+        duration: BARS * BEATS_PER_BAR,
+        settings: { ...playerState().settings, grid: { ...grid, heard } },
+      });
+    });
+    expect(screen.queryByRole("group", { name: t.outdated })).toBeNull();
+    press(t.outdated);
+    expect(screen.queryByRole("group", { name: t.outdated })).not.toBeNull();
+    expect(cells()[0]?.closest("[inert]")).not.toBeNull();
+    press(t.notNow);
+    expect(screen.queryByRole("group", { name: t.outdated })).toBeNull();
+    expect(playerState().beatTask.kind).toBe("idle");
+  });
+
+  it("lets a search be stopped and leaves the chords as they were", () => {
+    act(() => {
+      setPlayerState({ beatTask: { kind: "working", stage: "recognizing", fraction: 0.5 } });
+    });
+    press(t.stopSearch);
+    expect(playerState().beatTask.kind).toBe("stopped");
+    expect(names()).toEqual(UNTOUCHED);
+    expect(screen.queryByRole("button", { name: t.stopSearch })).toBeNull();
   });
 
   it("shows how far the repeated search is and why it failed", () => {

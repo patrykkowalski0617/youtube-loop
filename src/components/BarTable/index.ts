@@ -1,2 +1,2 @@
 export * from "./BarTable";
-export { BarSearch, KeyReadout, SearchNote, TapeKey } from "./elements";
+export { KeyReadout, SearchNote, TapeKey } from "./elements";

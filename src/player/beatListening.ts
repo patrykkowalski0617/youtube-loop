@@ -1,4 +1,4 @@
-import { coveredFromStart, mergedRanges, type TimeRange } from "../core";
+import { coveredFromStart, mergedRanges, type TimeRange, unlessStopped } from "../core";
 import { isAdShowing } from "../youtube";
 
 const POLL_MS = 700;
@@ -29,6 +29,7 @@ export async function loadWholeAudio(
   video: HTMLVideoElement,
   onProgress: (fraction: number) => void,
   stillWanted: () => boolean,
+  signal: AbortSignal,
 ): Promise<void> {
   const { duration, muted, playbackRate } = video;
   let seen: TimeRange[] = [];
@@ -38,7 +39,7 @@ export async function loadWholeAudio(
   video.currentTime = 0;
   try {
     while (covered < duration - END_TOLERANCE_SECONDS) {
-      await pause(POLL_MS);
+      await unlessStopped(pause(POLL_MS), signal);
       if (!stillWanted()) throw new Error("abandoned");
       if (isAdShowing()) {
         if (video.paused) void video.play().catch(() => undefined);

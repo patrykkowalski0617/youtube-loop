@@ -355,7 +355,6 @@
       var(--panel-border-width)
   );
   --bar-time-width: 34px;
-  --test-panel-width: 208px;
   --bar-latency-width: 56px;
   --bar-current: var(--c-bone-50);
   --bar-current-ink: var(--c-ink-950);

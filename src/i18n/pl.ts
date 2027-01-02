@@ -326,6 +326,11 @@ export const pl: Dictionary = {
   bars: {
     find: "Znajdź akordy",
     findAgain: "Znajdź akordy ponownie",
+    outdated: "Akordy znalezione starszą wersją rozpoznawania",
+    outdatedHint: (minutes: number) =>
+      `Nowe szukanie może usłyszeć je dokładniej. Trwa zwykle ok. ${minutes} min i zachowuje Twoje poprawki.`,
+    notNow: "Nie teraz",
+    stopSearch: "Przerwij szukanie",
     foundAgain: "Sprawdzone: to są akordy usłyszane w tym utworze",
     findTitle: "Przesłuchaj cały film i rozpoznaj akordy",
     failure: {
@@ -372,10 +377,6 @@ export const pl: Dictionary = {
     latencyTitle: "Dodatnia: akordy zmieniają się później, ujemna: wcześniej",
     latencyUnit: "ms",
     bar: (number: number, time: string, chords: string) => `Takt ${number}, ${time}: ${chords}`,
-  },
-  testing: {
-    title: "Tylko do testów",
-    stale: "Akordy znalezione starszą wersją rozpoznawania",
   },
   windows: {
     arrange: "Ułóż okna",

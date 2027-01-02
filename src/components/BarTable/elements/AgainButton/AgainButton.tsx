@@ -5,12 +5,21 @@ import { useAnswer } from "./hooks";
 
 const AGAIN_ICON = { __html: AGAIN_SVG };
 const TICK_ICON = { __html: TICK_SVG };
+const OUTDATED_MARK = "!";
 
-export function AgainButton({ onPress }: { onPress: () => void }) {
+interface AgainButtonProps {
+  outdated: boolean;
+  asking: boolean;
+  onPress: () => void;
+}
+
+export function AgainButton({ outdated, asking, onPress }: AgainButtonProps) {
   const t = useTranslation();
   const ready = usePlayerStore((s) => s.duration !== null);
   const [phase, answer] = useAnswer();
-  const label = phase === "done" ? t.bars.foundAgain : t.bars.findAgain;
+  const done = phase === "done";
+  const checked = done ? t.bars.foundAgain : t.bars.findAgain;
+  const label = outdated ? t.bars.outdated : checked;
   return (
     <button
       type="button"
@@ -18,12 +27,19 @@ export function AgainButton({ onPress }: { onPress: () => void }) {
       data-phase={phase}
       title={label}
       aria-label={label}
+      aria-expanded={outdated ? asking : undefined}
       disabled={!ready}
       onClick={() => {
-        answer();
+        if (!outdated) answer();
         onPress();
       }}
-      dangerouslySetInnerHTML={phase === "done" ? TICK_ICON : AGAIN_ICON}
-    />
+    >
+      <span dangerouslySetInnerHTML={done ? TICK_ICON : AGAIN_ICON} />
+      {outdated ? (
+        <span className="ytloop-bars-again-mark" aria-hidden="true">
+          {OUTDATED_MARK}
+        </span>
+      ) : null}
+    </button>
   );
 }

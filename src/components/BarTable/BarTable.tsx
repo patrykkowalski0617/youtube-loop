@@ -1,9 +1,9 @@
 import { type CSSProperties, useMemo, useRef, useState } from "react";
 
-import { heardChordState, useSongCentres } from "@/components/PackageSurface";
+import { useSongCentres } from "@/components/PackageSurface";
 import { barRows, type ChordBar, chordBars, LONGEST_ROW, type RowLength, tableGrid } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
-import { findMusic, goToTime, markRowStart } from "@/player";
+import { goToTime, markRowStart } from "@/player";
 
 import {
   BarFixPanel,
@@ -14,10 +14,12 @@ import {
   BarRowControls,
   BarSearch,
   BarSearchNews,
+  OutdatedNotice,
+  StopSearch,
   TapeDeck,
 } from "./elements";
 import { searchNews } from "./helpers";
-import { useChordFix, useCurrentBar, useRowInView, useTapeRun } from "./hooks";
+import { useChordFix, useCurrentBar, useRowInView, useSearchAgain, useTapeRun } from "./hooks";
 
 const DEFAULT_ROW: RowLength = "auto";
 const ROW_LENGTH_PROPERTY = "--ytloop-row-bars";
@@ -37,6 +39,7 @@ export function BarTable({ shown }: { shown: boolean }) {
   const searching = task.kind === "working";
   const news = searchNews(t, task);
   const fix = useChordFix(grid, points);
+  const again = useSearchAgain();
   const centres = useSongCentres(points);
   const list = useRef<HTMLDivElement>(null);
   const bars = useMemo(() => (grid ? chordBars(grid, points) : []), [grid, points]);
@@ -77,7 +80,11 @@ export function BarTable({ shown }: { shown: boolean }) {
     >
       <div className="ytloop-bars-bay">
         {hasChords ? (
-          <div ref={list} className="ytloop-bars-list ytloop-scroll" inert={tape !== null}>
+          <div
+            ref={list}
+            className="ytloop-bars-list ytloop-scroll"
+            inert={tape !== null || again.asking}
+          >
             {rows.map((row, i) => (
               <BarLine
                 key={i}
@@ -94,9 +101,12 @@ export function BarTable({ shown }: { shown: boolean }) {
           </div>
         ) : (
           <div className="ytloop-bars-empty" inert={tape !== null}>
-            <BarSearch message={t.bars.empty} />
+            <BarSearch />
           </div>
         )}
+        {again.asking && !tape ? (
+          <OutdatedNotice onFind={again.start} onClose={again.close} />
+        ) : null}
         {tape ? (
           <TapeDeck
             fraction={tape.fraction}
@@ -110,6 +120,7 @@ export function BarTable({ shown }: { shown: boolean }) {
       <div className="ytloop-bars-controls">
         <BarLatency />
         {fix.repeats.length ? <BarFixQuestion fix={fix} /> : null}
+        {searching ? <StopSearch /> : null}
         {(hasChords || news !== null) && !fix.repeats.length && news !== null ? (
           <BarSearchNews news={news} failed={task.kind === "failed"} />
         ) : null}
@@ -124,9 +135,10 @@ export function BarTable({ shown }: { shown: boolean }) {
               if (pickedTime !== undefined) markRowStart(pickedTime);
               choosePicking(false);
             }}
-            onFindAgain={() => {
+            again={again}
+            onAgain={() => {
               fix.close();
-              void findMusic(heardChordState);
+              again.press();
             }}
           />
         ) : null}

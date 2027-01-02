@@ -25,6 +25,7 @@ export type HearingStage = "listening" | "recognizing";
 
 export type BeatTask =
   | { kind: "idle" }
+  | { kind: "stopped" }
   | { kind: "working"; stage: HearingStage; fraction: number }
   | { kind: "failed"; reason: BeatFailure };
 

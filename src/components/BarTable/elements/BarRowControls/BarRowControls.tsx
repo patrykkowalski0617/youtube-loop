@@ -1,6 +1,7 @@
 import { Segmented } from "@/components/Segmented";
 import { ROW_LENGTHS, type RowLength } from "@/core";
 import { useTranslation } from "@/hooks";
+import { type SearchAgain } from "../../hooks";
 import { AgainButton } from "../AgainButton";
 
 const KEY_CLASS = "ytloop-icon-btn";
@@ -12,11 +13,12 @@ interface BarRowControlsProps {
   onLength: (length: RowLength) => void;
   onPicking: (picking: boolean) => void;
   onConfirm: () => void;
-  onFindAgain: () => void;
+  again: SearchAgain;
+  onAgain: () => void;
 }
 
 export function BarRowControls(props: BarRowControlsProps) {
-  const { length, picking, canConfirm, onLength, onPicking, onConfirm, onFindAgain } = props;
+  const { length, picking, canConfirm, onLength, onPicking, onConfirm, again, onAgain } = props;
   const t = useTranslation();
   const lengths = ROW_LENGTHS.map((value) =>
     value === "auto"
@@ -59,7 +61,7 @@ export function BarRowControls(props: BarRowControlsProps) {
       >
         {t.bars.pickStart}
       </button>
-      <AgainButton onPress={onFindAgain} />
+      <AgainButton outdated={again.outdated} asking={again.asking} onPress={onAgain} />
     </>
   );
 }

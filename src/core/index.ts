@@ -63,5 +63,6 @@ export * from "./timelineGeometry";
 export * from "./tonalCentre";
 export * from "./tuning";
 export * from "./types";
+export * from "./unlessStopped";
 export * from "./upperNotes";
 export * from "./windows";
