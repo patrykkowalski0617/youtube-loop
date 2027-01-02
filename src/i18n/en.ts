@@ -308,7 +308,7 @@ export const en = {
     findAgain: "Find chords again",
     outdated: "Chords found by an older recognition",
     outdatedHint: (minutes: number) =>
-      `A new search may hear them more accurately. It usually takes about ${minutes} min and keeps your corrections.`,
+      `A new search may hear them more accurately. It should take about ${minutes} min and keeps your corrections.`,
     notNow: "Not now",
     stopSearch: "Stop searching",
     foundAgain: "Checked: these are the chords heard in this song",
@@ -323,7 +323,7 @@ export const en = {
     },
     stages: { listening: "Listening to the recording", recognizing: "Recognizing chords" },
     sign: "Listening",
-    searching: (minutes: number) => `searching, usually about ${minutes} min`,
+    searching: (minutes: number) => `searching, estimated ${minutes} min`,
     dismiss: "OK",
     empty: "No chords in this video yet",
     perRow: (count: number) => `Bars in a row: ${count}`,

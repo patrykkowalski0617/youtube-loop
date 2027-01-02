@@ -326,7 +326,7 @@ export const pl: Dictionary = {
     findAgain: "Znajdź akordy ponownie",
     outdated: "Akordy znalezione starszą wersją rozpoznawania",
     outdatedHint: (minutes: number) =>
-      `Nowe szukanie może usłyszeć je dokładniej. Trwa zwykle ok. ${minutes} min i zachowuje Twoje poprawki.`,
+      `Nowe szukanie może usłyszeć je dokładniej. Powinno potrwać ok. ${minutes} min i zachowuje Twoje poprawki.`,
     notNow: "Nie teraz",
     stopSearch: "Przerwij szukanie",
     foundAgain: "Sprawdzone: to są akordy usłyszane w tym utworze",
@@ -341,7 +341,7 @@ export const pl: Dictionary = {
     },
     stages: { listening: "Słucham nagrania", recognizing: "Rozpoznaję akordy" },
     sign: "Słucham utworu",
-    searching: (minutes: number) => `szukam, zwykle ok. ${minutes} min`,
+    searching: (minutes: number) => `szukam, szacunkowo ${minutes} min`,
     dismiss: "OK",
     empty: "Brak akordów w tym filmie",
     perRow: (count: number) => `Takty w wierszu: ${count}`,
