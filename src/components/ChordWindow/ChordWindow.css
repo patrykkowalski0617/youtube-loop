@@ -1,6 +1,8 @@
 .ytloop-chord-dial {
   position: fixed;
-  bottom: calc(anchor(--ytloop-dock-chord top, 0px) + var(--space-3));
+  bottom: calc(
+    anchor(--ytloop-dock-chord top, 0px) + var(--space-3) + var(--ytloop-dock-lift, 0px)
+  );
   left: var(
     --ytloop-dock-left,
     clamp(

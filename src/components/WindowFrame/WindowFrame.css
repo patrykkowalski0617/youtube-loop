@@ -22,7 +22,9 @@
 }
 
 .ytloop-window-fragments {
-  bottom: calc(anchor(--ytloop-dock-fragments top, 0px) + var(--space-3));
+  bottom: calc(
+    anchor(--ytloop-dock-fragments top, 0px) + var(--space-3) + var(--ytloop-dock-lift, 0px)
+  );
   left: var(
     --ytloop-dock-left,
     clamp(
@@ -36,7 +38,9 @@
 }
 
 .ytloop-window-tempo {
-  bottom: calc(anchor(--ytloop-dock-tempo top, 0px) + var(--space-3));
+  bottom: calc(
+    anchor(--ytloop-dock-tempo top, 0px) + var(--space-3) + var(--ytloop-dock-lift, 0px)
+  );
   left: var(
     --ytloop-dock-left,
     clamp(

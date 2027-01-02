@@ -2,6 +2,8 @@ import { arrangeDocked, DOCKED_IDS, type WindowId } from "@/core";
 import { playerState } from "@/player";
 
 const DOCK_LEFT_PROPERTY = "--ytloop-dock-left";
+const DOCK_LIFT_PROPERTY = "--ytloop-dock-lift";
+const ABOVE_KEY_PX = 12;
 const EDGE_PX = 16;
 const GAP_PX = 8;
 
@@ -15,6 +17,7 @@ function keyOf(id: WindowId, node: HTMLElement): Element | null {
 
 function arrange(): void {
   pending = 0;
+  let baseline = 0;
   const { global } = playerState();
   const docked = DOCKED_IDS.flatMap((id) => {
     const node = windows.get(id);
@@ -22,15 +25,19 @@ function arrange(): void {
     const { mode, spot } = global.windows[id];
     if (!node || !key || node.hidden || mode !== "open" || spot) return [];
     const box = key.getBoundingClientRect();
-    return [{ node, centre: box.left + box.width / 2, width: node.offsetWidth }];
+    baseline = Math.max(baseline, window.innerHeight - box.top + ABOVE_KEY_PX);
+    const centre = box.left + box.width / 2;
+    return [{ node, centre, width: node.offsetWidth, height: node.offsetHeight }];
   });
-  const lefts = arrangeDocked(docked, {
+  const spots = arrangeDocked(docked, {
     width: document.documentElement.clientWidth,
+    height: window.innerHeight - baseline - EDGE_PX,
     edge: EDGE_PX,
     gap: GAP_PX,
   });
   docked.forEach(({ node }, index) => {
-    node.style.setProperty(DOCK_LEFT_PROPERTY, `${lefts[index] ?? 0}px`);
+    node.style.setProperty(DOCK_LEFT_PROPERTY, `${spots[index]?.left ?? 0}px`);
+    node.style.setProperty(DOCK_LIFT_PROPERTY, `${spots[index]?.lift ?? 0}px`);
   });
 }
 
