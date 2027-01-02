@@ -3,18 +3,16 @@ import { singleRun } from "../core";
 import {
   adoptPulledData,
   attachVideo,
-  hasMarks,
+  followCollapsed,
   loadForVideo,
   loadGlobal,
   noteSavedChanged,
-  playerState,
   runtime,
   setDocked,
   watchSaves,
 } from "../player";
 import { listenForShortcuts } from "../shortcuts";
 import {
-  autoOpenWindows,
   mountWindows,
   notePageChanged,
   unmountWindows,
@@ -39,7 +37,7 @@ async function init(): Promise<void> {
   await loadGlobal();
   mountWindows();
   await loadForVideo(getVideoId());
-  autoOpenWindows(playerState().videoId, hasMarks());
+  followCollapsed();
   noteSavedChanged();
 }
 

@@ -21,7 +21,7 @@ import {
   setWindowMode,
   updateSettings,
 } from "@/player";
-import { autoOpenWindows, showWindows } from "@/store";
+import { setWindowsShown, showWindows } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 import {
   fragmentWindow,
@@ -294,7 +294,7 @@ describe("LoopControls", () => {
 
   it("flashes when the taskbar shows it, and not when it opens by itself", () => {
     act(() => {
-      autoOpenWindows(VIDEO_ID, true);
+      setWindowsShown(true);
     });
     expect(panel.classList.contains("ytloop-flash")).toBe(false);
     act(() => {

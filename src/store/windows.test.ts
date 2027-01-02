@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import {
-  autoOpenWindows,
   mountWindows,
   resetWindows,
   setWindowsShown,
@@ -9,9 +8,6 @@ import {
   unmountWindows,
   windowsState,
 } from "./windows";
-
-const VIDEO_ID = "video";
-const OTHER_ID = "other";
 
 afterEach(() => {
   resetWindows();
@@ -56,33 +52,5 @@ describe("showWindows", () => {
     showWindows();
     showWindows();
     expect(windowsState().flashes).toBe(2);
-  });
-});
-
-describe("autoOpenWindows", () => {
-  it("shows the panel on a video that has fragments and hides it on one without", () => {
-    mountWindows();
-    autoOpenWindows(VIDEO_ID, true);
-    expect(windowsState().visible).toBe(true);
-    autoOpenWindows(OTHER_ID, false);
-    expect(windowsState().visible).toBe(false);
-  });
-
-  it("leaves a manual close alone while the same video stays open", () => {
-    mountWindows();
-    autoOpenWindows(VIDEO_ID, true);
-    setWindowsShown(false);
-    autoOpenWindows(VIDEO_ID, true);
-    expect(windowsState().visible).toBe(false);
-  });
-
-  it("decides again for a panel that was mounted anew", () => {
-    mountWindows();
-    autoOpenWindows(VIDEO_ID, true);
-    setWindowsShown(false);
-    unmountWindows();
-    mountWindows();
-    autoOpenWindows(VIDEO_ID, true);
-    expect(windowsState().visible).toBe(true);
   });
 });

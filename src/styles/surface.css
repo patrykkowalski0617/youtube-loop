@@ -11,6 +11,7 @@
 @import "../components/LoopControls/LoopControls.css";
 @import "../components/Taskbar/Taskbar.css";
 @import "../components/Taskbar/elements/TaskbarMenu/TaskbarMenu.css";
+@import "../components/Taskbar/elements/ExpandKey/ExpandKey.css";
 @import "../components/Timeline/Timeline.css";
 @import "../components/BarTable/BarTable.css";
 @import "../components/BarTable/elements/TapeDeck/TapeDeck.css";

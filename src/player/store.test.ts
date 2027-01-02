@@ -5,7 +5,6 @@ import { defaultGlobalSettings, defaultVideoSettings, type Fragment } from "../c
 import {
   atSpeedTarget,
   currentRamp,
-  hasMarks,
   isCurrentRange,
   noteSavedChanged,
   playerState,
@@ -72,12 +71,6 @@ describe("derived reads", () => {
     expect(speedActive()).toBe(true);
     updateSettings({ constEnabled: false, speedEnabled: true });
     expect(speedActive()).toBe(true);
-  });
-
-  it("reports whether the video has fragments", () => {
-    expect(hasMarks()).toBe(false);
-    updateSettings({ fragments: [FRAGMENT] });
-    expect(hasMarks()).toBe(true);
   });
 
   it("reads the ramp from the settings", () => {

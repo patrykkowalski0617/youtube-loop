@@ -13,6 +13,7 @@ const LOOK_EVERY_MS = 200;
 const SETTLE_MS = 500;
 const PATIENCE_MS = 20_000;
 const ROOT = 'document.querySelector("#ytloop-root")?.shadowRoot';
+const EXPAND = `${ROOT}?.querySelector("#ytloop-expand")`;
 const TASKS = `[...(${ROOT}?.querySelectorAll("[data-task]") ?? [])]`;
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -66,8 +67,10 @@ async function check() {
     await chrome.send("Page.navigate", { url: ADDRESS }, sessionId);
 
     const giveUpAt = Date.now() + PATIENCE_MS;
-    while (!(await evaluate(`${TASKS}.length`)) && Date.now() < giveUpAt)
+    while (!(await evaluate(`${TASKS}.length`)) && Date.now() < giveUpAt) {
+      await evaluate(`${EXPAND}?.click()`);
       await pause(LOOK_EVERY_MS);
+    }
 
     const ids = (await evaluate(`${TASKS}.map((key) => key.dataset.task)`)) ?? [];
     if (!ids.length) complaints.push("The taskbar never appeared on the page");

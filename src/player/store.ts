@@ -96,11 +96,6 @@ export const speedActive = (): boolean => {
   return settings.constEnabled || settings.speedEnabled;
 };
 
-export const hasMarks = (): boolean => {
-  const { fragments, points, grid } = playerState().settings;
-  return fragments.length > 0 || points.length > 0 || grid !== null;
-};
-
 const rampOf = (settings: VideoSettings) => ({
   start: settings.speedStart,
   target: settings.speedTarget,

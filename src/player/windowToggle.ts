@@ -1,6 +1,7 @@
-import { DOCKED_IDS, type WindowId, type WindowMode } from "../core";
-import { raiseWindow, setDrawerOpen, showWindows, windowsState } from "../store";
+import { SWEPT_IDS, type WindowId } from "../core";
+import { raiseWindow, setDrawerOpen, setWindowsShown, showWindows, windowsState } from "../store";
 
+import { persistGlobal } from "./saving";
 import { playerState, updateGlobal } from "./store";
 import { openBelow } from "./viewActions";
 import { setWindowMode } from "./windowActions";
@@ -26,11 +27,22 @@ export function toggleWindow(id: WindowId): void {
   else focusWindow(id);
 }
 
-const windowsIn = (mode: WindowMode): WindowId[] =>
-  DOCKED_IDS.filter((id) => playerState().global.windows[id].mode === mode);
+export function followCollapsed(): void {
+  setWindowsShown(!playerState().global.collapsed);
+}
+
+export function setCollapsed(collapsed: boolean): void {
+  updateGlobal({ collapsed });
+  persistGlobal();
+  if (collapsed) {
+    setDrawerOpen(false);
+    setWindowsShown(false);
+  } else if (windowsState().mounted) showWindows();
+}
 
 export function minimizeAllWindows(): void {
-  const open = windowsIn("open");
+  const { windows } = playerState().global;
+  const open = SWEPT_IDS.filter((id) => windows[id].mode === "open");
   updateGlobal({ sweptWindows: open });
   for (const id of open) setWindowMode(id, "minimized");
   setDrawerOpen(false);

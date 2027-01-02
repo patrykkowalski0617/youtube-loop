@@ -60,6 +60,7 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   chordLatency: 0,
   hearingPace: DEFAULT_HEARING_PACE,
   videoOff: false,
+  collapsed: true,
 });
 
 const numberOr = (v: unknown, fallback: number): number =>
@@ -117,6 +118,7 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     chordLatency: clampLatency(numberOr(r.chordLatency, d.chordLatency)),
     hearingPace: numberOr(r.hearingPace, d.hearingPace),
     videoOff: booleanOr(r.videoOff, soundOnly || d.videoOff),
+    collapsed: booleanOr(r.collapsed, d.collapsed),
   };
 }
 

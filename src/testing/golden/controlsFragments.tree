@@ -236,6 +236,13 @@
       </svg>
     </button>
   </div>
+  <div class="ytloop-task-group">
+    <button aria-label="Hide YouTube Loop" class="ytloop-collapse ytloop-task" title="Hide YouTube Loop">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M7 9h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6z" fill="currentColor" />
+      </svg>
+    </button>
+  </div>
 </nav>
 <div class="ytloop-window ytloop-window-tempo" data-motion="true" data-window="tempo" hidden id="ytloop-tempo-flyout" lang="en" style="--ytloop-stack: 3">
   <header class="ytloop-head">

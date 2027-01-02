@@ -23,14 +23,14 @@ describe("usePerformanceAttribute", () => {
     expect(marks()).toEqual([]);
 
     act(() => {
-      updateGlobal({ performance: "light", videoOff: true });
+      updateGlobal({ performance: "light", videoOff: true, collapsed: false });
     });
     expect(marks()).toHaveLength(2);
     expect(document.documentElement.getAttribute("data-ytloop-perf")).toBe("light");
   });
 
   it("takes its marks away with it", () => {
-    updateGlobal({ performance: "light", videoOff: true });
+    updateGlobal({ performance: "light", videoOff: true, collapsed: false });
     renderHook(usePerformanceAttribute).unmount();
     expect(marks()).toEqual([]);
   });

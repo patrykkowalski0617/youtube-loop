@@ -12,7 +12,7 @@ export function usePerformanceAttribute(): void {
       markPerformance(null);
     };
   }, [performance]);
-  const videoOff = usePlayerStore((s) => s.global.videoOff);
+  const videoOff = usePlayerStore((s) => s.global.videoOff && !s.global.collapsed);
   useLayoutEffect(() => {
     markVideoOff(videoOff);
     return () => {

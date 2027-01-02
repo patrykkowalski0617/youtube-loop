@@ -1,6 +1,7 @@
 .ytloop-window,
 .ytloop-save-notice,
 #ytloop-taskbar,
+#ytloop-expand,
 #ytloop-taskbar .ytloop-task-menu,
 .ytloop-drawer,
 #ytloop-drawer .ytloop-lang-menu {
@@ -12,6 +13,7 @@
 .ytloop-window,
 .ytloop-save-notice,
 #ytloop-taskbar,
+#ytloop-expand,
 #ytloop-taskbar .ytloop-task-menu,
 #ytloop-drawer .ytloop-lang-menu {
   box-shadow: var(--elevation-floating);
@@ -76,6 +78,7 @@
 }
 
 @media (hover: hover) {
+  #ytloop-expand:hover,
   #ytloop-taskbar .ytloop-task:not(:disabled):hover,
   .ytloop-window .ytloop-icon-btn:not(:disabled):hover,
   .ytloop-drawer .ytloop-icon-btn:not(:disabled):hover,
@@ -96,6 +99,7 @@
   }
 }
 
+#ytloop-expand:active,
 #ytloop-taskbar .ytloop-task:not(:disabled):active,
 .ytloop-window .ytloop-icon-btn:not(:disabled):active,
 .ytloop-drawer .ytloop-icon-btn:not(:disabled):active,

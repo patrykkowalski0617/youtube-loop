@@ -360,6 +360,8 @@
   --fretboard-wood-inset: 18px;
   --fretboard-numbers-height: 16px;
   --taskbar-clearance: 72px;
+  --expand-key-width: 48px;
+  --expand-key-height: 24px;
   --tempo-key-width: 10ch;
   --task-menu-width: 200px;
   --task-key-width: 106px;

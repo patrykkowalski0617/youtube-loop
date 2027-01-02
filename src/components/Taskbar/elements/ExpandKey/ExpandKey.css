@@ -1,0 +1,20 @@
+#ytloop-expand {
+  position: fixed;
+  right: 0;
+  bottom: var(--space-2);
+  left: 0;
+  z-index: var(--z-taskbar);
+  box-sizing: border-box;
+  width: var(--expand-key-width);
+  height: var(--expand-key-height);
+  margin-inline: auto;
+  padding: 0;
+  border-radius: var(--radius-md);
+  color-scheme: var(--color-scheme);
+  cursor: pointer;
+}
+
+#ytloop-expand:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}

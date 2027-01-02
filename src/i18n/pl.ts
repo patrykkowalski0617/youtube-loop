@@ -383,6 +383,8 @@ export const pl: Dictionary = {
     minimizeAll: "Zminimalizuj wszystkie okna",
     restoreAll: "Przywróć okna",
     taskbar: "Okna",
+    expand: "Pokaż YouTube Loop",
+    collapse: "Ukryj YouTube Loop",
     minimize: (name: string) => `Zminimalizuj: ${name}`,
     close: (name: string) => `Zamknij: ${name}`,
     names: {

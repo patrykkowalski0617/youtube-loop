@@ -142,4 +142,5 @@ export interface GlobalSettings {
   chordLatency: number;
   hearingPace: number;
   videoOff: boolean;
+  collapsed: boolean;
 }

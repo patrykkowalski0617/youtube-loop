@@ -365,6 +365,8 @@ export const en = {
     minimizeAll: "Minimize all windows",
     restoreAll: "Restore windows",
     taskbar: "Windows",
+    expand: "Show YouTube Loop",
+    collapse: "Hide YouTube Loop",
     minimize: (name: string) => `Minimize: ${name}`,
     close: (name: string) => `Close: ${name}`,
     names: {

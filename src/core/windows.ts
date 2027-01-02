@@ -16,6 +16,9 @@ export interface WindowPrefs {
 export type WindowLayout = Record<WindowId, WindowPrefs>;
 
 export const INSTRUMENT_IDS: readonly WindowId[] = ["fretboard", "piano"];
+export const SWEPT_IDS: readonly WindowId[] = DOCKED_IDS.filter(
+  (id) => !INSTRUMENT_IDS.includes(id),
+);
 
 export function normalizeView(raw: unknown, instruments?: unknown): WindowId[] {
   const stored = Array.isArray(raw)

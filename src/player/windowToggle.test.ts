@@ -42,7 +42,7 @@ describe("windows", () => {
     minimizeAllWindows();
     expect([modeOf("tempo"), modeOf("fretboard"), modeOf("fragments")]).toEqual([
       "minimized",
-      "minimized",
+      "open",
       "minimized",
     ]);
     restoreWindows();
