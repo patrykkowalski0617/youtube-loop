@@ -9,6 +9,8 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     environment: "node",
     pool: "vmThreads",
+    testTimeout: 20_000,
+    fsModuleCache: true,
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],

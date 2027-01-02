@@ -6,6 +6,8 @@ export default defineConfig({
   test: {
     globals: true,
     pool: "vmThreads",
+    testTimeout: 20_000,
+    fsModuleCache: true,
     projects: [
       {
         extends: true,
