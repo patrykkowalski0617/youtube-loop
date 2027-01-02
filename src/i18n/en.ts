@@ -46,7 +46,7 @@ export const en = {
     labelsHeading: "Note labels",
     generalTab: "General",
     viewTab: "View",
-    viewHeading: "On screen",
+    viewHeading: "Switched on",
     viewHint: "Fretboard and piano cannot both be off.",
     videoHeading: "Video",
     videoOn: "On",
