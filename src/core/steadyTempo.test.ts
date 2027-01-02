@@ -23,6 +23,14 @@ describe("steadyFrames", () => {
     });
   });
 
+  it.each([23.37, 33.48, 46.96])("keeps a beat on the very first frame, %f frames apart", (gap) => {
+    const even = evenTimes(Math.floor(FRAMES / gap), gap).map(Math.round);
+    const steady = steadyFrames(pulses(even), even) ?? [];
+    expect(steady[0]).toBeGreaterThanOrEqual(0);
+    expect(steady[0]).toBeLessThan(1);
+    expect(steady[1]).toBeCloseTo(gap, 0);
+  });
+
   it("leaves a song that changes its tempo alone", () => {
     const changing = [...evenTimes(20, 25), ...evenTimes(15, 31, 500)];
     expect(steadyFrames(pulses(changing), changing)).toBeNull();

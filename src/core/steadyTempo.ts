@@ -2,6 +2,7 @@ const PERIOD_SPREAD = 0.04;
 const PHASE_DRIFT_FRAMES = 0.25;
 const STEADY_SHARE = 0.95;
 const PEAK_REACH = 2;
+const START_REACH_FRAMES = 0.5;
 
 interface Peak {
   frame: number;
@@ -68,7 +69,10 @@ export function steadyFrames(activation: Float32Array, tracked: number[]): numbe
   const median = gaps[Math.floor(gaps.length / 2)];
   if (!median) return null;
   const { period, offset } = strongestPulse(activation, median);
-  const count = Math.floor((activation.length - 1 - offset) / period) + 1;
-  const steady = Array.from({ length: Math.max(0, count) }, (_, i) => offset + i * period);
+  const first = period - offset <= START_REACH_FRAMES ? offset - period : offset;
+  const count = Math.floor((activation.length - 1 - first) / period) + 1;
+  const steady = Array.from({ length: Math.max(0, count) }, (_, i) =>
+    Math.max(0, first + i * period),
+  );
   return support(activation, steady) >= STEADY_SHARE * support(activation, tracked) ? steady : null;
 }
