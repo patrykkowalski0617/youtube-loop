@@ -9,7 +9,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 ## Commands
 
 - `npm run dev` — Vite dev server with extension HMR; load `dist/` unpacked.
-- `npm run build` — production build, then `check:bundle` (no Firebase in what the page loads, a size limit), into `dist/` plus `release/youtube-loop-<version>.zip`.
+- `npm run build` — production build, then `check:bundle` (no Firebase in what the page loads, a size limit) and `check:extension` (the finished extension opens every window in a headless Chrome without an error), into `dist/` plus `release/youtube-loop-<version>.zip`.
 - `npm run check` — structure + typecheck + lint (JS and CSS) + format check + dead code (knip) + copied code + layers + guards + all tests, two steps at a time (`scripts/check.mjs`). Must pass before any commit.
 - `npm run check:quick` — the same static checks, but only the tests related to uncommitted changes. For use while working, never instead of the full check.
 - `npm run structure` — `scripts/checkStructure.mjs`: file and folder naming, hooks only in `hooks/`, component folder shape.

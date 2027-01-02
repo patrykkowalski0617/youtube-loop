@@ -4,18 +4,18 @@ import { PROJECT_ROOT, SHARED_DEPENDENCIES, SOURCE_ALIAS } from "./vite.config.t
 
 const LEAST_LINES_COVERED = {
   App: 100,
-  audio: 97,
-  background: 99,
-  components: 91,
+  audio: 98,
+  background: 100,
+  components: 96,
   core: 99,
-  hooks: 98,
+  hooks: 100,
   i18n: 68,
-  player: 97,
+  player: 98,
   shortcuts: 100,
-  storage: 99,
-  store: 98,
-  sync: 99,
-  youtube: 67,
+  storage: 100,
+  store: 99,
+  sync: 100,
+  youtube: 70,
 };
 
 export default defineConfig({
