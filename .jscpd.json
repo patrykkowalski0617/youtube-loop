@@ -1,6 +1,6 @@
 {
   "pattern": "**/*.{ts,tsx,css}",
-  "ignore": ["**/*.test.*"],
+  "ignore": ["**/*.test.*", "**/packages/instrument/src/data/**"],
   "reporters": ["consoleFull"],
   "noTips": true,
   "threshold": 0.2

@@ -1,6 +1,6 @@
 import { type JSX, memo } from "react";
 
-import type { NoteBufferPayload } from "#components/GuitarFretboard";
+import type { NoteBufferPayload } from "#components/GuitarFretboard/types";
 import * as C from "../../FretboardCell/parts";
 import * as S from "../parts";
 

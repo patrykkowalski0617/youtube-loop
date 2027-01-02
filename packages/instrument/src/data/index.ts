@@ -1,6 +1,7 @@
 export * from "./BASE_CHORDS";
 export * from "./BOX_POSITIONS";
 export * from "./CAGED_BASE_CHORDS_SHAPES";
+export * from "./fretboardCoordinate";
 export * from "./GUITAR_SHAPES";
 export * from "./INTERVAL_SEMITONES";
 export * from "./NOTE_NAMES";

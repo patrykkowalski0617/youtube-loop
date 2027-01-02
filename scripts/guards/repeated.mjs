@@ -1,5 +1,5 @@
 import { reportAgainstBaseline } from "./baseline.mjs";
-import { filesUnder, isCode, textOf } from "./sources.mjs";
+import { filesUnder, isCode, SOURCE_ROOTS, textOf } from "./sources.mjs";
 
 const TOP_LEVEL = /^(?:export )?(?:const|function) (\w+)/;
 const IGNORED_FOLDERS = /^src\/(i18n|testing)\//;
@@ -28,13 +28,15 @@ export function repeatedIn(files) {
     .map(({ name, paths }) => `${name}: ${[...new Set(paths)].sort().join(", ")}`);
 }
 
-export function checkRepeated() {
-  const files = filesUnder("src")
+const codeUnder = (root) =>
+  filesUnder(root)
     .filter((path) => isCode(path) && !IGNORED_FOLDERS.test(path))
     .map((path) => ({ path, text: textOf(path) }));
+
+export function checkRepeated() {
   reportAgainstBaseline(
     "repeated",
-    repeatedIn(files),
+    SOURCE_ROOTS.flatMap((root) => repeatedIn(codeUnder(root))),
     "The same declaration stands in more than one file, keep one and import it:",
   );
 }

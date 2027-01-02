@@ -3,6 +3,8 @@ import { join, sep } from "node:path";
 
 const TEST = /\.test\.tsx?$/;
 
+export const SOURCE_ROOTS = ["src", "packages/instrument/src"];
+
 export const filesUnder = (folder) =>
   readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     const path = join(folder, entry.name);

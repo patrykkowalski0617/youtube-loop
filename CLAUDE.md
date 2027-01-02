@@ -19,7 +19,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `npm run layers` — dependency-cruiser: no import cycles, each folder imports only what its layer allows (`.dependency-cruiser.js`).
 - `npm run copies` — jscpd: the share of copied code stays under the limit in `.jscpd.json`.
 - `npm run test:coverage` — fails below the least coverage per folder in `vitest.config.ts`. CI runs it; run it before pushing. The numbers only go up.
-- `npm test` — Vitest once for both suites (`test:app`, `test:instrument`), in the `vmThreads` pool: as isolated as separate processes and about four times faster; `npm run test:watch` for watch mode.
+- `npm test` — Vitest once for both suites (`test:app`, `test:instrument`), in the `vmThreads` pool: as isolated as separate processes and about four times faster; `npm run test:watch` for watch mode. "Cannot find module" for a file you have just renamed is a stale cache: `npx vitest --clearCache`.
 
 Known problems the checks still accept are listed in `scripts/baselines/`. These
 lists only get shorter: a new problem is fixed, never added, and an entry that
@@ -98,10 +98,12 @@ an npm workspace of this repository. It was copied from `guitar-shape-lib` at
 commit 06bb2754 and is developed here; that repository is never edited or
 consulted for changes.
 
-- It keeps its own conventions (styled-components, `#` imports, its own test
-  setup). The rules below for `src/` apply to code you write in it, but the
-  structure check, ESLint, Prettier and knip do not read it.
-- `npm test` runs its tests after ours; `npm run typecheck` emits its types.
+- It is styled with styled-components and imports through `#`; its styled parts
+  live in `parts.ts`, its tables in `data/` under names in capitals. Everything
+  else follows the rules for `src/`, and every check reads it too.
+- It never imports from `src/`. Inside it `data` knows nothing, `utils` only
+  `data`, and shared hooks do not know the components.
+- `npm test` runs its tests after ours, `npm run typecheck` checks it with the same settings.
 - Our look is still set as values of its custom properties in
   `src/styles/tokens.css` where a property exists. Where one does not, change
   the package.

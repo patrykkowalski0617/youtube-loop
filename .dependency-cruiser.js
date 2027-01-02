@@ -1,4 +1,4 @@
-const INSTRUMENT = "^packages/";
+const PACKAGE = "^packages/instrument/src/";
 const TESTS = String.raw`\.test\.tsx?$|^src/testing/`;
 const UI = "^src/(App|components|hooks)/";
 
@@ -8,6 +8,17 @@ const only = (folder, allowed, comment) => ({
   severity: "error",
   from: { path: `^src/${folder}/`, pathNot: TESTS },
   to: { path: "^src/", pathNot: `^src/(${[folder, ...allowed].join("|")})/` },
+});
+
+const onlyInPackage = (folder, allowed, comment) => ({
+  name: `package-${folder}-layer`,
+  comment,
+  severity: "error",
+  from: { path: `${PACKAGE}${folder}/`, pathNot: TESTS },
+  to: {
+    path: PACKAGE,
+    pathNot: `${PACKAGE}(${[folder, ...allowed].join("/|")}/|types\\.ts$)`,
+  },
 });
 
 export default {
@@ -32,6 +43,17 @@ export default {
     only("sync", ["core", "storage"], "Sync mirrors the storage."),
     only("background", ["core", "storage", "sync"], "The service worker runs the sync."),
     {
+      name: "package-knows-no-app",
+      comment: "The instrument package is drawn by the extension and never asks about it.",
+      severity: "error",
+      from: { path: "^packages/" },
+      to: { path: "^src/" },
+    },
+    onlyInPackage("data", [], "The tables of chords, scales and shapes stand on their own."),
+    onlyInPackage("i18n", [], "The package's texts stand on their own."),
+    onlyInPackage("utils", ["data"], "Music theory is computed from the tables alone."),
+    onlyInPackage("hooks", ["data", "i18n", "utils"], "Shared hooks do not know the components."),
+    {
       name: "no-ui-below",
       comment: "Player, stores and shortcuts never import the interface.",
       severity: "error",
@@ -53,8 +75,7 @@ export default {
     },
   ],
   options: {
-    doNotFollow: { path: `node_modules|${INSTRUMENT}` },
-    exclude: { path: INSTRUMENT },
+    doNotFollow: { path: "node_modules" },
     tsConfig: { fileName: "tsconfig.json" },
     tsPreCompilationDeps: true,
   },

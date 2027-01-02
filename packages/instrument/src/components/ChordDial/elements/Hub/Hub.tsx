@@ -1,4 +1,4 @@
-import { useTranslation } from "#i18n";
+import { useTranslation } from "#hooks";
 import { useChordDialView } from "../../hooks";
 
 import { HUB_DIAMETER } from "./constants";

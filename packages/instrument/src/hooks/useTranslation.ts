@@ -1,6 +1,5 @@
 import { useContext } from "react";
 
-import { dictionaries, type Dictionary } from "./dictionaries";
-import { LanguageContext } from "./languageContext";
+import { dictionaries, type Dictionary, LanguageContext } from "#i18n";
 
 export const useTranslation = (): Dictionary => dictionaries[useContext(LanguageContext)];

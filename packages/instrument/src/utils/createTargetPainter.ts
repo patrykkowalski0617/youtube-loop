@@ -1,5 +1,5 @@
-import type { CellPaint } from "#components/GuitarFretboard/types";
 import { NOTES_SHARP } from "#data";
+import type { CellPaint } from "#types";
 
 import { calculateMatrixData } from "./calculateMatrixData";
 import { itemAt } from "./itemAt";

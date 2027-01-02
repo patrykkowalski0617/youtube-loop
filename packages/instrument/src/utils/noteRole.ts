@@ -4,8 +4,7 @@ import {
   SCALE_SEMITONE_TEMPLATES,
   type SemitoneScale,
 } from "#data";
-
-export type NoteRole = "perfectConsonance" | "guideTone" | "color" | "warn";
+import type { NoteRole } from "#types";
 
 export const getNoteRole = (
   baseChordDataKey: BaseChordDataKey,

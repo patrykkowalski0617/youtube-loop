@@ -21,7 +21,7 @@ import {
   splitFrame,
   swell,
 } from "./mixins";
-import type { Variant } from "./NoteLabel";
+import type { Variant } from "./types";
 
 export const Note = styled.div<{
   $isVisible: boolean;

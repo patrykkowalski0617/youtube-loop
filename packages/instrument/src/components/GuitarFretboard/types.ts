@@ -1,10 +1,11 @@
 import type { FretboardCoordinate, SharpNoteName } from "#data";
-import type { RunTone, SegmentRange } from "#types";
-import type { NoteRole } from "#utils";
+import type { CellPaint, PlayingMark, SegmentRange } from "#types";
 
 import type { FretboardTheme } from "./colors";
 import type { BrickGridInput } from "./helpers/computeBrickGrid";
 import type { GeneratedShape } from "./helpers/generateShapeGrid";
+
+export type { CellPaint } from "#types";
 
 export interface NoteBufferPayload {
   grid: GeneratedShape[][];
@@ -59,23 +60,11 @@ export interface FretboardShapeState extends BrickGridInput {
   customShapePitchClasses?: number[] | null;
 }
 
-export type NoteTone = "start" | "target" | RunTone;
+export type NoteTone = PlayingMark;
 
 export interface PlayingNote {
   coordinate: FretboardCoordinate | null;
   tone: NoteTone | null;
-}
-
-interface PaintArrow {
-  tone: NoteTone;
-  up: boolean;
-}
-
-export interface CellPaint {
-  tone: NoteTone;
-  second?: NoteTone;
-  arrow?: PaintArrow;
-  role?: NoteRole;
 }
 
 export type Paint = ReadonlyMap<string, CellPaint>;

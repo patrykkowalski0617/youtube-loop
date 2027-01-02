@@ -3,7 +3,8 @@ import { existsSync } from "node:fs";
 import { reportAgainstBaseline } from "./baseline.mjs";
 import { filesUnder, isCode, textOf } from "./sources.mjs";
 
-const LOGIC_FOLDERS = /^src\/(core|storage|sync|player|audio|background)\/|\/(helpers|hooks)\//;
+const LOGIC_FOLDERS =
+  /^src\/(core|storage|sync|player|audio|background)\/|^packages\/instrument\/src\/utils\/|\/(helpers|hooks)\//;
 const HAS_LOGIC = /=>|\bfunction\b/;
 const EXTENSION = /\.tsx?$/;
 

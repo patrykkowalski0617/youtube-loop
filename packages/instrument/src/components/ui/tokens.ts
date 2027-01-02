@@ -2,7 +2,7 @@ import { css, type RuleSet } from "styled-components";
 
 import type { ChordRole } from "#data";
 import type { PlayingMark } from "#types";
-import type { NoteRole } from "#utils";
+import type { NoteRole } from "#types";
 
 const DESKTOP_MIN_WIDTH = 1024;
 

@@ -1,10 +1,10 @@
 import { createContext, useContext, useMemo } from "react";
 
 import { OUTSIDE_FRETBOARD } from "../constants";
-import type { FretboardMarks, Paint } from "../types";
+import { NO_PAINT } from "../helpers/combinePaint";
+import type { FretboardMarks } from "../types";
 
 const NONE: readonly never[] = [];
-const NO_PAINT: Paint = new Map();
 
 export const FretboardMarksContext = createContext<FretboardMarks | null>(null);
 

@@ -1,10 +1,14 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, extname, join, relative, sep } from "node:path";
 
-const ROOT = "src";
-const COMPONENTS = join(ROOT, "components");
-const STORE = join(ROOT, "store");
-const GROUP_FOLDERS = new Set([COMPONENTS, join(COMPONENTS, "ui")]);
+const APP = "src";
+const PACKAGE = join("packages", "instrument", "src");
+const ROOTS = [APP, PACKAGE];
+const COMPONENTS = join(APP, "components");
+const STORE = join(APP, "store");
+const COMPONENT_ROOTS = ROOTS.map((root) => join(root, "components"));
+const GROUP_FOLDERS = new Set(COMPONENT_ROOTS.flatMap((root) => [root, join(root, "ui")]));
+const DATA_TABLES = join(PACKAGE, "data");
 const COMPANION_FOLDERS = new Set(["elements", "hooks", "helpers"]);
 const SHARED_PARTS = [
   {
@@ -16,22 +20,19 @@ const SHARED_PARTS = [
 const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
 const CAMEL = /^[a-z][A-Za-z0-9]*$/;
 const HOOK = /^use[A-Z][A-Za-z0-9]*$/;
-const STEM_SUFFIXES = [".test", ".d", ".iife"];
+const TABLE = /^[A-Z][A-Z0-9_]*$/;
 
 const problems = [];
 const report = (path, message) => problems.push(`${relative(".", path)}: ${message}`);
 
-const stemOf = (file) => {
-  let stem = basename(file, extname(file));
-  for (const suffix of STEM_SUFFIXES)
-    if (stem.endsWith(suffix)) stem = stem.slice(0, -suffix.length);
-  return stem;
-};
+const stemOf = (file) => basename(file).split(".")[0];
 
 const isTest = (file) => /\.test\.tsx?$/.test(file);
 const isComponentFile = (file) => file.endsWith(".tsx") && !isTest(file);
-const insideComponents = (path) => path === COMPONENTS || path.startsWith(COMPONENTS + sep);
-const segments = (path) => relative(ROOT, path).split(sep);
+const isInside = (folder, path) => path === folder || path.startsWith(folder + sep);
+const insideComponents = (path) => COMPONENT_ROOTS.some((root) => isInside(root, path));
+const isLogicName = (path, stem) =>
+  CAMEL.test(stem) || PASCAL.test(stem) || (isInside(DATA_TABLES, path) && TABLE.test(stem));
 
 function checkName(path, isDirectory) {
   const name = basename(path);
@@ -40,15 +41,14 @@ function checkName(path, isDirectory) {
   const stem = stemOf(name);
   if (name.endsWith(".tsx") && !PASCAL.test(stem) && !isTest(name))
     report(path, "a component file is PascalCase");
-  if (name.endsWith(".ts") && !name.endsWith(".d.ts") && !CAMEL.test(stem) && !PASCAL.test(stem))
+  if (name.endsWith(".ts") && !name.endsWith(".d.ts") && !isLogicName(path, stem))
     report(path, "a logic file is camelCase");
 }
 
 function checkHookPlacement(path) {
   const stem = stemOf(basename(path));
   if (!HOOK.test(stem) || extname(path) === ".css") return;
-  const parts = segments(path);
-  const inHooks = parts.includes("hooks");
+  const inHooks = path.split(sep).includes("hooks");
   const isStore = path.startsWith(STORE + sep) && basename(dirname(path)) === stem;
   if (!inHooks && !isStore) report(path, "a hook lives in a hooks/ folder");
 }
@@ -110,12 +110,12 @@ function walk(dir) {
     checkHookPlacement(path);
     checkCompanionContent(path);
     checkSharedParts(path);
-    if (isComponentFile(path) && !insideComponents(path) && segments(path)[0] !== "App")
+    if (isComponentFile(path) && !insideComponents(path) && !isInside(join(APP, "App"), path))
       report(path, "components live under src/components or src/App");
   }
 }
 
-walk(ROOT);
+ROOTS.forEach(walk);
 
 if (problems.length) {
   for (const problem of problems) console.error(problem);

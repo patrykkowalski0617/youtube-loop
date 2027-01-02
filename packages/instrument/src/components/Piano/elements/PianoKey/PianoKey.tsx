@@ -4,8 +4,8 @@ import { NoteLabel } from "#components/ui/NoteLabel";
 import { PitchRing } from "#components/ui/PitchRing";
 import type { PianoEvents, PianoKeyModel } from "../../types";
 
+import { usePianoKeyPress } from "./hooks/usePianoKeyPress";
 import * as S from "./parts";
-import { usePianoKeyPress } from "./usePianoKeyPress";
 
 interface PianoKeyProps {
   model: PianoKeyModel;

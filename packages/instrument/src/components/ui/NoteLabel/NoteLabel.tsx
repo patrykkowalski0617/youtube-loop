@@ -5,8 +5,8 @@ import { toneColor } from "../tokens";
 
 import { splitTones } from "./helpers";
 import * as S from "./parts";
+import type { Variant } from "./types";
 
-export type Variant = "fretboard" | "piano";
 interface NoteLabelProps {
   isVisible?: boolean;
   variant: Variant;

@@ -1,7 +1,7 @@
 import postcss from "postcss";
 
 import { reportAgainstBaseline } from "./baseline.mjs";
-import { filesUnder, isCode, textOf } from "./sources.mjs";
+import { filesUnder, isCode, SOURCE_ROOTS, textOf } from "./sources.mjs";
 
 const TOKENS = "src/styles/tokens.css";
 const DICTIONARY = "src/i18n/en.ts";
@@ -48,7 +48,7 @@ export function repeatedSelectorLists(css) {
 }
 
 export function checkUnused() {
-  const files = [...filesUnder("src"), ...filesUnder("packages/instrument/src")];
+  const files = SOURCE_ROOTS.flatMap(filesUnder);
   const read = (wanted) => files.filter(wanted).map(textOf).join("\n");
   const code = read((path) => isCode(path) && !DICTIONARIES.includes(path));
   const css = read((path) => path.endsWith(".css") && path !== TOKENS);

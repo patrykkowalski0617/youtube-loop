@@ -1,4 +1,6 @@
-import type { CellPaint } from "../types";
+import type { CellPaint, Paint } from "../types";
+
+export const NO_PAINT: Paint = new Map();
 
 export const combinePaint = (
   live: CellPaint | null,

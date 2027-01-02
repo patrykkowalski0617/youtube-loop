@@ -1,7 +1,7 @@
 import { type JSX } from "react";
 
-import type { NoteBufferPayload } from "#components/GuitarFretboard";
 import { useFretboardDisplay } from "#components/GuitarFretboard/hooks";
+import type { NoteBufferPayload } from "#components/GuitarFretboard/types";
 import type { Paint } from "#components/GuitarFretboard/types";
 import type { StringValidIndex } from "#data";
 import type { SegmentRange } from "#types";

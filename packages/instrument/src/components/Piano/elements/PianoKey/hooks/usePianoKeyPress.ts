@@ -1,7 +1,7 @@
 import { type MouseEvent } from "react";
 
+import type { PianoEvents, PianoKeyModel } from "#components/Piano/types";
 import { useDoubleTapOrHold } from "#hooks";
-import type { PianoEvents, PianoKeyModel } from "../../types";
 
 export const usePianoKeyPress = (
   { noteId, keyName, pitchClass, isShapeNote }: PianoKeyModel,

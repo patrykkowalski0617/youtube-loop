@@ -1,18 +1,16 @@
 import { useMemo } from "react";
 
+import { NO_PAINT } from "../helpers/combinePaint";
 import { noteBufferPayload } from "../helpers/noteBufferPayload";
 import type {
   FretboardDisplayView,
   FretboardRangeView,
   FretboardShapeState,
   NoteBufferPayload,
-  Paint,
 } from "../types";
 
 import type { GeneratedShape } from "./useGeneratedShape";
 import { useHeldWhile } from "./useHeldWhile";
-
-const NO_PAINT: Paint = new Map();
 
 export const useNoteBuffer = (
   generatedShape: GeneratedShape[][],
