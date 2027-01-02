@@ -12,7 +12,7 @@ interface Params {
   keyOffset: number;
   semitoneOffsetFromMajorRoot: number;
   customShapePitchClasses?: number[] | null;
-  availableShapePitchClasses?: Set<number>;
+  availableShapePitchClasses?: Set<number> | undefined;
 }
 
 const legacyGenerate = ({

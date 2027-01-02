@@ -1,3 +1,4 @@
+import { itemAt } from "./itemAt";
 import { mod12 } from "./mod12";
 
 const THIRD_STEPS = [3, 4];
@@ -16,7 +17,7 @@ export const getChordStack = (
     const used = new Set(stack.map(mod12));
 
     for (const step of THIRD_STEPS) {
-      const next = stack[stack.length - 1] + step;
+      const next = itemAt(stack, stack.length - 1) + step;
       const pitchClass = mod12(next);
       if (!scalePitchClasses.has(pitchClass) || used.has(pitchClass)) continue;
 

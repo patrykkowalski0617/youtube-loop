@@ -39,11 +39,11 @@ describe("resolveAbsoluteFrets()", () => {
   it("should shift frets by base fret plus octave offset", () => {
     const result = resolve([item], 0, [0, 12], 0, 24);
     expect(result).toHaveLength(2);
-    expect(result[0].coords).toEqual([
+    expect(result[0]?.coords).toEqual([
       [0, 3],
       [1, 5],
     ]);
-    expect(result[1].coords).toEqual([
+    expect(result[1]?.coords).toEqual([
       [0, 15],
       [1, 17],
     ]);
@@ -51,12 +51,12 @@ describe("resolveAbsoluteFrets()", () => {
 
   it("should leave string indices untouched", () => {
     const result = resolve([item], 0, [0], 0, 24);
-    expect(result[0].coords.map(([s]) => s)).toEqual([0, 1]);
+    expect(result[0]?.coords.map(([s]) => s)).toEqual([0, 1]);
   });
 
   it("should add the absolute offset to the base fret", () => {
     const result = resolve([item], 2, [0], 0, 24);
-    expect(result[0].coords).toEqual([
+    expect(result[0]?.coords).toEqual([
       [0, 5],
       [1, 7],
     ]);
@@ -65,7 +65,7 @@ describe("resolveAbsoluteFrets()", () => {
   it("should drop octaves whose base fret falls below the minimum", () => {
     const result = resolve([item], 0, [-12, 0], 0, 24);
     expect(result).toHaveLength(1);
-    expect(result[0].coords).toEqual([
+    expect(result[0]?.coords).toEqual([
       [0, 3],
       [1, 5],
     ]);
@@ -74,7 +74,7 @@ describe("resolveAbsoluteFrets()", () => {
   it("should drop octaves whose base fret exceeds the maximum", () => {
     const result = resolve([item], 0, [0, 24], 0, 24);
     expect(result).toHaveLength(1);
-    expect(result[0].coords).toEqual([
+    expect(result[0]?.coords).toEqual([
       [0, 3],
       [1, 5],
     ]);
@@ -82,6 +82,6 @@ describe("resolveAbsoluteFrets()", () => {
 
   it("should preserve other item fields", () => {
     const result = resolve([item], 0, [0], 0, 24);
-    expect(result[0].id).toBe("x");
+    expect(result[0]?.id).toBe("x");
   });
 });

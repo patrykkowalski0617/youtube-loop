@@ -23,7 +23,7 @@ interface Params {
   onChange: (range: SegmentRange) => void;
   orientation?: Orientation;
   minSpan?: number;
-  maxSpan?: number;
+  maxSpan?: number | undefined;
   disableMove?: boolean;
   disabled?: boolean;
 

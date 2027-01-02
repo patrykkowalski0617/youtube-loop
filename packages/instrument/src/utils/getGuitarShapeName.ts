@@ -4,8 +4,9 @@ import {
   UNIFIED_MUSIC_KEYS,
   type UnifiedMusicKeysDataKey,
 } from "#data";
-import { getNotes } from "#utils";
 import { getEnharmonicNoteName } from "./getEnharmonicNoteName";
+import { getNotes } from "./getNotes";
+import { itemAt } from "./itemAt";
 
 interface GetShapeNameProps {
   guitarShapeDataKey: GuitarShapeDataKey;
@@ -30,7 +31,7 @@ export const getGuitarShapeName = ({
   const guitarShapeType = guitarShape?.type;
   const guitarShapeLabel = abbreviateShapeLabel(guitarShape?.label);
   const guitarShapeNoteName = getEnharmonicNoteName(
-    notes[totalOffset],
+    itemAt(notes, totalOffset),
     unifiedMusicKeysDataKey,
   );
 

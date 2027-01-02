@@ -1,5 +1,6 @@
 import type { BoxPosition } from "#data";
 import { usePersistentBoolean } from "#hooks";
+import { itemAt } from "#utils";
 import {
   useFretboardEvents,
   useFretboardRange,
@@ -20,7 +21,7 @@ interface BoxSystemMarkersProps {
   allBoxes: BoxPosition[];
   inRangeBoxes: BoxPosition[];
   pucks?: boolean;
-  rangePlate?: boolean;
+  rangePlate?: boolean | undefined;
 }
 
 export function BoxSystemMarkers({
@@ -53,7 +54,7 @@ export function BoxSystemMarkers({
     const label = navActive
       ? (sessionBox ?? boxSpacerMarker)
       : isDisabled
-        ? disabledBoxNames[index]
+        ? itemAt(disabledBoxNames, index)
         : (boxName ?? boxSpacerMarker);
     const hidden = label.includes("#") && !(navActive && sessionBox);
 

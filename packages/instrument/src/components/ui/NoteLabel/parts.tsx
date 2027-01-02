@@ -71,9 +71,9 @@ export const Note = styled.div<{
   $isVisible: boolean;
   $variant: Variant;
   $hasOwnShadow: boolean;
-  $isAvoidNote?: boolean;
-  $isActiveNonShapeNote?: boolean;
-  $isGhostNote?: boolean;
+  $isAvoidNote: boolean | undefined;
+  $isActiveNonShapeNote: boolean | undefined;
+  $isGhostNote: boolean | undefined;
 }>`
   opacity: 1;
   display: flex;
@@ -199,12 +199,12 @@ const swell = css`
 `;
 
 export const NoteWrapper = styled.div<{
-  $topColor?: string;
-  $bottomColor?: string;
-  $tone?: NoteTone;
-  $roleColor?: string;
-  $isPlaying?: boolean;
-  $isStill?: boolean;
+  $topColor: string | undefined;
+  $bottomColor: string | undefined;
+  $tone: NoteTone | undefined;
+  $roleColor: string | undefined;
+  $isPlaying: boolean | undefined;
+  $isStill: boolean | undefined;
 }>`
   position: relative;
   border-radius: calc(${notePill.radius} + ${markRing});

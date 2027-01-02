@@ -87,7 +87,7 @@ describe("computeBrickGrid", () => {
 
     expect(grid).toHaveLength(STRINGS_CONFIG.length);
     expect(grid[0]).toHaveLength(numberOfFrets);
-    expect(grid[0][0].noteId).toBe(STRINGS_CONFIG[0].firstNoteNoteId);
+    expect(grid[0]?.[0]?.noteId).toBe(STRINGS_CONFIG[0].firstNoteNoteId);
   });
 
   it("names the intervals of the shape it marked, and nothing else", () => {

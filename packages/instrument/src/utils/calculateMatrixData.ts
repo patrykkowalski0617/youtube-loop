@@ -14,6 +14,7 @@ import { getIntervalNames } from "./getIntervalNames";
 import { getChordStack, FULL_CHORD_STACK_SIZE } from "./getChordStack";
 import { getEnharmonicNoteName } from "./getEnharmonicNoteName";
 import { getNotes } from "./getNotes";
+import { itemAt } from "./itemAt";
 import { mod12 } from "./mod12";
 
 export interface MatrixData {
@@ -43,13 +44,13 @@ export const calculateMatrixData = (
   const chordOffset = baseChord.semitoneOffsetFromMajorRoot;
 
   const allNotes = getNotes({});
-  const rootNote = allNotes[musicKey.semitonOffsetFromC];
+  const rootNote = itemAt(allNotes, musicKey.semitonOffsetFromC);
   const tuneScale = getNotes({ firstNote: rootNote.sharpNoteName });
   const tuneEnharmonics = tuneScale.map((note) =>
     getEnharmonicNoteName(note, unifiedMusicKeysDataKey),
   );
 
-  const chordRootName = tuneEnharmonics[chordOffset];
+  const chordRootName = itemAt(tuneEnharmonics, chordOffset);
   const chordNotesObjects = getNotes({ firstNote: chordRootName, length: 24 });
   const noteNames = chordNotesObjects.map((note) =>
     getEnharmonicNoteName(note, unifiedMusicKeysDataKey),
@@ -79,16 +80,16 @@ export const calculateMatrixData = (
   );
 
   const seenSharpNames = new Set<string>();
-  const alterationIndices = chordNotesObjects
-    .map((_, i) => i)
-    .filter((i) => {
-      const name = sharpNoteNames[i];
-      if (!guitarShapeSharpNoteNames.has(name)) return false;
-      if (chordSharpNoteNames.has(name)) return false;
-      if (seenSharpNames.has(name)) return false;
-      seenSharpNames.add(name);
-      return true;
-    });
+  const alterationIndices = sharpNoteNames.flatMap((name, i) => {
+    if (
+      !guitarShapeSharpNoteNames.has(name) ||
+      chordSharpNoteNames.has(name) ||
+      seenSharpNames.has(name)
+    )
+      return [];
+    seenSharpNames.add(name);
+    return [i];
+  });
 
   const visibleColumnsIndices = [
     ...chordNoteIndices,

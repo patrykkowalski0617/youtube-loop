@@ -7,6 +7,7 @@ import {
   getDefaultShapeSelection,
   getSortedShapeOptions,
 } from "./getSortedShapeOptions";
+import { itemAt } from "./itemAt";
 
 const chordKeys = Object.keys(BASE_CHORDS) as BaseChordDataKey[];
 
@@ -24,11 +25,11 @@ describe("getSortedShapeOptions", () => {
 
   it("orders the shapes from the chord's own root upwards", () => {
     const options = getSortedShapeOptions("C", "BaseChord6");
-    expect(options[0].labelRootNote).toBe("A");
+    expect(options[0]?.labelRootNote).toBe("A");
   });
 
   it("names each option with its root note and shape label", () => {
-    const [option] = getSortedShapeOptions("C", "BaseChord1");
+    const option = itemAt(getSortedShapeOptions("C", "BaseChord1"), 0);
     expect(option.labelRootNote).toBeTruthy();
     expect(option.labelShapeName).toBeTruthy();
     expect(option.value).toBe(
@@ -50,7 +51,7 @@ describe("getSortedShapeOptions", () => {
 
 describe("getDefaultShapeSelection", () => {
   it("picks the first shape of the sorted list", () => {
-    const [first] = getSortedShapeOptions("C", "BaseChord1");
+    const first = itemAt(getSortedShapeOptions("C", "BaseChord1"), 0);
     expect(getDefaultShapeSelection("C", "BaseChord1")).toEqual({
       guitarShapeDataKey: first.guitarShapeDataKey,
       semitoneOffsetFromMajorRoot: first.semitoneOffsetFromMajorRoot,

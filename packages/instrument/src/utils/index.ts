@@ -16,6 +16,7 @@ export * from "./getNotes";
 export * from "./getSortedShapeOptions";
 export * from "./ignoreThrow";
 export * from "./matchShapeByPitchClasses";
+export * from "./itemAt";
 export * from "./mod12";
 export * from "./noteRole";
 export * from "./resolveShapeSelection";

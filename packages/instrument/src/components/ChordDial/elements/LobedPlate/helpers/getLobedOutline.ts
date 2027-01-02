@@ -23,7 +23,7 @@ export const getLobedOutline = ({
   softness,
   samples,
 }: LobedShape): Point[] => {
-  const centres = lobeAngles.map((degrees) => {
+  const centres = lobeAngles.map((degrees): Point => {
     const angle = (degrees * Math.PI) / 180;
     return [orbitRadius * Math.sin(angle), -orbitRadius * Math.cos(angle)];
   });

@@ -91,10 +91,9 @@ export const deriveModeNumeral = (
   rootOffset: number,
   qualityOverride?: RomanQuality,
 ): string => {
-  const degree = degreeInMode(physIndex, rootOffset);
-  if (degree < 0) return "";
   const quality = qualityOverride ?? DIATONIC_TRIAD_QUALITY[physIndex];
-  const numeral = ROMAN_NUMERALS[degree];
+  const numeral = ROMAN_NUMERALS[degreeInMode(physIndex, rootOffset)];
+  if (!quality || !numeral) return "";
   return (
     (quality === "major" ? numeral : numeral.toLowerCase()) +
     QUALITY_MARK[quality]

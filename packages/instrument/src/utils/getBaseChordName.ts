@@ -4,8 +4,9 @@ import {
   type BaseChordDataKey,
   type UnifiedMusicKeysDataKey,
 } from "#data";
-import { getNotes } from "#utils";
 import { getEnharmonicNoteName } from "./getEnharmonicNoteName";
+import { getNotes } from "./getNotes";
+import { itemAt } from "./itemAt";
 
 interface GetBaseChordNameProps {
   baseChordDataKey: BaseChordDataKey;
@@ -25,7 +26,7 @@ export const getBaseChordName = ({
 
   const notes = getNotes({ length: 24 });
   const noteName = getEnharmonicNoteName(
-    notes[totalOffset],
+    itemAt(notes, totalOffset),
     unifiedMusicKeysDataKey,
   );
 

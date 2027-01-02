@@ -28,5 +28,5 @@ export const getChordRole = (
     getModeRootOffset(mode),
   );
 
-  return degree < 0 ? chord.role : ROLE_BY_DEGREE[degree];
+  return ROLE_BY_DEGREE[degree] ?? chord.role;
 };

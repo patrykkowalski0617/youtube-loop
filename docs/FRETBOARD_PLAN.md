@@ -36,6 +36,12 @@
 - The package's shape picker and the selector button that opened it are removed.
   The app chooses shapes in its own way (`PackageSurface/helpers/shapeChoices`).
 
+## Done (v3.68.16)
+
+- The package is checked with the same TypeScript settings as `src`, straight from
+  its sources. `scripts/fretboardTypes.mjs`, which emitted declarations to keep
+  the two apart, is gone.
+
 ## The piano
 
 The piano shares the place above the video with the fretboard and reads the same

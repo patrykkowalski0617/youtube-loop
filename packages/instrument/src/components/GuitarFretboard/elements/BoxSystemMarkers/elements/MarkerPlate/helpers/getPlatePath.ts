@@ -1,6 +1,6 @@
 interface PlateShape {
   puckSlots: readonly number[];
-  ends?: readonly [number, number];
+  ends?: readonly [number, number] | undefined;
   left: number;
   right: number;
   from?: number;
@@ -50,7 +50,8 @@ export const getPlatePath = ({
   };
 
   if (ends) {
-    const [first, last] = ends.map(centreOf);
+    const first = centreOf(ends[0]);
+    const last = centreOf(ends[1]);
     const upper = round(centre - rise);
     const lower = round(centre + rise);
     const out = radius * (reach / (radius + fillet));

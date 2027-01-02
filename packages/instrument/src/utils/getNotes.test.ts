@@ -6,43 +6,43 @@ describe("getNotes()", () => {
     const notes = getNotes({});
 
     expect(notes).toHaveLength(12);
-    expect(notes[0].noteId).toBe("C-0");
-    expect(notes[11].noteId).toBe("B-0");
-    expect(notes[0].octaveNumber).toBe(0);
+    expect(notes[0]?.noteId).toBe("C-0");
+    expect(notes[11]?.noteId).toBe("B-0");
+    expect(notes[0]?.octaveNumber).toBe(0);
   });
 
   it("should correctly calculate octaves when spanning multiple octaves", () => {
     const length = 14;
     const notes = getNotes({ firstNote: "B", firstOctave: 1, length });
 
-    expect(notes[0].noteId).toBe("B-1");
-    expect(notes[1].noteId).toBe("C-2");
-    expect(notes[13].noteId).toBe("C-3");
+    expect(notes[0]?.noteId).toBe("B-1");
+    expect(notes[1]?.noteId).toBe("C-2");
+    expect(notes[13]?.noteId).toBe("C-3");
   });
 
   it("should handle enharmonic notes correctly (e.g., C# vs Db)", () => {
     const notes = getNotes({ firstNote: "C#", length: 1 });
     const noteObject = notes[0];
 
-    expect(noteObject.sharpNoteName).toBe("C#");
-    expect(noteObject.flatNoteName).toBe("Db");
-    expect(noteObject.isEnharmonic).toBe(true);
+    expect(noteObject?.sharpNoteName).toBe("C#");
+    expect(noteObject?.flatNoteName).toBe("Db");
+    expect(noteObject?.isEnharmonic).toBe(true);
   });
 
   it("should identify non-enharmonic notes (e.g., C)", () => {
     const notes = getNotes({ firstNote: "C", length: 1 });
     const noteObject = notes[0];
 
-    expect(noteObject.sharpNoteName).toBe("C");
-    expect(noteObject.flatNoteName).toBe("C");
-    expect(noteObject.isEnharmonic).toBe(false);
+    expect(noteObject?.sharpNoteName).toBe("C");
+    expect(noteObject?.flatNoteName).toBe("C");
+    expect(noteObject?.isEnharmonic).toBe(false);
   });
 
   it("should work correctly when starting from a flat noteObject name", () => {
     const notes = getNotes({ firstNote: "Bb", length: 1 });
 
-    expect(notes[0].sharpNoteName).toBe("A#");
-    expect(notes[0].flatNoteName).toBe("Bb");
+    expect(notes[0]?.sharpNoteName).toBe("A#");
+    expect(notes[0]?.flatNoteName).toBe("Bb");
   });
 
   it("should throw an error for an invalid noteObject name", () => {
@@ -61,6 +61,6 @@ describe("getNotes()", () => {
 
   it("should maintain stable noteId format {sharpName}-{octave}", () => {
     const notes = getNotes({ firstNote: "F#", firstOctave: 4, length: 1 });
-    expect(notes[0].noteId).toBe("F#-4");
+    expect(notes[0]?.noteId).toBe("F#-4");
   });
 });

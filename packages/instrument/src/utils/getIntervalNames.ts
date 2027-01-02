@@ -1,4 +1,5 @@
 import { FULL_CHORD_STACK_SIZE, getChordStack } from "./getChordStack";
+import { itemAt } from "./itemAt";
 import { mod12 } from "./mod12";
 
 const TENSION_NAMES = [
@@ -34,7 +35,7 @@ export const getIntervalNames = (
     .forEach((semitone, position) =>
       names.set(
         mod12(semitone),
-        `${accidentalOf(semitone - CORE_MAJOR_STACK[position])}${CORE_DEGREE_NUMBERS[position]}`,
+        `${accidentalOf(semitone - itemAt(CORE_MAJOR_STACK, position))}${CORE_DEGREE_NUMBERS[position]}`,
       ),
     );
 

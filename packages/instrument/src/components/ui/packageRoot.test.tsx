@@ -3,6 +3,7 @@ import { render } from "@testing-library/react";
 import styled from "styled-components";
 
 import { guitarColor as guitarPalette } from "#components/GuitarFretboard/colors";
+import { itemAt } from "#utils";
 
 import * as tokens from "./tokens";
 import {
@@ -16,7 +17,7 @@ const HOST_OR_LOCAL = new Set(["--chord-a", "--chord-b", "--device-px"]);
 
 const readVariables = (value: unknown): string[] => {
   if (typeof value === "string")
-    return [...value.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]);
+    return [...value.matchAll(/(?<=var\()--[a-z0-9-]+/g)].map(([name]) => name);
   if (value && typeof value === "object")
     return Object.values(value).flatMap(readVariables);
   return [];
@@ -30,9 +31,9 @@ const Root = styled.div`
 const injectedCss = () =>
   [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
 
-const rootClass = () => {
+const rootClass = (): string => {
   const { container } = render(<Root />);
-  return (container.firstElementChild as HTMLElement).classList[1];
+  return itemAt([...(container.firstElementChild as HTMLElement).classList], 1);
 };
 
 const minified = (css: string) => css.replaceAll(", ", ",");

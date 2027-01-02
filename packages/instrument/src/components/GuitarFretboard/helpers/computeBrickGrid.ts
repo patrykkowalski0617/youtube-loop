@@ -9,8 +9,8 @@ import {
 export type BrickGridInput = ShapeSelectionKeys;
 
 interface BrickGridExtras {
-  customShapePitchClasses?: number[] | null;
-  availableShapePitchClasses?: Set<number>;
+  customShapePitchClasses?: number[] | null | undefined;
+  availableShapePitchClasses?: Set<number> | undefined;
 }
 
 export const computeBrickGrid = (

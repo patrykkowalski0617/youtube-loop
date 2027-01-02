@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { BASE_CHORDS, type BaseChord, type BaseChordShape, CAGED_BASE_CHORDS_SHAPES, UNIFIED_MUSIC_KEYS } from "#data";
+import { itemAt } from "#utils";
 
 import { numberOfFrets } from "../constants";
 import { resolveBaseChordShapes } from "./resolveBaseChordShapes";
@@ -18,6 +19,12 @@ const rootFrets = (shapes: BaseChordShape[], assignment: string) =>
   gripsNamed(shapes, assignment)
     .map((shape) => Math.min(...shape.coordinates.map(([, fret]) => fret)))
     .sort((a, b) => a - b);
+
+const lowestRoot = (shapes: BaseChordShape[]) =>
+  itemAt(rootFrets(shapes, "A"), 0);
+
+const firstGrip = (shapes: BaseChordShape[], assignment: string) =>
+  itemAt(gripsNamed(shapes, assignment), 0);
 
 describe("resolveBaseChordShapes", () => {
   it("lays out every CAGED grip the chord has on file", () => {
@@ -39,7 +46,8 @@ describe("resolveBaseChordShapes", () => {
     const cShape = gripsNamed(shapes, "C");
 
     expect(cShape).toHaveLength(2);
-    expect(rootFrets(shapes, "C")[1] - rootFrets(shapes, "C")[0]).toBe(12);
+    const [low = 0, high] = rootFrets(shapes, "C");
+    expect(high).toBe(low + 12);
   });
 
   it("leaves out an octave that would hang off the end of the neck", () => {
@@ -55,21 +63,21 @@ describe("resolveBaseChordShapes", () => {
   });
 
   it("slides every grip up by the key", () => {
-    const fromC = rootFrets(resolveBaseChordShapes(major, inC), "A");
-    const fromD = rootFrets(resolveBaseChordShapes(major, inD), "A");
+    const fromC = lowestRoot(resolveBaseChordShapes(major, inC));
+    const fromD = lowestRoot(resolveBaseChordShapes(major, inD));
 
-    expect(fromD[0] - fromC[0]).toBe(inD.semitonOffsetFromC);
+    expect(fromD - fromC).toBe(inD.semitonOffsetFromC);
   });
 
   it("slides it further by the degree the chord sits on in that key", () => {
-    const root = rootFrets(resolveBaseChordShapes(major, inC), "A")[0];
-    const second = rootFrets(resolveBaseChordShapes(dorian, inC), "A")[0];
+    const root = lowestRoot(resolveBaseChordShapes(major, inC));
+    const second = lowestRoot(resolveBaseChordShapes(dorian, inC));
 
     expect(second - root).toBe(dorian.semitoneOffsetFromMajorRoot);
   });
 
   it("moves a grip along the neck without moving it across the strings", () => {
-    const [grip] = gripsNamed(resolveBaseChordShapes(major, inC), "A");
+    const grip = firstGrip(resolveBaseChordShapes(major, inC), "A");
     const original = CAGED_BASE_CHORDS_SHAPES.major.find(
       (shape) => shape.CAGEDassigment === "A",
     )!;
@@ -89,16 +97,16 @@ describe("resolveBaseChordShapes", () => {
     const full = resolveBaseChordShapes(major, inC, false);
     const playable = resolveBaseChordShapes(major, inC, true);
 
-    expect(gripsNamed(playable, "G")[0].coordinates).not.toEqual(
-      gripsNamed(full, "G")[0].coordinates,
+    expect(firstGrip(playable, "G").coordinates).not.toEqual(
+      firstGrip(full, "G").coordinates,
     );
-    expect(gripsNamed(playable, "A")[0].coordinates).toEqual(
-      gripsNamed(full, "A")[0].coordinates,
+    expect(firstGrip(playable, "A").coordinates).toEqual(
+      firstGrip(full, "A").coordinates,
     );
   });
 
   it("keeps the grip's own name and base fret alongside the moved coordinates", () => {
-    const [grip] = gripsNamed(resolveBaseChordShapes(major, inD), "E");
+    const grip = firstGrip(resolveBaseChordShapes(major, inD), "E");
 
     expect(grip.CAGEDassigment).toBe("E");
     expect(grip.baseFretIndex).toBe(

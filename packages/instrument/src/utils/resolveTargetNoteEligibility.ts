@@ -5,6 +5,7 @@ import type {
   UnifiedMusicKeysDataKey,
 } from "#data";
 import { calculateMatrixData } from "./calculateMatrixData";
+import { itemAt } from "./itemAt";
 import { getNoteRole } from "./noteRole";
 
 type TargetNoteIneligibilityReason = "avoidNote" | "notInChord";
@@ -36,7 +37,7 @@ export const resolveTargetNoteEligibility = (
     return { position: null, isEligible: false, reason: "notInChord" };
   }
 
-  const semitoneFromRoot = data.chordNoteIndices[position] % 12;
+  const semitoneFromRoot = itemAt(data.chordNoteIndices, position) % 12;
   const isAvoidNote =
     getNoteRole(baseChordDataKey, semitoneFromRoot) === "warn";
 

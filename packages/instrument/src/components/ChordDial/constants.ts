@@ -46,16 +46,6 @@ export const OUTER_BASE_CHORD_KEYS: BaseChordDataKey[] = (
   )
   .map(([key]) => key);
 
-export const OUTER_PHYSICAL_INDEX_TO_BASE_CHORD: Record<
-  number,
-  BaseChordDataKey
-> = Object.fromEntries(
-  IONIAN_ACTIVE_INDICES.map((physIndex, i) => [
-    physIndex,
-    OUTER_BASE_CHORD_KEYS[i],
-  ]),
-);
-
 export const DIAL_VIEWPORT_SHARE = 88;
 export const KNURL_PITCH_DEGREES = 5;
 export const GROOVE_WIDTH = 3;

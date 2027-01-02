@@ -21,8 +21,8 @@ export interface NoteClassifierParams {
   guitarShape: GuitarShape;
   keyOffset: number;
   semitoneOffsetFromMajorRoot: number;
-  customShapePitchClasses?: number[] | null;
-  availableShapePitchClasses?: Set<number>;
+  customShapePitchClasses?: number[] | null | undefined;
+  availableShapePitchClasses?: Set<number> | undefined;
 }
 
 export const createNoteClassifier = ({

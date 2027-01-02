@@ -217,7 +217,7 @@ export const Marker = styled.div<{
   $blank: boolean;
   $clickable?: boolean;
   $isActiveBox?: boolean;
-  $grab?: GrabZone;
+  $grab: GrabZone | undefined;
 }>`
   display: flex;
   align-items: center;

@@ -46,11 +46,9 @@ describe("calculateMatrixData", () => {
 
   it("visibleColumnsIndices are sorted ascending", () => {
     const { visibleColumnsIndices } = calculateMatrixData(...C_IONIAN);
-    for (let i = 1; i < visibleColumnsIndices.length; i++) {
-      expect(visibleColumnsIndices[i]).toBeGreaterThanOrEqual(
-        visibleColumnsIndices[i - 1],
-      );
-    }
+    expect(visibleColumnsIndices).toEqual(
+      [...visibleColumnsIndices].sort((a, b) => a - b),
+    );
   });
 
   it("baseChordDisplayTitle starts with the root note name", () => {

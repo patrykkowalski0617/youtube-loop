@@ -107,6 +107,6 @@ export interface FretboardEvents {
 }
 
 export interface FretboardLook {
-  theme?: FretboardTheme;
-  woodTexture?: string;
+  theme?: FretboardTheme | undefined;
+  woodTexture?: string | undefined;
 }

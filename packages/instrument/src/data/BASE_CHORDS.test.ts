@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getChordStack, mod12 } from "#utils";
+import { getChordStack, itemAt, mod12 } from "#utils";
 import { BASE_CHORDS, type BaseChordDataKey } from "./BASE_CHORDS";
 import { GUITAR_SHAPES, type GuitarShapeDataKey } from "./GUITAR_SHAPES";
 import { SCALE_SEMITONE_TEMPLATES } from "./SCALE_SEMITONE_TEMPLATES";
@@ -66,7 +66,7 @@ describe("BASE_CHORDS", () => {
 
     it("stack four notes a minor third apart", () => {
       const tetrad = tetradOf("BaseChord7dim");
-      expect(tetrad.slice(1).map((note, i) => note - tetrad[i])).toEqual([
+      expect(tetrad.slice(1).map((note, i) => note - itemAt(tetrad, i))).toEqual([
         3, 3, 3,
       ]);
     });

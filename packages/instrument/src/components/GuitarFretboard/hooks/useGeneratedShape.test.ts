@@ -6,6 +6,7 @@ import {
   setHarnessShape,
   useFretboardHarness,
 } from "#test/fretboardHarness";
+import { itemAt } from "#utils";
 import { STRINGS_CONFIG, numberOfFrets } from "../constants";
 import { useGeneratedShape } from "./useGeneratedShape";
 
@@ -44,8 +45,8 @@ describe("useGeneratedShape()", () => {
   it("should open each string on its configured note", () => {
     const { result } = renderHook(useHarnessShape);
     result.current.forEach((row, stringIndex) =>
-      expect(row[0].sharpNoteName).toBe(
-        STRINGS_CONFIG[stringIndex].firstNoteSharpNoteName,
+      expect(itemAt(row, 0).sharpNoteName).toBe(
+        itemAt(STRINGS_CONFIG, stringIndex).firstNoteSharpNoteName,
       ),
     );
   });
@@ -62,7 +63,7 @@ describe("useGeneratedShape()", () => {
     it("should anchor the open string note id to the configuration", () => {
       const { result } = renderHook(useHarnessShape);
       result.current.forEach((row, stringIndex) =>
-        expect(row[0].noteId).toBe(STRINGS_CONFIG[stringIndex].firstNoteNoteId),
+        expect(itemAt(row, 0).noteId).toBe(itemAt(STRINGS_CONFIG, stringIndex).firstNoteNoteId),
       );
     });
   });
@@ -141,8 +142,8 @@ describe("useGeneratedShape()", () => {
     it("should keep the open string note anchored", () => {
       const { result } = renderHook(useHarnessShape);
       result.current.forEach((row, stringIndex) =>
-        expect(row[0].sharpNoteName).toBe(
-          STRINGS_CONFIG[stringIndex].firstNoteSharpNoteName,
+        expect(itemAt(row, 0).sharpNoteName).toBe(
+          itemAt(STRINGS_CONFIG, stringIndex).firstNoteSharpNoteName,
         ),
       );
     });

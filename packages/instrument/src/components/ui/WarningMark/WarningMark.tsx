@@ -3,7 +3,7 @@ import * as Popover from "@radix-ui/react-popover";
 import styled, { css } from "styled-components";
 import { color, font, radius, space, zIndex } from "../tokens";
 
-const Dot = styled.span<{ $interactive?: boolean; $outline?: boolean }>`
+const Dot = styled.span<{ $interactive: boolean; $outline: boolean }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -65,7 +65,7 @@ interface WarningMarkProps extends ComponentPropsWithoutRef<"span"> {
 }
 
 export function WarningMark({
-  outline,
+  outline = false,
   message,
   children = "!",
   withPortal = true,

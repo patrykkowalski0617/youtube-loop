@@ -2,6 +2,7 @@ import { useMemo } from "react";
 
 import { DEGREES_PER_POSITION } from "#components/ChordDial/constants";
 import { useChipTints, useChordDialView } from "#components/ChordDial/hooks";
+import { itemAt } from "#utils";
 
 import { beamVariation, lampDelays, slotAngle } from "../helpers";
 
@@ -17,8 +18,8 @@ export const useChordLamps = () => {
     () =>
       chips.map(({ slot }, index) => ({
         slot,
-        delay: delays[index],
-        tint: tints[index],
+        delay: itemAt(delays, index),
+        tint: itemAt(tints, index),
         variation: beamVariation(slot),
         angle: slotAngle(slot * DEGREES_PER_POSITION),
       })),

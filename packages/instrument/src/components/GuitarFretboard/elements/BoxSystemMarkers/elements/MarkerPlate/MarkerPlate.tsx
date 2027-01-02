@@ -33,8 +33,8 @@ const SHAPE = {
 
 interface MarkerPlateProps {
   puckSlots: readonly number[];
-  ends?: readonly [number, number];
-  handles?: readonly number[];
+  ends: readonly [number, number] | undefined;
+  handles: readonly number[] | undefined;
 }
 
 export function MarkerPlate({ puckSlots, ends, handles }: MarkerPlateProps) {

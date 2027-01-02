@@ -4,6 +4,7 @@ import {
   type ScaleSemitoneTemplateDataKey,
 } from "#data";
 import { FULL_CHORD_STACK_SIZE, getChordStack } from "./getChordStack";
+import { itemAt } from "./itemAt";
 import { mod12 } from "./mod12";
 
 const templateKeys = Object.keys(
@@ -24,7 +25,7 @@ describe("getChordStack", () => {
 
     it.each(templateKeys)("%s climbs only by thirds", (key) => {
       const stack = getChordStack(templateOf(key), FULL_CHORD_STACK_SIZE);
-      const steps = stack.slice(1).map((note, i) => note - stack[i]);
+      const steps = stack.slice(1).map((note, i) => note - itemAt(stack, i));
       expect(steps.every((step) => step === 3 || step === 4)).toBe(true);
     });
 

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import type { BoxPosition } from "#data";
+import { itemAt } from "#utils";
 import { getBoxFretMarkers } from "./getBoxFretMarkers";
 
 const all: BoxPosition[] = [
@@ -17,14 +18,14 @@ describe("getBoxFretMarkers()", () => {
 
   it("should place chord names at their base frets", () => {
     const { markers } = getBoxFretMarkers(all, [], 10, NO_RANGE);
-    expect(markers[0].boxName).toBe("E");
-    expect(markers[5].boxName).toBe("A");
-    expect(markers[8].boxName).toBe("C");
+    expect(markers[0]?.boxName).toBe("E");
+    expect(markers[5]?.boxName).toBe("A");
+    expect(markers[8]?.boxName).toBe("C");
   });
 
   it("should leave frets without a chord undefined", () => {
     const { markers } = getBoxFretMarkers(all, [], 10, NO_RANGE);
-    expect(markers[1].boxName).toBeUndefined();
+    expect(itemAt(markers, 1).boxName).toBeUndefined();
   });
 
   it("should light the whole selected range as one block, spacers included", () => {
@@ -57,9 +58,9 @@ describe("getBoxFretMarkers()", () => {
       start: 5,
       end: 6,
     });
-    expect(markers[4].isInRange).toBe(false);
-    expect(markers[5].isInRange).toBe(true);
-    expect(markers[6].isInRange).toBe(false);
+    expect(markers[4]?.isInRange).toBe(false);
+    expect(markers[5]?.isInRange).toBe(true);
+    expect(markers[6]?.isInRange).toBe(false);
   });
 
   it("should prefer the in-range name over the global name at the same fret", () => {
@@ -73,7 +74,7 @@ describe("getBoxFretMarkers()", () => {
       10,
       NO_RANGE,
     );
-    expect(markers[5].boxName).toBe("A");
+    expect(markers[5]?.boxName).toBe("A");
   });
 
   it("should keep the first name when the global list repeats a fret", () => {
@@ -82,7 +83,7 @@ describe("getBoxFretMarkers()", () => {
       { boxName: "Gdup", baseFretIndex: 3 },
     ];
     const { markers } = getBoxFretMarkers(allDuplicated, [], 10, NO_RANGE);
-    expect(markers[3].boxName).toBe("G");
+    expect(markers[3]?.boxName).toBe("G");
   });
 
   it("should report nothing in range, even within bounds, for an empty list", () => {

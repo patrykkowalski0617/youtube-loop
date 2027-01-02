@@ -7,6 +7,7 @@ import {
   type UnifiedMusicKeysDataKey,
 } from "#data";
 
+import { itemAt } from "./itemAt";
 import { mod12 } from "./mod12";
 import { STRINGS_CONFIG } from "./stringsConfig";
 
@@ -28,7 +29,7 @@ export const getBaseChordPitchClasses = (
       coordinates.map(([stringIndex, fret]) =>
         mod12(
           NOTES_SHARP.indexOf(
-            STRINGS_CONFIG[stringIndex].firstNoteSharpNoteName,
+            itemAt(STRINGS_CONFIG, stringIndex).firstNoteSharpNoteName,
           ) +
             baseFretIndex +
             fret +
