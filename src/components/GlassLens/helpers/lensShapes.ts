@@ -1,5 +1,9 @@
 import { DIAL_MAX_SIZE } from "@patryk/instrument/dialFootprint";
 
+import { DISC_LIGHT, type LensLight } from "./discLight";
+import { DISC_CENTRE, DISC_RADIUS } from "./discPlate";
+import { svgUrl } from "./svgImage";
+
 export type LensShapeName = "disc" | "bar" | "tile";
 
 interface LensShape {
@@ -8,6 +12,7 @@ interface LensShape {
   bend: { red: number; green: number; blue: number };
   map: string;
   rim: string;
+  light?: LensLight;
 }
 
 const BAR_WIDTH = 1365;
@@ -19,16 +24,8 @@ const TILE_HEIGHT = 420;
 const TILE_EDGE = 32;
 const DISC_FLAT_SHARE = 0.62;
 const DISC_CLEAR_SHARE = 0.72;
-const PLATE_RADIUS_SHARE = 0.4622;
-const DISC_CENTRE = DIAL_MAX_SIZE / 2;
-const DISC_RADIUS = DIAL_MAX_SIZE * PLATE_RADIUS_SHARE;
 const NO_BEND = "rgb(128,128,0)";
 const SCREEN = ' style="mix-blend-mode:screen"';
-
-const svgUrl = (width: number, height: number, parts: string[]): string => {
-  const open = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">`;
-  return `data:image/svg+xml,${encodeURIComponent([open, ...parts, "</svg>"].join(""))}`;
-};
 
 const stop = (offset: number, color: string, opacity = 1): string =>
   `<stop offset="${offset}" stop-color="${color}" stop-opacity="${opacity}"/>`;
@@ -74,6 +71,7 @@ const discShape: LensShape = {
     radial("r", [stop(DISC_CLEAR_SHARE, "white", 0), stop(1, "white")]),
     fill("r"),
   ]),
+  light: DISC_LIGHT,
 };
 
 interface SlabSpec {
