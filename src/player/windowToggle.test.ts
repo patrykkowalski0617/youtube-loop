@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { defaultGlobalSettings, type WindowId } from "../core";
-import { panelState } from "../store";
+import { windowsState } from "../store";
 import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
@@ -30,7 +30,7 @@ describe("windows", () => {
   it("opens a window and minimizes it the second time", () => {
     toggleWindow("tempo");
     expect(modeOf("tempo")).toBe("open");
-    expect(panelState().visible).toBe(true);
+    expect(windowsState().visible).toBe(true);
     toggleWindow("tempo");
     expect(modeOf("tempo")).toBe("minimized");
   });

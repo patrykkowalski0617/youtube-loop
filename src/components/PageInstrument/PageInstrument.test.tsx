@@ -16,7 +16,7 @@ import {
   setPlayerState,
   updateSettings,
 } from "@/player";
-import { mountPanel, resetPanel, setPanelShown } from "@/store";
+import { mountWindows, resetWindows, setWindowsShown } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 
 import { PageInstrument } from "./PageInstrument";
@@ -79,8 +79,8 @@ function openInstrument(instrument: "fretboard" | "piano"): void {
 
 async function showAtFirstPoint(instrument: "fretboard" | "piano", onCommit: () => void) {
   updateSettings({ ...defaultVideoSettings(), points: POINTS });
-  mountPanel();
-  setPanelShown(true);
+  mountWindows();
+  setWindowsShown(true);
   openInstrument(instrument);
   followPoints(FIRST_TIME);
   render(
@@ -109,7 +109,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  resetPanel();
+  resetWindows();
   uninstallChromeMock();
   vi.unstubAllGlobals();
 });

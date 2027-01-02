@@ -6,7 +6,7 @@ description: How this extension's visual values are organised - colour, spacing,
 # UI values in YouTube Loop
 
 Plain CSS, no CSS-in-JS. The UI is React, and each component keeps its
-stylesheet in its folder (`src/components/Panel/Panel.css`); `src/styles/`
+stylesheet in its folder (`src/components/LoopControls/LoopControls.css`); `src/styles/`
 keeps the tokens and the few sheets shared by several components. The panel,
 the drawer and the timeline render inside shadow roots, so their stylesheets
 are listed in `src/styles/surface.css`, which goes into each root as a

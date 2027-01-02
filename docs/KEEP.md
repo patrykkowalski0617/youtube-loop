@@ -98,7 +98,7 @@ Check this list before every cleanup.
   the extension's own space shortcut down while a note is open, so the fix does
   not rest on listener ordering alone.
 - The target burst fires on a false-to-true transition held in a ref by
-  `useBurst` (`src/components/Panel/hooks`),
+  `useBurst` (`src/components/LoopControls/hooks`),
   and the first call only records the state. Firing on the value itself would
   repeat the burst on every status refresh, and firing on the first call would
   set one off just for opening the panel on a video already at its target.
@@ -168,14 +168,14 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   autohides the bar by writing `opacity` and `visibility` from its own rules, and the
   point of the class is that the progress bar and the timeline strip stay on screen
   during the drag. `src/youtube/playerControls.ts` adds the class to the player element and
-  `src/components/Panel/helpers/scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
+  `src/components/LoopControls/helpers/scrubbable.ts` removes it when the drag ends; the class lives on the player, not on
   the panel, because YouTube re-renders its own chrome but never strips an unknown class.
 - In `InstrumentDoor.css` the keyframes `ytloop-neck-up` are `ytloop-neck-down` played
   backwards, written out. Using one set with `animation-direction: reverse` would keep
   the animation's name, so a door closed while it is still opening would not start its
   closing animation from the beginning.
 - The taskbar (`is-maxed`) and the fragments window (`ytloop-flash`) get their
-  classes with `classList` from `useClassToggle` and `usePanelFlash`, so their
+  classes with `classList` from `useClassToggle` and `useWindowFlash`, so their
   `className` in React must never change or it would wipe them.
 - An open note editor is saved, not dropped, when its surface goes away
   (`finishNote(true, surface)` on unmount of the fragment list and of the

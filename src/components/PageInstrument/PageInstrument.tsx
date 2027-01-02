@@ -11,7 +11,7 @@ import {
   useWindowShown,
 } from "@/hooks";
 import { isLooping, swapInstruments } from "@/player";
-import { usePanelStore, usePreviewStore } from "@/store";
+import { usePreviewStore, useWindowsStore } from "@/store";
 
 import { BoardStage } from "./elements/BoardStage";
 import { InstrumentDoor } from "./elements/InstrumentDoor";
@@ -24,7 +24,7 @@ const MOVING_ATTRIBUTE = "data-moving";
 
 export function PageInstrument() {
   const node = useSurfaceNode(document.body, SURFACE_ID, INSTRUMENT_ID);
-  const mounted = usePanelStore((s) => s.mounted);
+  const mounted = useWindowsStore((s) => s.mounted);
   const fretboard = useWindowShown("fretboard");
   const piano = useWindowShown("piano");
   const { point, points } = usePointInForce();

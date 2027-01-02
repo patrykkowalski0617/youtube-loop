@@ -1,4 +1,4 @@
-import { ScrubField } from "@/components/Panel/elements/ScrubField";
+import { ScrubField } from "@/components/LoopControls/elements/ScrubField";
 import { CHORD_LATENCY_LIMIT_MS, CHORD_LATENCY_STEP_MS, parseDecimal } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { setChordLatency } from "@/player";

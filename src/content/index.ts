@@ -14,13 +14,13 @@ import {
 } from "../player";
 import { listenForShortcuts } from "../shortcuts";
 import {
-  autoOpenPanel,
-  mountPanel,
+  autoOpenWindows,
+  mountWindows,
   notePageChanged,
-  panelState,
-  panelStore,
-  unmountPanel,
+  unmountWindows,
   watchAccount,
+  windowsState,
+  windowsStore,
 } from "../store";
 import { isSyncConfigured, messaging, SYNC_MESSAGE, type SyncMessage } from "../sync";
 import { getVideoElement, getVideoId, isWatchPage, NAVIGATE_FINISH_EVENT } from "../youtube";
@@ -31,15 +31,15 @@ const NAVIGATION_SETTLE_MS = 300;
 
 async function init(): Promise<void> {
   if (!isWatchPage()) {
-    unmountPanel();
+    unmountWindows();
     await loadGlobal();
     return;
   }
   attachVideo();
   await loadGlobal();
-  mountPanel();
+  mountWindows();
   await loadForVideo(getVideoId());
-  autoOpenPanel(playerState().videoId, hasMarks());
+  autoOpenWindows(playerState().videoId, hasMarks());
   noteSavedChanged();
 }
 
@@ -65,8 +65,8 @@ function watchPulledData(): void {
 }
 
 function followPanel(): void {
-  setDocked(panelState().visible);
-  panelStore.subscribe(({ visible }) => {
+  setDocked(windowsState().visible);
+  windowsStore.subscribe(({ visible }) => {
     setDocked(visible);
   });
 }
@@ -83,7 +83,7 @@ function bootstrap(): void {
     notePageChanged();
     if (!isWatchPage()) return;
     if (!runtime.video?.isConnected) attachVideo();
-    if (!getVideoElement() || !panelState().mounted) setup.start();
+    if (!getVideoElement() || !windowsState().mounted) setup.start();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
   mountApp();

@@ -19,7 +19,7 @@ vi.mock("@/components", async (original) => {
     Timeline: named("timeline"),
     Drawer: named("drawer"),
     Taskbar: named("taskbar"),
-    Panel: broken,
+    LoopControls: broken,
     PageInstrument: named("instrument"),
     ChordWindow: named("dial"),
     SaveNotice: named("notice"),

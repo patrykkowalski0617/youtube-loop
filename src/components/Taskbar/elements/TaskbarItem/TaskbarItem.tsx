@@ -4,7 +4,7 @@ import { WINDOW_ICONS } from "@/components/ui";
 import { type DOCKED_IDS } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { toggleWindow } from "@/player";
-import { usePanelStore } from "@/store";
+import { useWindowsStore } from "@/store";
 
 type DockedId = (typeof DOCKED_IDS)[number];
 
@@ -16,7 +16,7 @@ interface TaskbarItemProps {
 
 export function TaskbarItem({ id, label, face }: TaskbarItemProps) {
   const t = useTranslation();
-  const active = usePanelStore((s) => s.visible);
+  const active = useWindowsStore((s) => s.visible);
   const mode = usePlayerStore((s) => s.global.windows[id].mode);
   const state = active ? mode : "closed";
   const name = t.windows.names[id];

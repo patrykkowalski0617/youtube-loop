@@ -11,7 +11,7 @@ import {
   setPlayerState,
   updateSettings,
 } from "@/player";
-import { mountPanel, resetPanel, setPanelShown } from "@/store";
+import { mountWindows, resetWindows, setWindowsShown } from "@/store";
 import { installChromeMock, uninstallChromeMock } from "@/testing/chromeMock";
 
 import { ChordWindow } from "./ChordWindow";
@@ -62,8 +62,8 @@ async function openWindow(): Promise<void> {
   setPlayerState({
     global: { ...global, windows: patchWindows(global.windows, "chord", { mode: "open" }) },
   });
-  mountPanel();
-  setPanelShown(true);
+  mountWindows();
+  setWindowsShown(true);
   followPoints(TIME);
   render(<ChordWindow />, { container });
   await waitFor(
@@ -85,7 +85,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  resetPanel();
+  resetWindows();
   setPlayerState({ playing: false });
   uninstallChromeMock();
   vi.unstubAllGlobals();

@@ -1,10 +1,10 @@
 import { type MouseEvent, useCallback, useRef, useState } from "react";
 
 import { TapeKey } from "@/components/BarTable";
-import { Transport, useBurst, useClassToggle } from "@/components/Panel";
+import { Transport, useBurst, useClassToggle } from "@/components/LoopControls";
 import { useLanguage, usePlayerStore, useTranslation, useWatchPage } from "@/hooks";
 import { atSpeedTarget } from "@/player";
-import { usePanelStore } from "@/store";
+import { useWindowsStore } from "@/store";
 
 import { BarsFlyout } from "./elements/BarsFlyout";
 import { DrawerItem } from "./elements/DrawerItem";
@@ -22,7 +22,7 @@ export function Taskbar() {
   const t = useTranslation();
   const language = useLanguage();
   const watching = useWatchPage();
-  const mounted = usePanelStore((s) => s.mounted);
+  const mounted = useWindowsStore((s) => s.mounted);
   const atTarget = usePlayerStore(atSpeedTarget);
   const ref = useRef<HTMLElement>(null);
   useClassToggle(ref, MAXED_CLASS, atTarget);

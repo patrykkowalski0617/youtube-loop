@@ -1,4 +1,4 @@
-import { Tempo } from "@/components/Panel";
+import { Tempo } from "@/components/LoopControls";
 import { WindowFrame } from "@/components/WindowFrame";
 import { useTranslation, useWindowShown } from "@/hooks";
 import { TEMPO_FLYOUT_ID } from "../../helpers";

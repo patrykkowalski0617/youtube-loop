@@ -1,16 +1,16 @@
 import { DOCKED_IDS, type WindowId, type WindowMode } from "../core";
-import { panelState, raiseWindow, setDrawerOpen, showPanelWindow } from "../store";
+import { raiseWindow, setDrawerOpen, showWindows, windowsState } from "../store";
 
 import { playerState, updateGlobal } from "./store";
 import { openBelow } from "./viewActions";
 import { setWindowMode } from "./windowActions";
 
 export function activateExtension(): void {
-  if (!panelState().visible) showPanelWindow();
+  if (!windowsState().visible) showWindows();
 }
 
 const isWindowShown = (id: WindowId): boolean =>
-  panelState().visible && playerState().global.windows[id].mode === "open";
+  windowsState().visible && playerState().global.windows[id].mode === "open";
 
 function focusWindow(id: WindowId): void {
   if (!isWindowShown(id)) {
