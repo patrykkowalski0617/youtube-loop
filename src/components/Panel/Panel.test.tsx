@@ -29,6 +29,7 @@ const VIDEO_ID = "test-video";
 const START = 10;
 const END = 20;
 const DURATION = 60;
+const FRAGMENT_SECONDS = 5;
 const TAIL_MS = 1000;
 const PANEL_FLASH_MS = 900;
 const ADDED_FLASH_MS = 1200;
@@ -168,6 +169,28 @@ describe("Panel", () => {
       vi.advanceTimersByTime(ADDED_FLASH_MS);
     });
     expect(node("ytloop-frag-add").classList.contains("is-added")).toBe(false);
+  });
+
+  it("marks five seconds from where the video is when nothing is marked", () => {
+    video.currentTime = START;
+    click("ytloop-advance");
+    expect(playerState().settings).toMatchObject({
+      start: START,
+      end: START + FRAGMENT_SECONDS,
+      fragments: [],
+    });
+  });
+
+  it("offers to save only once start and end are apart", () => {
+    const save = (): HTMLButtonElement => node("ytloop-frag-add") as HTMLButtonElement;
+    expect(save().disabled).toBe(true);
+    video.currentTime = START;
+    click("ytloop-set-start");
+    click("ytloop-set-end");
+    expect(save().disabled).toBe(true);
+    video.currentTime = END;
+    click("ytloop-set-end");
+    expect(save().disabled).toBe(false);
   });
 
   it("plays and pauses with one button that swaps its icon and label", () => {

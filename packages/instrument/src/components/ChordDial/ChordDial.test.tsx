@@ -30,6 +30,28 @@ describe("ChordDial", () => {
     expect(screen.queryByText("G7")).toBeNull();
   });
 
+  it("lets every function glow alike while nothing plays", () => {
+    const { container } = render(
+      <ChordDial musicKey="C" mode="ionian" chord={DOMINANT} />,
+    );
+
+    expect(lit(container)).toBeNull();
+    expect(container.querySelectorAll("[data-lit]")).toHaveLength(0);
+    expect(container.querySelectorAll("[data-dark]")).toHaveLength(0);
+  });
+
+  it("puts out every lamp but the played one while playing", () => {
+    const { container } = render(
+      <ChordDial musicKey="C" mode="ionian" chord={DOMINANT} playing />,
+    );
+    const lamps = container.querySelectorAll("svg g[style]");
+    const on = container.querySelectorAll("svg g[style][data-lit]");
+    const dark = container.querySelectorAll("svg g[style][data-dark]");
+
+    expect(on.length).toBeGreaterThan(0);
+    expect(dark.length).toBe(lamps.length - on.length);
+  });
+
   it("marks a scale it is not sure of", () => {
     render(
       <ChordDial musicKey="C" mode="dorian" chord={DOMINANT} certain={false} />,

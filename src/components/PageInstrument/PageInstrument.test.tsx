@@ -35,6 +35,8 @@ const RENDER_TEST_TIMEOUT_MS = 40_000;
 const FIRST_TIME = 10;
 const SECOND_TIME = 20;
 const THIRD_TIME = 30;
+const FIFTH_IN_CHORD = 2;
+const SEVENTH_IN_CHORD = 3;
 
 const chordPoint = (id: string, time: number, musicKey: string): FretPoint => ({
   id,
@@ -157,6 +159,16 @@ describe.each(["fretboard", "piano"] as const)(
     });
   },
 );
+
+describe("target notes", { timeout: RENDER_TEST_TIMEOUT_MS }, () => {
+  it("draws the proposal for a chord that has no targets chosen by hand", async () => {
+    vi.mocked(getTargetPaint).mockClear();
+    await showAtFirstPoint("fretboard", vi.fn());
+
+    const asked = vi.mocked(getTargetPaint).mock.calls.map(([, , targets]) => targets);
+    expect(asked).toContainEqual([FIFTH_IN_CHORD, SEVENTH_IN_CHORD]);
+  });
+});
 
 describe("golden rule: a swap restyles nothing it does not have to", () => {
   it.each([
