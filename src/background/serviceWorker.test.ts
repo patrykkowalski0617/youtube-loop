@@ -8,6 +8,8 @@ import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../test
 const cloud = await vi.hoisted(async () => (await import("../testing/fakeCloud")).fakeCloud());
 vi.mock("../sync/config", () => ({ isSyncConfigured: true, firebaseConfig: {} }));
 vi.mock("../sync/firebase", () => cloud.firebase);
+const google = vi.hoisted(() => ({ requestGoogleIdToken: vi.fn() }));
+vi.mock("../sync/googleAuth", () => google);
 vi.mock("../sync/firestoreVideos", () => cloud.firestoreVideos);
 
 const DEBOUNCE_MS = 1600;
@@ -42,6 +44,39 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();
   uninstallChromeMock();
+});
+
+describe("signing in and out", () => {
+  const ask = async (type: string): Promise<unknown> => {
+    const answer = vi.fn();
+    mock.emit({ type }, answer);
+    await pass(1);
+    return answer.mock.calls[0]?.[0];
+  };
+
+  it("follows the account", async () => {
+    expect(stateNow()).toMatchObject({ status: "signed-in", account: { uid: "user" } });
+    cloud.signIn(null);
+    expect(stateNow()).toMatchObject({ status: "signed-out", account: null });
+    await edit("a", 1);
+    await pass(DEBOUNCE_MS);
+    expect(cloud.pushed).toEqual([]);
+  });
+
+  it("answers once Google has answered", async () => {
+    google.requestGoogleIdToken.mockResolvedValue("token");
+    expect(await ask(SYNC_MESSAGE.signIn)).toMatchObject({ lastError: null });
+    expect(await ask(SYNC_MESSAGE.signOut)).toBeDefined();
+  });
+
+  it("says why signing in failed", async () => {
+    google.requestGoogleIdToken.mockRejectedValue(new Error("cancelled"));
+    expect(await ask(SYNC_MESSAGE.signIn)).toMatchObject({ lastError: "cancelled" });
+  });
+
+  it("does not answer a message that is not its own", async () => {
+    expect(await ask("other")).toBeUndefined();
+  });
 });
 
 describe("service worker", () => {

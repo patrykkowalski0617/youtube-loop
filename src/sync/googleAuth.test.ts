@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { buildAuthUrl, idTokenFromRedirect } from "./googleAuth";
+import { buildAuthUrl, idTokenFromRedirect, requestGoogleIdToken } from "./googleAuth";
 
 const REDIRECT_URI = "https://abcdef.chromiumapp.org/";
 const NONCE = "0123456789abcdef";
@@ -26,5 +26,35 @@ describe("idTokenFromRedirect", () => {
   it("returns null when the flow was cancelled or failed", () => {
     expect(idTokenFromRedirect(`${REDIRECT_URI}#error=access_denied`)).toBeNull();
     expect(idTokenFromRedirect(REDIRECT_URI)).toBeNull();
+  });
+});
+
+describe("requestGoogleIdToken", () => {
+  const googleAnswers = (redirect: string | undefined) => {
+    const launchWebAuthFlow = vi.fn<(details: { url: string }) => Promise<string | undefined>>(() =>
+      Promise.resolve(redirect),
+    );
+    vi.stubGlobal("chrome", {
+      identity: { getRedirectURL: () => REDIRECT_URI, launchWebAuthFlow },
+    });
+    return launchWebAuthFlow;
+  };
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("returns the token, and uses a new nonce every time", async () => {
+    const launch = googleAnswers(`${REDIRECT_URI}#id_token=abc`);
+    expect(await requestGoogleIdToken()).toBe("abc");
+    await requestGoogleIdToken();
+    const nonces = launch.mock.calls.map(([{ url }]) => new URL(url).searchParams.get("nonce"));
+    expect(nonces[0]).toMatch(/^[0-9a-f]{32}$/);
+    expect(nonces[0]).not.toBe(nonces[1]);
+  });
+
+  it.each([undefined, `${REDIRECT_URI}#error=access_denied`])("fails on %s", async (redirect) => {
+    googleAnswers(redirect);
+    await expect(requestGoogleIdToken()).rejects.toThrow("no id_token");
   });
 });
