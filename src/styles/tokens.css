@@ -130,6 +130,7 @@
     inset 2px 2px 0 color-mix(in oklab, var(--fg) 26%, transparent),
     inset -2px -2px 0 var(--shadow-cast);
   --glass-plate: var(--glass-sheen), color-mix(in oklab, var(--bg) 22%, transparent);
+  --glass-plate-solid: color-mix(in oklab, var(--bg) 94%, transparent);
   --glass-backdrop: url("#ytloop-glass-lens") blur(1px) saturate(1.3);
   --chord-dial-plate: var(--glass-plate);
   --chord-dial-plate-backdrop: var(--glass-backdrop);
@@ -388,7 +389,7 @@
 :root[data-ytloop-perf] {
   --ytloop-lite: on;
   --glass-backdrop: none;
-  --glass-plate: color-mix(in oklab, var(--bg) 94%, transparent);
+  --glass-plate: var(--glass-plate-solid);
   --glow-under: 0 0 0 0;
   --instrument-mark-glow-near: 0px;
   --instrument-mark-glow-far: 0px;
