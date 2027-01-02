@@ -191,13 +191,13 @@
   color: var(--fg);
 }
 
-.ytloop-window .ytloop-icon-btn svg,
-.ytloop-window .ytloop-now svg,
 .ytloop-window .ytloop-lap:disabled {
   opacity: var(--disabled-opacity);
   cursor: default;
 }
 
+.ytloop-window .ytloop-icon-btn svg,
+.ytloop-window .ytloop-now svg,
 .ytloop-window .ytloop-advance svg,
 .ytloop-window .ytloop-lap svg,
 .ytloop-window .ytloop-fragment-remove svg {
