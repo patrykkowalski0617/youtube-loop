@@ -8,6 +8,7 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
     environment: "node",
+    pool: "vmThreads",
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],

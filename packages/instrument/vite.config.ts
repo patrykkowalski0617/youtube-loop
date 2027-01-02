@@ -5,6 +5,7 @@ const DOM_TESTS = ["src/**/*.test.tsx", "src/**/use*.test.ts"];
 export default defineConfig({
   test: {
     globals: true,
+    pool: "vmThreads",
     projects: [
       {
         extends: true,

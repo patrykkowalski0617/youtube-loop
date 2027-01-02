@@ -10,11 +10,12 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 
 - `npm run dev` — Vite dev server with extension HMR; load `dist/` unpacked.
 - `npm run build` — production build into `dist/` plus `release/youtube-loop-<version>.zip`.
-- `npm run check` — structure + typecheck + lint (JS and CSS) + format check + dead code (knip) + tests. Must pass before any commit.
+- `npm run check` — structure + typecheck + lint (JS and CSS) + format check + dead code (knip) + all tests, two steps at a time (`scripts/check.mjs`). Must pass before any commit.
+- `npm run check:quick` — the same static checks, but only the tests related to uncommitted changes. For use while working, never instead of the full check.
 - `npm run structure` — `scripts/checkStructure.mjs`: file and folder naming, hooks only in `hooks/`, component folder shape.
 - `npm run deadcode` — knip in production mode: unused files, exports and dependencies. An export used only by its test is marked `/** @internal */`.
 - `npm run css:compare -- <before.css> <after.css>` — `scripts/compareCss.mjs`: fails if a build lost or gained a rule, or reordered two rules that compete for the same element and property. Run it on the built stylesheet whenever CSS moves.
-- `npm test` — Vitest once; `npm run test:watch` for watch mode.
+- `npm test` — Vitest once for both suites (`test:app`, `test:instrument`), in the `vmThreads` pool: as isolated as separate processes and about four times faster; `npm run test:watch` for watch mode.
 
 ## Layout
 

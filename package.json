@@ -19,14 +19,19 @@
     "lint:fix": "eslint . --fix",
     "lint:css:fix": "stylelint \"src/**/*.css\" --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "test": "vitest run && vitest run --root packages/instrument",
+    "format:check": "prettier --check . --cache --cache-strategy content",
+    "test": "npm run test:app && npm run test:instrument",
+    "test:app": "vitest run",
+    "test:instrument": "vitest run --root packages/instrument",
+    "test:app:changed": "vitest run --changed",
+    "test:instrument:changed": "vitest run --root packages/instrument --changed",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "structure": "node scripts/checkStructure.mjs",
     "deadcode": "node scripts/deadcode.mjs",
     "css:compare": "node scripts/compareCss.mjs",
-    "check": "npm run structure && npm run typecheck && npm run lint && npm run lint:css && npm run format:check && npm run deadcode && npm test"
+    "check": "node scripts/check.mjs",
+    "check:quick": "node scripts/check.mjs --quick"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
