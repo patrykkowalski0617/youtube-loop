@@ -15,6 +15,7 @@ export interface NoteLayerState {
   paint: Paint;
   range: SegmentRange;
   activeNoteIds: ReadonlySet<string>;
+  hoverNoteId: string | null;
 }
 
 export const useNoteLayer = (): NoteLayerState => {
@@ -24,15 +25,14 @@ export const useNoteLayer = (): NoteLayerState => {
   const { unifiedMusicKeysDataKey: musicKey } = useFretboardShape();
   const {
     paint,
-    hoverNoteId: activeHoverNoteId,
-    lockedNoteIds: activeLockedNoteIds,
+    hoverNoteId,
+    lockedNoteIds,
   } = useFretboardMarks();
 
-  const activeNoteIds = useMemo(() => {
-    const ids = new Set<string>(activeLockedNoteIds);
-    if (activeHoverNoteId) ids.add(activeHoverNoteId);
-    return ids;
-  }, [activeHoverNoteId, activeLockedNoteIds]);
+  const activeNoteIds = useMemo(
+    () => new Set<string>(lockedNoteIds),
+    [lockedNoteIds],
+  );
 
   const context = useMemo<NoteLayerContext>(
     () => ({
@@ -45,5 +45,5 @@ export const useNoteLayer = (): NoteLayerState => {
     [isPlaying, showIntervals, editable, shapeHidden, musicKey],
   );
 
-  return { context, paint, range, activeNoteIds };
+  return { context, paint, range, activeNoteIds, hoverNoteId };
 };

@@ -30,6 +30,8 @@ export function Piano(props: PianoProps): JSX.Element {
                   key={model.noteId}
                   model={model}
                   events={props.noteEditing ? (props.events ?? null) : null}
+                  isHovered={props.hoverNoteId === model.noteId}
+                  onHover={props.onNoteHover}
                 />
               ))}
             </S.Keys>

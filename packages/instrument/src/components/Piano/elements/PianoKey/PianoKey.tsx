@@ -1,6 +1,7 @@
 import { memo } from "react";
 
 import { NoteLabel } from "#components/ui/NoteLabel";
+import { PitchRing } from "#components/ui/PitchRing";
 
 import type { PianoEvents, PianoKeyModel } from "../../types";
 import { usePianoKeyPress } from "./usePianoKeyPress";
@@ -10,9 +11,11 @@ import * as S from "./parts";
 interface PianoKeyProps {
   model: PianoKeyModel;
   events: PianoEvents | null;
+  isHovered: boolean;
+  onHover: ((noteId: string | null) => void) | undefined;
 }
 
-function PianoKeyInner({ model, events }: PianoKeyProps) {
+function PianoKeyInner({ model, events, isHovered, onHover }: PianoKeyProps) {
   const {
     noteId,
     keyName,
@@ -24,7 +27,9 @@ function PianoKeyInner({ model, events }: PianoKeyProps) {
     isAvoidNote,
     isCandidate,
     paint,
+    noteName,
   } = model;
+  const shownLabel = label ?? (isHovered ? noteName : null);
   const isGhost = !isShapeNote && (isKeyNote || paint !== null);
   const press = usePianoKeyPress(model, events);
 
@@ -34,10 +39,12 @@ function PianoKeyInner({ model, events }: PianoKeyProps) {
       $keyName={keyName}
       data-note={noteId}
       data-chord={isChordNote || undefined}
+      onPointerEnter={() => onHover?.(noteId)}
+      onPointerLeave={() => onHover?.(null)}
     >
       <S.Key $isWhite={isWhite} $keyName={keyName} />
       {isChordNote && <S.Marker $isWhite={isWhite} />}
-      {(label !== null || isCandidate) && (
+      {(shownLabel !== null || isCandidate) && (
         <S.Chip
           $isWhite={isWhite}
           $isKeyNote={isKeyNote}
@@ -47,16 +54,17 @@ function PianoKeyInner({ model, events }: PianoKeyProps) {
           $isPressable={events !== null}
           {...press}
         >
-          {label !== null && (
+          {shownLabel !== null && (
             <NoteLabel
               isVisible
               variant="fretboard"
-              noteLabel={label}
+              noteLabel={shownLabel}
               isGhostNote={isGhost}
               isAvoidNote={isAvoidNote}
               paint={paint}
             />
           )}
+          {isHovered && <PitchRing />}
         </S.Chip>
       )}
     </S.KeyWrapper>
@@ -65,6 +73,8 @@ function PianoKeyInner({ model, events }: PianoKeyProps) {
 
 const arePropsEqual = (prev: PianoKeyProps, next: PianoKeyProps): boolean =>
   prev.events === next.events &&
+  prev.isHovered === next.isHovered &&
+  prev.onHover === next.onHover &&
   (Object.keys(next.model) as (keyof PianoKeyModel)[]).every(
     (field) => prev.model[field] === next.model[field],
   );

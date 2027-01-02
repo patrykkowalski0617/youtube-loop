@@ -18,7 +18,13 @@
 }
 
 #ytloop-drawer .ytloop-setting-glyph {
+  display: inline-flex;
   color: var(--fg-faint);
+}
+
+#ytloop-drawer .ytloop-setting-glyph svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
 }
 
 #ytloop-drawer .ytloop-setting-label {

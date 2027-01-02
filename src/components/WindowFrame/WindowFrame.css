@@ -113,3 +113,13 @@
   font-size: var(--text-body);
   cursor: pointer;
 }
+
+.ytloop-window .ytloop-window-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.ytloop-window .ytloop-window-icon svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}

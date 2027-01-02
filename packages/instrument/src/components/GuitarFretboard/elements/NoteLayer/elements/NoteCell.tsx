@@ -3,6 +3,7 @@ import { memo } from "react";
 import type { CellPaint } from "#components/GuitarFretboard/types";
 
 import { NoteLabel } from "#components/ui/NoteLabel";
+import { PitchRing } from "#components/ui/PitchRing";
 
 import { combinePaint } from "#components/GuitarFretboard/helpers/combinePaint";
 import { sameShapeCell } from "#components/GuitarFretboard/helpers/generateShapeGrid";
@@ -22,6 +23,7 @@ interface NoteCellProps {
   bufferPaint: CellPaint | null;
   isInRange: boolean;
   isActive: boolean;
+  isHovered: boolean;
 }
 
 function NoteCellInner({
@@ -35,6 +37,7 @@ function NoteCellInner({
   bufferPaint,
   isInRange,
   isActive,
+  isHovered,
 }: NoteCellProps) {
   const shownPaint = combinePaint(paint, bufferPaint);
   const {
@@ -52,6 +55,7 @@ function NoteCellInner({
     paint: shownPaint,
     isInRange,
     isActive,
+    isHovered,
     isVisibleString,
     isHiddenFingering,
     isPlayableChordCell,
@@ -97,6 +101,7 @@ function NoteCellInner({
             isStill={context.shapeHidden}
           />
         )}
+        {isHovered && <PitchRing />}
       </S.NoteFret>
     </C.FretWrapper>
   );
@@ -112,6 +117,7 @@ const arePropsEqual = (prev: NoteCellProps, next: NoteCellProps): boolean =>
   prev.bufferPaint === next.bufferPaint &&
   prev.isInRange === next.isInRange &&
   prev.isActive === next.isActive &&
+  prev.isHovered === next.isHovered &&
   sameShapeCell(prev.noteObject, next.noteObject);
 
 export const NoteCell = memo(NoteCellInner, arePropsEqual);

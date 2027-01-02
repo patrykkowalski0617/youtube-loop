@@ -3,6 +3,7 @@ import { panelState, raiseWindow, setDrawerOpen, showPanelWindow } from "../stor
 
 import { setWindowMode } from "./actions";
 import { playerState, updateGlobal } from "./store";
+import { openBelow } from "./viewActions";
 
 export function activateExtension(): void {
   if (!panelState().visible) showPanelWindow();
@@ -12,7 +13,10 @@ const isWindowShown = (id: WindowId): boolean =>
   panelState().visible && playerState().global.windows[id].mode === "open";
 
 function focusWindow(id: WindowId): void {
-  if (!isWindowShown(id)) setWindowMode(id, "open");
+  if (!isWindowShown(id)) {
+    openBelow(id);
+    setWindowMode(id, "open");
+  }
   raiseWindow(id);
   activateExtension();
 }

@@ -27,6 +27,8 @@ export interface PianoProps {
   targetState?: PianoState;
   noteEditing?: boolean;
   events?: PianoEvents | undefined;
+  hoverNoteId?: string | null;
+  onNoteHover?: (noteId: string | null) => void;
 }
 
 export interface PianoKeyModel {
@@ -41,4 +43,5 @@ export interface PianoKeyModel {
   isAvoidNote: boolean;
   isCandidate: boolean;
   paint: CellPaint | null;
+  noteName: string;
 }

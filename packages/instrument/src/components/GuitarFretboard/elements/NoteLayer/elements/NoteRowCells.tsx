@@ -19,6 +19,7 @@ interface NoteRowCellsProps {
   bufferPaint: Paint;
   range: SegmentRange;
   activeNoteIds: ReadonlySet<string>;
+  hoverNoteId: string | null;
   playableChordCellKeys: ReadonlySet<string>;
   duplicateNoteId: string | null;
   hiddenFingeringKeys: ReadonlySet<string>;
@@ -33,6 +34,7 @@ function NoteRowCellsInner({
   bufferPaint,
   range,
   activeNoteIds,
+  hoverNoteId,
   playableChordCellKeys,
   duplicateNoteId,
   hiddenFingeringKeys,
@@ -44,7 +46,9 @@ function NoteRowCellsInner({
 
         const isInRange = fretIndex >= range.start && fretIndex < range.end;
 
-        if (context.isPlaying && !isInRange)
+        const isHovered = noteObject.noteId === hoverNoteId;
+
+        if (context.isPlaying && !isInRange && !isHovered)
           return (
             <C.FretWrapper
               key={cellKey}
@@ -80,6 +84,7 @@ function NoteRowCellsInner({
             bufferPaint={bufferPaint.get(cellKey) ?? null}
             isInRange={isInRange}
             isActive={activeNoteIds.has(noteObject.noteId)}
+            isHovered={isHovered}
           />
         );
       })}

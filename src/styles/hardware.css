@@ -1,5 +1,6 @@
 .ytloop-window,
 #ytloop-taskbar,
+#ytloop-taskbar .ytloop-task-menu,
 .ytloop-drawer,
 #ytloop-drawer .ytloop-lang-menu,
 .ytloop-window .ytloop-bars-fix {
@@ -10,6 +11,7 @@
 
 .ytloop-window,
 #ytloop-taskbar,
+#ytloop-taskbar .ytloop-task-menu,
 #ytloop-drawer .ytloop-lang-menu,
 .ytloop-window .ytloop-bars-fix {
   box-shadow: var(--elevation-floating);

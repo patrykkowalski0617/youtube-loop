@@ -112,3 +112,37 @@ export function arrangeDocked(items: readonly DockItem[], room: DockRoom): DockS
   }
   return spots;
 }
+
+function isCrowded(items: readonly DockItem[], room: DockRoom): boolean {
+  const spots = arrangeDocked(items, room);
+  const boxes = items.map((item, at) => ({ ...item, ...(spots[at] ?? { left: 0, lift: 0 }) }));
+  return boxes.some(
+    (box, at) =>
+      box.lift + box.height > room.height ||
+      boxes
+        .slice(at + 1)
+        .some(
+          (other) =>
+            box.left < other.left + other.width &&
+            other.left < box.left + box.width &&
+            box.lift < other.lift + other.height &&
+            other.lift < box.lift + box.height,
+        ),
+  );
+}
+
+export function yieldingToFit<Id>(
+  items: readonly (DockItem & { id: Id })[],
+  room: DockRoom,
+  yields: readonly Id[],
+): Id[] {
+  const gone: Id[] = [];
+  let kept = items;
+  for (const id of yields) {
+    if (!isCrowded(kept, room)) break;
+    if (!kept.some((item) => item.id === id)) continue;
+    gone.push(id);
+    kept = kept.filter((item) => item.id !== id);
+  }
+  return gone;
+}

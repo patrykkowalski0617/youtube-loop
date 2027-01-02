@@ -123,8 +123,8 @@ export interface GlobalSettings {
   tail: number;
   lang: string | null;
   windows: WindowLayout;
-  lastInstrument: WindowId;
-  instruments: WindowId[];
+  instrumentOrder: WindowId[];
+  view: WindowId[];
   sweptWindows: WindowId[];
   showIntervals: boolean;
   fragmentListOpen: boolean;

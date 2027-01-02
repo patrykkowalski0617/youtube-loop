@@ -1,23 +1,32 @@
 .ytloop-door {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
+  position: relative;
+  box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
+  pointer-events: auto;
+}
+
+.ytloop-door[data-swappable] {
+  cursor: grab;
+}
+
+.ytloop-door[data-dragging] {
+  z-index: var(--z-over-masthead);
+  cursor: grabbing;
+  user-select: none;
 }
 
 .ytloop-door:not([data-leaving]) {
   z-index: var(--z-raised);
 }
 
-.ytloop-door[data-instrument="fretboard"] {
+.ytloop-door[data-instrument="fretboard"][data-place="top"] {
   margin-top: calc(-1 * (var(--fretboard-wood-inset) + var(--fretboard-numbers-height)));
 }
 
 @media (min-width: 1024px) {
-  .ytloop-door[data-instrument="fretboard"] {
+  .ytloop-door[data-instrument="fretboard"][data-place="top"] {
     margin-top: calc(-1 * var(--fretboard-wood-inset));
   }
 }

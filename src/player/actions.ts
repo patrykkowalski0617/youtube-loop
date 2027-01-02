@@ -12,7 +12,6 @@ import {
   followingSegment,
   type Fragment,
   type FretRange,
-  INSTRUMENT_IDS,
   isMarkedSegment,
   keptTags,
   normalizeTagName,
@@ -284,7 +283,6 @@ function applyStoredLanguage(): void {
 function updateWindow(id: WindowId, patch: Partial<WindowPrefs>): void {
   const { windows } = playerState().global;
   updateGlobal({ windows: patchWindows(windows, id, patch) });
-  if (patch.mode === "open" && INSTRUMENT_IDS.includes(id)) updateGlobal({ lastInstrument: id });
 }
 
 export function setWindowMode(id: WindowId, mode: WindowMode): void {

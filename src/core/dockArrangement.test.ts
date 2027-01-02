@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { arrangeDocked, type DockItem } from "./dockArrangement";
+import { arrangeDocked, type DockItem, yieldingToFit } from "./dockArrangement";
 
 const ROOM = { width: 1200, height: 700, edge: 16, gap: 8 };
 const HEIGHT = 200;
@@ -52,5 +52,22 @@ describe("arrangeDocked", () => {
   it("keeps a raised window on the screen", () => {
     const items = [item(300, 700, 600), item(900, 700)];
     expect(arrangeDocked(items, ROOM)[1]?.lift).toBe(ROOM.height - HEIGHT);
+  });
+});
+
+describe("yieldingToFit", () => {
+  const items = ["keep", "wheel"].map((id) => ({ id, centre: 500, width: 600, height: 300 }));
+  const room = { width: 1000, edge: 16, gap: 8, height: 700 };
+
+  it("gives nothing up while the windows can be stacked", () => {
+    expect(yieldingToFit(items, room, ["wheel", "keep"])).toEqual([]);
+  });
+
+  it("gives windows up in the stated order until the rest fit", () => {
+    expect(yieldingToFit(items, { ...room, height: 400 }, ["wheel", "keep"])).toEqual(["wheel"]);
+    expect(yieldingToFit(items, { ...room, height: 200 }, ["wheel", "keep"])).toEqual([
+      "wheel",
+      "keep",
+    ]);
   });
 });

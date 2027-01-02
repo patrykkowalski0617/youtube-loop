@@ -39,6 +39,7 @@ const state = (overrides: Partial<NoteCellState> = {}): NoteCellState => ({
   paint: null,
   isInRange: true,
   isActive: false,
+  isHovered: false,
   isVisibleString: true,
   isHiddenFingering: false,
   isPlayableChordCell: false,
@@ -343,4 +344,37 @@ describe("noteCellDisplay — the chord-only bead, where the shape is hidden", (
     expect(display.isGhostNote).toBe(false);
   });
 
+});
+
+describe("noteCellDisplay under the pointer of a pitch", () => {
+  const outside = cell({ isShapeNote: false, isInKeyTonality: false });
+
+  it("draws the capsule where the neck shows none", () => {
+    const display = noteCellDisplay(
+      outside,
+      context({ showIntervals: true }),
+      state({ isHovered: true, isInRange: false }),
+    );
+
+    expect(display.isRendered).toBe(true);
+    expect(display.isNoteLabelRendered).toBe(true);
+    expect(display.isNoteLabelVisible).toBe(true);
+    expect(display.noteLabel).toBe("C");
+  });
+
+  it("leaves a capsule that is already there as it is", () => {
+    const resting = noteCellDisplay(
+      cell(),
+      context({ showIntervals: true }),
+      state(),
+    );
+
+    expect(
+      noteCellDisplay(
+        cell(),
+        context({ showIntervals: true }),
+        state({ isHovered: true }),
+      ),
+    ).toEqual(resting);
+  });
 });

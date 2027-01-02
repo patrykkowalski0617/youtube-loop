@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 
 import { getPianoKeys } from "./helpers";
 import { DEFAULT_FIRST_NOTE_ID, DEFAULT_NUMBER_OF_KEYS } from "./constants";
@@ -64,5 +64,33 @@ describe("Piano redraws", { timeout: 30_000 }, () => {
 
     expect(changed.length).toBeGreaterThan(0);
     expect(redrawn).toBe(changed.length);
+  });
+});
+
+describe("Piano pitch under the pointer", { timeout: 30_000 }, () => {
+  const silent = keysOf(STATE).find((key) => key.label === null)!;
+  const keyOf = (container: HTMLElement) =>
+    container.querySelector(`[data-note="${silent.noteId}"]`)!;
+
+  it("reports the key the pointer is on", () => {
+    const onNoteHover = vi.fn();
+    const view = render(<Piano state={STATE} onNoteHover={onNoteHover} />);
+
+    fireEvent.pointerEnter(keyOf(view.container));
+    fireEvent.pointerLeave(keyOf(view.container));
+
+    expect(onNoteHover.mock.calls).toEqual([[silent.noteId], [null]]);
+  });
+
+  it("names and rings the hovered key, and draws no other again", () => {
+    const view = render(<Piano state={STATE} />);
+
+    const redrawn = redrawnBy(() =>
+      view.rerender(<Piano state={STATE} hoverNoteId={silent.noteId} />),
+    );
+
+    expect(redrawn).toBe(1);
+    expect(keyOf(view.container).textContent).toBe(silent.noteName);
+    expect(view.container.querySelectorAll("[data-pitch-ring]")).toHaveLength(1);
   });
 });
