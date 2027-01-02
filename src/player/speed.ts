@@ -40,6 +40,11 @@ export function releaseSpeed(): void {
   setVideoRate(runtime.externalSpeed);
 }
 
+export function applySpeedIfEnabled(): void {
+  resetSpeed();
+  if (isLooping(playerState())) applySpeed();
+}
+
 export function applySpeedMode(): void {
   if (!isLooping(playerState())) {
     resetSpeed();

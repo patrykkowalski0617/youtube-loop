@@ -5,15 +5,13 @@ import {
   SCRUB_BEFORE_START_TOLERANCE_SECONDS,
 } from "../core";
 
+import { playVideo, requestPlayState } from "./playState";
 import { followPoints } from "./pointTracking";
 import { abandonPass, addGap, completeRep, practiceTick } from "./practice";
-import { armReps, countPass, repsSpent } from "./reps";
-import { NEUTRAL_SPEED, type PlayState, runtime } from "./runtime";
-import { applySpeed, resetSpeed, stepSpeed } from "./speed";
+import { countPass, repsSpent } from "./reps";
+import { NEUTRAL_SPEED, runtime } from "./runtime";
+import { applySpeed, stepSpeed } from "./speed";
 import { isLooping, playerState, speedActive } from "./store";
-
-const ENFORCE_PLAY_STATE_TRIES = 6;
-const ENFORCE_PLAY_STATE_INTERVAL_MS = 40;
 
 const segmentStart = (): number => playerState().settings.start ?? 0;
 
@@ -34,17 +32,13 @@ export function cancelTail(): void {
   runtime.inTail = false;
 }
 
-function playVideo(video: HTMLVideoElement): void {
-  video.play().catch(() => undefined);
-}
-
 export function seekToStart(): void {
   if (!runtime.video) return;
   runtime.video.currentTime = segmentStart();
   resetLoopRate();
 }
 
-function restartLoop(): void {
+export function restartLoop(): void {
   const { video } = runtime;
   const { settings } = playerState();
   if (!video) return;
@@ -58,78 +52,10 @@ function restartLoop(): void {
   if (video.paused) playVideo(video);
 }
 
-function enforceDesiredState(): void {
-  let tries = 0;
-  const enforce = (): void => {
-    const { video, desiredPlayState } = runtime;
-    if (!video || desiredPlayState == null) return;
-    if (desiredPlayState === "pause" && !video.paused) video.pause();
-    if (desiredPlayState === "play" && video.paused) playVideo(video);
-    if (++tries < ENFORCE_PLAY_STATE_TRIES) setTimeout(enforce, ENFORCE_PLAY_STATE_INTERVAL_MS);
-    else runtime.desiredPlayState = null;
-  };
-  enforce();
-}
-
-function requestPlayState(next: PlayState): void {
-  runtime.desiredPlayState = next;
-  enforceDesiredState();
-}
-
-const atLoopEnd = (video: HTMLVideoElement): boolean => {
+export const atLoopEnd = (video: HTMLVideoElement): boolean => {
   const { end } = playerState().settings;
   return end != null && video.currentTime >= end - LOOP_END_TOLERANCE_SECONDS;
 };
-
-/** @internal */
-export function stopPlayback(): void {
-  if (!runtime.video) return;
-  cancelTail();
-  requestPlayState("pause");
-}
-
-export function restartSpentRun(): void {
-  const { video } = runtime;
-  if (!video || !isLooping(playerState()) || !repsSpent()) return;
-  resetSpeed();
-  armReps();
-  if (speedActive()) applySpeed();
-  if (atLoopEnd(video)) seekToStart();
-}
-
-/** @internal */
-export function resumePlayback(): void {
-  const { video } = runtime;
-  if (!video) return;
-  cancelTail();
-  restartSpentRun();
-  if (isLooping(playerState()) && atLoopEnd(video)) restartLoop();
-  requestPlayState("play");
-}
-
-export function playFromStart(): void {
-  if (!runtime.video) return;
-  cancelTail();
-  resetSpeed();
-  armReps();
-  if (isLooping(playerState()) && speedActive()) applySpeed();
-  seekToStart();
-  requestPlayState("play");
-}
-
-export function togglePlayback(): void {
-  const { video } = runtime;
-  if (!video) return;
-  if (video.paused) resumePlayback();
-  else stopPlayback();
-}
-
-export function toggleLoopPlayback(): void {
-  const { video } = runtime;
-  if (!video) return;
-  if (video.paused) playFromStart();
-  else stopPlayback();
-}
 
 function completeLoopPass(): void {
   const { video } = runtime;

@@ -1,7 +1,7 @@
 import { beginDrag, boxOf, type Grab, isDragHandle, placeAt, viewportBox } from "@/components/ui";
 import { WINDOW_GRIP_SELECTOR } from "@/components/WindowHead";
 import { clampToBox, fromPanelSpot, type Point, toPanelSpot, type WindowId } from "@/core";
-import { moveWindow, persistWindows, playerState } from "@/player";
+import { moveWindow, persistGlobal, playerState } from "@/player";
 
 import { boxWithoutExtension } from "./extension";
 
@@ -53,6 +53,6 @@ export function beginWindowDrag(id: WindowId, node: HTMLElement, grab: Grab): ()
       else placeAt(node, point);
       moveWindow(id, docks ? null : spot);
     },
-    onDrop: persistWindows,
+    onDrop: persistGlobal,
   });
 }

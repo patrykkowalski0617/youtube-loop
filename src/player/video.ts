@@ -1,7 +1,8 @@
 import { knownDuration } from "../core";
 import { getVideoElement } from "../youtube";
 
-import { onTimeUpdate, restartSpentRun } from "./loop";
+import { onTimeUpdate } from "./loop";
+import { restartSpentRun } from "./playback";
 import { followPoints } from "./pointTracking";
 import { markPaused, markResumed } from "./practice";
 import { runtime } from "./runtime";

@@ -1,41 +1,38 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { defaultGlobalSettings, defaultVideoSettings } from "../core";
-import { GLOBAL_SETTINGS_KEY } from "../storage";
+import { DEFAULT_TAIL_SECONDS, defaultGlobalSettings, defaultVideoSettings } from "../core";
+import { GLOBAL_SETTINGS_KEY, TAGS_KEY, videoSettingsKey, videoStatsKey } from "../storage";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
-import { type FakeVideo, playFakeVideo } from "../testing/fakeVideo";
+import { playFakeVideo } from "../testing/fakeVideo";
 import { flushAsync } from "../testing/flush";
 
 import {
-  loopRange,
-  moveWindow,
-  persistWindows,
+  loadGlobal,
   setAppLanguage,
   setChordLatency,
-  setDocked,
-  setLoopReps,
   setNeckRange,
   setPerformanceMode,
   setSharedRange,
   setShowIntervals,
-  setSpeedMode,
+  setTail,
   setTargetsAhead,
   setVideoOff,
-  setWindowMode,
-  unloadFragment,
-} from "./actions";
+} from "./globalActions";
 import { NEUTRAL_SPEED, runtime } from "./runtime";
-import { playerState, setPlayerState, updateSettings } from "./store";
+import { playerState, setPlayerState } from "./store";
 
-const SLOW = 0.5;
+const VIDEO_ID = "video";
+const PLAYED_SECONDS = 30;
+const NEGATIVE = -1;
+const TAIL = 3;
+const CLEAN_TAG = "Blues";
 
 let mock: ChromeMock;
-let video: FakeVideo;
 
 beforeEach(() => {
   mock = installChromeMock();
-  video = playFakeVideo({ paused: false, currentTime: 50 });
+  playFakeVideo({ paused: false, currentTime: 50 });
   runtime.appliedSpeed = null;
   runtime.externalSpeed = NEUTRAL_SPEED;
   setPlayerState({
@@ -84,62 +81,37 @@ describe("settings shared by all videos", () => {
     expect(playerState().global.chordLatency).toBe(defaultGlobalSettings().chordLatency);
   });
 
-  it("store a window's place only once it is let go", async () => {
-    setWindowMode("piano", "open");
+  it("keep a valid gap and fall back to the default for a negative one", async () => {
+    setTail(TAIL);
+    expect(playerState().global.tail).toBe(TAIL);
+    setTail(NEGATIVE);
+    expect(playerState().global.tail).toBe(DEFAULT_TAIL_SECONDS);
     await flushAsync();
-    moveWindow("piano", { x: 0.3, y: 0.4 });
-    await flushAsync();
-    const stored = ["windows", "piano", "spot"];
-    expect(mock.store[GLOBAL_SETTINGS_KEY]).toHaveProperty(stored, null);
-    persistWindows();
-    await flushAsync();
-    expect(mock.store[GLOBAL_SETTINGS_KEY]).toHaveProperty(stored, { x: 0.3, y: 0.4 });
+    expect(mock.store[GLOBAL_SETTINGS_KEY]).toMatchObject({ tail: DEFAULT_TAIL_SECONDS });
   });
 });
 
-describe("the loop", () => {
-  it("loops a range from its start, unless the video is already inside", () => {
-    loopRange(10, 20);
-    expect(playerState().settings).toMatchObject({ start: 10, end: 20, enabled: true });
-    expect(video.currentTime).toBe(10);
-    video.currentTime = 15;
-    loopRange(12, 20);
-    expect(video.currentTime).toBe(15);
+describe("loadGlobal", () => {
+  beforeEach(() => {
+    installChromeMock({
+      [videoSettingsKey(VIDEO_ID)]: { ...defaultVideoSettings(), start: 1, end: 2 },
+      [videoStatsKey(VIDEO_ID)]: { seconds: PLAYED_SECONDS },
+      [GLOBAL_SETTINGS_KEY]: { ...defaultGlobalSettings(), tail: TAIL },
+      [TAGS_KEY]: [{ name: CLEAN_TAG, hue: 0 }],
+    });
+    setPlayerState({ videoId: null });
+    runtime.video = null;
+    setPlayerState({ settings: defaultVideoSettings() });
   });
 
-  it("forgets the range when its fragment is unloaded", () => {
-    loopRange(10, 20);
-    unloadFragment();
-    expect(playerState().settings).toMatchObject({ start: null, end: null, enabled: false });
+  afterEach(() => {
+    setPlayerState({ videoId: null, tags: [], global: defaultGlobalSettings() });
+    uninstallChromeMock();
   });
 
-  it("gives the video its own speed back while the panel is put away", () => {
-    updateSettings({ constEnabled: true, constSpeed: SLOW });
-    loopRange(10, 20);
-    expect(video.playbackRate).toBe(SLOW);
-    setDocked(false);
-    expect(video.playbackRate).toBe(NEUTRAL_SPEED);
-    setDocked(true);
-    expect(video.playbackRate).toBe(SLOW);
-  });
-});
-
-describe("repetitions", () => {
-  it("keep the count from before a tempo ramp", () => {
-    setLoopReps(5);
-    setPlayerState({ repsLeft: 3 });
-    setSpeedMode("ramp");
-    expect(playerState().repsLeft).not.toBe(3);
-    setSpeedMode("off");
-    expect(playerState().repsLeft).toBe(3);
-  });
-
-  it("are never fewer than the ramp needs to reach its tempo", () => {
-    updateSettings({ speedStart: 0.5, speedTarget: 1, speedStep: 0.1 });
-    setSpeedMode("ramp");
-    setLoopReps(1);
-    expect(playerState().repsLeft).toBeGreaterThanOrEqual(5);
-    setLoopReps(50);
-    expect(playerState().repsLeft).toBe(50);
+  it("loads the global settings and the tag registry", async () => {
+    await loadGlobal();
+    expect(playerState().global.tail).toBe(TAIL);
+    expect(playerState().tags.map((tag) => tag.name)).toEqual([CLEAN_TAG]);
   });
 });

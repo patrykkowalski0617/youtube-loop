@@ -47,6 +47,13 @@ export interface BeatGrid {
   heard?: HeardMark;
 }
 
+export interface Marks {
+  fragments: Fragment[];
+  points: FretPoint[];
+  grid: BeatGrid | null;
+  rowStarts: number[];
+}
+
 export interface Tag {
   name: string;
   hue: number;

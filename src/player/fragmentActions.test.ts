@@ -14,10 +14,10 @@ import { selectedGroup, selectGroup } from "../store";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
-import { loadForVideo } from "./actions";
 import { mergeFragments, removeFragment, saveCurrent, setFragmentComment } from "./fragmentActions";
 import { canRedoMarks, canUndoMarks, redoMarks, undoMarks } from "./marks";
 import { playerState, setPlayerState, updateSettings } from "./store";
+import { loadForVideo } from "./videoLoading";
 
 const VIDEO_ID = "video";
 const OTHER_VIDEO_ID = "another";

@@ -11,12 +11,12 @@ import {
   type History,
   isRampAtTarget,
   isSameRange,
+  type Marks,
   type Tag,
   type VideoSettings,
   type VideoStats,
 } from "../core";
 
-import type { Marks } from "./marks";
 import { NEUTRAL_SPEED } from "./runtime";
 
 export type BeatFailure = "reload" | "stalled" | "tooLong" | "ad" | "noChords" | "failed";

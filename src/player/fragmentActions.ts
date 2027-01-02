@@ -8,7 +8,7 @@ import {
 } from "../core";
 import { clearSelection } from "../store";
 
-import { loopRange } from "./actions";
+import { loopRange } from "./loopActions";
 import { commitMarks } from "./marks";
 import { playerState } from "./store";
 

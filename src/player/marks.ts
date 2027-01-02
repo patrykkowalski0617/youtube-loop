@@ -1,26 +1,10 @@
-import {
-  type BeatGrid,
-  canRedo,
-  canUndo,
-  type Fragment,
-  type FretPoint,
-  recorded,
-  redone,
-  undone,
-} from "../core";
+import { canRedo, canUndo, type FretPoint, type Marks, recorded, redone, undone } from "../core";
 import { saveInBackground } from "../storage";
 
-import { persistToSaved } from "./actions";
 import { followPoints, forgetReachedPoint } from "./pointTracking";
-import { runtime } from "./runtime";
+import { videoTime } from "./runtime";
+import { persistToSaved } from "./savedActions";
 import { playerState, setPlayerState, updateSettings } from "./store";
-
-export interface Marks {
-  fragments: Fragment[];
-  points: FretPoint[];
-  grid: BeatGrid | null;
-  rowStarts: number[];
-}
 
 const currentMarks = (): Marks => {
   const { fragments, points, grid } = playerState().settings;
@@ -42,7 +26,7 @@ function applyMarks({ rowStarts, ...next }: Marks, createSaved: boolean): void {
   saveInBackground(persistToSaved({ ...next }, createSaved));
   if (timingOf(next.points) === before) return;
   forgetReachedPoint();
-  followPoints(runtime.video?.currentTime ?? null);
+  followPoints(videoTime());
 }
 
 export function commitMarks(patch: Partial<Marks>, createSaved: boolean): void {

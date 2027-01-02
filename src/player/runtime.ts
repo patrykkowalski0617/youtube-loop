@@ -27,3 +27,5 @@ export const runtime: Runtime = {
   soughtTime: null,
   listening: false,
 };
+
+export const videoTime = (): number | null => runtime.video?.currentTime ?? null;

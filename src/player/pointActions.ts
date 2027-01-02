@@ -10,8 +10,8 @@ import {
   withPointState,
 } from "../core";
 
-import { setEnabled } from "./actions";
 import { cancelTail } from "./loop";
+import { setEnabled } from "./loopActions";
 import { commitMarks, undoMarks } from "./marks";
 import { showPoint } from "./pointTracking";
 import { runtime } from "./runtime";

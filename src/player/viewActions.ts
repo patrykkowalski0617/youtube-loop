@@ -1,7 +1,8 @@
 import { INSTRUMENT_IDS, lowered, toggledView, type WindowId } from "../core";
 
-import { persistGlobal, setWindowMode } from "./actions";
+import { persistGlobal } from "./saving";
 import { playerState, updateGlobal } from "./store";
+import { setWindowMode } from "./windowActions";
 
 export function openBelow(id: WindowId): void {
   if (!INSTRUMENT_IDS.includes(id)) return;

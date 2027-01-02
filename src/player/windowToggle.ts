@@ -1,9 +1,9 @@
 import { DOCKED_IDS, type WindowId, type WindowMode } from "../core";
 import { panelState, raiseWindow, setDrawerOpen, showPanelWindow } from "../store";
 
-import { setWindowMode } from "./actions";
 import { playerState, updateGlobal } from "./store";
 import { openBelow } from "./viewActions";
+import { setWindowMode } from "./windowActions";
 
 export function activateExtension(): void {
   if (!panelState().visible) showPanelWindow();

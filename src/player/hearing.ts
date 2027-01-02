@@ -2,11 +2,11 @@ import { analyzeAudio, capturedAudio, type HeardSong } from "../audio";
 import { hearingPaceOf, unlessStopped } from "../core";
 import { isAdShowing } from "../youtube";
 
-import { persistGlobal } from "./actions";
 import { loadWholeAudio } from "./beatListening";
 import { startProgress } from "./progress";
 import { showPulse } from "./pulse";
 import { runtime } from "./runtime";
+import { persistGlobal } from "./saving";
 import {
   type BeatFailure,
   type BeatTask,

@@ -1,5 +1,5 @@
 import { arrangeDocked, DOCKED_IDS, type WindowId, yieldingToFit } from "@/core";
-import { moveWindow, persistWindows, playerState, setWindowMode } from "@/player";
+import { moveWindow, persistGlobal, playerState, setWindowMode } from "@/player";
 
 import { extensionWidth } from "./extension";
 
@@ -60,7 +60,7 @@ const topInstrumentBottom = (): number =>
 
 export function arrangeWindows(): void {
   for (const id of DOCKED_IDS) moveWindow(id, null);
-  persistWindows();
+  persistGlobal();
   const { docked, room, baseline } = measure();
   const height = window.innerHeight - baseline - Math.max(EDGE_PX, topInstrumentBottom() + GAP_PX);
   for (const id of yieldingToFit(docked, { ...room, height }, YIELD_ORDER)) {

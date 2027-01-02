@@ -1,7 +1,7 @@
 import { type Choice } from "@/components/Segmented";
 import { CHART_RANGES } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
-import { undoLastRecord } from "@/player";
+import { undoLastRep } from "@/player";
 import { type StatsScope, updateDrawer, useDrawerStore } from "@/store";
 import { Segmented } from "../Segmented";
 
@@ -41,7 +41,7 @@ export function StatsTab() {
         <button
           className="ytloop-undo-record"
           title={t.practice.undoRepTitle}
-          onClick={undoLastRecord}
+          onClick={undoLastRep}
         >
           {t.practice.undoRep}
         </button>
