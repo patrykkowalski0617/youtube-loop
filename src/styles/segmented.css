@@ -51,9 +51,13 @@
   outline: 2px solid var(--accent-ring);
 }
 
+:is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar) .ytloop-segmented-btn:disabled {
+  cursor: default;
+}
+
 @media (hover: hover) {
   :is(.ytloop-window, #ytloop-drawer, #ytloop-taskbar)
-    .ytloop-segmented-btn:not(.selected, :has(input:checked)):hover {
+    .ytloop-segmented-btn:not(.selected, :disabled, :has(input:checked)):hover {
     background: var(--state-hover);
     color: var(--fg);
   }

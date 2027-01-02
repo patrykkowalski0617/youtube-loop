@@ -1,12 +1,13 @@
 import {
-  type Activations,
   ANALYZE_DONE,
   ANALYZE_PROGRESS,
+  ANALYZE_PULSE,
   ANALYZE_READY,
   ANALYZE_REQUEST,
   ANALYZER_PATH,
   type AnalyzeRequest,
   type AnalyzerMessage,
+  type HeardSong,
   TAP_REPLY,
   TAP_REQUEST,
   type TapReply,
@@ -40,7 +41,8 @@ export function analyzeAudio(
   bytes: ArrayBuffer,
   duration: number,
   onProgress: (fraction: number) => void,
-): Promise<Activations> {
+  onPulse: (pulse: Uint8Array) => void,
+): Promise<HeardSong> {
   const url = chrome.runtime.getURL(ANALYZER_PATH);
   const origin = new URL(url).origin;
   const frame = document.createElement("iframe");
@@ -70,9 +72,10 @@ export function analyzeAudio(
         const request: AnalyzeRequest = { type: ANALYZE_REQUEST, bytes, duration };
         frame.contentWindow?.postMessage(request, origin, [bytes]);
       } else if (message.type === ANALYZE_PROGRESS) onProgress(message.fraction);
+      else if (message.type === ANALYZE_PULSE) onPulse(message.pulse);
       else if (message.type === ANALYZE_DONE) {
         finish();
-        resolve({ beat: message.beat, downbeat: message.downbeat });
+        resolve(message.result);
       } else {
         finish();
         reject(new Error(message.message));

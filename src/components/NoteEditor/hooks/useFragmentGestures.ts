@@ -3,7 +3,7 @@ import { type MouseEvent } from "react";
 import { type Fragment } from "@/core";
 import { useLoopedGroup, useTranslation } from "@/hooks";
 import { type NoteSurface, startEditing } from "@/store";
-import { loadAlone, rightClickTitle, selectUpTo } from "../helpers";
+import { loadAlone, rightClickTitle, selectUpTo, toggleAlone } from "../helpers";
 
 interface FragmentGestures {
   title: string;
@@ -26,7 +26,7 @@ export function useFragmentGestures(fragment: Fragment, surface: NoteSurface): F
     title: rightTitle ? `${noteTitle} · ${rightTitle}` : noteTitle,
     onClick: (e) => {
       swallow(e);
-      loadAlone(fragment);
+      if (e.detail <= 1) toggleAlone(fragment);
     },
     onContextMenu: (e) => {
       swallow(e);
@@ -34,6 +34,7 @@ export function useFragmentGestures(fragment: Fragment, surface: NoteSurface): F
     },
     onDoubleClick: (e) => {
       swallow(e);
+      loadAlone(fragment);
       startEditing(fragment.id, fragment.comment, surface);
     },
   };

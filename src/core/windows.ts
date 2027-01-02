@@ -1,19 +1,10 @@
 import { normalizeSpotValue, type PanelSpot } from "./panelPosition";
 
-export const WINDOW_IDS = [
-  "fragments",
-  "fretboard",
-  "piano",
-  "tempo",
-  "beat",
-  "chord",
-  "shape",
-] as const;
+export const WINDOW_IDS = ["fragments", "fretboard", "piano", "tempo", "bars", "chord"] as const;
 
 export type WindowId = (typeof WINDOW_IDS)[number];
-export const DOCKED_IDS = ["fragments", "fretboard", "piano", "tempo", "beat"] as const;
-export const PICKER_IDS: readonly WindowId[] = ["chord", "shape"];
-export const TASK_ITEM_IDS = ["fragments", "fretboard", "piano"] as const;
+export const DOCKED_IDS = ["fragments", "fretboard", "piano", "chord", "tempo", "bars"] as const;
+export const TASK_ITEM_IDS = ["fretboard", "piano", "chord"] as const;
 
 export type WindowMode = "open" | "minimized" | "closed";
 
@@ -25,6 +16,16 @@ export interface WindowPrefs {
 export type WindowLayout = Record<WindowId, WindowPrefs>;
 
 export const INSTRUMENT_IDS: readonly WindowId[] = ["fretboard", "piano"];
+
+export function normalizeInstruments(raw: unknown): WindowId[] {
+  const chosen = Array.isArray(raw) ? INSTRUMENT_IDS.filter((id) => raw.includes(id)) : [];
+  return chosen.length ? chosen : [...INSTRUMENT_IDS];
+}
+
+export function toggledInstrument(chosen: WindowId[], id: WindowId): WindowId[] {
+  if (!chosen.includes(id)) return normalizeInstruments([...chosen, id]);
+  return chosen.length > 1 ? chosen.filter((other) => other !== id) : chosen;
+}
 
 export function patchWindows(
   windows: WindowLayout,
@@ -48,9 +49,8 @@ export const defaultWindows = (): WindowLayout => ({
   fretboard: prefs("open"),
   piano: prefs("closed"),
   tempo: prefs("closed"),
-  beat: prefs("closed"),
+  bars: prefs("closed"),
   chord: prefs("closed"),
-  shape: prefs("closed"),
 });
 
 type Loose = Record<string, unknown>;

@@ -1,13 +1,11 @@
 import { findShortcut, type KeyPress, type ShortcutAction } from "../core";
 import {
-  addPointAndPick,
   playerState,
   redoMarks,
   runtime,
   saveCurrent,
   setEndFromVideo,
   setStartFromVideo,
-  tapBeat,
   toggleEnabled,
   toggleLoopPlayback,
   undoMarks,
@@ -23,8 +21,6 @@ const SHORTCUT_HANDLERS: Record<ShortcutAction, () => void> = {
   addFragment: saveCurrent,
   setStart: setStartFromVideo,
   setEnd: setEndFromVideo,
-  addPoint: addPointAndPick,
-  tapBeat,
   undo: undoMarks,
   redo: redoMarks,
 };

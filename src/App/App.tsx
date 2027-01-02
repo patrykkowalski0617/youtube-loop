@@ -4,12 +4,16 @@ import {
   PageInstrument,
   Panel,
   ProgressMarkers,
-  ShapeWindow,
   Taskbar,
+  TestPanel,
   Timeline,
 } from "@/components";
+import { usePerformanceAttribute } from "@/hooks";
+
+const IS_TEST_BUILD = import.meta.env.VITE_TEST_PANEL === "on";
 
 export function App() {
+  usePerformanceAttribute();
   return (
     <>
       <ProgressMarkers />
@@ -19,7 +23,7 @@ export function App() {
       <Panel />
       <PageInstrument />
       <ChordWindow />
-      <ShapeWindow />
+      {IS_TEST_BUILD ? <TestPanel /> : null}
     </>
   );
 }

@@ -1,11 +1,12 @@
 import { useRef } from "react";
 
+import { TapeKey } from "@/components/BarTable";
 import { Transport, useBurst, useClassToggle } from "@/components/Panel";
 import { useLanguage, usePlayerStore, useTranslation, useWatchPage } from "@/hooks";
 import { atSpeedTarget } from "@/player";
 import { usePanelStore } from "@/store";
 
-import { BeatFlyout } from "./elements/BeatFlyout";
+import { BarsFlyout } from "./elements/BarsFlyout";
 import { DrawerItem } from "./elements/DrawerItem";
 import { HistoryControls } from "./elements/HistoryControls";
 import { TaskbarItem } from "./elements/TaskbarItem";
@@ -26,6 +27,9 @@ export function Taskbar() {
   useClassToggle(ref, MAXED_CLASS, atTarget);
   useBurst(ref, atTarget);
   useTaskbarClearance(ref);
+  const listening = usePlayerStore(
+    (s) => s.beatTask.kind === "working" && s.global.windows.bars.mode === "minimized",
+  );
   const onVideo = watching && mounted;
   return (
     <>
@@ -35,7 +39,8 @@ export function Taskbar() {
             <Transport />
             <div className="ytloop-task-group">
               <TempoControl />
-              <TaskbarItem id="beat" />
+              <TaskbarItem id="fragments" />
+              <TaskbarItem id="bars" face={listening ? <TapeKey /> : undefined} />
               <WindowControls />
             </div>
           </>
@@ -48,7 +53,7 @@ export function Taskbar() {
         {onVideo ? <HistoryControls /> : null}
       </nav>
       {onVideo ? <TempoFlyout /> : null}
-      {onVideo ? <BeatFlyout /> : null}
+      {onVideo ? <BarsFlyout /> : null}
     </>
   );
 }

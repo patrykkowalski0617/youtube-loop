@@ -14,13 +14,8 @@ const POINT_LANDING_GAP_SECONDS = POINT_MIN_GAP_SECONDS + TIME_ROUNDING_STEP;
 
 const byTime = (a: FretPoint, b: FretPoint): number => a.time - b.time;
 
-export const pointNear = (list: FretPoint[], time: number): FretPoint | null =>
+const pointNear = (list: FretPoint[], time: number): FretPoint | null =>
   list.find((p) => Math.abs(p.time - time) < POINT_MIN_GAP_SECONDS) ?? null;
-
-export function withPoint(list: FretPoint[], time: number): FretPoint[] {
-  if (pointNear(list, time)) return list;
-  return [...list, { id: newId(ID_PREFIX), time, state: null }].sort(byTime);
-}
 
 export const withoutPoint = (list: FretPoint[], id: string): FretPoint[] =>
   list.filter((p) => p.id !== id);
@@ -46,6 +41,9 @@ export function withPointMoved(list: FretPoint[], id: string, time: number): Fre
 export const pointAt = (list: FretPoint[], time: number): FretPoint | null =>
   list.filter((p) => p.time <= time + SAME_TIME_EPSILON).at(-1) ?? null;
 
+export const pointAhead = (list: FretPoint[], time: number): FretPoint | null =>
+  list.find((p) => p.time > time + SAME_TIME_EPSILON) ?? null;
+
 export function withPointState(list: FretPoint[], id: string, state: FretboardState): FretPoint[] {
   const point = list.find((p) => p.id === id);
   if (!point || JSON.stringify(point.state) === JSON.stringify(state)) return list;
@@ -66,7 +64,7 @@ function normalizeShape(raw: unknown): ShapeChoice | null {
   return typeof shapeKey === "string" && typeof offset === "number" ? { shapeKey, offset } : null;
 }
 
-function normalizeRange(raw: unknown): FretRange | null {
+export function normalizeRange(raw: unknown): FretRange | null {
   if (!isObject(raw)) return null;
   const { start, end } = raw as Loose<FretRange>;
   return typeof start === "number" && typeof end === "number" ? { start, end } : null;
@@ -101,16 +99,11 @@ export function normalizePoints(raw: unknown): FretPoint[] {
   return raw
     .filter(isObject)
     .flatMap((item) => {
-      const { id, time, state } = item as Loose<FretPoint>;
+      const { id, time, state, ...extras } = item as Loose<FretPoint>;
+      const heard = normalizeNumbers(extras.heard);
       if (typeof time !== "number" || !Number.isFinite(time)) return [];
       const pointId = typeof id === "string" ? id : newId(ID_PREFIX);
-      return [{ id: pointId, time, state: normalizeState(state) }];
+      return [{ id: pointId, time, state: normalizeState(state), ...(heard && { heard }) }];
     })
     .sort(byTime);
 }
-
-export const keyInForce = (points: FretPoint[], index: number): string | null =>
-  points
-    .slice(0, index + 1)
-    .filter((p) => p.state)
-    .at(-1)?.state?.musicKey ?? null;

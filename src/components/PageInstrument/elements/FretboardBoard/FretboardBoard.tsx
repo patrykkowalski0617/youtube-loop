@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 
 import {
   createFretboardController,
@@ -8,12 +8,10 @@ import {
 } from "@patryk/instrument/fretboard";
 import { type TargetChoice } from "@patryk/instrument/theory";
 
-import { GlassLens } from "@/components/GlassLens";
-import { PackageSurface } from "@/components/PackageSurface";
 import { boardStateOf, FULL_NECK } from "@/components/PackageSurface";
 import { type FretboardState, type FretPoint } from "@/core";
 import { useLanguage, usePlayerStore } from "@/hooks";
-import { setPointState } from "@/player";
+import { setNeckRange, setPointState } from "@/player";
 import { useBoardEditing } from "../../hooks";
 
 import { useDraggedRange } from "./hooks";
@@ -21,26 +19,38 @@ import { useDraggedRange } from "./hooks";
 interface FretboardBoardProps {
   point: FretPoint | null;
   preview: FretboardState | null;
+  framed: FretPoint | null;
   targets: TargetChoice;
 }
 
-export function FretboardBoard({ point, preview, targets }: FretboardBoardProps) {
+export const FretboardBoard = memo(function FretboardBoard({
+  point,
+  preview,
+  framed,
+  targets,
+}: FretboardBoardProps) {
   const language = useLanguage();
   const showIntervals = usePlayerStore((s) => s.global.showIntervals);
   const [controller] = useState(createFretboardController);
   const state = preview ?? point?.state ?? null;
   const board = boardStateOf(state);
-  const shownRange = state?.range ?? FULL_NECK;
-  const paint = getTargetPaint(board, shownRange, targets);
-  const editing = useBoardEditing(point, preview);
+  const sharedRange = usePlayerStore((s) => s.global.sharedRange);
+  const neckRange = usePlayerStore((s) => s.global.neckRange);
+  const shownRange = (sharedRange ? neckRange : state?.range) ?? FULL_NECK;
+  const framedBoard = boardStateOf(preview ?? framed?.state ?? null);
+  const paint = getTargetPaint(framedBoard, shownRange, targets);
+  const editing = useBoardEditing(point, preview, framed, targets);
   const { draft, drag } = useDraggedRange(point?.id ?? null, (range) => {
+    if (sharedRange) {
+      setNeckRange(range);
+      return true;
+    }
     if (!point || !state) return false;
     setPointState(point.id, { ...state, range });
     return true;
   });
   return (
-    <PackageSurface>
-      <GlassLens shape="bar" />
+    <>
       <GuitarFretboard
         controller={controller}
         state={board}
@@ -59,6 +69,6 @@ export function FretboardBoard({ point, preview, targets }: FretboardBoardProps)
           ...editing,
         }}
       />
-    </PackageSurface>
+    </>
   );
-}
+});

@@ -52,6 +52,10 @@ export const TOP_TAGS_MAX = 6;
 export const HOURS_PER_DAY = 24;
 export const WEEK_DAYS = 7;
 export const PERCENT = 100;
+export const DEFAULT_HEARING_PACE = 0.8;
 export const MS_PER_SECOND = 1000;
 export const MS_PER_MINUTE = 60 * MS_PER_SECOND;
 export const MS_PER_DAY = 24 * 3600 * 1000;
+
+export const CHORD_LATENCY_LIMIT_MS = 1000;
+export const CHORD_LATENCY_STEP_MS = 10;

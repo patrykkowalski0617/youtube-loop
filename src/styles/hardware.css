@@ -1,7 +1,8 @@
 .ytloop-window,
 #ytloop-taskbar,
 .ytloop-drawer,
-#ytloop-drawer .ytloop-lang-menu {
+#ytloop-drawer .ytloop-lang-menu,
+.ytloop-window .ytloop-bars-fix {
   border: 1px solid;
   border-color: var(--chassis-rim);
   background: var(--chassis);
@@ -9,7 +10,8 @@
 
 .ytloop-window,
 #ytloop-taskbar,
-#ytloop-drawer .ytloop-lang-menu {
+#ytloop-drawer .ytloop-lang-menu,
+.ytloop-window .ytloop-bars-fix {
   box-shadow: var(--elevation-floating);
 }
 
@@ -30,7 +32,8 @@
 #ytloop-drawer .ytloop-shortcut-key,
 .ytloop-tag-add,
 .ytloop-tag-option,
-#ytloop-drawer .ytloop-drawer-sort select {
+#ytloop-drawer .ytloop-drawer-sort select,
+.ytloop-window .ytloop-bars-choice select {
   border: 1px solid;
   border-color: var(--edge-raised);
   background: var(--key);
@@ -39,7 +42,9 @@
 
 .ytloop-window .ytloop-mark,
 .ytloop-window .ytloop-field input,
-.ytloop-window .ytloop-beat-readout,
+.ytloop-window .ytloop-search-readout,
+.ytloop-window .ytloop-tape-deck,
+.ytloop-window .ytloop-tape-counter,
 #ytloop-drawer .ytloop-drawer-search,
 .ytloop-tag-input,
 #ytloop-drawer .ytloop-chart-track,
@@ -75,7 +80,8 @@
 #ytloop-drawer .ytloop-shortcut-key,
 .ytloop-tag-add,
 .ytloop-tag-option,
-#ytloop-drawer .ytloop-drawer-sort select {
+#ytloop-drawer .ytloop-drawer-sort select,
+.ytloop-window .ytloop-bars-choice select {
   transition:
     box-shadow var(--duration-base) var(--ease-out),
     filter var(--duration-base) var(--ease-out),
@@ -97,7 +103,8 @@
   #ytloop-drawer .ytloop-shortcut-key:not(:disabled):hover,
   .ytloop-tag-add:not(:disabled):hover,
   .ytloop-tag-option:not(:disabled):hover,
-  #ytloop-drawer .ytloop-drawer-sort select:not(:disabled):hover {
+  #ytloop-drawer .ytloop-drawer-sort select:not(:disabled):hover,
+  .ytloop-window .ytloop-bars-choice select:not(:disabled):hover {
     filter: brightness(var(--hover-light));
   }
 }
@@ -115,7 +122,8 @@
 #ytloop-drawer .ytloop-shortcut-key:not(:disabled):active,
 .ytloop-tag-add:not(:disabled):active,
 .ytloop-tag-option:not(:disabled):active,
-#ytloop-drawer .ytloop-drawer-sort select:not(:disabled):active {
+#ytloop-drawer .ytloop-drawer-sort select:not(:disabled):active,
+.ytloop-window .ytloop-bars-choice select:not(:disabled):active {
   box-shadow: var(--elevation-key-down);
   filter: brightness(var(--press-light));
 }
@@ -129,7 +137,7 @@
 }
 
 .ytloop-window .ytloop-field input,
-.ytloop-window .ytloop-beat-readout,
+.ytloop-window .ytloop-search-readout,
 .ytloop-window .ytloop-readout {
   color: var(--display-ink);
 }
@@ -183,4 +191,26 @@
   --elevation-key: var(--graphite-elevation);
   --elevation-key-down: var(--graphite-elevation-down);
   --fg-muted: var(--fg);
+}
+
+.ytloop-window .ytloop-bars-fix .ytloop-icon-btn[aria-pressed="true"] {
+  border-color: var(--edge-sunken);
+  box-shadow: var(--elevation-key-down);
+  filter: brightness(var(--press-light));
+}
+
+.ytloop-window .ytloop-tape-deck {
+  border-color: var(--edge-raised);
+  background: var(--tape-face);
+  box-shadow: var(--elevation-floating);
+}
+
+.ytloop-window .ytloop-tape-deck .ytloop-tape-counter {
+  border: 1px solid var(--tape-neon-off);
+  background: var(--c-black);
+}
+
+.ytloop-window .ytloop-tape-roller {
+  background: var(--tape-tyre);
+  box-shadow: var(--tape-roller-cast);
 }

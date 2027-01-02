@@ -2,7 +2,7 @@
   position: absolute;
   z-index: var(--z-timeline);
   height: calc(var(--ytloop-lanes, 1) * (var(--timeline-bar) + var(--timeline-lane-gap)));
-  margin-bottom: var(--timeline-offset);
+  margin-bottom: calc(var(--timeline-offset) + var(--ytloop-name-rows, 0) * var(--point-name-row));
   pointer-events: none;
 }
 
@@ -190,6 +190,27 @@
   }
 }
 
+#ytloop-timeline .ytloop-timeline-time {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: 0 2px 8px var(--shadow-cast);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#ytloop-timeline .ytloop-timeline-time.is-raised {
+  bottom: calc(100% + var(--control-height-icon) + var(--space-2));
+}
+
 #ytloop-timeline .ytloop-timeline-bar.is-draft {
   border: 1px dashed var(--timeline-draft-line);
   background: var(--timeline-draft-fill);
@@ -202,7 +223,7 @@
 
 #ytloop-timeline .ytloop-beat-ticks {
   position: absolute;
-  top: calc(100% + var(--point-drop));
+  top: calc(100% + var(--point-drop) + var(--ytloop-name-rows, 0) * var(--point-name-row));
   left: 0;
   width: 100%;
   height: var(--point-hit);
@@ -220,7 +241,7 @@
 
 #ytloop-timeline .ytloop-point-slot {
   position: absolute;
-  top: calc(100% + var(--point-drop));
+  top: calc(100% + var(--point-drop) + var(--ytloop-name-rows, 0) * var(--point-name-row));
   width: var(--point-hit);
   height: var(--point-hit);
   translate: -50% 0;
@@ -248,6 +269,22 @@
 
 #ytloop-timeline .ytloop-point.is-dragging {
   cursor: grabbing;
+}
+
+#ytloop-timeline .ytloop-point-name {
+  position: absolute;
+  bottom: calc(100% + var(--ytloop-name-row, 0) * var(--point-name-row));
+  color: var(--timeline-fill-hover);
+  font-family: var(--font);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-bold);
+  line-height: var(--point-name-row);
+  white-space: nowrap;
+  text-shadow:
+    0 0 2px var(--timeline-outline),
+    0 0 2px var(--timeline-outline),
+    0 0 3px var(--timeline-shade);
+  pointer-events: none;
 }
 
 #ytloop-timeline .ytloop-point-time {

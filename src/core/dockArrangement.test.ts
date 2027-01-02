@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 
 import { arrangeDocked, type DockItem } from "./dockArrangement";
 
-const ROOM = { width: 1200, edge: 16, gap: 8 };
+const ROOM = { width: 1200, height: 700, edge: 16, gap: 8 };
+const HEIGHT = 200;
+
+const item = (centre: number, width: number, height = HEIGHT): DockItem => ({
+  centre,
+  width,
+  height,
+});
+
+const leftsOf = (items: DockItem[]): number[] => arrangeDocked(items, ROOM).map((s) => s.left);
 
 const overlaps = (items: DockItem[], lefts: number[]): boolean =>
   items.some((item, i) =>
@@ -15,35 +24,33 @@ const overlaps = (items: DockItem[], lefts: number[]): boolean =>
 
 describe("arrangeDocked", () => {
   it("centres a lone window over its key", () => {
-    expect(arrangeDocked([{ centre: 600, width: 400 }], ROOM)).toEqual([400]);
+    expect(leftsOf([item(600, 400)])).toEqual([400]);
   });
 
   it("pushes two crowded windows apart to both sides", () => {
-    const items = [
-      { centre: 620, width: 300 },
-      { centre: 580, width: 300 },
-    ];
-    const [right = 0, left = 0] = arrangeDocked(items, ROOM);
+    const items = [item(620, 300), item(580, 300)];
+    const [right = 0, left = 0] = leftsOf(items);
     expect(right - left).toBe(308);
     expect((left + right + 300) / 2).toBe(600);
   });
 
   it("gives way inwards at the edge of the screen", () => {
-    const items = [
-      { centre: 100, width: 400 },
-      { centre: 250, width: 350 },
-      { centre: 300, width: 300 },
-    ];
-    const lefts = arrangeDocked(items, ROOM);
+    const items = [item(100, 400), item(250, 350), item(300, 300)];
+    const lefts = leftsOf(items);
     expect(lefts[0]).toBe(16);
     expect(overlaps(items, lefts)).toBe(false);
   });
 
-  it("lets them overlap when the screen cannot hold them all", () => {
-    const items = [
-      { centre: 300, width: 700 },
-      { centre: 900, width: 700 },
-    ];
-    expect(arrangeDocked(items, ROOM)).toEqual([16, 484]);
+  it("puts what does not fit beside on top, resting on what is under it", () => {
+    const items = [item(300, 700, 300), item(900, 700)];
+    expect(arrangeDocked(items, ROOM)).toEqual([
+      { left: 16, lift: 0 },
+      { left: 484, lift: 308 },
+    ]);
+  });
+
+  it("keeps a raised window on the screen", () => {
+    const items = [item(300, 700, 600), item(900, 700)];
+    expect(arrangeDocked(items, ROOM)[1]?.lift).toBe(ROOM.height - HEIGHT);
   });
 });

@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, extname, join, relative, sep } from "node:path";
 
 const ROOT = "src";
@@ -6,6 +6,13 @@ const COMPONENTS = join(ROOT, "components");
 const STORE = join(ROOT, "store");
 const GROUP_FOLDERS = new Set([COMPONENTS, join(COMPONENTS, "ui")]);
 const COMPANION_FOLDERS = new Set(["elements", "hooks", "helpers"]);
+const SHARED_PARTS = [
+  {
+    owner: join(COMPONENTS, "WindowHead"),
+    parts: /\b(?:CLOSE_SVG|MINIMIZE_SVG|ytloop-(?:brand|minimize))(?![\w-])/,
+    definedIn: join(COMPONENTS, "ui", "icons.ts"),
+  },
+];
 const PASCAL = /^[A-Z][A-Za-z0-9]*$/;
 const CAMEL = /^[a-z][A-Za-z0-9]*$/;
 const HOOK = /^use[A-Z][A-Za-z0-9]*$/;
@@ -80,6 +87,15 @@ function checkComponentFolder(dir, entries) {
     report(dir, "a child component folder lives under elements/");
 }
 
+function checkSharedParts(path) {
+  if (isTest(path) || ![".ts", ".tsx", ".css"].includes(extname(path))) return;
+  for (const { owner, parts, definedIn } of SHARED_PARTS) {
+    if (path === definedIn || path.startsWith(owner + sep)) continue;
+    const copied = readFileSync(path, "utf8").match(parts);
+    if (copied) report(path, `${copied[0]} belongs to ${basename(owner)}, use that component`);
+  }
+}
+
 function walk(dir) {
   const entries = readdirSync(dir);
   if (insideComponents(dir)) checkComponentFolder(dir, entries);
@@ -93,6 +109,7 @@ function walk(dir) {
     }
     checkHookPlacement(path);
     checkCompanionContent(path);
+    checkSharedParts(path);
     if (isComponentFile(path) && !insideComponents(path) && segments(path)[0] !== "App")
       report(path, "components live under src/components or src/App");
   }

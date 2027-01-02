@@ -3,11 +3,10 @@ import { TIME_DECIMALS } from "./constants";
 import { steadyFrames } from "./steadyTempo";
 import { type BeatGrid } from "./types";
 
-export const ACTIVATION_FPS = 50;
+const ACTIVATION_FPS = 50;
 const MIN_PERIOD = 15;
 const MAX_PERIOD = 100;
-const FREE_RANGE = [0.75, 1.35] as const;
-const HINTED_RANGE = [0.87, 1.15] as const;
+const PERIOD_RANGE = [0.75, 1.35] as const;
 const TEMPO_STIFFNESS = 100;
 const ON_BEAT_SHARE = 16;
 const PROBABILITY_FLOOR = 1e-4;
@@ -158,14 +157,9 @@ const barOf = (strengths: number[]): Bar =>
     barPhase(strengths, COMMON_BAR),
   );
 
-export function trackBeats(
-  beat: Float32Array,
-  downbeat: Float32Array,
-  hintedPeriodSeconds: number | null = null,
-): BeatGrid | null {
+export function trackBeats(beat: Float32Array, downbeat: Float32Array): BeatGrid | null {
   if (beat.length < MAX_PERIOD) return null;
-  const hinted = hintedPeriodSeconds === null ? null : hintedPeriodSeconds * ACTIVATION_FPS;
-  const space = stateSpace(hinted ?? dominantPeriod(beat), hinted ? HINTED_RANGE : FREE_RANGE);
+  const space = stateSpace(dominantPeriod(beat), PERIOD_RANGE);
   const tracked = beatFrames(beat, space).map((frame) => peakNear(beat, frame));
   const frames = steadyFrames(beat, tracked) ?? tracked;
   const strengths = frames.map((frame) => peakValue(downbeat, Math.round(frame)));

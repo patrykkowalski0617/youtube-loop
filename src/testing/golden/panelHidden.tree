@@ -2,11 +2,11 @@
   <header class="ytloop-head" id="ytloop-drag">
     <span class="ytloop-brand">
       "Fragments"
-      <span class="ytloop-aside-count" id="ytloop-frag-count">
+      <span class="ytloop-title-note" id="ytloop-frag-count">
         "0"
       </span>
     </span>
-    <button aria-label="Minimize: Fragments" class="ytloop-minimize" title="Minimize: Fragments">
+    <button aria-label="Minimize: Fragments" class="ytloop-minimize" title="Minimize: Fragments" type="button">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M6 17h12v2H6z" fill="currentColor" />
       </svg>
@@ -31,12 +31,12 @@
         </button>
       </div>
     </div>
-    <button aria-label="Start 1 second before the end and move the end 5 seconds later" class="ytloop-advance" disabled id="ytloop-advance" title="Start 1 second before the end and move the end 5 seconds later">
+    <button aria-label="Mark the next 5 seconds, or 5 seconds from here when nothing is marked" class="ytloop-advance" id="ytloop-advance" title="Mark the next 5 seconds, or 5 seconds from here when nothing is marked">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z" fill="currentColor" />
       </svg>
     </button>
-    <button aria-label="Save the video, with the marked fragment if there is one" class="ytloop-lap" id="ytloop-frag-add" title="Save the video, with the marked fragment if there is one">
+    <button aria-label="Save the video, with the marked fragment if there is one" class="ytloop-lap" disabled id="ytloop-frag-add" title="Save the video, with the marked fragment if there is one">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z" fill="currentColor" />
       </svg>
@@ -93,16 +93,6 @@
         "1.00×"
       </span>
     </button>
-    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="beat" title="Beat">
-      <span aria-hidden="true">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <path d="M9.2 3h5.6l3.7 18h-13zm1.6 2-2.2 11h6.8l-.9-4.6-2.7 3.5-1.4-1.1 3.5-4.5-.8-4.3zM8.2 18l-.2 1h8l-.2-1z" fill="currentColor" />
-        </svg>
-      </span>
-      <span class="ytloop-task-label">
-        "Beat"
-      </span>
-    </button>
     <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="fragments" title="Fragments">
       <span aria-hidden="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
@@ -111,6 +101,16 @@
       </span>
       <span class="ytloop-task-label">
         "Fragments"
+      </span>
+    </button>
+    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="bars" title="Chords">
+      <span aria-hidden="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="ytloop-task-label">
+        "Chords"
       </span>
     </button>
     <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="fretboard" title="Fretboard">
@@ -131,6 +131,16 @@
       </span>
       <span class="ytloop-task-label">
         "Piano"
+      </span>
+    </button>
+    <button aria-pressed="false" class="ytloop-task" data-state="closed" data-task="chord" title="Wheel">
+      <span aria-hidden="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="ytloop-task-label">
+        "Wheel"
       </span>
     </button>
     <button aria-label="Minimize all windows" class="ytloop-minimize-all ytloop-task" disabled title="Minimize all windows">
@@ -180,7 +190,7 @@
     <span class="ytloop-brand">
       "Speed"
     </span>
-    <button aria-label="Minimize: Speed" class="ytloop-minimize" title="Minimize: Speed">
+    <button aria-label="Minimize: Speed" class="ytloop-minimize" title="Minimize: Speed" type="button">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
         <path d="M6 17h12v2H6z" fill="currentColor" />
       </svg>

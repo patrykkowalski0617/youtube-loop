@@ -1,14 +1,35 @@
 .ytloop-chord-dial {
   position: fixed;
-  inset: 0;
+  bottom: calc(
+    anchor(--ytloop-dock-chord top, 0px) + var(--space-3) + var(--ytloop-dock-lift, 0px)
+  );
+  left: var(
+    --ytloop-dock-left,
+    clamp(
+      var(--space-4),
+      anchor(--ytloop-dock-chord center, 0px) - var(--chord-dial-width) / 2,
+      100vw - var(--chord-dial-width) - var(--space-4)
+    )
+  );
   z-index: calc(var(--z-window) + var(--ytloop-stack, 0));
   width: var(--chord-dial-width);
   max-width: calc(100vw - 2 * var(--space-4));
   height: max-content;
   min-height: calc(var(--chord-dial-width) + var(--space-4));
-  margin: auto;
+  pointer-events: none;
+  color-scheme: var(--color-scheme);
 }
 
 .ytloop-chord-dial[hidden] {
   display: none;
+}
+
+.ytloop-chord-dial-leave {
+  position: absolute;
+  top: 13%;
+  left: 72%;
+  translate: -50% -50%;
+  z-index: var(--z-raised);
+  display: flex;
+  pointer-events: auto;
 }

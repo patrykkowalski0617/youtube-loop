@@ -1,6 +1,8 @@
-import { normalizeDivision, normalizeGrid } from "./beatGrid";
+import { normalizeGrid } from "./beatGrid";
 import {
+  CHORD_LATENCY_LIMIT_MS,
   DEFAULT_CONST_SPEED,
+  DEFAULT_HEARING_PACE,
   DEFAULT_LOOP_REPS,
   DEFAULT_SPEED_START,
   DEFAULT_SPEED_STEP,
@@ -8,16 +10,21 @@ import {
   DEFAULT_TAIL_SECONDS,
 } from "./constants";
 import { normalizeFragments } from "./fragments";
-import { normalizePoints } from "./points";
+import { normalizePoints, normalizeRange } from "./points";
 import { clampReps } from "./reps";
 import { normalizeTagNames } from "./tags";
 import { type GlobalSettings, type VideoSettings } from "./types";
 import {
   defaultWindows,
+  INSTRUMENT_IDS,
   normalizeInstrument,
+  normalizeInstruments,
   normalizeWindowIds,
   normalizeWindows,
 } from "./windows";
+
+const PERFORMANCE_MODES = ["full", "light"] as const;
+const LEGACY_SOUND_ONLY_MODE = "audio";
 
 export const defaultVideoSettings = (): VideoSettings => ({
   start: null,
@@ -41,14 +48,23 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   lang: null,
   windows: defaultWindows(),
   lastInstrument: "fretboard",
+  instruments: [...INSTRUMENT_IDS],
   sweptWindows: [],
   showIntervals: false,
-  beatDivision: 1,
   fragmentListOpen: false,
+  performance: "full",
+  sharedRange: false,
+  neckRange: null,
+  targetsAhead: true,
+  chordLatency: 0,
+  hearingPace: DEFAULT_HEARING_PACE,
+  videoOff: false,
 });
 
 const numberOr = (v: unknown, fallback: number): number =>
   typeof v === "number" && Number.isFinite(v) ? v : fallback;
+export const clampLatency = (ms: number): number =>
+  Math.round(Math.min(CHORD_LATENCY_LIMIT_MS, Math.max(-CHORD_LATENCY_LIMIT_MS, ms)));
 const numberOrNull = (v: unknown): number | null => (typeof v === "number" ? v : null);
 const booleanOr = (v: unknown, fallback: boolean): boolean =>
   typeof v === "boolean" ? v : fallback;
@@ -79,15 +95,25 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
   const d = defaultGlobalSettings();
   if (typeof raw !== "object" || raw === null) return d;
   const r = raw as Partial<Record<keyof GlobalSettings | "panelX" | "panelY", unknown>>;
+  const soundOnly = r.performance === LEGACY_SOUND_ONLY_MODE;
   return {
     tail: numberOr(r.tail, d.tail),
     lang: typeof r.lang === "string" ? r.lang : d.lang,
     windows: normalizeWindows(r.windows, { x: r.panelX, y: r.panelY }),
     showIntervals: booleanOr(r.showIntervals, d.showIntervals),
-    beatDivision: normalizeDivision(r.beatDivision),
     fragmentListOpen: booleanOr(r.fragmentListOpen, d.fragmentListOpen),
     lastInstrument: normalizeInstrument(r.lastInstrument),
+    instruments: normalizeInstruments(r.instruments),
     sweptWindows: normalizeWindowIds(r.sweptWindows),
+    performance: soundOnly
+      ? "light"
+      : (PERFORMANCE_MODES.find((mode) => mode === r.performance) ?? d.performance),
+    sharedRange: booleanOr(r.sharedRange, d.sharedRange),
+    neckRange: normalizeRange(r.neckRange),
+    targetsAhead: booleanOr(r.targetsAhead, d.targetsAhead),
+    chordLatency: clampLatency(numberOr(r.chordLatency, d.chordLatency)),
+    hearingPace: numberOr(r.hearingPace, d.hearingPace),
+    videoOff: booleanOr(r.videoOff, soundOnly || d.videoOff),
   };
 }
 

@@ -214,7 +214,7 @@ describe("SavedTab", () => {
 
   it("reloads the list only while the drawer is open", async () => {
     mock.store[SAVED_LIST_KEY] = [entry({})];
-    await click(document.querySelector("#ytloop-drawer .ytloop-icon-btn"));
+    await click(document.querySelector("#ytloop-drawer .ytloop-minimize"));
     await reload();
     expect(items()).toHaveLength(2);
     showDrawerTab("saved");

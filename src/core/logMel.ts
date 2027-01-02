@@ -1,3 +1,5 @@
+import { fft } from "./fft";
+
 export const MEL_SAMPLE_RATE = 22050;
 export const MEL_BANDS = 128;
 const FFT_SIZE = 1024;
@@ -43,39 +45,6 @@ function melBands(): Band[] {
   });
 }
 
-function reverseBits(real: Float64Array, imag: Float64Array): void {
-  for (let i = 1, j = 0; i < real.length; i++) {
-    let bit = real.length >> 1;
-    for (; j & bit; bit >>= 1) j ^= bit;
-    j ^= bit;
-    if (i < j) {
-      [real[i], real[j]] = [real[j] ?? 0, real[i] ?? 0];
-      [imag[i], imag[j]] = [imag[j] ?? 0, imag[i] ?? 0];
-    }
-  }
-}
-
-function fft(real: Float64Array, imag: Float64Array): void {
-  reverseBits(real, imag);
-  for (let length = 2; length <= real.length; length <<= 1) {
-    const angle = (-2 * Math.PI) / length;
-    const half = length >> 1;
-    for (let k = 0; k < half; k++) {
-      const cos = Math.cos(angle * k);
-      const sin = Math.sin(angle * k);
-      for (let a = k; a < real.length; a += length) {
-        const b = a + half;
-        const re = (real[b] ?? 0) * cos - (imag[b] ?? 0) * sin;
-        const im = (real[b] ?? 0) * sin + (imag[b] ?? 0) * cos;
-        real[b] = (real[a] ?? 0) - re;
-        imag[b] = (imag[a] ?? 0) - im;
-        real[a] = (real[a] ?? 0) + re;
-        imag[a] = (imag[a] ?? 0) + im;
-      }
-    }
-  }
-}
-
 function mirrored(samples: Float32Array, index: number): number {
   const last = samples.length - 1;
   const at = index < 0 ? -index : index > last ? 2 * last - index : index;
@@ -101,7 +70,10 @@ export function logMel(samples: Float32Array): Float32Array {
     for (let i = 0; i < FFT_SIZE; i++) real[i] = mirrored(samples, start + i) * (window[i] ?? 0);
     imag.fill(0);
     fft(real, imag);
-    for (let i = 0; i < BINS; i++) magnitude[i] = Math.hypot(real[i] ?? 0, imag[i] ?? 0) * scale;
+    for (let i = 0; i < BINS; i++) {
+      const [re, im] = [real[i] ?? 0, imag[i] ?? 0];
+      magnitude[i] = Math.sqrt(re * re + im * im) * scale;
+    }
     bands.forEach(({ first, weights }, band) => {
       const energy = weights.reduce((sum, w, i) => sum + w * (magnitude[first + i] ?? 0), 0);
       out[frame * MEL_BANDS + band] = Math.log1p(GAIN * energy);

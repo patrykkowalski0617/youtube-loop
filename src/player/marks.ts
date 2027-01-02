@@ -18,17 +18,25 @@ export interface Marks {
   fragments: Fragment[];
   points: FretPoint[];
   grid: BeatGrid | null;
+  rowStarts: number[];
 }
 
 const currentMarks = (): Marks => {
   const { fragments, points, grid } = playerState().settings;
-  return { fragments, points, grid };
+  return { fragments, points, grid, rowStarts: playerState().rowStarts };
 };
 
 const timingOf = (points: FretPoint[]): string => points.map((p) => `${p.id}@${p.time}`).join();
 
-function applyMarks(next: Marks, createSaved: boolean): void {
+const isInPlace = ({ fragments, points, grid }: Omit<Marks, "rowStarts">): boolean => {
+  const { settings } = playerState();
+  return settings.fragments === fragments && settings.points === points && settings.grid === grid;
+};
+
+function applyMarks({ rowStarts, ...next }: Marks, createSaved: boolean): void {
   const before = timingOf(playerState().settings.points);
+  setPlayerState({ rowStarts });
+  if (!createSaved && isInPlace(next)) return;
   updateSettings(next);
   void persistToSaved({ ...next }, createSaved);
   if (timingOf(next.points) === before) return;
@@ -42,7 +50,8 @@ export function commitMarks(patch: Partial<Marks>, createSaved: boolean): void {
   const changed =
     next.fragments !== current.fragments ||
     next.points !== current.points ||
-    next.grid !== current.grid;
+    next.grid !== current.grid ||
+    next.rowStarts !== current.rowStarts;
   if (changed) {
     setPlayerState({ markHistory: recorded(playerState().markHistory, current) });
   }

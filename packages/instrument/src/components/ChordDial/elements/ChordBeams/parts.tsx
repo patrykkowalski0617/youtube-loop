@@ -4,7 +4,7 @@ import { duration } from "#components/ui";
 import { LAYER } from "../../constants";
 import { warmsUp } from "../../mixins";
 
-import { HOVER_BRIGHTNESS, HOVER_GAIN, HOVER_SATURATION } from "./constants";
+import { LIT_BRIGHTNESS, LIT_GAIN, LIT_SATURATION } from "./constants";
 
 const layer = `
   position: absolute;
@@ -42,8 +42,12 @@ export const Lamp = styled.g`
 
   ${warmsUp}
 
-  &[data-hovered] {
-    --lamp-opacity: min(1, calc(var(--lamp-base) * ${HOVER_GAIN}));
-    filter: brightness(${HOVER_BRIGHTNESS}) saturate(${HOVER_SATURATION});
+  &[data-lit] {
+    --lamp-opacity: min(1, calc(var(--lamp-base) * ${LIT_GAIN}));
+    filter: brightness(${LIT_BRIGHTNESS}) saturate(${LIT_SATURATION});
+  }
+
+  &[data-dark] {
+    --lamp-opacity: 0;
   }
 `;

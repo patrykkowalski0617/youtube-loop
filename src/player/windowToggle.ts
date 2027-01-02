@@ -1,5 +1,5 @@
 import { DOCKED_IDS, type WindowId, type WindowMode } from "../core";
-import { closePicker, panelState, raiseWindow, setDrawerOpen, showPanelWindow } from "../store";
+import { panelState, raiseWindow, setDrawerOpen, showPanelWindow } from "../store";
 
 import { setWindowMode } from "./actions";
 import { playerState, updateGlobal } from "./store";
@@ -30,7 +30,6 @@ export function minimizeAllWindows(): void {
   updateGlobal({ sweptWindows: open });
   for (const id of open) setWindowMode(id, "minimized");
   setDrawerOpen(false);
-  closePicker();
 }
 
 export function restoreWindows(): void {

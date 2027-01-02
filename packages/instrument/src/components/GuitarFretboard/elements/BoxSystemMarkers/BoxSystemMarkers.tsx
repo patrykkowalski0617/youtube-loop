@@ -31,17 +31,15 @@ export function BoxSystemMarkers({
 }: BoxSystemMarkersProps) {
   const {
     shown: range,
-    asked: intent,
     rangeLocked: lockRange,
     positions,
   } = useFretboardRange();
   const { onPositionPress } = useFretboardEvents();
-  const { markers, animationKey, hasInRange } = getBoxFretMarkers(
+  const { markers, hasInRange } = getBoxFretMarkers(
     allBoxes,
     inRangeBoxes,
     numberOfFrets,
     range,
-    intent,
   );
   const isDisabled = usePersistentBoolean(!hasInRange);
   const { trackRef, onPointerDown } = useFretRangeMarkerDrag();
@@ -80,11 +78,10 @@ export function BoxSystemMarkers({
     >
       {slots.map(({ isInRange, sessionBox, label }, index) => (
         <S.Marker
-          key={`${animationKey}-${index}`}
+          key={index}
           $isInRange={navActive ? false : isInRange}
           $puck={pucks}
           $blank={label === boxSpacerMarker}
-          $animate={index >= intent.start && index < intent.end}
           $clickable={!!sessionBox}
           $isActiveBox={!!sessionBox && index === range.start}
           $grab={grabbable ? getGrabZone(index, range) : undefined}

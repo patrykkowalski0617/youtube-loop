@@ -1,62 +1,47 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { LanguageContext } from "#i18n";
 
-import {
-  ChordDialEventsContext,
-  ChordDialStoreContext,
-  ChordDialViewContext,
-  useChordDialEventsValue,
-} from "./hooks";
+import { ChordDialViewContext } from "./hooks";
 
 import { DialFace } from "./elements/DialFace";
 
-import { createChordDialStore } from "./chordDialStore";
+import { readDial } from "./helpers";
 import type { ChordDialProps } from "./types";
 
 export function ChordDial({
   musicKey,
   mode,
-  showDiatonicModes = false,
+  chord = null,
+  certain = true,
+  playing = false,
   language = "en",
   plateShape = "round",
   chipRole = "glow",
-  selectedChord = null,
-  events,
+  onFaceGrab,
 }: ChordDialProps) {
-  const [store] = useState(createChordDialStore);
-  const eventsApi = useChordDialEventsValue(events);
-  const faceGrabbable = events?.onFaceGrab !== undefined;
+  const reading = useMemo(
+    () => readDial(musicKey, mode, chord),
+    [musicKey, mode, chord],
+  );
   const view = useMemo(
     () => ({
-      musicKey,
-      mode,
-      showDiatonicModes,
-      faceGrabbable,
+      ...reading,
+      litSlot: playing ? reading.litSlot : null,
+      playing,
+      certain,
       plateShape,
       chipRole,
-      selectedChord,
+      onFaceGrab,
     }),
-    [
-      musicKey,
-      mode,
-      showDiatonicModes,
-      faceGrabbable,
-      plateShape,
-      chipRole,
-      selectedChord,
-    ],
+    [reading, playing, certain, plateShape, chipRole, onFaceGrab],
   );
 
   return (
     <LanguageContext.Provider value={language}>
-      <ChordDialStoreContext.Provider value={store}>
-        <ChordDialViewContext.Provider value={view}>
-          <ChordDialEventsContext.Provider value={eventsApi}>
-            <DialFace />
-          </ChordDialEventsContext.Provider>
-        </ChordDialViewContext.Provider>
-      </ChordDialStoreContext.Provider>
+      <ChordDialViewContext.Provider value={view}>
+        <DialFace />
+      </ChordDialViewContext.Provider>
     </LanguageContext.Provider>
   );
 }

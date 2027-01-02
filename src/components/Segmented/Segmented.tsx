@@ -7,7 +7,7 @@ import {
 
 interface SegmentedProps<T extends string | number> {
   choices: Choice<T>[];
-  current: T;
+  current: T | T[];
   onPick: (value: T) => void;
   className?: string;
 }
@@ -20,12 +20,16 @@ export function Segmented<T extends string | number>({
   onPick,
   className,
 }: SegmentedProps<T>) {
+  const several = Array.isArray(current);
+  const chosen = several ? current : [current];
   return (
     <div className={className ? `${SEGMENTED_CLASS} ${className}` : SEGMENTED_CLASS}>
       {choices.map((choice) => (
         <button
           key={choice.value}
-          className={choice.value === current ? SELECTED_OPTION_CLASS : SEGMENTED_OPTION_CLASS}
+          className={chosen.includes(choice.value) ? SELECTED_OPTION_CLASS : SEGMENTED_OPTION_CLASS}
+          aria-pressed={several ? chosen.includes(choice.value) : undefined}
+          disabled={choice.disabled}
           title={choice.title}
           onClick={() => {
             onPick(choice.value);

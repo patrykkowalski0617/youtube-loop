@@ -25,7 +25,7 @@ function PianoKeyInner({ model, events }: PianoKeyProps) {
     isCandidate,
     paint,
   } = model;
-  const isGhost = !isShapeNote && isKeyNote;
+  const isGhost = !isShapeNote && (isKeyNote || paint !== null);
   const press = usePianoKeyPress(model, events);
 
   return (

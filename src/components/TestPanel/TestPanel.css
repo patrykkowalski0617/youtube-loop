@@ -1,0 +1,11 @@
+.ytloop-test-panel {
+  top: 50%;
+  right: var(--space-4);
+  width: var(--test-panel-width);
+}
+
+.ytloop-test-panel .ytloop-search-readout {
+  height: auto;
+  padding: var(--space-2);
+  white-space: normal;
+}

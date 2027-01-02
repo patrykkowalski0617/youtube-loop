@@ -17,7 +17,7 @@ type PianoKeysParams = Required<
     "state" | "firstNoteId" | "numberOfKeys" | "showIntervals" | "showCandidates"
   >
 > &
-  Pick<PianoProps, "targetNoteIndices">;
+  Pick<PianoProps, "targetNoteIndices" | "targetState">;
 
 export const getPianoKeys = ({
   state,
@@ -26,6 +26,7 @@ export const getPianoKeys = ({
   showIntervals,
   showCandidates,
   targetNoteIndices,
+  targetState = state,
 }: PianoKeysParams): PianoKeyModel[] => {
   const { unifiedMusicKeysDataKey: musicKey, baseChordDataKey } = state;
   const [firstNote, firstOctave] = firstNoteId.split("-");
@@ -47,7 +48,14 @@ export const getPianoKeys = ({
           : undefined,
     });
 
-  const paintOf = createTargetPainter(state, targetNoteIndices);
+  const targetSelection = resolveShapeSelection(targetState);
+  const classifyTarget =
+    targetSelection &&
+    createNoteClassifier({
+      ...targetSelection,
+      customShapePitchClasses: targetState.customShapePitchClasses,
+    });
+  const paintOf = createTargetPainter(targetState, targetNoteIndices);
 
   return getNotes({
     firstNote: firstNote as (typeof NOTES_SHARP)[number],
@@ -68,26 +76,28 @@ export const getPianoKeys = ({
       ? found?.intervalName
       : found?.keyIntervalName;
 
+    const paint = paintOf({
+      sharpNoteName: note.sharpNoteName,
+      isShapeNote: classifyTarget?.(pitchClass).isShapeNote ?? false,
+      isInKeyTonality: isKeyNote,
+    });
+    const isLabelled = isShapeNote || isKeyNote || paint !== null;
+
     return {
       noteId: note.noteId,
       keyName: note.sharpNoteName,
       pitchClass,
       isWhite: !note.isEnharmonic,
       isChordNote: chordPitchClasses.has(pitchClass),
-      label:
-        isShapeNote || isKeyNote
-          ? ((showIntervals ? interval : null) ?? noteName)
-          : null,
+      label: isLabelled
+        ? ((showIntervals ? interval : null) ?? noteName)
+        : null,
       isShapeNote,
       isKeyNote,
       isAvoidNote: found?.isAvoidNote ?? false,
       isCandidate:
         !isShapeNote && !isKeyNote && (found?.isAvailableShapeNote ?? false),
-      paint: paintOf({
-        sharpNoteName: note.sharpNoteName,
-        isShapeNote,
-        isInKeyTonality: isKeyNote,
-      }),
+      paint,
     };
   });
 };

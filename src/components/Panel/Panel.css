@@ -191,6 +191,11 @@
   color: var(--fg);
 }
 
+.ytloop-window .ytloop-lap:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
 .ytloop-window .ytloop-icon-btn svg,
 .ytloop-window .ytloop-now svg,
 .ytloop-window .ytloop-advance svg,
@@ -201,22 +206,13 @@
 }
 
 @media (hover: hover) {
-  .ytloop-window .ytloop-icon-btn:hover,
-  .ytloop-window .ytloop-now:hover,
-  .ytloop-window .ytloop-advance:enabled:hover,
-  .ytloop-window .ytloop-lap:hover {
+  .ytloop-window .ytloop-now:hover {
     background: var(--state-hover);
   }
 }
 
 .ytloop-window .ytloop-now:active {
   filter: brightness(var(--press-light));
-}
-
-.ytloop-window .ytloop-aside-count {
-  color: var(--fg-faint);
-  font-weight: var(--weight-normal);
-  font-variant-numeric: tabular-nums;
 }
 
 .ytloop-window .ytloop-fragment-list {

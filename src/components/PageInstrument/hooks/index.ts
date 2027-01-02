@@ -1,2 +1,2 @@
 export * from "./useBoardEditing";
-export * from "./useElementBottom";
+export * from "./useBoardSlots";

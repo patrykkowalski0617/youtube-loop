@@ -13,20 +13,6 @@ import { orbit } from "../../mixins";
 import { CHIP_ROLE_VAR } from "./constants";
 
 const RIM_RATIO = 0.009;
-const SELECTED_RING_RATIO = 0.008;
-const SELECTED_GAP_RATIO = 0.007;
-
-const selectedRing = css`
-  &[data-selected]::after {
-    content: "";
-    position: absolute;
-    inset: ${ofDial(SELECTED_GAP_RATIO)};
-    border: ${ofDial(SELECTED_RING_RATIO)} solid
-      var(${DIAL_PROPERTY.chipSelected}, var(${CHIP_ROLE_VAR}));
-    border-radius: 50%;
-    pointer-events: none;
-  }
-`;
 
 const roleRim = css`
   box-shadow:
@@ -35,31 +21,15 @@ const roleRim = css`
     0 2px 3px ${color.shadowContact};
 `;
 
-export const HoverAnchor = styled.button<{
+export const Chip = styled.div<{
   $radius: number;
   $diameter: number;
-}>`
-  ${orbit}
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  z-index: ${LAYER.chip};
-`;
-
-export const Chip = styled.button<{
-  $radius: number;
-  $diameter: number;
-  $inert: boolean;
   $rimmed: boolean;
 }>`
   ${orbit}
   flex-direction: column;
   gap: ${ofDial(TYPE_RATIO.chipGap)};
-  padding: 0;
-  border: none;
-  cursor: pointer;
-  pointer-events: ${({ $inert }) => ($inert ? "none" : "auto")};
+  pointer-events: none;
   z-index: ${LAYER.chip};
   font-family: ${font.family};
   font-size: ${ofDial(TYPE_RATIO.chip)};
@@ -67,21 +37,12 @@ export const Chip = styled.button<{
   font-weight: ${font.light};
   color: var(${DIAL_PROPERTY.chipForeground}, ${color.fg});
   ${glassBody}
-  ${selectedRing}
   ${({ $rimmed }) => $rimmed && roleRim}
   background-color: var(${PLATE_PROPERTY.chipBase}, transparent);
   transition: filter ${duration.fast} ease;
 
-  &[data-hovered] {
-    filter: var(${DIAL_PROPERTY.chipHover}, none);
-  }
-
-  &:active {
-    filter: var(${DIAL_PROPERTY.chipPressed}, brightness(1.25));
-  }
-
-  ${HoverAnchor}:active ~ &[data-hovered] {
-    filter: var(${DIAL_PROPERTY.chipPressed}, none);
+  &[data-lit] {
+    filter: var(${DIAL_PROPERTY.chipLit}, none);
   }
 `;
 

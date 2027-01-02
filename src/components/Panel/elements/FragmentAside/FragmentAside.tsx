@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { finishNote } from "@/components/NoteEditor";
 import { SelectionDock } from "@/components/SelectionDock";
 import { WindowFrame } from "@/components/WindowFrame";
+import { TitleNote } from "@/components/WindowHead";
 import { isDraftFragment } from "@/core";
 import { usePlayerStore, useShownFragments, useTranslation, useWindowShown } from "@/hooks";
 import { usePanelStore } from "@/store";
@@ -40,9 +41,7 @@ export function FragmentAside() {
       title={
         <>
           {t.fragments.heading}
-          <span id={panelIds.fragCount} className="ytloop-aside-count">
-            {fragments.length}
-          </span>
+          <TitleNote id={panelIds.fragCount}>{fragments.length}</TitleNote>
         </>
       }
     >

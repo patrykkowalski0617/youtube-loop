@@ -24,6 +24,7 @@ export interface PianoProps {
   showIntervals?: boolean;
   showCandidates?: boolean;
   targetNoteIndices?: TargetChoice;
+  targetState?: PianoState;
   noteEditing?: boolean;
   events?: PianoEvents | undefined;
 }

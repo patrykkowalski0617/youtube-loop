@@ -118,8 +118,8 @@ export const HAZE = {
 
 export const DOME_LIGHT_SPREAD = 1.4;
 
-export const HOVER_GAIN = 1.7;
+export const LIT_GAIN = 1.7;
 
-export const HOVER_BRIGHTNESS = 2.1;
+export const LIT_BRIGHTNESS = 2.1;
 
-export const HOVER_SATURATION = 1.2;
+export const LIT_SATURATION = 1.2;

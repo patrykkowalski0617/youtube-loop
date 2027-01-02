@@ -180,3 +180,25 @@ describe("golden rule: the neck is drawn in one pass", { timeout: 30_000 }, () =
     expect(moved.text).not.toBe(moved.before);
   });
 });
+
+describe("golden rule: a new chord builds nothing again on the strip", { timeout: 30_000 }, () => {
+  it("keeps the same position markers", () => {
+    const strip = () => [...view.container.querySelectorAll("[data-fb-strip] > *")];
+    const view = render(board());
+    const before = strip();
+
+    view.rerender(
+      <GuitarFretboard
+        controller={harnessController}
+        state={{ ...NEXT_STATE, unifiedMusicKeysDataKey: "Eb" }}
+        range={RANGE}
+        editable={false}
+        shapeSelector={false}
+      />,
+    );
+
+    expect(before.length).toBeGreaterThan(0);
+    expect(strip()).toHaveLength(before.length);
+    expect(strip().every((marker, i) => marker === before[i])).toBe(true);
+  });
+});

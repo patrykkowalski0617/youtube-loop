@@ -19,7 +19,7 @@ const drawer = (): HTMLElement => {
 };
 
 const title = (): string | null | undefined =>
-  document.querySelector(".ytloop-drawer-head > span")?.textContent;
+  document.querySelector("#ytloop-drawer .ytloop-brand")?.textContent;
 
 const pointerDown = (target: EventTarget): void => {
   act(() => {
@@ -94,7 +94,7 @@ describe("Drawer", () => {
   it("closes on the close button and on a click outside itself", () => {
     showDrawerTab("saved");
     act(() => {
-      drawer().querySelector<HTMLElement>(".ytloop-icon-btn")?.click();
+      drawer().querySelector<HTMLElement>(".ytloop-minimize")?.click();
     });
     expect(drawerState().open).toBe(false);
     expect(drawer().classList.contains("open")).toBe(false);

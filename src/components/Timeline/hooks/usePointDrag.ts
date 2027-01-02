@@ -50,8 +50,8 @@ export function usePointDrag(point: FretPoint, duration: number) {
         if (!held) return;
         if (held.time === null && Math.abs(e.clientX - held.originX) < DRAG_THRESHOLD_PX) return;
         const free = draggedTime(held, e.clientX);
-        const { settings, global } = playerState();
-        held.time = e.altKey ? free : snappedTime(settings.grid, free, global.beatDivision);
+        const { settings } = playerState();
+        held.time = e.altKey ? free : snappedTime(settings.grid, free);
         dragged.current = true;
         setDraggedTo(held.time);
       },

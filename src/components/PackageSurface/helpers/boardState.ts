@@ -1,10 +1,9 @@
-import type { ChordDialPick, ShapePick } from "@patryk/instrument/dial";
+import type { ShapePick } from "@patryk/instrument/dial";
 import { type FretboardShapeState, numberOfFrets } from "@patryk/instrument/fretboard";
 import {
   BASE_CHORDS,
   type BaseChordDataKey,
   type DiatonicMode,
-  getDefaultShapeSelection,
   GUITAR_SHAPES,
   type GuitarShapeDataKey,
   UNIFIED_MUSIC_KEYS,
@@ -35,7 +34,7 @@ export const chordKeyOf = (key: string | undefined): BaseChordDataKey | null =>
 const shapeKeyOf = (key: string | undefined): GuitarShapeDataKey | null =>
   key !== undefined && isKeyOf(GUITAR_SHAPES, key) ? key : null;
 
-export function selectedShapeOf(state: FretboardState | null): ShapePick | null {
+function selectedShapeOf(state: FretboardState | null): ShapePick | null {
   const shapeKey = shapeKeyOf(state?.shape?.shapeKey);
   return shapeKey && state?.shape ? { shapeKey, offset: state.shape.offset } : null;
 }
@@ -49,22 +48,5 @@ export function boardStateOf(state: FretboardState | null): FretboardShapeState 
     guitarShapeDataKey: shape?.shapeKey ?? null,
     semitoneOffsetFromMajorRoot: shape?.offset ?? null,
     customShapePitchClasses: state.customShapePitchClasses ?? null,
-  };
-}
-
-export function stateOfPick(
-  { musicKey, baseChordKey, mode }: ChordDialPick,
-  range: FretRange | null,
-): FretboardState {
-  const shape = getDefaultShapeSelection(musicKey, baseChordKey);
-  return {
-    musicKey,
-    baseChordKey,
-    mode,
-    shape: shape && {
-      shapeKey: shape.guitarShapeDataKey,
-      offset: shape.semitoneOffsetFromMajorRoot,
-    },
-    range,
   };
 }

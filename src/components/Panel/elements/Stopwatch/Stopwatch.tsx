@@ -1,5 +1,5 @@
 import { PLUS_SVG, SAVE_SVG } from "@/components/ui";
-import { formatTimePrecise, parseTime, TIME_SCRUB_STEP } from "@/core";
+import { formatTimePrecise, isMarkedSegment, parseTime, TIME_SCRUB_STEP } from "@/core";
 import { useFlash, usePlayerStore, useTranslation } from "@/hooks";
 import {
   advanceSegment,
@@ -45,6 +45,7 @@ export function Stopwatch() {
   const global = usePlayerStore((s) => s.global);
   const [added, flashAdded] = useFlash(ADDED_FLASH_MS);
   const values = panelFieldValues(settings, global);
+  const ready = usePlayerStore((s) => s.duration !== null);
   const add = (): void => {
     saveCurrent();
     flashAdded();
@@ -78,7 +79,7 @@ export function Stopwatch() {
         className="ytloop-advance"
         title={t.panel.advanceTitle}
         aria-label={t.panel.advanceTitle}
-        disabled={settings.end == null}
+        disabled={!ready}
         onClick={advanceSegment}
         dangerouslySetInnerHTML={ADVANCE_ICON}
       />
@@ -87,6 +88,7 @@ export function Stopwatch() {
         className={added ? ADDED_CLASS : ADD_CLASS}
         title={t.fragments.addTitle}
         aria-label={t.fragments.addTitle}
+        disabled={!isMarkedSegment(settings.start, settings.end)}
         onClick={add}
         dangerouslySetInnerHTML={SAVE_ICON}
       />

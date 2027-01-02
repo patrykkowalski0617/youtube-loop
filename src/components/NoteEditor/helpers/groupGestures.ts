@@ -1,10 +1,26 @@
 import { type Fragment, groupSpan, loopedGroup } from "@/core";
-import { loadFragment, loopRange, playerState } from "@/player";
+import { isCurrentRange, loadFragment, loopRange, playerState, unloadFragment } from "@/player";
 import { clearSelection, selectedGroup, selectGroup } from "@/store";
 
 export function loadAlone(fragment: Fragment): void {
   clearSelection();
   loadFragment(fragment);
+}
+
+const isLoadedAlone = (fragment: Fragment): boolean => {
+  const { settings } = playerState();
+  const { fragments, start, end } = settings;
+  const group = loopedGroup(fragments, selectedGroup(), start, end);
+  return isCurrentRange(settings, fragment) && group.ids.length <= 1;
+};
+
+export function toggleAlone(fragment: Fragment): void {
+  if (!isLoadedAlone(fragment)) {
+    loadAlone(fragment);
+    return;
+  }
+  clearSelection();
+  unloadFragment();
 }
 
 export function selectUpTo(target: Fragment): void {

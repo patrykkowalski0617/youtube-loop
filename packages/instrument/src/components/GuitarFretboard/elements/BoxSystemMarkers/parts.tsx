@@ -2,7 +2,6 @@ import styled, { css, keyframes } from "styled-components";
 import {
   appearingTransition,
   breakPoint,
-  duration,
   font,
 } from "#components/ui";
 import { blackShadow, guitarColor } from "../../colors";
@@ -16,18 +15,6 @@ import {
 } from "./constants";
 import type { GrabZone } from "./helpers";
 
-const glowPulse = keyframes`
-  0% {
-    filter: brightness(1.11) saturate(1.28)
-    drop-shadow(0px 2px 3px ${guitarColor.boxMarker.glowHot})
-    drop-shadow(0px 1px 4px ${guitarColor.boxMarker.glowSoft});
-  }
-  100% {
-    filter: brightness(1) saturate(0) drop-shadow(0px 0px 0px transparent)
-    drop-shadow(0px 0px 0px transparent);
-  }
-`;
-
 const minSpanWarn = keyframes`
   0%, 100% {
     color: ${guitarColor.shared.foreground};
@@ -39,18 +26,6 @@ const minSpanWarn = keyframes`
 
 const fg = guitarColor.shared.foreground;
 const bg = guitarColor.shared.background;
-
-const glowKeepingColour = keyframes`
-  0% {
-    filter: brightness(1.11) saturate(1.28)
-    drop-shadow(0px 2px 3px ${guitarColor.boxMarker.glowHot})
-    drop-shadow(0px 1px 4px ${guitarColor.boxMarker.glowSoft});
-  }
-  100% {
-    filter: brightness(1) saturate(1) drop-shadow(0px 0px 0px transparent)
-    drop-shadow(0px 0px 0px transparent);
-  }
-`;
 
 const puckBody = css`
   width: ${PUCK_SIZE}px;
@@ -85,7 +60,6 @@ export const Name = styled.span`
   position: relative;
   line-height: 1;
   text-box: trim-both cap alphabetic;
-  transition: opacity ${duration.crawl};
 `;
 
 const gripKey = `var(${MARKER_PROPERTY.gripBase}, color-mix(in oklab, ${fg} 14%, ${bg}))`;
@@ -117,7 +91,6 @@ const puckStrip = css`
 interface PuckState {
   $isInRange: boolean;
   $blank: boolean;
-  $animate?: boolean;
   $clickable?: boolean;
   $isActiveBox?: boolean;
 }
@@ -138,7 +111,6 @@ const puckMarker = (state: PuckState) => css`
   align-self: stretch;
   padding-bottom: 0;
   opacity: 1;
-  transition: 0s;
   color: var(${MARKER_PROPERTY.text}, ${guitarColor.shared.white});
 
   &::before {
@@ -155,17 +127,7 @@ const puckMarker = (state: PuckState) => css`
   & > ${Name} {
     opacity: ${puckName(state)};
     visibility: ${state.$blank ? "hidden" : "visible"};
-    ${state.$isInRange &&
-    css`
-      transition: 0s;
-    `}
   }
-
-  ${state.$isInRange &&
-  state.$animate !== false &&
-  css`
-    animation-name: ${glowKeepingColour};
-  `}
 `;
 
 const rangePlateStrip = css`
@@ -253,7 +215,6 @@ export const Marker = styled.div<{
   $isInRange: boolean;
   $puck: boolean;
   $blank: boolean;
-  $animate?: boolean;
   $clickable?: boolean;
   $isActiveBox?: boolean;
   $grab?: GrabZone;
@@ -268,16 +229,14 @@ export const Marker = styled.div<{
   user-select: none;
   z-index: 30;
   font-weight: 400;
-  transition: ${duration.crawl};
   opacity: var(${MARKER_PROPERTY.restOpacity}, 0.2);
-  ${({ $isInRange, $animate }) =>
+  ${({ $isInRange, $puck }) =>
     $isInRange &&
     css`
       opacity: 1;
-      transition: 0s;
-      ${$animate !== false &&
+      ${!$puck &&
       css`
-        animation: ${glowPulse} 6s forwards;
+        filter: saturate(0);
       `}
     `}
   ${({ $clickable }) =>

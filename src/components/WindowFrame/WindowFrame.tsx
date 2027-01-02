@@ -1,11 +1,11 @@
 import { type CSSProperties, type ReactNode, type RefObject, useRef } from "react";
 
+import { WindowHead } from "@/components/WindowHead";
 import { joinClasses, type WindowId } from "@/core";
 import { useLanguage, usePresence, useTranslation } from "@/hooks";
 import { setWindowMode } from "@/player";
 import { raiseWindow, useWindowStackStore } from "@/store";
 
-import { WindowHead } from "./elements/WindowHead";
 import { useDockArrangement, useWindowPlacement } from "./hooks";
 
 interface WindowFrameProps {
@@ -29,7 +29,6 @@ export function WindowFrame(props: WindowFrameProps) {
   const startDrag = useWindowPlacement(id, ref, shown);
   useDockArrangement(id, ref, shown);
   const { present, phase, rest } = usePresence(shown);
-  const name = t.windows.names[id];
   return (
     <div
       id={elementId}
@@ -51,10 +50,12 @@ export function WindowFrame(props: WindowFrameProps) {
     >
       <WindowHead
         id={headId}
-        name={name}
         title={title}
         actions={actions}
-        onMinimize={() => {
+        movable
+        leave="minimize"
+        leaveLabel={t.windows.minimize(t.windows.names[id])}
+        onLeave={() => {
           setWindowMode(id, "minimized");
         }}
       />

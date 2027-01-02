@@ -1,0 +1,64 @@
+import { lazy, Suspense } from "react";
+
+import { GlassLens } from "@/components/GlassLens";
+import { PackageSurface, roleOf, targetsFor } from "@/components/PackageSurface";
+import {
+  type BoardSlots,
+  followingPoint,
+  type FretboardState,
+  type FretPoint,
+  type PlayedLoop,
+  type WindowId,
+} from "@/core";
+import { usePlayerStore } from "@/hooks";
+
+const FretboardBoard = lazy(() =>
+  import("../FretboardBoard").then((m) => ({ default: m.FretboardBoard })),
+);
+
+const PianoBoard = lazy(() => import("../PianoBoard").then((m) => ({ default: m.PianoBoard })));
+
+interface BoardStageProps {
+  instrument: WindowId;
+  leaving: boolean;
+  slots: BoardSlots;
+  points: FretPoint[];
+  loop: PlayedLoop | null;
+  preview: FretboardState | null;
+}
+
+export function BoardStage({ instrument, leaving, slots, points, loop, preview }: BoardStageProps) {
+  const fullLook = usePlayerStore((s) => s.global.performance === "full");
+  const framesAhead = usePlayerStore((s) => s.global.targetsAhead && s.playing);
+  const Board = instrument === "fretboard" ? FretboardBoard : PianoBoard;
+  return (
+    <PackageSurface>
+      {instrument === "fretboard" && fullLook ? <GlassLens shape="bar" /> : null}
+      <div className="ytloop-slots">
+        {slots.ids.map((id, slot) => {
+          const front = slot === slots.front;
+          if (id === undefined || (leaving && !front)) return null;
+          const point = points.find((p) => p.id === id) ?? null;
+          const previewed = front ? preview : null;
+          const state = previewed ?? point?.state ?? null;
+          const framed = framesAhead ? followingPoint(points, id, loop) : point;
+          const framedState = previewed ?? framed?.state ?? null;
+          const targets = targetsFor(points, framed, framedState, loop);
+          return (
+            <div
+              key={slot}
+              className="ytloop-slot"
+              data-standby={front ? undefined : true}
+              data-role={roleOf(state)}
+              aria-hidden={front ? undefined : true}
+            >
+              <Suspense fallback={null}>
+                <Board point={point} preview={previewed} framed={framed} targets={targets} />
+              </Suspense>
+            </div>
+          );
+        })}
+      </div>
+    </PackageSurface>
+  );
+}

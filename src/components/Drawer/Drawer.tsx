@@ -1,5 +1,6 @@
 import { type ComponentType, useRef } from "react";
 
+import { WindowHead } from "@/components/WindowHead";
 import { useLanguage, useOutsidePointerDown, useTranslation } from "@/hooks";
 import { drawerState, setDrawerOpen, type TabId, useDrawerStore } from "@/store";
 import { SavedTab } from "../SavedTab";
@@ -42,12 +43,12 @@ export function Drawer() {
       className={open ? OPEN_DRAWER_CLASS : DRAWER_CLASS}
       lang={language}
     >
-      <div className="ytloop-drawer-head">
-        <span>{t.side.tabs[tab]}</span>
-        <button className="ytloop-icon-btn" title={t.side.close} onClick={closeDrawer}>
-          {t.common.close}
-        </button>
-      </div>
+      <WindowHead
+        title={t.side.tabs[tab]}
+        leave="close"
+        leaveLabel={t.side.close}
+        onLeave={closeDrawer}
+      />
       <div id={DRAWER_BODY_ID} className="ytloop-drawer-body ytloop-scroll">
         {visited ? <Body /> : null}
       </div>

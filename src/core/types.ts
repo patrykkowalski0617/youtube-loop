@@ -31,13 +31,20 @@ export interface FretPoint {
   id: string;
   time: number;
   state: FretboardState | null;
+  heard?: number[];
 }
 
-export type BeatDivision = 1 | 2 | 4 | 8;
+export interface HeardMark {
+  version: number;
+  phrase: number;
+  rows: number[];
+  likely?: number[][];
+}
 
 export interface BeatGrid {
   beats: number[];
   downbeats: number[];
+  heard?: HeardMark;
 }
 
 export interface Tag {
@@ -110,13 +117,22 @@ export interface VideoStats {
   fragments: Record<string, FragmentStats>;
 }
 
+export type PerformanceMode = "full" | "light";
+
 export interface GlobalSettings {
   tail: number;
   lang: string | null;
   windows: WindowLayout;
   lastInstrument: WindowId;
+  instruments: WindowId[];
   sweptWindows: WindowId[];
   showIntervals: boolean;
-  beatDivision: BeatDivision;
   fragmentListOpen: boolean;
+  performance: PerformanceMode;
+  sharedRange: boolean;
+  neckRange: FretRange | null;
+  targetsAhead: boolean;
+  chordLatency: number;
+  hearingPace: number;
+  videoOff: boolean;
 }

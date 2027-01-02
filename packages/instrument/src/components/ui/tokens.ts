@@ -231,7 +231,6 @@ export const ELEVATION_PROPERTY = {
   fretboard: "--fretboard-elevation",
   piano: "--piano-elevation",
   chordDial: "--chord-dial-elevation",
-  borrowedSwitch: "--chord-dial-switch-elevation",
   shapePicker: "--shape-picker-elevation",
   shapeSelector: "--shape-selector-elevation",
   shapeSelectorPressed: "--shape-selector-pressed-elevation",

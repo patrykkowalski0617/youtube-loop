@@ -1,9 +1,12 @@
-import { beatActivations } from "./beatModel";
+import { MEL_SAMPLE_RATE, songPulse } from "../core";
+
+import { heardSong } from "./chordModel";
 import { decodeTrack } from "./decodeTrack";
 import {
   ANALYZE_DONE,
   ANALYZE_FAILED,
   ANALYZE_PROGRESS,
+  ANALYZE_PULSE,
   ANALYZE_READY,
   ANALYZE_REQUEST,
   type AnalyzeRequest,
@@ -11,10 +14,10 @@ import {
 } from "./protocol";
 
 const HOST_ORIGIN = "https://www.youtube.com";
-const DECODE_SHARE = 0.15;
+const DECODE_SHARE = 0.03;
 
-function reply(message: AnalyzerMessage, transfer: ArrayBufferLike[] = []): void {
-  window.parent.postMessage(message, HOST_ORIGIN, transfer as ArrayBuffer[]);
+function reply(message: AnalyzerMessage): void {
+  window.parent.postMessage(message, HOST_ORIGIN);
 }
 
 async function analyze({ bytes, duration }: AnalyzeRequest): Promise<void> {
@@ -24,10 +27,11 @@ async function analyze({ bytes, duration }: AnalyzeRequest): Promise<void> {
   const samples = await decodeTrack(new Uint8Array(bytes), duration, (fraction) => {
     progress(fraction * DECODE_SHARE);
   });
-  const result = await beatActivations(samples, (fraction) => {
+  reply({ type: ANALYZE_PULSE, pulse: songPulse(samples, MEL_SAMPLE_RATE) });
+  const result = await heardSong(samples, (fraction) => {
     progress(DECODE_SHARE + fraction * (1 - DECODE_SHARE));
   });
-  reply({ type: ANALYZE_DONE, ...result }, [result.beat.buffer, result.downbeat.buffer]);
+  reply({ type: ANALYZE_DONE, result });
 }
 
 window.addEventListener("message", (event) => {

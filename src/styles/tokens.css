@@ -120,7 +120,6 @@
   --fretboard-elevation: var(--elevation-resting);
   --piano-elevation: var(--elevation-resting);
   --chord-dial-elevation: var(--elevation-floating);
-  --chord-dial-switch-elevation: var(--elevation-floating);
   --glass-sheen: linear-gradient(
     160deg,
     color-mix(in oklab, var(--c-ink-0) 24%, transparent),
@@ -223,17 +222,10 @@
   --held-tilt: 5deg;
   --desk-perspective: 900px;
   --loop-count-cut: 17px;
-  --chord-bar-height: 40px;
-  --chord-glass-smoke: var(--c-graphite-900);
-  --chord-glass-dye: 38%;
-  --chord-glass-body: 76%;
-  --chord-glass-backdrop: blur(10px) saturate(1.7);
-  --display-segment-width: 240px;
-  --display-segment-width-narrow: 152px;
-  --picker-width: 288px;
-  --picker-list-height: min(360px, 56vh);
   --radius-glass: 24px;
   --glow-under: 0 16px 72px -6px;
+  --glow-under-neck: 0 56px 72px -6px;
+  --ytloop-lite: off;
   --scroll-thumb: color-mix(in oklab, var(--fg) 22%, transparent);
   --scroll-thumb-hover: color-mix(in oklab, var(--fg) 40%, transparent);
   --lamp-tonic: var(--c-lamp-blue);
@@ -290,6 +282,83 @@
   --point-hit: 18px;
   --point-size: 10px;
   --point-drop: var(--space-1);
+  --point-name-row: 12px;
+  --bar-table-width: clamp(416px, 100vw - 864px, 528px);
+  --bar-row-height: 40px;
+  --bar-key-width: 56px;
+  --bar-shape-width: 128px;
+  --bar-choice-width: 128px;
+  --tape: color-mix(in oklab, var(--c-ember-deep) 32%, var(--c-graphite-900));
+  --tape-edge: color-mix(in oklab, var(--c-ember-deep) 50%, var(--c-bone-600));
+  --tape-metal: oklch(0.8 0.012 85);
+  --tape-metal-light: oklch(0.96 0.008 90);
+  --tape-metal-shade: oklch(0.6 0.012 80);
+  --tape-metal-deep: oklch(0.36 0.01 70);
+  --tape-hollow: oklch(0.13 0.005 70);
+  --tape-plate: color-mix(in oklab, var(--c-graphite-900) 70%, var(--c-black));
+  --tape-hairline: color-mix(in oklab, var(--c-ink-0) 18%, transparent);
+  --tape-face:
+    linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--c-ink-0) 9%, transparent),
+      transparent 45%,
+      color-mix(in oklab, var(--c-black) 35%, transparent)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in oklab, var(--c-ink-0) 3%, transparent) 0 1px,
+      transparent 1px 3px
+    ),
+    var(--c-graphite-900);
+  --tape-windings: radial-gradient(
+    transparent 58%,
+    color-mix(in oklab, var(--c-black) 30%, transparent) 100%
+  );
+  --tape-turns: repeating-radial-gradient(
+    transparent 0 2px,
+    color-mix(in oklab, var(--c-black) 16%, transparent) 2px 3px
+  );
+  --tape-sheen: conic-gradient(
+    from 20deg,
+    color-mix(in oklab, var(--c-black) 34%, transparent),
+    transparent 12% 16%,
+    color-mix(in oklab, var(--c-black) 38%, transparent) 32% 46%,
+    transparent 61% 66%,
+    color-mix(in oklab, var(--c-black) 34%, transparent) 82%
+  );
+  --tape-turn: 9000ms;
+  --again-turn: 800ms;
+  --tape-ignite: 1100ms;
+  --tape-neon-tube: oklch(0.95 0.06 60);
+  --tape-neon-frame: color-mix(in oklab, var(--c-ember) 82%, var(--c-ember-glow));
+  --tape-frame-tube:
+    0 0 0 1px var(--tape-neon-tube), 0 0 0 2px var(--tape-neon-frame),
+    inset 0 0 0 1px var(--tape-neon-frame);
+  --tape-frame-light:
+    0 0 4px var(--c-ember), 0 0 14px var(--c-ember), 0 0 28px var(--ember-blaze),
+    inset 0 0 4px var(--c-ember), inset 0 0 12px var(--ember-halo);
+  --tape-digit-light: 0 0 8px var(--ember-blaze);
+  --tape-digit-size: 9.2cqw;
+  --tape-unit-size: 6.4cqw;
+  --tape-digit-width: 6.2cqw;
+  --tape-digit-height: 10cqw;
+  --tape-neon-off: oklch(0.42 0.03 40);
+  --tape-tyre: radial-gradient(circle at 32% 28%, var(--c-graphite-500), var(--tape-hollow) 75%);
+  --tape-roller-cast: 0 2px 4px color-mix(in oklab, var(--c-black) 60%, transparent);
+  --tape-step: 500ms;
+  --tape-digit-step: 900ms;
+  --tape-stop: 1600ms;
+  --tape-rise: 1000ms;
+  --tape-sink: 750ms;
+  --bar-table-height: calc(
+    round(down, min(320px, 30vh), var(--bar-row-height)) + 2 * var(--space-1) + 2 *
+      var(--panel-border-width)
+  );
+  --bar-time-width: 34px;
+  --test-panel-width: 208px;
+  --bar-latency-width: 56px;
+  --bar-current: var(--c-bone-50);
+  --bar-current-ink: var(--c-ink-950);
   --point-active-scale: 1.3;
 
   --package-text: 16px;
@@ -300,9 +369,11 @@
   --taskbar-clearance: 72px;
   --tempo-key-width: 10ch;
   --task-key-width: 106px;
+  --task-key-width-narrow: 88px;
   --shape-window-width: 288px;
-  --z-behind: -1;
 
+  --standby-opacity: 0.004;
+  --z-behind: -1;
   --z-raised: 1;
   --z-markers: 30;
   --z-timeline: 60;
@@ -311,4 +382,18 @@
   --z-window: 2147000000;
   --z-drawer: 2147200000;
   --z-taskbar: 2147400000;
+}
+
+:root[data-ytloop-perf] {
+  --ytloop-lite: on;
+  --glass-backdrop: none;
+  --glass-plate: color-mix(in oklab, var(--bg) 94%, transparent);
+  --glow-under: 0 0 0 0;
+  --instrument-mark-glow-near: 0px;
+  --instrument-mark-glow-far: 0px;
+  --duration-fast: 1ms;
+  --duration-base: 1ms;
+  --duration-door: 1ms;
+  --duration-set-down: 1ms;
+  --duration-pick-up: 1ms;
 }

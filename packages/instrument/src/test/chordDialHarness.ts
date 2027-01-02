@@ -1,50 +1,23 @@
 import { createElement, type ReactNode } from "react";
 
-import {
-  ChordDialEventsContext,
-  ChordDialStoreContext,
-  ChordDialViewContext,
-  type ChordDialEventsApi,
-} from "#components/ChordDial/hooks";
-import { createChordDialStore } from "#components/ChordDial/chordDialStore";
-import type { ChordDialView } from "#components/ChordDial";
-
-const DEFAULT_VIEW: ChordDialView = {
-  musicKey: "C",
-  mode: "ionian",
-  showDiatonicModes: false,
-  faceGrabbable: false,
-  plateShape: "round",
-  chipRole: "glow",
-  selectedChord: null,
-};
-
-const silentEvents = (): ChordDialEventsApi => ({
-  onChordPick: () => {},
-  onChordPreview: () => {},
-  onModeChange: () => {},
-  onFaceGrab: () => {},
-});
+import { ChordDialViewContext } from "#components/ChordDial/hooks";
+import { readDial } from "#components/ChordDial/helpers";
+import type { ChordDialView, DialChord } from "#components/ChordDial/types";
+import type { DiatonicMode } from "#utils";
 
 export const chordDialHarness = (
-  overrides: Partial<ChordDialView> = {},
-  events: ChordDialEventsApi = silentEvents(),
+  mode: DiatonicMode = "ionian",
+  chord: DialChord | null = null,
 ) => {
-  const store = createChordDialStore();
-  const view = { ...DEFAULT_VIEW, ...overrides };
+  const view: ChordDialView = {
+    ...readDial("C", mode, chord),
+    playing: false,
+    certain: true,
+    plateShape: "round",
+    chipRole: "glow",
+    onFaceGrab: undefined,
+  };
   const wrapper = ({ children }: { children: ReactNode }) =>
-    createElement(
-      ChordDialStoreContext.Provider,
-      { value: store },
-      createElement(
-        ChordDialViewContext.Provider,
-        { value: view },
-        createElement(
-          ChordDialEventsContext.Provider,
-          { value: events },
-          children,
-        ),
-      ),
-    );
-  return { store, wrapper };
+    createElement(ChordDialViewContext.Provider, { value: view }, children);
+  return { view, wrapper };
 };

@@ -1,0 +1,39 @@
+.ytloop-slots {
+  display: grid;
+}
+
+.ytloop-slot {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  contain: layout style;
+  will-change: transform;
+}
+
+.ytloop-slot:not([data-standby]) {
+  z-index: var(--z-raised);
+}
+
+.ytloop-slot[data-standby] {
+  opacity: var(--standby-opacity);
+}
+
+.ytloop-slot[data-role]::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-4) var(--space-3);
+  z-index: var(--z-behind);
+  border-radius: var(--radius-glass);
+  box-shadow: var(--glow-under) color-mix(in oklab, var(--lamp, transparent) 40%, transparent);
+  pointer-events: none;
+  transition: opacity var(--duration-door) var(--ease-door-down);
+}
+
+.ytloop-door[data-instrument="fretboard"] .ytloop-slot[data-role]::before {
+  bottom: calc(var(--space-6) * 3);
+  box-shadow: var(--glow-under-neck) color-mix(in oklab, var(--lamp, transparent) 40%, transparent);
+}
+
+.ytloop-door[data-moving] .ytloop-slot[data-role]::before {
+  opacity: 0;
+}

@@ -32,18 +32,32 @@ export const TIMER_SVG = svg(
   "M9 1h6v2H9zm10 6.4 1.4-1.4A11 11 0 0 0 19 4.6L17.6 6A9 9 0 1 0 19 7.4zM13 14h-2V8h2z",
 );
 
+export const EDIT_SVG = svg("M4 16.5V20h3.5L18 9.5 14.5 6zM19.4 8.1l1.5-1.5-3.5-3.5-1.5 1.5z");
+
+export const CLOSE_SVG = svg(
+  "M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z",
+);
+
 export const PLUS_SVG = svg("M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z");
 
 export const FRETBOARD_SVG = svg("M2 6h20v2H2zm0 5h20v2H2zm0 5h20v2H2zM7 6h1v12H7zm8 0h1v12h-1z");
 export const PIANO_SVG = svg("M3 4h18v16H3zm2 2v12h14V6h-3v7h-2V6h-4v7H8V6z");
 
+export const DIAL_SVG = svg(
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+);
+
 export const MINIMIZE_SVG = svg("M6 17h12v2H6z");
 
 export const CHEVRON_SVG = svg("M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z");
 
-export const BEAT_SVG = svg(
-  "M9.2 3h5.6l3.7 18h-13zm1.6 2-2.2 11h6.8l-.9-4.6-2.7 3.5-1.4-1.1 3.5-4.5-.8-4.3zM8.2 18l-.2 1h8l-.2-1z",
+export const TICK_SVG = svg("M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z");
+
+export const AGAIN_SVG = svg(
+  "M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z",
 );
+
+export const BARS_SVG = svg("M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z");
 
 export const TEMPO_SVG = svg(
   "M12 4a10 10 0 0 0-8.66 15h17.32A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.42 11H4.58A8 8 0 0 1 12 6zm4.5 2.5-5.6 4.1a1.5 1.5 0 1 0 2.1 2.1z",
@@ -64,5 +78,3 @@ export const MINIMIZE_ALL_SVG = svg(
 );
 
 export const RESTORE_ALL_SVG = svg("M4 18h16v2H4zm7-4V5.8L7.4 9.4 6 8l6-6 6 6-1.4 1.4L13 5.8V14z");
-
-export const ADD_POINT_SVG = svg("M8 4 1 11l7 7 7-7zm10-1h2v3h3v2h-3v3h-2V8h-3V6h3z");

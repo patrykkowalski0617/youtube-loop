@@ -73,8 +73,6 @@ const defaultPalette = {
     background: "oklch(0.216 0 0)",
     accent: "oklch(0.812 0.176 70)",
     warn: "oklch(0.678 0.21 26.4)",
-    shine: "oklch(0.679 0.215 39.4)",
-    shineGlow: "oklch(0.461 0.104 48)",
   },
 } as const;
 

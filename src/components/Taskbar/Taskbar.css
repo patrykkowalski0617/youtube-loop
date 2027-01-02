@@ -77,9 +77,10 @@
 
 #ytloop-taskbar [data-task="fragments"],
 #ytloop-taskbar [data-task="tempo"],
-#ytloop-taskbar [data-task="beat"],
+#ytloop-taskbar [data-task="bars"],
 #ytloop-taskbar [data-task="fretboard"],
-#ytloop-taskbar [data-task="piano"] {
+#ytloop-taskbar [data-task="piano"],
+#ytloop-taskbar [data-task="chord"] {
   width: var(--task-key-width);
 }
 
@@ -87,12 +88,22 @@
   anchor-name: --ytloop-dock-fragments;
 }
 
+#ytloop-taskbar [data-task="chord"] {
+  anchor-name: --ytloop-dock-chord;
+}
+
 #ytloop-taskbar [data-task="tempo"] {
   anchor-name: --ytloop-dock-tempo;
 }
 
-#ytloop-taskbar [data-task="beat"] {
-  anchor-name: --ytloop-dock-beat;
+#ytloop-taskbar [data-task="bars"] {
+  anchor-name: --ytloop-dock-bars;
+}
+
+@media (max-width: 1059px) {
+  #ytloop-taskbar {
+    --task-key-width: var(--task-key-width-narrow);
+  }
 }
 
 @media (max-width: 599px) {
@@ -110,7 +121,8 @@
   #ytloop-taskbar [data-task="fragments"],
   #ytloop-taskbar [data-task="fretboard"],
   #ytloop-taskbar [data-task="piano"],
-  #ytloop-taskbar [data-task="beat"],
+  #ytloop-taskbar [data-task="bars"],
+  #ytloop-taskbar [data-task="chord"],
   #ytloop-taskbar [data-task="tempo"] {
     width: auto;
   }

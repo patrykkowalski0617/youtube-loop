@@ -19,8 +19,10 @@ export async function beatActivations(
   onProgress: (fraction: number) => void,
 ): Promise<Activations> {
   env.wasm.numThreads = 1;
-  env.wasm.wasmPaths = { wasm: wasmUrl };
-  const session = await InferenceSession.create(modelUrl, { executionProviders: ["wasm"] });
+  env.wasm.wasmPaths = { wasm: new URL(wasmUrl, self.location.origin).href };
+  const session = await InferenceSession.create(new URL(modelUrl, self.location.origin).href, {
+    executionProviders: ["wasm"],
+  });
   const spectrum = logMel(samples);
   const frames = melFrameCount(samples.length);
   const beat = new Float32Array(frames);

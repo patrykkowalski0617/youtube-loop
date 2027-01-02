@@ -19,11 +19,13 @@ import {
 import type { Marks } from "./marks";
 import { NEUTRAL_SPEED } from "./runtime";
 
-export type BeatFailure = "reload" | "stalled" | "tooLong" | "ad" | "failed";
+export type BeatFailure = "reload" | "stalled" | "tooLong" | "ad" | "noChords" | "failed";
+
+export type HearingStage = "listening" | "recognizing";
 
 export type BeatTask =
   | { kind: "idle" }
-  | { kind: "working"; fraction: number }
+  | { kind: "working"; stage: HearingStage; fraction: number }
   | { kind: "failed"; reason: BeatFailure };
 
 export interface PlayerState {
@@ -41,8 +43,8 @@ export interface PlayerState {
   docked: boolean;
   currentSpeed: number;
   beatTask: BeatTask;
-  tapCount: number;
-  clicking: boolean;
+  progress: number | null;
+  rowStarts: number[];
   repsLeft: number;
   repsBeforeRamp: number | null;
 }
@@ -62,8 +64,8 @@ export const playerStore = createStore<PlayerState>()(() => ({
   docked: true,
   currentSpeed: NEUTRAL_SPEED,
   beatTask: { kind: "idle" },
-  tapCount: 0,
-  clicking: false,
+  progress: null,
+  rowStarts: [],
   repsLeft: DEFAULT_LOOP_REPS,
   repsBeforeRamp: null,
 }));

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { renderHook } from "@testing-library/react";
 
 import {
@@ -9,20 +9,7 @@ import {
 import { chordDialHarness } from "#test/chordDialHarness";
 import { useChordLamps } from "./useChordLamps";
 
-const litEveryChord = (target = dial) => {
-  target.store.setState({
-    outerLabels: Object.fromEntries(
-      IONIAN_ACTIVE_INDICES.map((slot) => [slot, `chord ${slot}`]),
-    ),
-  });
-};
-
-let dial = chordDialHarness();
-
-beforeEach(() => {
-  dial = chordDialHarness();
-  litEveryChord();
-});
+const dial = chordDialHarness();
 
 describe("useChordLamps", () => {
   it("gives one lamp to every chord on the ring", () => {
@@ -51,8 +38,7 @@ describe("useChordLamps", () => {
     });
     const ionianTints = ionian.current.map(({ tint }) => tint);
 
-    const aeolianDial = chordDialHarness({ mode: "aeolian" });
-    litEveryChord(aeolianDial);
+    const aeolianDial = chordDialHarness("aeolian");
     const { result: aeolian } = renderHook(() => useChordLamps(), {
       wrapper: aeolianDial.wrapper,
     });

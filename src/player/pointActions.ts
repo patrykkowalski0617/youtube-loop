@@ -1,33 +1,21 @@
 import {
+  type BarPart,
   type FretboardState,
+  type FretPoint,
   isOutsideLoop,
-  pointNear,
-  roundToStep,
-  snappedTime,
+  tableGrid,
+  withChordInBars,
   withoutPoint,
-  withPoint,
   withPointMoved,
   withPointState,
 } from "../core";
 
 import { setEnabled } from "./actions";
 import { cancelTail } from "./loop";
-import { commitMarks } from "./marks";
+import { commitMarks, undoMarks } from "./marks";
 import { showPoint } from "./pointTracking";
 import { runtime } from "./runtime";
 import { isLooping, playerState } from "./store";
-
-export function addPointAtCurrentTime(): void {
-  const { video } = runtime;
-  if (!video) return;
-  const { settings, global } = playerState();
-  const current = settings.points;
-  const time = snappedTime(settings.grid, roundToStep(video.currentTime), global.beatDivision);
-  const next = withPoint(current, time);
-  if (next !== current) commitMarks({ points: next }, true);
-  const added = pointNear(next, time);
-  if (added) showPoint(added.id);
-}
 
 export function removePoint(id: string): void {
   commitMarks({ points: withoutPoint(playerState().settings.points, id) }, false);
@@ -39,27 +27,43 @@ export function movePoint(id: string, time: number): void {
   if (next !== current) commitMarks({ points: next }, false);
 }
 
+export function replacePoints(points: FretPoint[]): void {
+  commitMarks({ points }, false);
+}
+
 export function setPointState(id: string, state: FretboardState): void {
   const current = playerState().settings.points;
   const next = withPointState(current, id, state);
   if (next !== current) commitMarks({ points: next }, false);
 }
 
-export function setChordHere(pointId: string | null, state: FretboardState): void {
-  if (!pointId) addPointAtCurrentTime();
-  const target = pointId ?? playerState().activePointId;
-  if (target) setPointState(target, state);
+export function takeBackChords(placed: FretPoint[] | null): void {
+  if (placed && playerState().settings.points === placed) undoMarks();
+}
+
+export function setChordInBars(bars: number[], part: BarPart, state: FretboardState): FretPoint[] {
+  const { settings } = playerState();
+  const { points } = settings;
+  const grid = tableGrid(settings.grid, points);
+  if (grid) commitMarks({ points: withChordInBars(grid, points, bars, part, state) }, true);
+  return playerState().settings.points;
+}
+
+export function goToTime(time: number): void {
+  const { video } = runtime;
+  if (!video) return;
+  const state = playerState();
+  const { start, end } = state.settings;
+  if (isLooping(state) && isOutsideLoop(time, start, end)) setEnabled(false);
+  cancelTail();
+  runtime.soughtTime = time;
+  video.currentTime = time;
 }
 
 export function goToPoint(id: string): void {
-  const { video } = runtime;
-  const state = playerState();
-  const point = state.settings.points.find((p) => p.id === id);
-  if (!video || !point) return;
-  const { start, end } = state.settings;
-  if (isLooping(state) && isOutsideLoop(point.time, start, end)) setEnabled(false);
-  cancelTail();
-  video.currentTime = point.time;
+  const point = playerState().settings.points.find((p) => p.id === id);
+  if (!runtime.video || !point) return;
+  goToTime(point.time);
   runtime.reachedPointId = id;
   showPoint(id);
 }

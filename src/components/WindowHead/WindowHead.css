@@ -1,0 +1,73 @@
+:is(.ytloop-window, .ytloop-drawer) .ytloop-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-icon);
+  margin-top: calc(-1 * var(--space-2));
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--border);
+  cursor: move;
+  user-select: none;
+}
+
+:is(.ytloop-window, .ytloop-drawer) .ytloop-head.is-fixed {
+  cursor: default;
+}
+
+:is(.ytloop-window, .ytloop-drawer) .ytloop-brand {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  font-weight: var(--weight-bold);
+}
+
+:is(.ytloop-window, .ytloop-drawer, .ytloop-chord-dial) .ytloop-minimize {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-icon);
+  height: var(--control-height-icon);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+:is(.ytloop-window, .ytloop-drawer, .ytloop-chord-dial) .ytloop-minimize svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+@media (hover: hover) {
+  :is(.ytloop-window, .ytloop-drawer, .ytloop-chord-dial) .ytloop-minimize:hover {
+    background: var(--state-hover);
+    color: var(--fg);
+  }
+}
+
+.ytloop-chord-dial .ytloop-minimize {
+  background: var(--bg);
+  box-shadow: var(--elevation-key);
+}
+
+.ytloop-chord-dial .ytloop-minimize:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .ytloop-chord-dial .ytloop-minimize:hover {
+    background: color-mix(in oklab, var(--fg) 8%, var(--bg));
+  }
+}
+
+.ytloop-window .ytloop-title-note {
+  color: var(--fg-muted);
+  font-weight: var(--weight-normal);
+  font-variant-numeric: tabular-nums;
+}

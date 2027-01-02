@@ -1,3 +1,11 @@
 @import "./tokens.css";
 @import "./playerControls.css";
 @import "./analyzerFrame.css";
+
+:root[data-ytloop-video-off] #movie_player video {
+  opacity: 0;
+}
+
+:root[data-ytloop-video-off] #movie_player {
+  background: var(--c-ink-950);
+}

@@ -1,12 +1,14 @@
 <div class="open ytloop-drawer" id="ytloop-drawer" lang="en">
-  <div class="ytloop-drawer-head">
-    <span>
+  <header class="is-fixed ytloop-head">
+    <span class="ytloop-brand">
       "Statistics"
     </span>
-    <button class="ytloop-icon-btn" title="Close">
-      "✕"
+    <button aria-label="Close" class="ytloop-minimize" title="Close" type="button">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z" fill="currentColor" />
+      </svg>
     </button>
-  </div>
+  </header>
   <div class="ytloop-drawer-body ytloop-scroll" id="ytloop-drawer-body">
     <div class="ytloop-tab-controls">
       <div class="ytloop-segmented">

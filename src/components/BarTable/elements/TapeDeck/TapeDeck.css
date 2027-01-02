@@ -1,0 +1,396 @@
+.ytloop-window .ytloop-tape-deck {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  display: grid;
+  place-items: center;
+  padding: var(--space-1);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  animation: ytloop-tape-rise var(--tape-rise) both;
+}
+
+.ytloop-window .ytloop-tape-deck.is-stopping {
+  --tape-digit-step: var(--tape-stop);
+}
+
+.ytloop-window .ytloop-tape-deck.is-leaving {
+  animation: ytloop-tape-sink var(--tape-sink) both;
+}
+
+.ytloop-window .ytloop-tape-face {
+  container-type: inline-size;
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+}
+
+.ytloop-window .ytloop-tape-face svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ytloop-window .ytloop-tape-pack {
+  fill: var(--tape);
+  stroke: var(--tape-edge);
+  stroke-width: 1;
+}
+
+.ytloop-window .ytloop-tape-line {
+  fill: none;
+  stroke: var(--tape-edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ytloop-window .ytloop-tape-deck.is-stopping .ytloop-tape-pack {
+  transition: r var(--tape-stop) ease-out;
+}
+
+.ytloop-window .ytloop-tape-deck.is-stopping .ytloop-tape-line {
+  transition: d var(--tape-stop) ease-out;
+}
+
+.ytloop-window .ytloop-tape-plate {
+  fill: var(--tape-plate);
+  stroke: var(--tape-hairline);
+  stroke-width: 0.75;
+}
+
+.ytloop-window .ytloop-tape-well {
+  fill: var(--tape-hollow);
+  stroke: var(--tape-hairline);
+  stroke-width: 0.75;
+}
+
+.ytloop-window .ytloop-tape-screw,
+.ytloop-window .ytloop-tape-knob,
+.ytloop-window .ytloop-tape-wheel-face {
+  fill: url(#ytloop-tape-metal);
+  stroke: var(--tape-metal-deep);
+  stroke-width: 0.5;
+}
+
+.ytloop-window .ytloop-tape-slot {
+  fill: none;
+  stroke: var(--tape-hollow);
+  stroke-width: 1;
+}
+
+.ytloop-window .ytloop-tape-head {
+  fill: url(#ytloop-tape-head);
+  stroke: var(--tape-metal-deep);
+  stroke-width: 0.5;
+}
+
+.ytloop-window .ytloop-tape-rubber {
+  fill: url(#ytloop-tape-rubber);
+  stroke: var(--tape-hollow);
+  stroke-width: 0.75;
+}
+
+.ytloop-window .ytloop-tape-shadow {
+  fill: var(--shadow-cast);
+}
+
+.ytloop-window .ytloop-tape-cover,
+.ytloop-window .ytloop-tape-plate {
+  filter: url("#ytloop-tape-crackle");
+}
+
+.ytloop-window .ytloop-tape-cover {
+  fill: url(#ytloop-tape-cover);
+  stroke: var(--tape-hollow);
+  stroke-width: 0.75;
+}
+
+.ytloop-window .ytloop-tape-trim {
+  fill: none;
+  stroke: var(--tape-metal);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.ytloop-window .ytloop-tape-engraved {
+  stroke: var(--tape-metal-shade);
+  stroke-width: 0.75;
+  stroke-opacity: 0.7;
+}
+
+.ytloop-window .ytloop-tape-bore {
+  fill: var(--tape-hollow);
+}
+
+.ytloop-window .ytloop-tape-flange {
+  filter: url("#ytloop-tape-satin");
+  fill: var(--tape-metal);
+  stroke: var(--tape-metal-light);
+  stroke-width: 0.75;
+}
+
+.ytloop-window .ytloop-tape-turned {
+  fill: none;
+  stroke: var(--tape-metal-shade);
+  stroke-width: 0.5;
+}
+
+.ytloop-window .ytloop-tape-spindle {
+  fill: var(--tape-metal-light);
+  stroke: var(--tape-metal-deep);
+  stroke-width: 0.5;
+}
+
+.ytloop-window .ytloop-tape-tone-light {
+  stop-color: var(--tape-metal-light);
+}
+
+.ytloop-window .ytloop-tape-tone-metal {
+  stop-color: var(--tape-metal);
+}
+
+.ytloop-window .ytloop-tape-tone-shade {
+  stop-color: var(--tape-metal-shade);
+}
+
+.ytloop-window .ytloop-tape-tone-deep {
+  stop-color: var(--tape-metal-deep);
+}
+
+.ytloop-window .ytloop-tape-tone-soft {
+  stop-color: var(--c-graphite-500);
+}
+
+.ytloop-window .ytloop-tape-tone-dark {
+  stop-color: var(--c-graphite-900);
+}
+
+.ytloop-window .ytloop-tape-reel,
+.ytloop-window .ytloop-tape-roller {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.ytloop-window .ytloop-tape-reel svg,
+.ytloop-window .ytloop-tape-roller svg {
+  animation: ytloop-tape-turn var(--tape-turn) linear infinite;
+  will-change: transform;
+}
+
+.ytloop-window .ytloop-tape-reel::before,
+.ytloop-window .ytloop-tape-reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ytloop-window .ytloop-tape-reel::before {
+  background: var(--tape-turns), var(--tape-windings);
+  box-shadow: var(--elevation-floating);
+}
+
+.ytloop-window .ytloop-tape-reel::after {
+  background: var(--tape-sheen);
+}
+
+.ytloop-window .ytloop-tape-neon {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ytloop-window .ytloop-tape-rail {
+  stroke: var(--tape-metal-deep);
+  stroke-width: 1;
+}
+
+.ytloop-window .ytloop-tape-tube-shadow {
+  stroke: var(--shadow-cast);
+  stroke-width: 3;
+}
+
+.ytloop-window .ytloop-tape-tube {
+  stroke: var(--tape-neon-off);
+  stroke-width: 2.6;
+}
+
+.ytloop-window .ytloop-tape-lit {
+  animation: ytloop-tape-ignite var(--tape-ignite) var(--tape-rise) both;
+}
+
+.ytloop-window .ytloop-tape-halo {
+  fill: var(--c-ember);
+  fill-opacity: 0.28;
+  filter: blur(9px);
+}
+
+.ytloop-window .ytloop-tape-haze {
+  stroke: var(--c-ember);
+  stroke-width: 5;
+  filter: blur(2.5px);
+}
+
+.ytloop-window .ytloop-tape-gas {
+  stroke: var(--tape-neon-frame);
+  stroke-width: 2.6;
+}
+
+.ytloop-window .ytloop-tape-core {
+  stroke: var(--tape-neon-tube);
+  stroke-width: 1.1;
+}
+
+.ytloop-window .ytloop-tape-deck.is-stopping .ytloop-tape-lit {
+  opacity: 0;
+  animation: none;
+}
+
+.ytloop-window .ytloop-tape-counter {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-hair);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  color: var(--tape-neon-tube);
+  font-size: var(--tape-digit-size);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--tape-digit-height);
+  transform: translateX(-50%);
+}
+
+.ytloop-window .ytloop-tape-digits,
+.ytloop-window .ytloop-tape-unit {
+  text-shadow: var(--tape-digit-light);
+}
+
+.ytloop-window .ytloop-tape-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  box-shadow: var(--tape-frame-tube);
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.ytloop-window .ytloop-tape-glow::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.5;
+  box-shadow: var(--tape-frame-light);
+  content: "";
+}
+
+.ytloop-window .ytloop-tape-wheel {
+  width: var(--tape-digit-width);
+  height: var(--tape-digit-height);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(var(--c-black), var(--c-graphite-700) 50%, var(--c-black));
+  text-align: center;
+}
+
+.ytloop-window .ytloop-tape-digits {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--ytloop-digit, 0) * -1 * var(--tape-digit-height)));
+  transition: transform var(--tape-digit-step) ease-in-out;
+}
+
+.ytloop-window .ytloop-tape-unit {
+  padding: 0 var(--space-hair);
+  font-size: var(--tape-unit-size);
+}
+
+@keyframes ytloop-tape-rise {
+  from {
+    transform: translateY(102%);
+    animation-timing-function: cubic-bezier(0.3, 0.05, 0.25, 1);
+  }
+
+  78% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+
+  88% {
+    transform: translateY(1.4%);
+    animation-timing-function: ease-in;
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes ytloop-tape-sink {
+  from {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+
+  16% {
+    transform: translateY(1.4%);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.75, 0.6);
+  }
+
+  to {
+    transform: translateY(102%);
+  }
+}
+
+@keyframes ytloop-tape-ignite {
+  0%,
+  8% {
+    opacity: 0.15;
+  }
+
+  12%,
+  20% {
+    opacity: 0.8;
+  }
+
+  26%,
+  52% {
+    opacity: 0.2;
+  }
+
+  62%,
+  70% {
+    opacity: 0.9;
+  }
+
+  76% {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ytloop-tape-turn {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytloop-window .ytloop-tape-deck,
+  .ytloop-window .ytloop-tape-lit,
+  .ytloop-window .ytloop-tape-reel svg,
+  .ytloop-window .ytloop-tape-roller svg {
+    animation: none;
+  }
+}

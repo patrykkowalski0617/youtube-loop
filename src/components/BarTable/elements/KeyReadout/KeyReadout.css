@@ -1,0 +1,6 @@
+.ytloop-window .ytloop-key-readout {
+  color: var(--fg);
+  font-size: var(--text-body);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}

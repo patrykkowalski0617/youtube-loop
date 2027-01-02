@@ -1,0 +1,43 @@
+import styled from "styled-components";
+import { color, font, raisedRim } from "#components/ui";
+
+import { LAYER, TYPE_RATIO } from "../../constants";
+import { ofDial } from "../../geometry";
+import { centred, disc, hubPressesIn } from "../../mixins";
+
+const NAME_SHARE = 0.84;
+
+export const Hub = styled.div<{ $diameter: number }>`
+  ${centred}
+  ${disc}
+  flex-direction: column;
+  z-index: ${LAYER.hub};
+  pointer-events: none;
+  text-align: center;
+  line-height: 1.4;
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, ${color.fg} 20%, ${color.bg}),
+    color-mix(in oklab, ${color.fg} 7%, ${color.bg})
+  );
+  color: ${color.fg};
+  font-family: ${font.family};
+  font-weight: ${font.light};
+  ${raisedRim}
+  ${hubPressesIn}
+`;
+
+export const ModeName = styled.span<{ $hubDiameter: number }>`
+  display: block;
+  max-width: ${({ $hubDiameter }) => ofDial($hubDiameter * NAME_SHARE)};
+  line-height: 1.15;
+  text-wrap: balance;
+  font-size: ${ofDial(TYPE_RATIO.modeName)};
+`;
+
+export const ModeAlias = styled.span`
+  display: block;
+  white-space: nowrap;
+  font-size: ${ofDial(TYPE_RATIO.modeAlias)};
+  color: ${color.fgMuted};
+`;

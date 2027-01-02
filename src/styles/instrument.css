@@ -1,6 +1,5 @@
 #ytloop-instrument,
-.ytloop-chord-dial,
-.ytloop-shape-glass {
+.ytloop-chord-dial {
   --instrument-color-background: var(--c-ink-850);
   --instrument-color-background-strong: var(--c-ink-850);
   --instrument-color-sheet: var(--c-ink-850);
@@ -37,8 +36,6 @@
   --fretboard-shared-background: var(--c-ink-850);
   --fretboard-shared-accent: var(--c-lamp-amber);
   --fretboard-shared-warn: var(--c-brand);
-  --fretboard-shared-shine: var(--c-ember-dim);
-  --fretboard-shared-shine-glow: var(--c-ember-deep);
   --fretboard-nut-highlight: var(--c-bone-300);
   --fretboard-nut-mid: var(--c-bone-500);
   --fretboard-box-marker-glow-hot: var(--c-ember);

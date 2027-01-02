@@ -1,4 +1,4 @@
-import { useHoveredChordSlot } from "#components/ChordDial/hooks";
+import { useChordDialView } from "#components/ChordDial/hooks";
 import * as S from "../parts";
 
 import {
@@ -9,7 +9,7 @@ import {
   VIEW_BOX,
 } from "../constants";
 
-import { lampVars, polar, stopColour } from "../helpers";
+import { lampState, lampVars, polar, stopColour } from "../helpers";
 import type { ChordLamp } from "../hooks";
 
 interface ChipRimsProps {
@@ -17,7 +17,7 @@ interface ChipRimsProps {
 }
 
 export function ChipRims({ lamps }: ChipRimsProps) {
-  const hoveredSlot = useHoveredChordSlot();
+  const { litSlot, playing } = useChordDialView();
 
   return (
     <S.RimLayer viewBox={VIEW_BOX} aria-hidden="true">
@@ -54,7 +54,7 @@ export function ChipRims({ lamps }: ChipRimsProps) {
           <S.Lamp
             key={slot}
             style={lampVars(variation.intensity, delay)}
-            data-hovered={slot === hoveredSlot ? "" : undefined}
+            {...lampState(slot, litSlot, playing)}
           >
             <circle
               cx={chip.x}

@@ -85,20 +85,9 @@ describe("getBoxFretMarkers()", () => {
     expect(markers[3].boxName).toBe("G");
   });
 
-  it("should join in-range base frets into the animation key", () => {
-    const inRange: BoxPosition[] = [
-      { boxName: "A", baseFretIndex: 5 },
-      { boxName: "C", baseFretIndex: 8 },
-    ];
-    expect(getBoxFretMarkers(all, inRange, 10, NO_RANGE).animationKey).toBe(
-      "5,8",
-    );
-  });
-
   it("should report nothing in range, even within bounds, for an empty list", () => {
     const result = getBoxFretMarkers(all, [], 10, { start: 0, end: 5 });
     expect(result.hasInRange).toBe(false);
-    expect(result.animationKey).toBe("");
     expect(result.markers.every((m) => !m.isInRange)).toBe(true);
   });
 
@@ -109,55 +98,4 @@ describe("getBoxFretMarkers()", () => {
     );
   });
 
-  describe("animation range", () => {
-    const inRange: BoxPosition[] = [
-      { boxName: "A", baseFretIndex: 5 },
-      { boxName: "C", baseFretIndex: 8 },
-    ];
-
-    it("should drop frets the widening added to the animation key", () => {
-      const asked = { start: 5, end: 8 };
-      const widened = { start: 5, end: 9 };
-
-      expect(
-        getBoxFretMarkers(all, inRange, 10, widened, asked).animationKey,
-      ).toBe("5");
-    });
-
-    it("should keep the animation key identical across a widening", () => {
-      const asked = { start: 5, end: 8 };
-      const narrow = inRange.filter(({ baseFretIndex }) => baseFretIndex < 8);
-
-      const before = getBoxFretMarkers(all, narrow, 10, asked, asked);
-      const after = getBoxFretMarkers(
-        all,
-        inRange,
-        10,
-        { start: 5, end: 9 },
-        asked,
-      );
-
-      expect(after.animationKey).toBe(before.animationKey);
-    });
-
-    it("should still light the frets the widening added", () => {
-      const { markers } = getBoxFretMarkers(
-        all,
-        inRange,
-        10,
-        { start: 5, end: 9 },
-        { start: 5, end: 8 },
-      );
-
-      expect(markers[8].isInRange).toBe(true);
-    });
-
-    it("should behave as before when no animation range is given", () => {
-      const range = { start: 5, end: 9 };
-
-      expect(getBoxFretMarkers(all, inRange, 10, range).animationKey).toBe(
-        "5,8",
-      );
-    });
-  });
 });

@@ -1,5 +1,5 @@
 import {
-  type BeatDivision,
+  clampLatency,
   clampReps,
   clampSpeed,
   DEFAULT_CONST_SPEED,
@@ -11,12 +11,15 @@ import {
   emptyStats,
   followingSegment,
   type Fragment,
+  type FretRange,
   INSTRUMENT_IDS,
+  isMarkedSegment,
   keptTags,
   normalizeTagName,
   normalizeVideoSettings,
   type PanelSpot,
   patchWindows,
+  type PerformanceMode,
   pickVideoSettings,
   playsTheSame,
   rampPasses,
@@ -24,6 +27,7 @@ import {
   renamedTags,
   roundToStep,
   type SavedEntry,
+  segmentFrom,
   type SpeedMode,
   speedModeFlags,
   speedModeOf,
@@ -53,9 +57,7 @@ import {
 } from "../storage";
 import { getVideoTitle, watchUrl } from "../youtube";
 
-import { forgetTaps } from "./beatActions";
 import { cancelTail, resetLoopRate, seekToStart, stopPass } from "./loop";
-import { setClicking } from "./metronome";
 import { followPoints, forgetReachedPoint } from "./pointTracking";
 import { endPractice, undoLastRep } from "./practice";
 import { armReps } from "./reps";
@@ -77,7 +79,7 @@ function persistSettings(): void {
   if (videoId) void saveVideoSettings(videoId, settings);
 }
 
-function persistGlobal(): void {
+export function persistGlobal(): void {
   void saveGlobalSettings(playerState().global);
 }
 
@@ -145,7 +147,14 @@ export function setEndFromVideo(): void {
 }
 
 export function advanceSegment(): void {
-  const next = followingSegment(playerState().settings.end, runtime.video?.duration ?? Number.NaN);
+  const { start, end } = playerState().settings;
+  const duration = runtime.video?.duration ?? Number.NaN;
+  const now = currentVideoTime();
+  const next = isMarkedSegment(start, end)
+    ? followingSegment(end, duration)
+    : now == null
+      ? null
+      : segmentFrom(now, duration);
   if (!next) return;
   updateSettings({ start: atTimeStep(next.start), end: atTimeStep(next.end) });
   armReps();
@@ -166,8 +175,35 @@ export function setShowIntervals(showIntervals: boolean): void {
   persistGlobal();
 }
 
-export function setBeatDivision(beatDivision: BeatDivision): void {
-  updateGlobal({ beatDivision });
+export function setChordLatency(ms: number): void {
+  if (!Number.isFinite(ms)) return;
+  updateGlobal({ chordLatency: clampLatency(ms) });
+  persistGlobal();
+  followPoints(runtime.video?.currentTime ?? null);
+}
+
+export function setPerformanceMode(performance: PerformanceMode): void {
+  updateGlobal({ performance });
+  persistGlobal();
+}
+
+export function setSharedRange(sharedRange: boolean): void {
+  updateGlobal({ sharedRange });
+  persistGlobal();
+}
+
+export function setVideoOff(videoOff: boolean): void {
+  updateGlobal({ videoOff });
+  persistGlobal();
+}
+
+export function setTargetsAhead(targetsAhead: boolean): void {
+  updateGlobal({ targetsAhead });
+  persistGlobal();
+}
+
+export function setNeckRange(neckRange: FretRange): void {
+  updateGlobal({ neckRange });
   persistGlobal();
 }
 
@@ -361,6 +397,11 @@ export function loadFragment(f: Fragment): void {
   commit();
 }
 
+export function unloadFragment(): void {
+  updateSettings({ start: null, end: null });
+  setEnabled(false);
+}
+
 export function loopRange(start: number, end: number): void {
   stopPass();
   updateSettings({ start, end, enabled: true });
@@ -409,13 +450,12 @@ export async function loadEntryFragment(e: SavedEntry, f: Fragment): Promise<boo
 
 export async function loadForVideo(videoId: string | null): Promise<void> {
   endPractice();
-  forgetTaps();
-  setClicking(false);
   setPlayerState({
     videoId,
     activePointId: null,
     statsUndo: null,
     markHistory: emptyHistory(),
+    rowStarts: [],
     beatTask: { kind: "idle" },
     settings: normalizeVideoSettings(null),
     stats: emptyStats(),
