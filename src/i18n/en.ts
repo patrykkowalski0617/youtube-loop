@@ -3,6 +3,7 @@ import { type CentreMode } from "@/core";
 import { MODE_NAMES } from "./modeNames";
 
 export const en = {
+  saveFailed: "Changes are not being saved. Reload the page before you go on.",
   panel: {
     tempo: "Speed",
     title: "Loop Fragments",

@@ -4,6 +4,7 @@ import { tagHue } from "@/components/TagChip";
 import { suggestTags, TAG_NAME_MAX } from "@/core";
 import { useKeyShield, usePlayerStore, useTranslation } from "@/hooks";
 import { addTagTo } from "@/player";
+import { saveInBackground } from "@/storage";
 
 const ENTER_KEY = "Enter";
 const ESCAPE_KEY = "Escape";
@@ -23,7 +24,7 @@ export function TagEditor({ videoId, names, onDone }: TagEditorProps) {
   const close = (commit: boolean, name?: string): void => {
     if (closedRef.current) return;
     closedRef.current = true;
-    if (commit) void addTagTo(videoId, names, name ?? inputRef.current?.value ?? "");
+    if (commit) saveInBackground(addTagTo(videoId, names, name ?? inputRef.current?.value ?? ""));
     onDone();
   };
   useKeyShield(inputRef, (e) => {

@@ -9,7 +9,7 @@ import {
   recordRep,
   recordWatch,
 } from "../core";
-import { saveVideoStats } from "../storage";
+import { saveInBackground, saveVideoStats } from "../storage";
 
 import { isLooping, playerState, setPlayerState } from "./store";
 
@@ -39,7 +39,7 @@ export function resetPractice(): void {
 
 function persist(): void {
   const { videoId, stats } = playerState();
-  if (videoId) void saveVideoStats(videoId, stats);
+  if (videoId) saveInBackground(saveVideoStats(videoId, stats));
 }
 
 function sinceLastTick(now: number): number {

@@ -1,6 +1,7 @@
 @import "../components/AccountRow/AccountRow.css";
 @import "../components/Chart/Chart.css";
 @import "../components/SavedTab/SavedTab.css";
+@import "../components/SaveNotice/SaveNotice.css";
 @import "../components/LanguageSelect/LanguageSelect.css";
 @import "../components/ShortcutList/ShortcutList.css";
 @import "../components/SettingsTab/SettingsTab.css";

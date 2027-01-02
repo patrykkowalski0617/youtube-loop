@@ -3,6 +3,7 @@ import { normalizeTagNames, type PlayedSummary, type SavedEntry } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { playedText } from "@/i18n";
 import { loadEntry, removeSaved } from "@/player";
+import { saveInBackground } from "@/storage";
 import { scheduleRemoval, setDrawerOpen, usePendingRemoval } from "@/store";
 import { thumbnailUrl } from "@/youtube";
 
@@ -62,7 +63,7 @@ export function SavedCard({ entry, played, onRemoved }: SavedCardProps) {
           e.stopPropagation();
           scheduleRemoval(entry.videoId, (expired) => {
             onRemoved(expired);
-            void removeSaved(expired);
+            saveInBackground(removeSaved(expired));
           });
         }}
         dangerouslySetInnerHTML={TRASH_ICON}

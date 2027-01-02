@@ -40,6 +40,7 @@ export interface PlayerState {
   statsUndo: VideoStats | null;
   duration: number | null;
   savedRevision: number;
+  saveFailed: boolean;
   playing: boolean;
   docked: boolean;
   currentSpeed: number;
@@ -61,6 +62,7 @@ export const playerStore = createStore<PlayerState>()(() => ({
   statsUndo: null,
   duration: null,
   savedRevision: 0,
+  saveFailed: false,
   playing: false,
   docked: true,
   currentSpeed: NEUTRAL_SPEED,

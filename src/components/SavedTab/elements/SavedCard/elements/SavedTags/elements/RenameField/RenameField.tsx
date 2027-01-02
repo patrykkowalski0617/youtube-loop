@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef } from "react";
 import { TAG_NAME_MAX } from "@/core";
 import { useKeyShield } from "@/hooks";
 import { renameTag } from "@/player";
+import { saveInBackground } from "@/storage";
 
 const ENTER_KEY = "Enter";
 const ESCAPE_KEY = "Escape";
@@ -18,7 +19,7 @@ export function RenameField({ name, onDone }: RenameFieldProps) {
   const close = (save: boolean): void => {
     if (closedRef.current) return;
     closedRef.current = true;
-    if (save) void renameTag(name, inputRef.current?.value ?? name);
+    if (save) saveInBackground(renameTag(name, inputRef.current?.value ?? name));
     onDone();
   };
   useKeyShield(inputRef, (e) => {

@@ -5,6 +5,7 @@ import { TRASH_SVG } from "@/components/ui";
 import { findTag } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { removeTagFrom } from "@/player";
+import { saveInBackground } from "@/storage";
 
 import { RenameField } from "./elements/RenameField";
 import { TagEditor } from "./elements/TagEditor";
@@ -55,7 +56,7 @@ export function SavedTags({ videoId, names }: SavedTagsProps) {
             aria-label={t.tags.remove(name)}
             onClick={(e) => {
               e.stopPropagation();
-              void removeTagFrom(videoId, names, name);
+              saveInBackground(removeTagFrom(videoId, names, name));
             }}
             dangerouslySetInnerHTML={TRASH_ICON}
           />

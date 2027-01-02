@@ -50,6 +50,7 @@ import {
   renameTagEverywhere,
   saveEntryTags,
   saveGlobalSettings,
+  saveInBackground,
   saveTags,
   saveVideoSettings,
   stageSettingsForNavigation,
@@ -75,11 +76,11 @@ import {
 
 function persistSettings(): void {
   const { videoId, settings } = playerState();
-  if (videoId) void saveVideoSettings(videoId, settings);
+  if (videoId) saveInBackground(saveVideoSettings(videoId, settings));
 }
 
 export function persistGlobal(): void {
-  void saveGlobalSettings(playerState().global);
+  saveInBackground(saveGlobalSettings(playerState().global));
 }
 
 function commit(): void {

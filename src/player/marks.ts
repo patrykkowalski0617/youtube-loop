@@ -8,6 +8,7 @@ import {
   redone,
   undone,
 } from "../core";
+import { saveInBackground } from "../storage";
 
 import { persistToSaved } from "./actions";
 import { followPoints, forgetReachedPoint } from "./pointTracking";
@@ -38,7 +39,7 @@ function applyMarks({ rowStarts, ...next }: Marks, createSaved: boolean): void {
   setPlayerState({ rowStarts });
   if (!createSaved && isInPlace(next)) return;
   updateSettings(next);
-  void persistToSaved({ ...next }, createSaved);
+  saveInBackground(persistToSaved({ ...next }, createSaved));
   if (timingOf(next.points) === before) return;
   forgetReachedPoint();
   followPoints(runtime.video?.currentTime ?? null);

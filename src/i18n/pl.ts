@@ -20,6 +20,7 @@ function repetitions(count: number): string {
 }
 
 export const pl: Dictionary = {
+  saveFailed: "Zmiany nie są zapisywane. Odśwież stronę, zanim przejdziesz dalej.",
   panel: {
     tempo: "Tempo",
     title: "Loop Fragments",

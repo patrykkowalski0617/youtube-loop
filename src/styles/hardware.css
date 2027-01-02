@@ -1,4 +1,5 @@
 .ytloop-window,
+.ytloop-save-notice,
 #ytloop-taskbar,
 #ytloop-taskbar .ytloop-task-menu,
 .ytloop-drawer,
@@ -9,6 +10,7 @@
 }
 
 .ytloop-window,
+.ytloop-save-notice,
 #ytloop-taskbar,
 #ytloop-taskbar .ytloop-task-menu,
 #ytloop-drawer .ytloop-lang-menu {

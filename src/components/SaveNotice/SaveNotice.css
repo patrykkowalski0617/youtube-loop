@@ -1,0 +1,16 @@
+.ytloop-save-notice {
+  position: fixed;
+  right: 0;
+  bottom: var(--taskbar-clearance);
+  left: 0;
+  z-index: var(--z-taskbar);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100vw - 2 * var(--space-4));
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--text-body);
+}
