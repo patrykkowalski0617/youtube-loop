@@ -1,5 +1,6 @@
 import { type Bars } from "./barTrust";
 import { SILENT_CLASS } from "./chordClasses";
+import { indexOfLargest } from "./likeliestPath";
 
 const LOOP_BARS = [2, 4];
 const HALVES_PER_BAR = 2;
@@ -22,8 +23,6 @@ interface MaskedChord {
   chord: number;
 }
 
-const largest = (row: Float64Array): number => row.indexOf(Math.max(...row));
-
 const gapBetween = ({ mean }: LoopPlace, over: number, under: number): number =>
   (mean[over] ?? 0) - (mean[under] ?? 0);
 
@@ -43,10 +42,10 @@ function loopPlaces(heard: Float64Array[], { phase, perBar }: Bars, places: numb
     const mean = meanRow(passes);
     const shares = new Float64Array(mean.length);
     for (const pass of passes) {
-      const top = largest(pass);
+      const top = indexOfLargest(pass);
       shares[top] = (shares[top] ?? 0) + 1 / passes.length;
     }
-    return { starts, mean, shares, top: largest(mean) };
+    return { starts, mean, shares, top: indexOfLargest(mean) };
   });
 }
 
@@ -61,7 +60,7 @@ function maskedIn(places: LoopPlace[], at: number): MaskedChord | null {
     return place?.top === here.top ? [place] : [];
   });
   const rivals = here.shares.map((share, chord) => (chord === here.top ? 0 : share));
-  const chord = largest(rivals.slice(0, SILENT_CLASS));
+  const chord = indexOfLargest(rivals.slice(0, SILENT_CLASS));
   const isMasked = beside.some(
     (place) =>
       (place.shares[chord] ?? 0) <= MOST_ELSEWHERE &&

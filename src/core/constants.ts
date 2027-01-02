@@ -23,6 +23,7 @@ export const FRAGMENT_COMMENT_MAX = 120;
 export const SAVED_NOTES_LIMIT = 4;
 export const HISTORY_LIMIT = 30;
 export const POINT_MIN_GAP_SECONDS = 0.25;
+export const CHORD_START_TOLERANCE_BARS = 0.1;
 export const MERGE_MIN_FRAGMENTS = 2;
 export const TAG_NAME_MAX = 24;
 export const PANEL_SPOT_MIN = 0;

@@ -1,13 +1,17 @@
 import { UNIFIED_MUSIC_KEYS, type UnifiedMusicKeysDataKey } from "@patryk/instrument/theory";
 
-import { type ChordFamily, type ChordTriad, type FretboardState, type FretPoint } from "@/core";
+import {
+  CHORD_FAMILIES,
+  type ChordTriad,
+  type FretboardState,
+  type FretPoint,
+  PITCH_COUNT,
+} from "@/core";
 
 import { heardChordState } from "./heardChordState";
 import { shortChordName } from "./shortChordName";
 
-const PITCH_COUNT = 12;
 const MINOR_KEY_DOMINANT = "BaseChord3Ph";
-const FAMILIES: ChordFamily[] = ["major", "minor", "diminished"];
 
 interface ChordChoice {
   name: string;
@@ -39,7 +43,7 @@ export function songChordChoices(
   const used = new Set(points.map(({ state }) => shortChordName(state, songKey)));
   const all = Array.from({ length: PITCH_COUNT }, (_, step) => (tonic + step) % PITCH_COUNT)
     .flatMap((root) =>
-      FAMILIES.map((family) => ({
+      CHORD_FAMILIES.map((family) => ({
         state: heardChordState({ root, family, seventh: "none" }, tonic),
         isLikely: likely.some((chord) => chord.root === root && chord.family === family),
       })),

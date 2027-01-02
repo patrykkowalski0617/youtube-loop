@@ -1,4 +1,6 @@
 import { barSounds, soundChanges } from "./barSound";
+import { CHORD_START_TOLERANCE_BARS } from "./constants";
+import { indexOfLargest } from "./likeliestPath";
 import { namedBars, rowStarts } from "./rowLayout";
 import { type TimedChord } from "./songKey";
 import { type HeardMark } from "./types";
@@ -6,7 +8,6 @@ import { type HeardMark } from "./types";
 const PHRASE_BARS = 8;
 const REACHES_BARS = [2, 4];
 const ENDING_BARS = 2;
-const START_TOLERANCE_BARS = 0.1;
 
 function votesByPlace(votes: number[]): number[] {
   const places = new Array<number>(PHRASE_BARS).fill(0);
@@ -18,7 +19,7 @@ function votesByPlace(votes: number[]): number[] {
 }
 
 function changeShares(bars: number[], chords: TimedChord[]): number[] {
-  const near = ((bars[1] ?? 0) - (bars[0] ?? 0)) * START_TOLERANCE_BARS;
+  const near = ((bars[1] ?? 0) - (bars[0] ?? 0)) * CHORD_START_TOLERANCE_BARS;
   const changed = bars.map((time, bar) => {
     const end = (bars[bar + 1] ?? Number.POSITIVE_INFINITY) - near;
     return chords.some(({ start }) => start >= time - near && start < end);
@@ -34,7 +35,7 @@ function phraseStartTime(changes: number[][], bars: number[], chords: TimedChord
   const scores = changeShares(bars, chords).map(
     (share, place) => share * votes.reduce((sum, places) => sum + (places[place] ?? 0), 0),
   );
-  return bars[scores.indexOf(Math.max(...scores))] ?? 0;
+  return bars[indexOfLargest(scores)] ?? 0;
 }
 
 export function heardRows(

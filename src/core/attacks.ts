@@ -1,12 +1,12 @@
 import { attackRefiner } from "./attackTime";
 import { spectrumReader } from "./spectrum";
 
-const FFT_SIZE = 1024;
+const ATTACK_FFT_SIZE = 1024;
 const HOP = 128;
 const BANDS = 40;
 const LOWEST_HZ = 40;
 const HIGHEST_HZ = 9000;
-const GAIN = 1000;
+const LOUDNESS_GAIN = 1000;
 const RISE_FRAMES = 4;
 const SURROUNDING_FRAMES = 90;
 const STRONG_QUANTILE = 0.98;
@@ -24,7 +24,7 @@ export interface Attack {
 function bandEdges(sampleRate: number): number[] {
   return Array.from({ length: BANDS + 1 }, (_, i) => {
     const hz = LOWEST_HZ * (HIGHEST_HZ / LOWEST_HZ) ** (i / BANDS);
-    return Math.max(1 + i, Math.round((hz * FFT_SIZE) / sampleRate));
+    return Math.max(1 + i, Math.round((hz * ATTACK_FFT_SIZE) / sampleRate));
   });
 }
 
@@ -34,12 +34,12 @@ function loudness(magnitude: Float32Array, edges: number[]): Float32Array {
     const end = Math.max(first + 1, edges[band + 1] ?? 0);
     let sum = 0;
     for (let bin = first; bin < end; bin++) sum += magnitude[bin] ?? 0;
-    return Math.log1p(GAIN * sum);
+    return Math.log1p(LOUDNESS_GAIN * sum);
   });
 }
 
 function rises(samples: Float32Array, sampleRate: number): Float32Array {
-  const read = spectrumReader(FFT_SIZE);
+  const read = spectrumReader(ATTACK_FFT_SIZE);
   const edges = bandEdges(sampleRate);
   const recent: Float32Array[] = [];
   return Float32Array.from({ length: Math.floor(samples.length / HOP) }, (_, frame) => {

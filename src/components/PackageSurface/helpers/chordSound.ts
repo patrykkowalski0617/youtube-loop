@@ -1,11 +1,10 @@
 import { BASE_CHORDS, UNIFIED_MUSIC_KEYS } from "@patryk/instrument/theory";
 
-import { type ChordFamily, type ChordTriad, type FretboardState } from "@/core";
+import { type ChordFamily, type ChordTriad, type FretboardState, PITCH_COUNT } from "@/core";
 
 import { chordKeyOf, musicKeyOf } from "./boardState";
 import { chordFamilyOf } from "./chordFamilies";
 
-const PITCH_COUNT = 12;
 const PLAIN_FAMILY: ChordFamily = "major";
 
 export function chordSoundOf(state: FretboardState | null): ChordTriad | null {

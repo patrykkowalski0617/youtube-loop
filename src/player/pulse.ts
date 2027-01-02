@@ -1,8 +1,6 @@
-import { PULSE_RATE, PULSE_TOP } from "../core";
+import { MS_PER_SECOND, PULSE_RATE, PULSE_TOP } from "../core";
 
 import { runtime } from "./runtime";
-
-const MS_IN_SECOND = 1000;
 
 let heard: { pulse: Uint8Array; from: number; since: number } | null = null;
 
@@ -16,7 +14,7 @@ export function pulseLevel(): number | null {
   const time =
     video && !video.paused
       ? video.currentTime
-      : heard.from + (performance.now() - heard.since) / MS_IN_SECOND;
+      : heard.from + (performance.now() - heard.since) / MS_PER_SECOND;
   const { pulse } = heard;
   return (pulse[Math.floor(time * PULSE_RATE) % pulse.length] ?? 0) / PULSE_TOP;
 }

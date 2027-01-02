@@ -1,10 +1,7 @@
-import { type ChordFamily, chordNamed, type ChordTriad } from "./chordNames";
+import { chordNamed, type ChordTriad } from "./chordNames";
+import { CHORD_FAMILIES, MINOR_THIRD, PITCH_COUNT } from "./pitch";
 
-const PITCH_COUNT = 12;
-const MINOR_THIRD = 3;
-const FAMILIES: ChordFamily[] = ["major", "minor", "diminished"];
-
-export const SILENT_CLASS = PITCH_COUNT * FAMILIES.length;
+export const SILENT_CLASS = PITCH_COUNT * CHORD_FAMILIES.length;
 export const CHORD_CLASSES = SILENT_CLASS + 1;
 
 export function chordClassOf(label: string): number {
@@ -13,10 +10,10 @@ export function chordClassOf(label: string): number {
 }
 
 export const classOfChord = ({ root, family }: ChordTriad): number =>
-  FAMILIES.indexOf(family) * PITCH_COUNT + root;
+  CHORD_FAMILIES.indexOf(family) * PITCH_COUNT + root;
 
 export function chordOfClass(state: number): ChordTriad | null {
-  const family = FAMILIES[Math.floor(state / PITCH_COUNT)];
+  const family = CHORD_FAMILIES[Math.floor(state / PITCH_COUNT)];
   return family ? { root: state % PITCH_COUNT, family } : null;
 }
 

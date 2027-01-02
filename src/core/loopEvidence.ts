@@ -1,7 +1,7 @@
 import { SILENT_CLASS } from "./chordClasses";
+import { heardDirection } from "./heardDirection";
 import { windowMean } from "./windowMean";
 
-const SOFTNESS = 2;
 const LOWEST_SCORE = -8;
 const SURE_MARGIN = 4;
 const LEAST_LOOP_BARS = 8;
@@ -19,12 +19,10 @@ function heardSlot(row: Float64Array): HeardSlot {
   const chords = row.slice(0, SILENT_CLASS);
   const top = Math.max(...chords);
   const scores = chords.map((score) => Math.max(LOWEST_SCORE, score - top));
-  const odds = scores.map((score) => Math.exp(score / SOFTNESS));
-  const length = Math.hypot(...odds);
   const second = [...scores].sort((a, b) => b - a)[1] ?? 0;
   return {
     scores,
-    direction: odds.map((value) => value / length),
+    direction: heardDirection(scores),
     sureness: Math.min(SURE_MARGIN, -second) / SURE_MARGIN,
   };
 }

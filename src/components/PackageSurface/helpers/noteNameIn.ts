@@ -4,7 +4,7 @@ import {
   type UnifiedMusicKeysDataKey,
 } from "@patryk/instrument/theory";
 
-const PITCH_COUNT = 12;
+import { PITCH_COUNT } from "@/core";
 
 export function noteNameIn(key: UnifiedMusicKeysDataKey, pitch: number): string {
   const note = getNotes({ length: PITCH_COUNT })[pitch];

@@ -34,6 +34,7 @@ export * from "./markerLayout";
 export * from "./modelChunks";
 export * from "./panelPosition";
 export { heardRows } from "./phraseStart";
+export * from "./pitch";
 export * from "./points";
 export * from "./records";
 export * from "./reps";

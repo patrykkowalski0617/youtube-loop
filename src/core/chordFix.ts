@@ -1,8 +1,7 @@
+import { CHORD_START_TOLERANCE_BARS, MS_PER_SECOND } from "./constants";
 import { likelyInBar } from "./likelyChords";
 import { type BeatGrid, type FretboardState, type FretPoint } from "./types";
 
-const EARLY_SHARE = 0.1;
-const MILLISECONDS = 1000;
 const STAMP_DIGITS = 8;
 const FIXED_PREFIX = "c";
 const RESUMED_PREFIX = "k";
@@ -19,7 +18,7 @@ interface Span {
 }
 
 const timedId = (prefix: string, time: number): string =>
-  prefix + String(Math.round(time * MILLISECONDS)).padStart(STAMP_DIGITS, "0");
+  prefix + String(Math.round(time * MS_PER_SECOND)).padStart(STAMP_DIGITS, "0");
 
 export const isResumed = ({ id }: FretPoint): boolean => id.startsWith(RESUMED_PREFIX);
 
@@ -29,7 +28,7 @@ function spanOf({ beats, downbeats }: BeatGrid, index: number, part: BarPart): S
   const to = downbeats[index + 1] ?? 2 * from - (downbeats[index - 1] ?? 0);
   const inside = beats.filter((beat) => beat >= from && beat < to);
   const middle = inside[Math.ceil(inside.length / 2)] ?? (from + to) / 2;
-  const early = (to - from) * EARLY_SHARE;
+  const early = (to - from) * CHORD_START_TOLERANCE_BARS;
   if (part === "first") return { from, to: middle, early };
   return { from: part === "second" ? middle : from, to, early };
 }

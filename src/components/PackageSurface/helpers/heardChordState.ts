@@ -6,12 +6,11 @@ import {
   type UnifiedMusicKeysDataKey,
 } from "@patryk/instrument/theory";
 
-import { type FretboardState, type HeardChord } from "@/core";
+import { type FretboardState, type HeardChord, PITCH_COUNT } from "@/core";
 
 import { DEFAULT_MODE } from "./boardState";
 import { chordFamilyOf } from "./chordFamilies";
 
-const PITCH_COUNT = 12;
 const SEMITONES_PER_FIFTH = 7;
 const SEVENTH_MISMATCH = 0.5;
 const ALTERED_CHORD = 0.25;

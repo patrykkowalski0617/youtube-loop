@@ -1,18 +1,12 @@
 import { SILENT_CLASS } from "./chordClasses";
+import { heardDirection } from "./heardDirection";
 import { loopWeights } from "./loopEvidence";
 import { meanAround, windowMean } from "./windowMean";
 
-const SOFTNESS = 2;
 const LEAST_LIKENESS = 0.5;
 const MAX_CONFIDENCE = 3;
 const TOLERATED_CLASH = 4;
 const CLASH_REACH_SLOTS = 1;
-
-function direction(row: Float64Array): Float64Array {
-  const odds = row.map((score) => Math.exp(score / SOFTNESS));
-  const length = Math.hypot(...odds);
-  return odds.map((value) => value / length);
-}
 
 const dot = (a: Float64Array, b: Float64Array): number =>
   a.reduce((sum, value, i) => sum + value * (b[i] ?? 0), 0);
@@ -56,7 +50,7 @@ function likenessAt(lag: number, directions: Float64Array[]): (slot: number) => 
 }
 
 export function withRepeatedEvidence(rows: Float64Array[], perBar: number): Float64Array[] {
-  const directions = rows.map(direction);
+  const directions = rows.map(heardDirection);
   const sums = rows.map((row) => Float64Array.from(row));
   const weights = rows.map(() => 1);
   const sounding = rows.map(soundingShare);

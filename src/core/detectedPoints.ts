@@ -1,11 +1,10 @@
 import { isResumed } from "./chordFix";
-import { POINT_MIN_GAP_SECONDS } from "./constants";
+import { MS_PER_SECOND, POINT_MIN_GAP_SECONDS } from "./constants";
+import { ID_RADIX } from "./ids";
 import { type BeatGrid, type FretboardState, type FretPoint } from "./types";
 
 const HEARD_ID_PREFIX = "h";
-const ID_RADIX = 36;
 const HASH_FACTOR = 31;
-const MILLISECONDS = 1000;
 const CREATION_STAMP_LENGTH = 9;
 const BULK_POINTS = 3;
 
@@ -15,13 +14,13 @@ export interface DetectedPoint {
   heard?: number[] | undefined;
 }
 
-const toMillisecond = (time: number): number => Math.round(time * MILLISECONDS) / MILLISECONDS;
+const toMillisecond = (time: number): number => Math.round(time * MS_PER_SECOND) / MS_PER_SECOND;
 
 function heardId(time: number, state: FretboardState | null): string {
   let hash = 0;
   for (const letter of JSON.stringify(state))
     hash = (Math.imul(hash, HASH_FACTOR) + letter.charCodeAt(0)) >>> 0;
-  return [HEARD_ID_PREFIX, Math.round(time * MILLISECONDS), hash.toString(ID_RADIX)].join("-");
+  return [HEARD_ID_PREFIX, Math.round(time * MS_PER_SECOND), hash.toString(ID_RADIX)].join("-");
 }
 
 const isUntouched = ({ id, time, state }: FretPoint): boolean => id === heardId(time, state);

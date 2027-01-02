@@ -1,8 +1,8 @@
-const PITCH_COUNT = 12;
+import { type ChordFamily, PITCH_COUNT } from "./pitch";
+
 const LETTERS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const ACCIDENTALS: Record<string, number> = { "#": 1, b: PITCH_COUNT - 1 };
 
-export type ChordFamily = "major" | "minor" | "diminished";
 type ChordSeventh = "none" | "minor" | "major" | "diminished";
 
 export interface ChordTriad {

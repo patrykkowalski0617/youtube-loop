@@ -1,12 +1,11 @@
-import { PITCH_BINS, PITCH_HOP, PITCH_SAMPLE_RATE } from "./constantQ";
+import { PITCH_BINS, PITCH_FRAMES_PER_SECOND } from "./constantQ";
+import { PITCH_COUNT } from "./pitch";
+import { BINS_PER_OCTAVE } from "./wavelet";
 
-const PITCH_COUNT = 12;
-const BINS_PER_NOTE = 3;
-const BINS_PER_OCTAVE = PITCH_COUNT * BINS_PER_NOTE;
+const BINS_PER_NOTE = BINS_PER_OCTAVE / PITCH_COUNT;
 const FIRST_OCTAVE = 2;
 const LAST_OCTAVE = 4;
 const STRONGEST = 100;
-const FRAMES_PER_SECOND = PITCH_SAMPLE_RATE / PITCH_HOP;
 
 export const NOTE_WIDTH = PITCH_COUNT;
 
@@ -27,8 +26,11 @@ export function noteStrengths(
   notes: Float32Array,
   { start, end }: { start: number; end: number },
 ): number[] {
-  const first = Math.round(start * FRAMES_PER_SECOND) * PITCH_COUNT;
-  const last = Math.max(first + PITCH_COUNT, Math.round(end * FRAMES_PER_SECOND) * PITCH_COUNT);
+  const first = Math.round(start * PITCH_FRAMES_PER_SECOND) * PITCH_COUNT;
+  const last = Math.max(
+    first + PITCH_COUNT,
+    Math.round(end * PITCH_FRAMES_PER_SECOND) * PITCH_COUNT,
+  );
   const sums = new Array<number>(PITCH_COUNT).fill(0);
   notes.subarray(first, last).forEach((strength, i) => {
     sums[i % PITCH_COUNT] = (sums[i % PITCH_COUNT] ?? 0) + strength;

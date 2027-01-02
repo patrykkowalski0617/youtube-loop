@@ -1,12 +1,12 @@
 import { type Attack } from "./attacks";
 import { chordNamed, isSameChord } from "./chordNames";
-import { PITCH_HOP, PITCH_SAMPLE_RATE } from "./constantQ";
+import { PITCH_FRAMES_PER_SECOND } from "./constantQ";
+import { likeliestPath } from "./likeliestPath";
 import { type TimedChord } from "./songKey";
 
 const CHANGE_COST = 30;
 const STRONG_ATTACK_DISCOUNT = 10;
 const MIN_CHORD_SECONDS = 0.25;
-const FRAMES_PER_SECOND = PITCH_SAMPLE_RATE / PITCH_HOP;
 const NOT_USED = -1;
 
 export interface ChordOdds {
@@ -42,8 +42,8 @@ export function labelScores(
   odds: ChordOdds,
   dictionary: ChordDictionary,
 ): Float64Array {
-  const first = Math.min(odds.frames - 1, Math.ceil(start * FRAMES_PER_SECOND));
-  const last = Math.max(first + 1, Math.min(odds.frames, Math.ceil(end * FRAMES_PER_SECOND)));
+  const first = Math.min(odds.frames - 1, Math.ceil(start * PITCH_FRAMES_PER_SECOND));
+  const last = Math.max(first + 1, Math.min(odds.frames, Math.ceil(end * PITCH_FRAMES_PER_SECOND)));
   const sums = odds.heads.map(({ width, logs }) => {
     const sum = new Float64Array(width);
     for (let frame = first; frame < last; frame++)
@@ -59,33 +59,19 @@ export function labelScores(
   );
 }
 
-const indexOfLargest = (values: Float64Array): number =>
-  values.reduce((best, value, i) => (value > (values[best] ?? 0) ? i : best), 0);
-
 function likeliestChain(
   stretches: Stretch[],
   odds: ChordOdds,
   dictionary: ChordDictionary,
 ): number[] {
-  let scores = new Float64Array(dictionary.labels.length);
-  const origins: Int16Array[] = [];
-  for (const stretch of stretches) {
-    const top = indexOfLargest(scores);
-    const changed = (scores[top] ?? 0) - CHANGE_COST + STRONG_ATTACK_DISCOUNT * stretch.strength;
-    const frames = (stretch.end - stretch.start) * FRAMES_PER_SECOND;
-    const heard = labelScores(stretch, odds, dictionary).map((score) => score * frames);
-    origins.push(Int16Array.from(scores, (score, i) => (score >= changed ? i : top)));
-    scores = scores.map((score, i) => Math.max(score, changed) + (heard[i] ?? 0));
-  }
-  let state = indexOfLargest(scores);
-  return origins
-    .reverse()
-    .map((origin) => {
-      const current = state;
-      state = origin[current] ?? 0;
-      return current;
-    })
-    .reverse();
+  const heard = stretches.map((stretch) => {
+    const frames = (stretch.end - stretch.start) * PITCH_FRAMES_PER_SECOND;
+    return labelScores(stretch, odds, dictionary).map((score) => score * frames);
+  });
+  return likeliestPath(
+    heard,
+    (best, step) => best - CHANGE_COST + STRONG_ATTACK_DISCOUNT * (stretches[step]?.strength ?? 0),
+  );
 }
 
 export function chordsHeard(

@@ -1,3 +1,4 @@
+import { CHORD_START_TOLERANCE_BARS } from "./constants";
 import { type TimedChord } from "./songKey";
 
 const LONGEST_ROW_BARS = 8;
@@ -12,7 +13,6 @@ const SOUND_WEIGHT = 1.5;
 const CLEAR_SOUND_CHANGE = 1;
 const KEPT_LAYOUTS = 40;
 const KEPT_START_CHANGE = 0.2;
-const START_TOLERANCE_BARS = 0.1;
 
 interface Row {
   start: number;
@@ -31,7 +31,7 @@ export interface NamedBar {
 }
 
 export function namedBars(bars: number[], chords: TimedChord[]): NamedBar[] {
-  const early = ((bars[1] ?? 0) - (bars[0] ?? 0)) * START_TOLERANCE_BARS;
+  const early = ((bars[1] ?? 0) - (bars[0] ?? 0)) * CHORD_START_TOLERANCE_BARS;
   return bars.map((time, bar) => {
     const end = (bars[bar + 1] ?? Number.POSITIVE_INFINITY) - early;
     const inside = chords.filter(({ start }) => start >= time - early && start < end);

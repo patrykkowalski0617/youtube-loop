@@ -9,12 +9,11 @@ import {
   UNIFIED_MUSIC_KEYS,
 } from "@patryk/instrument/theory";
 
-import { type FretboardState, type ShapeChoice } from "@/core";
+import { type FretboardState, PITCH_COUNT, type ShapeChoice } from "@/core";
 
 import { chordKeyOf, musicKeyOf } from "./boardState";
 import { popularityOf } from "./shapePopularity";
 
-const PITCH_COUNT = 12;
 const MOST_PROPOSED = 3;
 const LARGEST_LIKENESS = 1;
 const OTHER_ROOT_COST = 25;

@@ -1,22 +1,8 @@
 [
   "ENTER_KEY: src/components/NoteEditor/NoteEditor.tsx, src/components/Panel/elements/ScrubField/ScrubField.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/elements/RenameField/RenameField.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/elements/TagEditor/TagEditor.tsx",
   "ESCAPE_KEY: src/components/NoteEditor/NoteEditor.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/elements/RenameField/RenameField.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/elements/TagEditor/TagEditor.tsx",
-  "FAMILIES: src/components/PackageSurface/helpers/songChordChoices.ts, src/core/chordClasses.ts",
-  "FFT_SIZE: src/core/attacks.ts, src/core/logMel.ts",
-  "FRAMES_PER_SECOND: src/core/chordChain.ts, src/core/upperNotes.ts",
-  "GAIN: src/core/attacks.ts, src/core/logMel.ts",
-  "HANN_AMPLITUDE_GAIN: src/core/constantQ.ts, src/core/spectrum.ts",
-  "ID_RADIX: src/core/detectedPoints.ts, src/core/ids.ts",
-  "MILLISECONDS: src/core/chordFix.ts, src/core/detectedPoints.ts",
-  "MINOR_THIRD: src/core/centreKinds.ts, src/core/chordClasses.ts",
-  "PITCH_COUNT: src/components/PackageSurface/helpers/chordSound.ts, src/components/PackageSurface/helpers/heardChordState.ts, src/components/PackageSurface/helpers/noteNameIn.ts, src/components/PackageSurface/helpers/shapeChoices.ts, src/components/PackageSurface/helpers/songChordChoices.ts, src/components/PackageSurface/helpers/songShapes.ts, src/core/centreKinds.ts, src/core/chordClasses.ts, src/core/chordNames.ts, src/core/songKey.ts, src/core/tonalCentre.ts, src/core/upperNotes.ts",
   "PRIMARY_BUTTON: src/components/Panel/helpers/scrubbable.ts, src/components/Panel/hooks/useRepsDrag.ts, src/components/Timeline/hooks/usePointDrag.ts",
-  "SEMITONES: src/core/constantQ.ts, src/core/tuning.ts",
-  "SOFTNESS: src/core/loopEvidence.ts, src/core/repeatedEvidence.ts",
-  "START_TOLERANCE_BARS: src/core/barTable.ts, src/core/phraseStart.ts, src/core/rowLayout.ts",
   "TRASH_ICON: src/components/Panel/elements/FragmentRow/FragmentRow.tsx, src/components/SavedTab/elements/SavedCard/SavedCard.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/SavedTags.tsx, src/components/Timeline/elements/BarRemove/BarRemove.tsx",
-  "TRIADS: src/core/songKey.ts, src/core/tonalCentre.ts",
-  "indexOfLargest: src/core/barChain.ts, src/core/chordChain.ts",
   "rounded: src/components/BarTable/elements/TapeDeck/helpers/reelShape.ts, src/components/BarTable/elements/TapeDeck/helpers/tape.ts",
   "swallow: src/components/NoteEditor/hooks/useFragmentGestures.ts, src/components/SelectionDock/SelectionDock.tsx, src/components/Timeline/elements/BarRemove/BarRemove.tsx, src/components/Timeline/elements/DraftBar/DraftBar.tsx, src/components/Timeline/elements/PointMarker/PointMarker.tsx"
 ]

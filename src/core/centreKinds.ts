@@ -1,6 +1,6 @@
-const PITCH_COUNT = 12;
+import { MINOR_THIRD, PITCH_COUNT } from "./pitch";
+
 const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
-const MINOR_THIRD = 3;
 
 const MODES = {
   ionian: { degree: 0, rarity: 0 },

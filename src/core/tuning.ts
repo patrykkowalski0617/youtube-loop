@@ -1,3 +1,4 @@
+import { PITCH_COUNT } from "./pitch";
 import { spectrumReader } from "./spectrum";
 
 const FFT_SIZE = 4096;
@@ -6,7 +7,6 @@ const LOWEST_HZ = 125;
 const HIGHEST_HZ = 1700;
 const QUIET = 1e-5;
 const CONCERT_A_HZ = 440;
-const SEMITONES = 12;
 const NEIGHBOR_SHARE = 0.12;
 const PEAK_OVER_NEIGHBORS = 1.6;
 
@@ -38,7 +38,7 @@ export function tuningOf(samples: Float32Array, sampleRate: number): number {
     for (let bin = Math.floor(LOWEST_HZ / binHz); bin <= HIGHEST_HZ / binHz; bin++) {
       const exact = peakBin(magnitude, bin);
       if (exact === null) continue;
-      const angle = 2 * Math.PI * SEMITONES * Math.log2((exact * binHz) / CONCERT_A_HZ);
+      const angle = 2 * Math.PI * PITCH_COUNT * Math.log2((exact * binHz) / CONCERT_A_HZ);
       const weight = Math.sqrt(magnitude[bin] ?? 0);
       real += weight * Math.cos(angle);
       imag += weight * Math.sin(angle);

@@ -1,12 +1,16 @@
 import { UNIFIED_MUSIC_KEYS } from "@patryk/instrument/theory";
 
-import { classOfChord, type FretboardState, type FretPoint, type ShapeChoice } from "@/core";
+import {
+  classOfChord,
+  type FretboardState,
+  type FretPoint,
+  PITCH_COUNT,
+  type ShapeChoice,
+} from "@/core";
 
 import { withShape } from "./boardEdits";
 import { musicKeyOf } from "./boardState";
 import { chordSoundOf } from "./chordSound";
-
-const PITCH_COUNT = 12;
 
 const classOfState = (state: FretboardState | null): number | null => {
   const sound = chordSoundOf(state);

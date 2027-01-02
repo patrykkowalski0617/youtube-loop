@@ -1,5 +1,6 @@
 import { halfRate } from "./halfRate";
-import { spectrumReader } from "./spectrum";
+import { PITCH_COUNT } from "./pitch";
+import { HANN_AMPLITUDE_GAIN, spectrumReader } from "./spectrum";
 import {
   BINS_PER_OCTAVE,
   WAVELET_CYCLES,
@@ -10,19 +11,18 @@ import {
 
 export const PITCH_SAMPLE_RATE = 22050;
 export const PITCH_HOP = 512;
+export const PITCH_FRAMES_PER_SECOND = PITCH_SAMPLE_RATE / PITCH_HOP;
 export const PITCH_BINS = 252;
 const LOWEST_HZ = 440 * 2 ** (-45 / 12);
-const SEMITONES = 12;
 const SHORT_FFT_SIZE = 2 * PITCH_HOP;
 const SHORT_REACH_BINS = 12;
 const LOWEST_RATE_SHARE = 0.19;
-const HANN_AMPLITUDE_GAIN = 4;
 
 export const pitchFrameCount = (sampleCount: number): number =>
   Math.floor(sampleCount / PITCH_HOP) + 1;
 
 const binHz = (bin: number, tuning: number): number =>
-  LOWEST_HZ * 2 ** (tuning / SEMITONES + bin / BINS_PER_OCTAVE);
+  LOWEST_HZ * 2 ** (tuning / PITCH_COUNT + bin / BINS_PER_OCTAVE);
 
 const isShort = (hz: number): boolean =>
   2 ** Math.ceil(Math.log2((WAVELET_CYCLES * PITCH_SAMPLE_RATE) / hz)) < SHORT_FFT_SIZE;

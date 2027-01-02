@@ -1,8 +1,9 @@
 import { nearestIndex } from "./beatGrid";
+import { CHORD_START_TOLERANCE_BARS } from "./constants";
+import { indexOfLargest } from "./likeliestPath";
 import { rowStartsWith } from "./rowLayout";
 import { type BeatGrid, type FretPoint } from "./types";
 
-const START_TOLERANCE_BARS = 0.1;
 const HELD_BEFORE_WEIGHT = 0.5;
 
 export const LONGEST_ROW = 8;
@@ -29,7 +30,7 @@ export const hasHalves = ({ beats, downbeats }: BeatGrid): boolean =>
 
 export function chordBars({ downbeats }: BeatGrid, points: FretPoint[]): ChordBar[] {
   const chords = points.filter(({ state }) => state);
-  const early = ((downbeats[1] ?? 0) - (downbeats[0] ?? 0)) * START_TOLERANCE_BARS;
+  const early = ((downbeats[1] ?? 0) - (downbeats[0] ?? 0)) * CHORD_START_TOLERANCE_BARS;
   let next = 0;
   return downbeats.map((downbeat, index) => {
     const first = next;
@@ -55,7 +56,7 @@ function busiestPlace(bars: ChordBar[], length: number): number {
     const afterHeld = bars[i - 1]?.held && bars[i - 1]?.chords.length;
     scores[i % length] = (scores[i % length] ?? 0) + 1 + (afterHeld ? HELD_BEFORE_WEIGHT : 0);
   });
-  return scores.indexOf(Math.max(...scores));
+  return indexOfLargest(scores);
 }
 
 const rowStart = (grid: BeatGrid, bars: ChordBar[], length: number): number =>

@@ -1,6 +1,6 @@
 import { fft } from "./fft";
 
-const HANN_AMPLITUDE_GAIN = 4;
+export const HANN_AMPLITUDE_GAIN = 4;
 
 export type SpectrumReader = (samples: Float32Array, center: number) => Float32Array;
 

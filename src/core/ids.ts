@@ -1,4 +1,4 @@
-const ID_RADIX = 36;
+export const ID_RADIX = 36;
 const ID_RANDOM_LENGTH = 4;
 
 export function newId(prefix: string): string {
