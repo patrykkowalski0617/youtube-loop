@@ -41,7 +41,7 @@ export default tseslint.config(
             ["^node:", "^vite", "^vitest"],
             ["^react$", "^react/", "^react-dom"],
             [String.raw`^@?\w`],
-            ["^@/", "^src/", String.raw`^\.\./`],
+            ["^@/", "^src/", "^#", String.raw`^\.\./`],
             [String.raw`^\./`],
           ],
         },

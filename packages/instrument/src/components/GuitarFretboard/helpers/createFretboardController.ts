@@ -14,7 +14,9 @@ export const createFretboardController = () =>
   createStore<FretboardControllerState>()(
     subscribeWithSelector((set) => ({
       playing: SILENT,
-      play: (playing) => set({ playing }),
+      play: (playing) => {
+        set({ playing });
+      },
     })),
   );
 

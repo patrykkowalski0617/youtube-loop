@@ -1,6 +1,6 @@
-import type { ShapeSelectionKeys } from "./resolveShapeSelection";
 import { getShapePitchClasses } from "./getAvailableShapePitchClasses";
 import { matchShapeByPitchClasses } from "./matchShapeByPitchClasses";
+import type { ShapeSelectionKeys } from "./resolveShapeSelection";
 
 export interface EditableShapeState extends ShapeSelectionKeys {
   customShapePitchClasses?: number[] | null;
@@ -8,9 +8,7 @@ export interface EditableShapeState extends ShapeSelectionKeys {
 
 export type ShapeNoteChange = Pick<
   Required<EditableShapeState>,
-  | "guitarShapeDataKey"
-  | "semitoneOffsetFromMajorRoot"
-  | "customShapePitchClasses"
+  "guitarShapeDataKey" | "semitoneOffsetFromMajorRoot" | "customShapePitchClasses"
 >;
 
 export const toggleShapeNote = (
@@ -44,11 +42,7 @@ export const toggleShapeNote = (
   if (action === "enable") next.add(pitchClass);
   else next.delete(pitchClass);
 
-  const match = matchShapeByPitchClasses(
-    unifiedMusicKeysDataKey,
-    baseChordDataKey,
-    next,
-  );
+  const match = matchShapeByPitchClasses(unifiedMusicKeysDataKey, baseChordDataKey, next);
 
   if (match)
     return {

@@ -1,9 +1,10 @@
 import type {
-  SharpNoteName,
-  UnifiedMusicKeysDataKey,
   BaseChordDataKey,
   GuitarShapeDataKey,
+  SharpNoteName,
+  UnifiedMusicKeysDataKey,
 } from "#data";
+
 import { calculateMatrixData } from "./calculateMatrixData";
 
 export const resolveTargetSharpNoteNames = (

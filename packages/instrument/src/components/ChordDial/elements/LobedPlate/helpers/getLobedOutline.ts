@@ -12,8 +12,7 @@ type Point = readonly [number, number];
 const HALVINGS = 20;
 
 const softMin = (a: number, b: number, softness: number) =>
-  Math.min(a, b) -
-  Math.max(softness - Math.abs(a - b), 0) ** 2 / (4 * softness);
+  Math.min(a, b) - Math.max(softness - Math.abs(a - b), 0) ** 2 / (4 * softness);
 
 export const getLobedOutline = ({
   lobeAngles,
@@ -31,11 +30,7 @@ export const getLobedOutline = ({
   const distanceFromEdge = (x: number, y: number) =>
     centres.reduce(
       (nearest, [centreX, centreY]) =>
-        softMin(
-          nearest,
-          Math.hypot(x - centreX, y - centreY) - lobeRadius,
-          softness,
-        ),
+        softMin(nearest, Math.hypot(x - centreX, y - centreY) - lobeRadius, softness),
       Math.hypot(x, y) - plateRadius,
     );
 

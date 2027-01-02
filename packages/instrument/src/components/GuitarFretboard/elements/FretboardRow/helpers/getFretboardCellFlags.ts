@@ -1,5 +1,5 @@
-import type { SegmentRange } from "#types";
 import type { GeneratedShape } from "#components/GuitarFretboard/hooks";
+import type { SegmentRange } from "#types";
 
 interface FretboardCellFlagsParams {
   noteObject: GeneratedShape;
@@ -33,8 +33,7 @@ export const getFretboardCellFlags = ({
   const isPlayableChordCell = playableChordCellKeys.has(cellKey);
   const isHiddenFingering = isShapeCell && hiddenFingeringKeys.has(cellKey);
 
-  const isDuplicateNoteId =
-    isShapeCell && noteObject.noteId === duplicateNoteId;
+  const isDuplicateNoteId = isShapeCell && noteObject.noteId === duplicateNoteId;
 
   return {
     isPlayableChordCell,

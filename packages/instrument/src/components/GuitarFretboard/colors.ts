@@ -1,4 +1,4 @@
-import { paletteVars, type PaletteOverrides } from "./helpers/paletteVars";
+import { type PaletteOverrides, paletteVars } from "./helpers/paletteVars";
 
 export const abyss = (alpha = 1): string => `hsla(0, 0%, 2%, ${alpha})`;
 

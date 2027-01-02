@@ -6,17 +6,10 @@ import {
 } from "#data";
 import { getNotes } from "#utils";
 
+export const IONIAN_ACTIVE_INDICES: number[] = [...SCALE_SEMITONE_TEMPLATES.ionianScale.template];
 
-export const IONIAN_ACTIVE_INDICES: number[] = [
-  ...SCALE_SEMITONE_TEMPLATES.ionianScale.template,
-];
-
-export const CHROMATIC_SCALE_NOTES_SHARP = getNotes({}).map(
-  (note) => note.sharpNoteName,
-);
-export const CHROMATIC_SCALE_NOTES_FLAT = getNotes({}).map(
-  (note) => note.flatNoteName,
-);
+export const CHROMATIC_SCALE_NOTES_SHARP = getNotes({}).map((note) => note.sharpNoteName);
+export const CHROMATIC_SCALE_NOTES_FLAT = getNotes({}).map((note) => note.flatNoteName);
 
 export const UNIFIED_KEYS_ORDERED: UnifiedMusicKeysDataKey[] = [
   "C",
@@ -34,16 +27,10 @@ export const UNIFIED_KEYS_ORDERED: UnifiedMusicKeysDataKey[] = [
 ];
 
 export const OUTER_BASE_CHORD_KEYS: BaseChordDataKey[] = (
-  Object.entries(BASE_CHORDS) as [
-    BaseChordDataKey,
-    (typeof BASE_CHORDS)[BaseChordDataKey],
-  ][]
+  Object.entries(BASE_CHORDS) as [BaseChordDataKey, (typeof BASE_CHORDS)[BaseChordDataKey]][]
 )
   .filter(([, chord]) => chord.isRegularIonianModal)
-  .sort(
-    (a, b) =>
-      a[1].semitoneOffsetFromMajorRoot - b[1].semitoneOffsetFromMajorRoot,
-  )
+  .sort((a, b) => a[1].semitoneOffsetFromMajorRoot - b[1].semitoneOffsetFromMajorRoot)
   .map(([key]) => key);
 
 export const DIAL_VIEWPORT_SHARE = 88;

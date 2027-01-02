@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import type { SegmentRange } from "#types";
 import { _4 } from "#data";
-
+import type { SegmentRange } from "#types";
 import type { Paint } from "../types";
-import { computeBrickGrid, type BrickGridInput } from "./computeBrickGrid";
+
+import { type BrickGridInput, computeBrickGrid } from "./computeBrickGrid";
 import { noteBufferPayload, type NoteBufferView } from "./noteBufferPayload";
 
 const selection: BrickGridInput = {
@@ -32,8 +32,7 @@ const enterExercise = (fingeringVariant = 0) => {
   view = { ...view, editable: false, fingeringVariant };
 };
 
-const payload = (paint: Paint = new Map()) =>
-  noteBufferPayload(selection, grid, paint, view);
+const payload = (paint: Paint = new Map()) => noteBufferPayload(selection, grid, paint, view);
 
 beforeEach(() => {
   view = {
@@ -121,32 +120,17 @@ describe("noteBufferPayload", () => {
   });
 
   it("leaves the chord unmarked when the brick has no chord to draw", () => {
-    const painted = noteBufferPayload(
-      { ...selection, baseChordDataKey: null },
-      grid,
-      EMPTY,
-      view,
-    );
+    const painted = noteBufferPayload({ ...selection, baseChordDataKey: null }, grid, EMPTY, view);
 
     expect(painted.baseChordKeys.size).toBe(0);
   });
 
   it("marks the chord grips for the window it is painted for", () => {
     ranges({ start: 0, end: 5 });
-    const ahead = noteBufferPayload(
-      selection,
-      grid,
-      EMPTY,
-      windowOf({ start: 7, end: 12 }),
-    );
+    const ahead = noteBufferPayload(selection, grid, EMPTY, windowOf({ start: 7, end: 12 }));
 
     expect([...ahead.baseChordKeys]).toEqual([
-      ...noteBufferPayload(
-        selection,
-        grid,
-        EMPTY,
-        windowOf({ start: 7, end: 12 }),
-      ).baseChordKeys,
+      ...noteBufferPayload(selection, grid, EMPTY, windowOf({ start: 7, end: 12 })).baseChordKeys,
     ]);
     expect([...ahead.baseChordKeys]).not.toEqual([...payload().baseChordKeys]);
   });

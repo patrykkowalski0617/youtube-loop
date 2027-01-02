@@ -6,7 +6,6 @@ import {
   type NoteClassifierParams,
   type NoteObject,
 } from "#utils";
-
 import { numberOfFrets, STRINGS_CONFIG } from "../constants";
 
 export interface GeneratedShape extends NoteObject, NoteClassification {
@@ -27,9 +26,7 @@ const baseGrid: BaseCell[][] = STRINGS_CONFIG.map(
     }).map((note, fretIndex) => ({
       ...note,
       coordinate: [stringIndex, fretIndex] as FretboardCoordinate,
-      noteChromatic: NOTES_SHARP.indexOf(
-        note.sharpNoteName as (typeof NOTES_SHARP)[number],
-      ),
+      noteChromatic: NOTES_SHARP.indexOf(note.sharpNoteName),
     })),
 );
 
@@ -47,9 +44,7 @@ export const emptyShapeGrid = (): GeneratedShape[][] =>
     })),
   );
 
-export const generateShapeGrid = (
-  params: NoteClassifierParams,
-): GeneratedShape[][] => {
+export const generateShapeGrid = (params: NoteClassifierParams): GeneratedShape[][] => {
   const classify = createNoteClassifier(params);
 
   return baseGrid.map((row) =>

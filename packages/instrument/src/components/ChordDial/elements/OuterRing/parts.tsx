@@ -1,12 +1,7 @@
 import styled, { css } from "styled-components";
-import { color, duration, font, glassBody } from "#components/ui";
 
-import {
-  DIAL_PROPERTY,
-  LAYER,
-  PLATE_PROPERTY,
-  TYPE_RATIO,
-} from "../../constants";
+import { color, duration, font, glassBody } from "#components/ui";
+import { DIAL_PROPERTY, LAYER, PLATE_PROPERTY, TYPE_RATIO } from "../../constants";
 import { ofDial } from "../../geometry";
 import { orbit } from "../../mixins";
 

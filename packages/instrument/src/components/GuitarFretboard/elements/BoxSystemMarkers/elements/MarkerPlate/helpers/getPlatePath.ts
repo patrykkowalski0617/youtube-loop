@@ -27,9 +27,7 @@ export const getPlatePath = ({
   radius,
   fillet,
 }: PlateShape): string => {
-  const reach = Math.sqrt(
-    (radius + fillet) ** 2 - (halfHeight + fillet) ** 2,
-  );
+  const reach = Math.sqrt((radius + fillet) ** 2 - (halfHeight + fillet) ** 2);
   const share = radius / (radius + fillet);
   const rise = (halfHeight + fillet) * share;
   const top = centre - halfHeight;

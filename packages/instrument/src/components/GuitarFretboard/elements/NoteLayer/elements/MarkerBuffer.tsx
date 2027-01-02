@@ -1,4 +1,4 @@
-import { memo, type JSX } from "react";
+import { type JSX, memo } from "react";
 
 import type { NoteBufferPayload } from "#components/GuitarFretboard";
 import * as C from "../../FretboardCell/parts";
@@ -15,9 +15,7 @@ function MarkerBufferInner({ buffer }: MarkerBufferProps): JSX.Element {
         <S.NoteRow key={stringIndex}>
           {rowNotes.map((_, fretIndex) => (
             <C.FretWrapper key={fretIndex} $isTargetInteractive={false}>
-              {buffer.baseChordKeys.has(`${stringIndex}-${fretIndex}`) && (
-                <C.BaseChordMarker />
-              )}
+              {buffer.baseChordKeys.has(`${stringIndex}-${fretIndex}`) && <C.BaseChordMarker />}
             </C.FretWrapper>
           ))}
         </S.NoteRow>

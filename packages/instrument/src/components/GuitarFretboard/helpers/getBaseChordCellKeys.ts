@@ -6,16 +6,10 @@ interface BaseChordShape {
   coordinates: FretboardCoordinate[];
 }
 
-const fitsInRange = (
-  { coordinates }: BaseChordShape,
-  range: SegmentRange,
-): boolean =>
+const fitsInRange = ({ coordinates }: BaseChordShape, range: SegmentRange): boolean =>
   coordinates.every(([, fret]) => fret >= range.start && fret < range.end);
 
-const selectBaseChordShapes = <T extends BaseChordShape>(
-  shapes: T[],
-  range: SegmentRange,
-): T[] => {
+const selectBaseChordShapes = <T extends BaseChordShape>(shapes: T[], range: SegmentRange): T[] => {
   const fitting = shapes.filter((shape) => fitsInRange(shape, range));
   const isMinimalRange = range.end - range.start <= MIN_FRET_RANGE_SPAN;
 

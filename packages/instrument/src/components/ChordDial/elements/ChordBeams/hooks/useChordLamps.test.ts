@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
+
 import { renderHook } from "@testing-library/react";
 
-import {
-  ENTRANCE,
-  IONIAN_ACTIVE_INDICES,
-} from "#components/ChordDial/constants";
-
+import { ENTRANCE, IONIAN_ACTIVE_INDICES } from "#components/ChordDial/constants";
 import { chordDialHarness } from "#test/chordDialHarness";
+
 import { useChordLamps } from "./useChordLamps";
 
 const dial = chordDialHarness();
@@ -17,9 +15,7 @@ describe("useChordLamps", () => {
       wrapper: dial.wrapper,
     });
 
-    expect(result.current.map(({ slot }) => slot)).toEqual([
-      ...IONIAN_ACTIVE_INDICES,
-    ]);
+    expect(result.current.map(({ slot }) => slot)).toEqual([...IONIAN_ACTIVE_INDICES]);
   });
 
   it("holds exactly one lamp back", () => {
@@ -27,9 +23,7 @@ describe("useChordLamps", () => {
       wrapper: dial.wrapper,
     });
 
-    expect(
-      result.current.filter(({ delay }) => delay === ENTRANCE.lampLateDelay),
-    ).toHaveLength(1);
+    expect(result.current.filter(({ delay }) => delay === ENTRANCE.lampLateDelay)).toHaveLength(1);
   });
 
   it("colours the beams from the mode, not from the chord alone", () => {

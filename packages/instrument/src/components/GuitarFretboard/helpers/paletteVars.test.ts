@@ -13,8 +13,7 @@ describe("paletteVars", () => {
       instrument: "var(--fretboard-instrument, hsl(38, 100%, 56%))",
       wood: {
         base: "var(--fretboard-wood-base, hsl(32, 16%, 33%))",
-        headstockFade:
-          "var(--fretboard-wood-headstock-fade, hsla(26, 14%, 6%, 0))",
+        headstockFade: "var(--fretboard-wood-headstock-fade, hsla(26, 14%, 6%, 0))",
       },
     });
   });

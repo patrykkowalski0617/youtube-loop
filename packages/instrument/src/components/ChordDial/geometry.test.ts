@@ -16,9 +16,7 @@ const neighbourDistance = (radius: number) =>
 
 describe("getDialGeometry", () => {
   it("leaves the same gap between every pair of neighbouring bands", () => {
-    expect(gapBetween(geometry.center, geometry.note)).toBeCloseTo(
-      geometry.gap,
-    );
+    expect(gapBetween(geometry.center, geometry.note)).toBeCloseTo(geometry.gap);
     expect(gapBetween(geometry.note, geometry.chord)).toBeCloseTo(geometry.gap);
   });
 
@@ -29,9 +27,7 @@ describe("getDialGeometry", () => {
   });
 
   it("keeps chips apart even where two degrees sit one semitone apart", () => {
-    expect(neighbourDistance(geometry.chord.radius)).toBeGreaterThan(
-      geometry.chord.diameter,
-    );
+    expect(neighbourDistance(geometry.chord.radius)).toBeGreaterThan(geometry.chord.diameter);
   });
 
   it("puts the index halfway between the note ring and the chips", () => {
@@ -47,8 +43,6 @@ describe("getDialGeometry", () => {
   });
 
   it("is expressed as fractions of the board, so it fits any screen", () => {
-    expect(geometry.chord.radius + geometry.chord.diameter / 2).toBeLessThan(
-      RIM,
-    );
+    expect(geometry.chord.radius + geometry.chord.diameter / 2).toBeLessThan(RIM);
   });
 });

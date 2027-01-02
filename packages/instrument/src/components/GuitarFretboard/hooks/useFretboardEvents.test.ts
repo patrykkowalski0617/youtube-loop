@@ -1,17 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { renderHook } from "@testing-library/react";
 
 import type { FretboardEvents } from "../types";
-import {
-  useFretboardEvents,
-  useFretboardEventsValue,
-} from "./useFretboardEvents";
+
+import { useFretboardEvents, useFretboardEventsValue } from "./useFretboardEvents";
 
 const mount = (initialProps: FretboardEvents | undefined) =>
-  renderHook(
-    (events: FretboardEvents | undefined) => useFretboardEventsValue(events),
-    { initialProps },
-  );
+  renderHook((events: FretboardEvents | undefined) => useFretboardEventsValue(events), {
+    initialProps,
+  });
 
 describe("useFretboardEventsValue", () => {
   it("passes each event on to the callback it was given", () => {
@@ -74,9 +72,9 @@ describe("useFretboardEventsValue", () => {
   it("stays silent for an event nobody listens to", () => {
     const { result } = mount(undefined);
 
-    expect(() =>
-      result.current.onRangeChange({ start: 0, end: 5 }, "fit"),
-    ).not.toThrow();
+    expect(() => {
+      result.current.onRangeChange({ start: 0, end: 5 }, "fit");
+    }).not.toThrow();
   });
 
   it("keeps the same object when the callbacks change, so nothing re-renders", () => {
@@ -105,6 +103,8 @@ describe("useFretboardEvents", () => {
   it("is silent outside a board", () => {
     const { result } = renderHook(() => useFretboardEvents());
 
-    expect(() => result.current.onVisibleStringsChange([0])).not.toThrow();
+    expect(() => {
+      result.current.onVisibleStringsChange([0]);
+    }).not.toThrow();
   });
 });

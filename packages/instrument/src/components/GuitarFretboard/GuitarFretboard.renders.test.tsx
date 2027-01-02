@@ -1,5 +1,7 @@
-import { Profiler, type ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
+
+import { Profiler, type ReactElement } from "react";
+
 import { act, render } from "@testing-library/react";
 
 import { harnessController } from "#test/fretboardHarness";
@@ -10,10 +12,7 @@ import type { FretboardMarks } from "./types";
 const counts = vi.hoisted(() => ({ notes: 0, cells: 0 }));
 
 vi.mock("./elements/NoteLayer/helpers/noteCellDisplay", async (original) => {
-  const actual =
-    await original<
-      typeof import("./elements/NoteLayer/helpers/noteCellDisplay")
-    >();
+  const actual = await original<typeof import("./elements/NoteLayer/helpers/noteCellDisplay")>();
   return {
     ...actual,
     noteCellDisplay: (...args: Parameters<typeof actual.noteCellDisplay>) => {
@@ -23,24 +22,17 @@ vi.mock("./elements/NoteLayer/helpers/noteCellDisplay", async (original) => {
   };
 });
 
-vi.mock(
-  "./elements/FretboardCell/hooks/useFretboardCellDisplay",
-  async (original) => {
-    const actual =
-      await original<
-        typeof import("./elements/FretboardCell/hooks/useFretboardCellDisplay")
-      >();
-    return {
-      ...actual,
-      useFretboardCellDisplay: (
-        ...args: Parameters<typeof actual.useFretboardCellDisplay>
-      ) => {
-        counts.cells += 1;
-        return actual.useFretboardCellDisplay(...args);
-      },
-    };
-  },
-);
+vi.mock("./elements/FretboardCell/hooks/useFretboardCellDisplay", async (original) => {
+  const actual =
+    await original<typeof import("./elements/FretboardCell/hooks/useFretboardCellDisplay")>();
+  return {
+    ...actual,
+    useFretboardCellDisplay: (...args: Parameters<typeof actual.useFretboardCellDisplay>) => {
+      counts.cells += 1;
+      return actual.useFretboardCellDisplay(...args);
+    },
+  };
+});
 
 const STATE = {
   unifiedMusicKeysDataKey: "C",
@@ -72,7 +64,11 @@ describe("GuitarFretboard redraws", { timeout: 30_000 }, () => {
   it("draws nothing again when it is rendered with the same things", () => {
     const view = render(board());
 
-    expect(redrawnBy(() => view.rerender(board()))).toEqual({
+    expect(
+      redrawnBy(() => {
+        view.rerender(board());
+      }),
+    ).toEqual({
       notes: 0,
       cells: 0,
     });
@@ -82,20 +78,18 @@ describe("GuitarFretboard redraws", { timeout: 30_000 }, () => {
     const view = render(board());
 
     expect(
-      redrawnBy(() =>
-        view.rerender(
-          board({ paint: new Map([["1-8", { tone: "target" }]]) }),
-        ),
-      ),
+      redrawnBy(() => {
+        view.rerender(board({ paint: new Map([["1-8", { tone: "target" }]]) }));
+      }),
     ).toEqual({ notes: 1, cells: 0 });
   });
 
   it("draws only the hovered pitch again when the hovered note changes", () => {
     const view = render(board());
 
-    const redrawn = redrawnBy(() =>
-      view.rerender(board({ hoverNoteId: "C-4" })),
-    );
+    const redrawn = redrawnBy(() => {
+      view.rerender(board({ hoverNoteId: "C-4" }));
+    });
 
     expect(redrawn.notes).toBeLessThanOrEqual(6);
     expect(redrawn.cells).toBeLessThanOrEqual(6);
@@ -106,17 +100,17 @@ describe("GuitarFretboard redraws", { timeout: 30_000 }, () => {
     const rings = view.container.querySelectorAll("[data-pitch-ring]");
 
     expect(rings.length).toBeGreaterThan(1);
-    rings.forEach((ring) =>
-      expect(ring.parentElement?.textContent).not.toBe(""),
-    );
+    rings.forEach((ring) => {
+      expect(ring.parentElement?.textContent).not.toBe("");
+    });
   });
 
   it("draws only the frets that change sides when the window moves by one", () => {
     const view = render(board());
 
-    const redrawn = redrawnBy(() =>
-      view.rerender(board({}, { start: 8, end: 13 })),
-    );
+    const redrawn = redrawnBy(() => {
+      view.rerender(board({}, { start: 8, end: 13 }));
+    });
 
     expect(redrawn.notes).toBeLessThanOrEqual(12);
     expect(redrawn.cells).toBeLessThanOrEqual(12);
@@ -126,11 +120,9 @@ describe("GuitarFretboard redraws", { timeout: 30_000 }, () => {
     render(board());
 
     expect(
-      redrawnBy(() =>
-        harnessController
-          .getState()
-          .play({ coordinate: [1, 8], tone: "target" }),
-      ),
+      redrawnBy(() => {
+        harnessController.getState().play({ coordinate: [1, 8], tone: "target" });
+      }),
     ).toEqual({ notes: 0, cells: 0 });
   });
 });

@@ -8,5 +8,4 @@ const tintOf = (stopTint: BeamTint, tint: string) => {
   return tint;
 };
 
-export const stopColour = (stop: BeamStop, tint: string) =>
-  tintOf(stop.tint, tint);
+export const stopColour = (stop: BeamStop, tint: string) => tintOf(stop.tint, tint);

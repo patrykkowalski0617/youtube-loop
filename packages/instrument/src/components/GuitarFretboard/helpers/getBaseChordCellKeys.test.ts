@@ -1,5 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+
 import type { FretboardCoordinate } from "#data";
+
 import { getBaseChordCellKeys } from "./getBaseChordCellKeys";
 
 const shape = (coordinates: FretboardCoordinate[]) => ({ coordinates });

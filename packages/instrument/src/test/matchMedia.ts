@@ -10,9 +10,7 @@ export interface MatchMediaStub {
   restore: () => void;
 }
 
-export const stubMatchMedia = (
-  initial: Record<string, boolean> = {},
-): MatchMediaStub => {
+export const stubMatchMedia = (initial: Record<string, boolean> = {}): MatchMediaStub => {
   const original = window.matchMedia;
   const stubbed = new Map<string, StubbedQuery>();
 
@@ -43,9 +41,7 @@ export const stubMatchMedia = (
         options?: { signal?: AbortSignal },
       ) => {
         entry.listeners.add(listener);
-        options?.signal?.addEventListener("abort", () =>
-          entry.listeners.delete(listener),
-        );
+        options?.signal?.addEventListener("abort", () => entry.listeners.delete(listener));
       },
       removeEventListener: (_type: string, listener: () => void) =>
         entry.listeners.delete(listener),
@@ -59,14 +55,13 @@ export const stubMatchMedia = (
     set: (query, matches) => {
       const entry = queryFor(query);
       entry.matches = matches;
-      entry.listeners.forEach((listener) => listener());
+      entry.listeners.forEach((listener) => {
+        listener();
+      });
     },
     queries: () => [...stubbed.keys()],
     listenerCount: () =>
-      [...stubbed.values()].reduce(
-        (total, entry) => total + entry.listeners.size,
-        0,
-      ),
+      [...stubbed.values()].reduce((total, entry) => total + entry.listeners.size, 0),
     restore: () => {
       window.matchMedia = original;
     },

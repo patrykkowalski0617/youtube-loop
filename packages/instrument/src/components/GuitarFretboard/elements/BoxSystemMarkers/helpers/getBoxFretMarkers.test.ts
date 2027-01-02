@@ -1,6 +1,8 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+
 import type { BoxPosition } from "#data";
 import { itemAt } from "#utils";
+
 import { getBoxFretMarkers } from "./getBoxFretMarkers";
 
 const all: BoxPosition[] = [
@@ -64,16 +66,9 @@ describe("getBoxFretMarkers()", () => {
   });
 
   it("should prefer the in-range name over the global name at the same fret", () => {
-    const allConflicting: BoxPosition[] = [
-      { boxName: "X", baseFretIndex: 5 },
-    ];
+    const allConflicting: BoxPosition[] = [{ boxName: "X", baseFretIndex: 5 }];
     const inRange: BoxPosition[] = [{ boxName: "A", baseFretIndex: 5 }];
-    const { markers } = getBoxFretMarkers(
-      allConflicting,
-      inRange,
-      10,
-      NO_RANGE,
-    );
+    const { markers } = getBoxFretMarkers(allConflicting, inRange, 10, NO_RANGE);
     expect(markers[5]?.boxName).toBe("A");
   });
 
@@ -94,9 +89,6 @@ describe("getBoxFretMarkers()", () => {
 
   it("should report an in-range hit when present", () => {
     const inRange: BoxPosition[] = [{ boxName: "A", baseFretIndex: 5 }];
-    expect(getBoxFretMarkers(all, inRange, 10, NO_RANGE).hasInRange).toBe(
-      true,
-    );
+    expect(getBoxFretMarkers(all, inRange, 10, NO_RANGE).hasInRange).toBe(true);
   });
-
 });

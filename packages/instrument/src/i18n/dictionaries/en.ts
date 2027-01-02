@@ -13,9 +13,7 @@ export const en = {
 } as const;
 
 type WidenLeaves<T> = {
-  [K in keyof T]: T[K] extends string
-    ? string
-    : WidenLeaves<T[K]>;
+  [K in keyof T]: T[K] extends string ? string : WidenLeaves<T[K]>;
 };
 
 export type Dictionary = WidenLeaves<typeof en>;

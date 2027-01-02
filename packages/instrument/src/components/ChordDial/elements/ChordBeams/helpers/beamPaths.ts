@@ -7,20 +7,14 @@ const TOP_OFFSET_DEGREES = -90;
 
 export const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
-export const slotAngle = (slotDegrees: number) =>
-  toRadians(TOP_OFFSET_DEGREES + slotDegrees);
+export const slotAngle = (slotDegrees: number) => toRadians(TOP_OFFSET_DEGREES + slotDegrees);
 
 export const polar = (radius: number, angle: number): Point => ({
   x: Number((radius * Math.cos(angle)).toFixed(2)),
   y: Number((radius * Math.sin(angle)).toFixed(2)),
 });
 
-export const conePath = (
-  angle: number,
-  halfSpread: number,
-  from: number,
-  to: number,
-): string => {
+export const conePath = (angle: number, halfSpread: number, from: number, to: number): string => {
   const near = polar(from, angle - halfSpread * 0.4);
   const farStart = polar(to, angle - halfSpread);
   const farEnd = polar(to, angle + halfSpread);
@@ -42,9 +36,7 @@ export const shadowPoints = (
   reach: number,
 ): string => {
   const halfAngle = Math.asin(Math.min(1, blockerSize / blockerRadius));
-  const touch = Math.sqrt(
-    Math.max(0, blockerRadius * blockerRadius - blockerSize * blockerSize),
-  );
+  const touch = Math.sqrt(Math.max(0, blockerRadius * blockerRadius - blockerSize * blockerSize));
 
   return [
     polar(touch, angle - halfAngle),

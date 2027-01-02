@@ -1,18 +1,18 @@
 import {
-  UNIFIED_MUSIC_KEYS,
   BASE_CHORDS,
-  GUITAR_SHAPES,
-  SCALE_SEMITONE_TEMPLATES,
-  type UnifiedMusicKeysDataKey,
   type BaseChordDataKey,
+  GUITAR_SHAPES,
   type GuitarShapeDataKey,
   type NoteName,
-  type SharpNoteName
+  SCALE_SEMITONE_TEMPLATES,
+  type SharpNoteName,
+  UNIFIED_MUSIC_KEYS,
+  type UnifiedMusicKeysDataKey,
 } from "#data";
 
-import { getIntervalNames } from "./getIntervalNames";
-import { getChordStack, FULL_CHORD_STACK_SIZE } from "./getChordStack";
+import { FULL_CHORD_STACK_SIZE, getChordStack } from "./getChordStack";
 import { getEnharmonicNoteName } from "./getEnharmonicNoteName";
+import { getIntervalNames } from "./getIntervalNames";
 import { getNotes } from "./getNotes";
 import { itemAt } from "./itemAt";
 import { mod12 } from "./mod12";
@@ -39,8 +39,7 @@ export const calculateMatrixData = (
   const musicKey = UNIFIED_MUSIC_KEYS[unifiedMusicKeysDataKey];
   const baseChord = BASE_CHORDS[baseChordDataKey];
   const guitarShape = GUITAR_SHAPES[guitarShapeDataKey];
-  const scaleTemplate =
-    SCALE_SEMITONE_TEMPLATES[baseChord.baseScaleDataKey].template;
+  const scaleTemplate = SCALE_SEMITONE_TEMPLATES[baseChord.baseScaleDataKey].template;
   const chordOffset = baseChord.semitoneOffsetFromMajorRoot;
 
   const allNotes = getNotes({});
@@ -63,18 +62,12 @@ export const calculateMatrixData = (
 
   const chordNoteIndices = getChordStack(scaleTemplate, FULL_CHORD_STACK_SIZE);
   const intervalNames = getIntervalNames(scaleTemplate);
-  const chordDegreeNames = chordNoteIndices.map(
-    (i) => intervalNames.get(mod12(i)) ?? "",
-  );
-  const chordSharpNoteNames = new Set(
-    chordNoteIndices.map((i) => sharpNoteNames[i]),
-  );
+  const chordDegreeNames = chordNoteIndices.map((i) => intervalNames.get(mod12(i)) ?? "");
+  const chordSharpNoteNames = new Set(chordNoteIndices.map((i) => sharpNoteNames[i]));
 
   const guitarShapeRootIndex = mod12(guitarShapeOffset - chordOffset);
   const guitarShapeRootName = noteNames[guitarShapeRootIndex];
-  const guitarShapeIndices = guitarShape.intervals.map(
-    (i) => i + guitarShapeRootIndex,
-  );
+  const guitarShapeIndices = guitarShape.intervals.map((i) => i + guitarShapeRootIndex);
   const guitarShapeSharpNoteNames = new Set(
     guitarShapeIndices.map((i) => sharpNoteNames[i]).filter(Boolean),
   );
@@ -91,10 +84,7 @@ export const calculateMatrixData = (
     return [i];
   });
 
-  const visibleColumnsIndices = [
-    ...chordNoteIndices,
-    ...alterationIndices,
-  ].sort((a, b) => a - b);
+  const visibleColumnsIndices = [...chordNoteIndices, ...alterationIndices].sort((a, b) => a - b);
 
   return {
     noteNames,

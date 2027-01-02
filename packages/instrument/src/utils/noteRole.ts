@@ -22,8 +22,7 @@ export const getNoteRole = (
   ];
 
   return (
-    roleBySemitones.find(([, semitones]) =>
-      semitones.includes(semitoneFromChordRoot),
-    )?.[0] ?? "color"
+    roleBySemitones.find(([, semitones]) => semitones.includes(semitoneFromChordRoot))?.[0] ??
+    "color"
   );
 };

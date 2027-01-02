@@ -1,4 +1,5 @@
 import { css } from "styled-components";
+
 import { color, instrumentElBRadius } from "#components/ui";
 
 export const GHOST_LABEL_STRENGTH = "68%";

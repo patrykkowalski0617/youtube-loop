@@ -1,7 +1,7 @@
-import { BASE_CHORDS, UNIFIED_MUSIC_KEYS, _4  } from "#data";
+import { _4, BASE_CHORDS, UNIFIED_MUSIC_KEYS } from "#data";
 import type { SegmentRange } from "#types";
-
 import type { NoteBufferPayload, Paint } from "../types";
+
 import type { BrickGridInput } from "./computeBrickGrid";
 import { duplicateShapeNoteIds } from "./duplicateShapeNoteIds";
 import type { GeneratedShape } from "./generateShapeGrid";
@@ -16,8 +16,7 @@ const chordCellKeys = (
   usePlayable: boolean,
   range: SegmentRange,
 ): ReadonlySet<string> => {
-  if (!selection.baseChordDataKey || !selection.unifiedMusicKeysDataKey)
-    return EMPTY;
+  if (!selection.baseChordDataKey || !selection.unifiedMusicKeysDataKey) return EMPTY;
 
   const baseChord = BASE_CHORDS[selection.baseChordDataKey];
   const unifiedMusicKey = UNIFIED_MUSIC_KEYS[selection.unifiedMusicKeysDataKey];
@@ -41,13 +40,7 @@ export const noteBufferPayload = (
   selection: BrickGridInput,
   grid: GeneratedShape[][],
   paint: Paint,
-  {
-    shown: range,
-    played,
-    visibleStrings,
-    editable,
-    fingeringVariant,
-  }: NoteBufferView,
+  { shown: range, played, visibleStrings, editable, fingeringVariant }: NoteBufferView,
 ): NoteBufferPayload => {
   const hiddenKeys =
     fingeringVariant === null

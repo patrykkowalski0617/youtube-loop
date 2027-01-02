@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { BASE_CHORDS, type BaseChordDataKey, UNIFIED_MUSIC_KEYS, type UnifiedMusicKeysDataKey } from "#data";
-import { getAvailableShapePitchClasses, getAvailableShapesForChord, getShapePitchClasses } from "#utils";
+import {
+  BASE_CHORDS,
+  type BaseChordDataKey,
+  UNIFIED_MUSIC_KEYS,
+  type UnifiedMusicKeysDataKey,
+} from "#data";
+import {
+  getAvailableShapePitchClasses,
+  getAvailableShapesForChord,
+  getShapePitchClasses,
+} from "#utils";
+
 import { matchShapeByPitchClasses } from "./matchShapeByPitchClasses";
 
 const CHORDS = Object.keys(BASE_CHORDS) as BaseChordDataKey[];
@@ -38,15 +48,17 @@ const everyCataloguedShape = () => (catalogueWalk ??= walkCatalogue());
 
 describe("matchShapeByPitchClasses", () => {
   it("recognises the notes of a major seventh arpeggio", () => {
-    expect(
-      matchShapeByPitchClasses("C", "BaseChord1", new Set([0, 4, 7, 11])),
-    ).toEqual({ guitarShapeDataKey: "M7", semitoneOffsetFromMajorRoot: 0 });
+    expect(matchShapeByPitchClasses("C", "BaseChord1", new Set([0, 4, 7, 11]))).toEqual({
+      guitarShapeDataKey: "M7",
+      semitoneOffsetFromMajorRoot: 0,
+    });
   });
 
   it("does not care what order the notes arrive in", () => {
-    expect(
-      matchShapeByPitchClasses("C", "BaseChord1", new Set([11, 7, 4, 0])),
-    ).toEqual({ guitarShapeDataKey: "M7", semitoneOffsetFromMajorRoot: 0 });
+    expect(matchShapeByPitchClasses("C", "BaseChord1", new Set([11, 7, 4, 0]))).toEqual({
+      guitarShapeDataKey: "M7",
+      semitoneOffsetFromMajorRoot: 0,
+    });
   });
 
   it("recognises nothing in an empty set of notes", () => {
@@ -55,22 +67,13 @@ describe("matchShapeByPitchClasses", () => {
 
   it("recognises nothing in a set no shape spells", () => {
     expect(
-      matchShapeByPitchClasses(
-        "C",
-        "BaseChord1",
-        new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
-      ),
+      matchShapeByPitchClasses("C", "BaseChord1", new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])),
     ).toBeNull();
   });
 
   it("takes the first catalogued shape when two spell the same notes", () => {
     const sixth = getShapePitchClasses("C", "BaseChord1", "_6", 0);
-    const relativeMinorSeventh = getShapePitchClasses(
-      "C",
-      "BaseChord1",
-      "m7",
-      9,
-    );
+    const relativeMinorSeventh = getShapePitchClasses("C", "BaseChord1", "m7", 9);
 
     expect(sameSet(sixth, relativeMinorSeventh)).toBe(true);
     expect(matchShapeByPitchClasses("C", "BaseChord1", sixth)).toEqual({
@@ -87,28 +90,24 @@ describe("matchShapeByPitchClasses", () => {
   });
 
   it("recognises every shape of every chord in every key", () => {
-    const unmatched = everyCataloguedShape().filter(
-      ({ match }) => match === null,
-    );
+    const unmatched = everyCataloguedShape().filter(({ match }) => match === null);
 
     expect(unmatched).toEqual([]);
   });
 
   it("always answers with a shape spelling exactly the notes it was given", () => {
-    const wrong = everyCataloguedShape().filter(
-      ({ key, chord, match, pitchClasses }) => {
-        if (!match) return false;
+    const wrong = everyCataloguedShape().filter(({ key, chord, match, pitchClasses }) => {
+      if (!match) return false;
 
-        const spelled = getShapePitchClasses(
-          key,
-          chord,
-          match.guitarShapeDataKey,
-          match.semitoneOffsetFromMajorRoot,
-        );
+      const spelled = getShapePitchClasses(
+        key,
+        chord,
+        match.guitarShapeDataKey,
+        match.semitoneOffsetFromMajorRoot,
+      );
 
-        return !sameSet(spelled, pitchClasses);
-      },
-    );
+      return !sameSet(spelled, pitchClasses);
+    });
 
     expect(wrong).toEqual([]);
   });
@@ -116,8 +115,7 @@ describe("matchShapeByPitchClasses", () => {
   it("never answers with a shape the chord does not offer", () => {
     const offered = new Set(
       getAvailableShapesForChord("BaseChord5").map(
-        (shape) =>
-          `${shape.guitarShapeDataKey}|${shape.semitoneOffsetFromMajorRoot}`,
+        (shape) => `${shape.guitarShapeDataKey}|${shape.semitoneOffsetFromMajorRoot}`,
       ),
     );
     const union = getAvailableShapePitchClasses("C", "BaseChord5");
@@ -125,9 +123,7 @@ describe("matchShapeByPitchClasses", () => {
 
     expect(
       match === null ||
-        offered.has(
-          `${match.guitarShapeDataKey}|${match.semitoneOffsetFromMajorRoot}`,
-        ),
+        offered.has(`${match.guitarShapeDataKey}|${match.semitoneOffsetFromMajorRoot}`),
     ).toBe(true);
   });
 });

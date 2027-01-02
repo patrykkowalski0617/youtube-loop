@@ -1,30 +1,26 @@
 import type { BaseChordDataKey } from "./BASE_CHORDS";
 import {
   _1,
-  _m2,
-  _M2,
-  _m3,
-  _M3,
   _4,
-  _T,
   _5,
-  _m6,
+  _M2,
+  _m2,
+  _M3,
+  _m3,
   _M6,
-  _m7,
+  _m6,
   _M7,
-  _m9,
+  _m7,
   _M9,
+  _m9,
+  _T,
 } from "./INTERVAL_SEMITONES";
 
 export type FretboardCoordinate = [number, number];
 
 export type StringValidIndex = 0 | 1 | 2 | 3 | 4 | 5;
 
-type ShapeType =
-  | "Arpeggio"
-  | "Pentatonic"
-  | "Modal Scale"
-  | "No Avoid Notes";
+type ShapeType = "Arpeggio" | "Pentatonic" | "Modal Scale" | "No Avoid Notes";
 
 export interface GuitarShape {
   label: string;

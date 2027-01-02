@@ -1,4 +1,5 @@
 import type { FretboardCoordinate } from "#data";
+
 import type { GeneratedShape } from "./generateShapeGrid";
 
 const coordinateKey = (coordinate: FretboardCoordinate): string =>
@@ -19,8 +20,7 @@ export const hiddenFingeringCoordinateKeys = (
     if (!note.isShapeNote) continue;
 
     const [stringIndex, fret] = note.coordinate;
-    if (fret < startFret || fret > endFret || !stringSet.has(stringIndex))
-      continue;
+    if (fret < startFret || fret > endFret || !stringSet.has(stringIndex)) continue;
 
     const existing = coordinatesByNoteId.get(note.noteId);
     if (existing) existing.push(note.coordinate);

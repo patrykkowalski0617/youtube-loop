@@ -1,4 +1,5 @@
 import { numberOfFrets } from "../../constants";
+
 import * as S from "./parts";
 
 export function FretboardDotMarkers() {
@@ -13,13 +14,7 @@ export function FretboardDotMarkers() {
         const isSingleDot = singleDotFrets.includes(index);
         const isDoubleDot = doubleDotFrets.includes(index);
 
-        return (
-          <S.Marker
-            key={`info-${index}`}
-            $singleDot={isSingleDot}
-            $doubleDot={isDoubleDot}
-          />
-        );
+        return <S.Marker key={`info-${index}`} $singleDot={isSingleDot} $doubleDot={isDoubleDot} />;
       })}
     </S.FretboardDotMarkers>
   );

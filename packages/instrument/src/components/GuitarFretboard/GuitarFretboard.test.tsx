@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { render } from "@testing-library/react";
 
 import { harnessController } from "#test/fretboardHarness";
@@ -22,8 +23,7 @@ function Board(look: FretboardLook) {
   );
 }
 
-const boardRoot = (container: HTMLElement) =>
-  container.firstElementChild as HTMLElement;
+const boardRoot = (container: HTMLElement) => container.firstElementChild as HTMLElement;
 
 describe("GuitarFretboard", () => {
   it("sets the overridden colours and the wood texture on its root", () => {

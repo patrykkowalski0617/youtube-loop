@@ -1,13 +1,8 @@
 import { css } from "styled-components";
 
 import { notePill } from "#components/ui";
-import {
-  abyss,
-  blackShadow,
-  guitarColor,
-  keyToneAvoidFill,
-  keyToneFill,
-} from "./colors";
+
+import { abyss, blackShadow, guitarColor, keyToneAvoidFill, keyToneFill } from "./colors";
 
 const STRING_MASK_STRENGTH = 0.62;
 

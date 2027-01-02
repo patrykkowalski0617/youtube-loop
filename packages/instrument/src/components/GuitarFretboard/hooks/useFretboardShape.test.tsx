@@ -1,8 +1,11 @@
-import { type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
+
+import { type ReactNode } from "react";
+
 import { renderHook } from "@testing-library/react";
 
 import type { FretboardShapeState } from "../types";
+
 import {
   FretboardShapeContext,
   useFretboardShape,
@@ -59,17 +62,14 @@ describe("useFretboardShapeValue", () => {
     ["shape", { guitarShapeDataKey: "m7" }],
     ["offset", { semitoneOffsetFromMajorRoot: 9 }],
     ["custom notes", { customShapePitchClasses: [0] }],
-  ] as [string, Partial<FretboardShapeState>][])(
-    "changes when the %s changes",
-    (_, change) => {
-      const { result, rerender } = value(C_MAJOR_SEVENTH);
-      const first = result.current;
+  ] as [string, Partial<FretboardShapeState>][])("changes when the %s changes", (_, change) => {
+    const { result, rerender } = value(C_MAJOR_SEVENTH);
+    const first = result.current;
 
-      rerender({ ...C_MAJOR_SEVENTH, ...change });
+    rerender({ ...C_MAJOR_SEVENTH, ...change });
 
-      expect(result.current).not.toBe(first);
-    },
-  );
+    expect(result.current).not.toBe(first);
+  });
 });
 
 describe("useFretboardShape", () => {

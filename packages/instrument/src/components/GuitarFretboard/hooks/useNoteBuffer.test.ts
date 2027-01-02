@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { act, renderHook } from "@testing-library/react";
 
-import type { SegmentRange } from "#types";
 import { _4 } from "#data";
 import {
   resetFretboardHarness,
@@ -9,8 +9,9 @@ import {
   setHarnessShape,
   useFretboardHarness,
 } from "#test/fretboardHarness";
-
+import type { SegmentRange } from "#types";
 import { computeBrickGrid } from "../helpers/computeBrickGrid";
+
 import type { GeneratedShape } from "./useGeneratedShape";
 import { useNoteBuffer } from "./useNoteBuffer";
 
@@ -111,13 +112,17 @@ describe("useNoteBuffer", () => {
 
   it("holds still while the sequence is running, and catches up after", () => {
     const { result, rerender } = mount();
-    act(() => useFretboardHarness.setState({ isPlaying: true }));
+    act(() => {
+      useFretboardHarness.setState({ isPlaying: true });
+    });
     const held = result.current;
 
     rerender({ ...initial, range: MOVED });
     expect(result.current).toBe(held);
 
-    act(() => useFretboardHarness.setState({ isPlaying: false }));
+    act(() => {
+      useFretboardHarness.setState({ isPlaying: false });
+    });
     expect(result.current).not.toBe(held);
   });
 
@@ -125,7 +130,9 @@ describe("useNoteBuffer", () => {
     const { result } = mount();
     const before = result.current;
 
-    act(() => setHarnessMarks({ hoverNoteId: "C-4" }));
+    act(() => {
+      setHarnessMarks({ hoverNoteId: "C-4" });
+    });
 
     expect(result.current).toBe(before);
   });

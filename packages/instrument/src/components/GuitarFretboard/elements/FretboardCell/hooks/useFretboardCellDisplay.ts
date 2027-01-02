@@ -1,10 +1,11 @@
 import { useCallback } from "react";
-import { NOTES_SHARP, type SharpNoteName } from "#data";
+
 import {
   type GeneratedShape,
   useFretboardDisplay,
   useFretboardEvents,
 } from "#components/GuitarFretboard/hooks";
+import { NOTES_SHARP } from "#data";
 import type { FretboardCellDisplay } from "../types";
 
 export function useFretboardCellDisplay(
@@ -24,17 +25,15 @@ export function useFretboardCellDisplay(
     !noteObject.isShapeNote &&
     (noteObject.isInKeyTonality || noteObject.isAvailableShapeNote);
 
-  const noteChromatic =
-    sharpNoteName === null
-      ? null
-      : NOTES_SHARP.indexOf(sharpNoteName as SharpNoteName);
+  const noteChromatic = sharpNoteName === null ? null : NOTES_SHARP.indexOf(sharpNoteName);
 
   const noteId = noteObject.noteId;
-  const handleMouseEnter = useCallback(
-    () => onNoteHover(noteId),
-    [noteId, onNoteHover],
-  );
-  const handleMouseLeave = useCallback(() => onNoteHover(null), [onNoteHover]);
+  const handleMouseEnter = useCallback(() => {
+    onNoteHover(noteId);
+  }, [noteId, onNoteHover]);
+  const handleMouseLeave = useCallback(() => {
+    onNoteHover(null);
+  }, [onNoteHover]);
 
   return {
     isShapeCell,

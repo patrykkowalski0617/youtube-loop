@@ -10,12 +10,9 @@ import type {
 
 const NO_POSITIONS: readonly FretboardPosition[] = [];
 
-export const FretboardRangeContext = createContext<FretboardRangeView | null>(
-  null,
-);
+export const FretboardRangeContext = createContext<FretboardRangeView | null>(null);
 
-export const FretboardDisplayContext =
-  createContext<FretboardDisplayView | null>(null);
+export const FretboardDisplayContext = createContext<FretboardDisplayView | null>(null);
 
 export const useFretboardRange = (): FretboardRangeView => {
   const view = useContext(FretboardRangeContext);

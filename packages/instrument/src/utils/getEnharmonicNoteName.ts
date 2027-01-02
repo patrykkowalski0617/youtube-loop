@@ -1,8 +1,4 @@
-import {
-  UNIFIED_MUSIC_KEYS,
-  type NoteName,
-  type UnifiedMusicKeysDataKey,
-} from "#data";
+import { type NoteName, UNIFIED_MUSIC_KEYS, type UnifiedMusicKeysDataKey } from "#data";
 import type { NoteObject } from "#utils";
 
 export const getEnharmonicNoteName = (

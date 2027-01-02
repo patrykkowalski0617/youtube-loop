@@ -1,13 +1,13 @@
 import {
   BASE_CHORDS,
-  UNIFIED_MUSIC_KEYS,
   type BaseChordDataKey,
+  UNIFIED_MUSIC_KEYS,
   type UnifiedMusicKeysDataKey,
 } from "#data";
 
 import {
-  getAvailableShapesForChord,
   type AvailableShapeOption,
+  getAvailableShapesForChord,
 } from "./getAvailableShapesForChord";
 import { getGuitarShapeName } from "./getGuitarShapeName";
 import { getNotes } from "./getNotes";
@@ -39,29 +39,22 @@ export const getSortedShapeOptions = (
       return {
         value: `${guitarShapeDataKey}|${semitoneOffsetFromMajorRoot}`,
         labelRootNote: guitarShapeNoteName,
-        labelShapeName: `${guitarShapeLabel ?? ""}`.trim(),
+        labelShapeName: (guitarShapeLabel ?? "").trim(),
         guitarShapeDataKey,
         semitoneOffsetFromMajorRoot,
       };
     },
   );
 
-  const { majorFirstNote, isFlatTune } =
-    UNIFIED_MUSIC_KEYS[unifiedMusicKeysDataKey];
-  const baseChordSemitoneOffset =
-    BASE_CHORDS[baseChordDataKey].semitoneOffsetFromMajorRoot;
+  const { majorFirstNote, isFlatTune } = UNIFIED_MUSIC_KEYS[unifiedMusicKeysDataKey];
+  const baseChordSemitoneOffset = BASE_CHORDS[baseChordDataKey].semitoneOffsetFromMajorRoot;
 
   const sortReferenceNotes = getNotes({
     firstNote: majorFirstNote,
     length: REFERENCE_NOTE_SPAN,
   })
-    .slice(
-      baseChordSemitoneOffset,
-      baseChordSemitoneOffset + OCTAVE_SEMITONES,
-    )
-    .map((noteObject) =>
-      isFlatTune ? noteObject.flatNoteName : noteObject.sharpNoteName,
-    );
+    .slice(baseChordSemitoneOffset, baseChordSemitoneOffset + OCTAVE_SEMITONES)
+    .map((noteObject) => (isFlatTune ? noteObject.flatNoteName : noteObject.sharpNoteName));
 
   const optionsByRootNote = options.reduce<Map<string, ShapeOption[]>>(
     (byRootNote, option) =>
@@ -72,19 +65,14 @@ export const getSortedShapeOptions = (
     new Map(),
   );
 
-  return sortReferenceNotes.flatMap(
-    (referenceNote) => optionsByRootNote.get(referenceNote) ?? [],
-  );
+  return sortReferenceNotes.flatMap((referenceNote) => optionsByRootNote.get(referenceNote) ?? []);
 };
 
 export const getDefaultShapeSelection = (
   unifiedMusicKeysDataKey: UnifiedMusicKeysDataKey | null,
   baseChordDataKey: BaseChordDataKey | null,
 ): AvailableShapeOption | null => {
-  const [first] = getSortedShapeOptions(
-    unifiedMusicKeysDataKey,
-    baseChordDataKey,
-  );
+  const [first] = getSortedShapeOptions(unifiedMusicKeysDataKey, baseChordDataKey);
   if (!first) return null;
   return {
     guitarShapeDataKey: first.guitarShapeDataKey,

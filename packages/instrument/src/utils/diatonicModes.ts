@@ -1,11 +1,5 @@
 export type DiatonicMode =
-  | "ionian"
-  | "dorian"
-  | "phrygian"
-  | "lydian"
-  | "mixolydian"
-  | "aeolian"
-  | "locrian";
+  "ionian" | "dorian" | "phrygian" | "lydian" | "mixolydian" | "aeolian" | "locrian";
 
 const MODE_ROOT_OFFSETS: Record<DiatonicMode, number> = {
   ionian: 0,
@@ -28,15 +22,11 @@ export const MODE_ORDER: DiatonicMode[] = [
   "locrian",
 ];
 
-export const getModeRootOffset = (mode: DiatonicMode): number =>
-  MODE_ROOT_OFFSETS[mode];
+export const getModeRootOffset = (mode: DiatonicMode): number => MODE_ROOT_OFFSETS[mode];
 
 const DIATONIC_OFFSETS = [0, 2, 4, 5, 7, 9, 11];
 
-export const degreeInMode = (
-  semitoneOffset: number,
-  rootOffset: number,
-): number => {
+export const degreeInMode = (semitoneOffset: number, rootOffset: number): number => {
   const rotated = [
     ...DIATONIC_OFFSETS.filter((offset) => offset >= rootOffset),
     ...DIATONIC_OFFSETS.filter((offset) => offset < rootOffset),
@@ -74,8 +64,5 @@ export const deriveModeNumeral = (
   const quality = qualityOverride ?? DIATONIC_TRIAD_QUALITY[physIndex];
   const numeral = ROMAN_NUMERALS[degreeInMode(physIndex, rootOffset)];
   if (!quality || !numeral) return "";
-  return (
-    (quality === "major" ? numeral : numeral.toLowerCase()) +
-    QUALITY_MARK[quality]
-  );
+  return (quality === "major" ? numeral : numeral.toLowerCase()) + QUALITY_MARK[quality];
 };

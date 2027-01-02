@@ -1,12 +1,8 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+
 import { calculateMatrixData } from "./calculateMatrixData";
 
-const C_IONIAN: Parameters<typeof calculateMatrixData> = [
-  "C",
-  "BaseChord1",
-  "major_pent",
-  0,
-];
+const C_IONIAN: Parameters<typeof calculateMatrixData> = ["C", "BaseChord1", "major_pent", 0];
 
 describe("calculateMatrixData", () => {
   it("returns all required fields", () => {
@@ -36,9 +32,7 @@ describe("calculateMatrixData", () => {
   });
 
   it("chordNoteIndices are a subset of allScaleIndices", () => {
-    const { allScaleIndices, chordNoteIndices } = calculateMatrixData(
-      ...C_IONIAN,
-    );
+    const { allScaleIndices, chordNoteIndices } = calculateMatrixData(...C_IONIAN);
     for (const i of chordNoteIndices) {
       expect(allScaleIndices).toContain(i);
     }
@@ -46,9 +40,7 @@ describe("calculateMatrixData", () => {
 
   it("visibleColumnsIndices are sorted ascending", () => {
     const { visibleColumnsIndices } = calculateMatrixData(...C_IONIAN);
-    expect(visibleColumnsIndices).toEqual(
-      [...visibleColumnsIndices].sort((a, b) => a - b),
-    );
+    expect(visibleColumnsIndices).toEqual([...visibleColumnsIndices].sort((a, b) => a - b));
   });
 
   it("baseChordDisplayTitle starts with the root note name", () => {

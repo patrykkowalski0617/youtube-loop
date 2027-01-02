@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { markColor } from "#components/ui";
+
 import { splitTones } from "./splitTones";
 
 const painted = (up: boolean, next: "start" | "target") =>
@@ -48,8 +49,6 @@ describe("splitTones", () => {
   });
 
   it("does not split a single tone, arrow or not", () => {
-    expect(
-      splitTones({ tone: "start", arrow: { tone: "target", up: true } }),
-    ).toBeNull();
+    expect(splitTones({ tone: "start", arrow: { tone: "target", up: true } })).toBeNull();
   });
 });

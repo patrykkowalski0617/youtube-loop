@@ -1,6 +1,8 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useState } from "react";
+
 import * as Popover from "@radix-ui/react-popover";
 import styled, { css } from "styled-components";
+
 import { color, font, radius, space, zIndex } from "../tokens";
 
 const Dot = styled.span<{ $interactive: boolean; $outline: boolean }>`

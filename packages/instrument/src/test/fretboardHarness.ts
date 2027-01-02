@@ -1,4 +1,5 @@
 import { createElement, type ReactNode } from "react";
+
 import { create } from "zustand";
 
 import { FretboardProviders } from "#components/GuitarFretboard/elements/FretboardProviders";
@@ -38,14 +39,17 @@ export const harnessController = createFretboardController();
 
 export const useFretboardHarness = create<FretboardHarnessState>(() => INITIAL);
 
-export const resetFretboardHarness = () =>
+export const resetFretboardHarness = () => {
   useFretboardHarness.setState(INITIAL, true);
+};
 
-export const setHarnessShape = (state: Partial<FretboardShapeState>) =>
+export const setHarnessShape = (state: Partial<FretboardShapeState>) => {
   useFretboardHarness.setState((s) => ({ state: { ...s.state, ...state } }));
+};
 
-export const setHarnessMarks = (marks: Partial<FretboardMarks>) =>
+export const setHarnessMarks = (marks: Partial<FretboardMarks>) => {
   useFretboardHarness.setState((s) => ({ marks: { ...s.marks, ...marks } }));
+};
 
 export function FretboardHarness({ children }: { children: ReactNode }) {
   const { state, marks, events, ...view } = useFretboardHarness();

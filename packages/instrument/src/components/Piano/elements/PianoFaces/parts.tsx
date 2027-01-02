@@ -25,19 +25,13 @@ const whiteRow = css`
 
 const blackRow = css`
   transform-origin: 50% 0;
-  transform: translateY(calc(cos(${tilt}) * ${blackEdge}px * ${blackScale}))
-    scale(${blackScale});
+  transform: translateY(calc(cos(${tilt}) * ${blackEdge}px * ${blackScale})) scale(${blackScale});
 `;
 
 const whiteFace = css`
   right: 1px;
   border-top: solid min(3px, calc(sin(${tilt}) * 12px)) ${shade(100)};
-  background: linear-gradient(
-    ${shade(37)},
-    ${shade(52)} 35%,
-    ${shade(56)} 80%,
-    ${shade(47)}
-  );
+  background: linear-gradient(${shade(37)}, ${shade(52)} 35%, ${shade(56)} 80%, ${shade(47)});
 `;
 
 const blackFace = css`

@@ -18,9 +18,7 @@ describe("splitLabelAtParenthesis", () => {
   });
 
   it("keeps a multi-word name together", () => {
-    expect(splitLabelAtParenthesis("Dur naturalny (Ionian)").head).toBe(
-      "Dur naturalny",
-    );
+    expect(splitLabelAtParenthesis("Dur naturalny (Ionian)").head).toBe("Dur naturalny");
   });
 
   it("trims the space the break replaces", () => {

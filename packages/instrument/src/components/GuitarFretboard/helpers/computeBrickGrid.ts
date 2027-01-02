@@ -1,10 +1,6 @@
 import { resolveShapeSelection, type ShapeSelectionKeys } from "#utils";
 
-import {
-  emptyShapeGrid,
-  type GeneratedShape,
-  generateShapeGrid,
-} from "./generateShapeGrid";
+import { emptyShapeGrid, type GeneratedShape, generateShapeGrid } from "./generateShapeGrid";
 
 export type BrickGridInput = ShapeSelectionKeys;
 
@@ -19,7 +15,5 @@ export const computeBrickGrid = (
 ): GeneratedShape[][] => {
   const selection = resolveShapeSelection(brick);
 
-  return selection
-    ? generateShapeGrid({ ...selection, ...extras })
-    : emptyShapeGrid();
+  return selection ? generateShapeGrid({ ...selection, ...extras }) : emptyShapeGrid();
 };

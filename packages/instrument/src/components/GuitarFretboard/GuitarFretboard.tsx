@@ -3,8 +3,15 @@ import { type JSX, type ReactNode, useRef } from "react";
 import type { StringValidIndex } from "#data";
 import { useDevicePixelGrid, useHorizontalScroll } from "#hooks";
 
-import * as S from "./parts";
-
+import {
+  BoxSystemMarkers,
+  FretboardDotMarkers,
+  FretboardProviders,
+  FretboardRow,
+  FretNumbers,
+  NoteLayer,
+} from "./elements";
+import { type FretboardController, fretboardThemeStyle } from "./helpers";
 import {
   useBoxMarkers,
   useFretboardCenteredRange,
@@ -18,16 +25,7 @@ import {
   usePlayingNoteHighlight,
   useStringRangeDrag,
 } from "./hooks";
-
-import {
-  BoxSystemMarkers,
-  FretboardDotMarkers,
-  FretboardProviders,
-  FretboardRow,
-  FretNumbers,
-  NoteLayer,
-} from "./elements";
-import { fretboardThemeStyle, type FretboardController } from "./helpers";
+import * as S from "./parts";
 import {
   type FretboardEvents,
   type FretboardLook,
@@ -67,29 +65,14 @@ export function GuitarFretboard({
   useHorizontalScroll(scrollRef);
   useFretboardScroll(scrollRef, rangeView.shown);
   useFretboardCenteredRange(scrollRef, rangeView, events);
-  const generatedShape = usePlaybackStableShape(
-    state,
-    displayView.isPlaying,
-    displayView.editable,
-  );
-  const noteBuffer = useNoteBuffer(
-    generatedShape,
-    state,
-    rangeView,
-    displayView,
-  );
-  const { allBoxes, inRangeBoxes } = useBoxMarkers(
-    rangeView.shown,
-    state.unifiedMusicKeysDataKey,
-  );
+  const generatedShape = usePlaybackStableShape(state, displayView.isPlaying, displayView.editable);
+  const noteBuffer = useNoteBuffer(generatedShape, state, rangeView, displayView);
+  const { allBoxes, inRangeBoxes } = useBoxMarkers(rangeView.shown, state.unifiedMusicKeysDataKey);
   const {
     trackRef: stringRangeRef,
     onPointerDown: onStringRangePointerDown,
     consumeDragFlag: consumeStringRangeDrag,
-  } = useStringRangeDrag(
-    displayView.visibleStrings,
-    events.onVisibleStringsChange,
-  );
+  } = useStringRangeDrag(displayView.visibleStrings, events.onVisibleStringsChange);
 
   usePlayingNoteHighlight(controller, scrollRef, noteBuffer);
 
@@ -101,9 +84,7 @@ export function GuitarFretboard({
       marks={marks}
       events={events}
     >
-      <S.FretboardNotScrollableWrapper
-        style={fretboardThemeStyle({ theme, woodTexture })}
-      >
+      <S.FretboardNotScrollableWrapper style={fretboardThemeStyle({ theme, woodTexture })}>
         <S.InstrumentScrollWrapper ref={scrollRef}>
           <S.ScrollSpacer data-fb-spacer="leading" />
           <S.ScrollContent data-fb-content>

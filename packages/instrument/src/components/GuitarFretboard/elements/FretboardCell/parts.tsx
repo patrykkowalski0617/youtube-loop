@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import { abyss, guitarColor } from "../../colors";
 import { FRET_ROW_HEIGHT } from "../../constants";
 import { baseChordMarkerSurface, borderHalo, keyTonalityHalo } from "../../mixins";
@@ -9,8 +10,7 @@ export const FretWrapper = styled.div<{ $isTargetInteractive: boolean }>`
   height: ${FRET_ROW_HEIGHT};
   padding: 1px 4px;
   touch-action: manipulation;
-  cursor: ${({ $isTargetInteractive }) =>
-    $isTargetInteractive ? "pointer" : "default"};
+  cursor: ${({ $isTargetInteractive }) => ($isTargetInteractive ? "pointer" : "default")};
 `;
 
 export const BaseChordMarker = styled.div`

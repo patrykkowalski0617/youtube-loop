@@ -1,5 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+
 import { getNotes, itemAt } from "#utils";
+
 import { getEnharmonicNoteName } from "./getEnharmonicNoteName";
 
 const notes = getNotes({});

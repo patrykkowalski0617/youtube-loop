@@ -1,9 +1,10 @@
 import {
-  NOTES_SHARP,
   type BaseChordDataKey,
   type GuitarShapeDataKey,
+  NOTES_SHARP,
   type UnifiedMusicKeysDataKey,
 } from "#data";
+
 import { calculateMatrixData } from "./calculateMatrixData";
 import { getAvailableShapesForChord } from "./getAvailableShapesForChord";
 
@@ -24,9 +25,7 @@ export const getShapePitchClasses = (
     data.guitarShapeIndices
       .map((i) => data.sharpNoteNames[i])
       .filter(Boolean)
-      .map((name) =>
-        NOTES_SHARP.indexOf(name as (typeof NOTES_SHARP)[number]),
-      ),
+      .map((name) => NOTES_SHARP.indexOf(name!)),
   );
 };
 

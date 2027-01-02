@@ -2,8 +2,8 @@ import { type JSX, type ReactNode } from "react";
 
 import {
   FretboardDisplayContext,
-  FretboardEventsContext,
   type FretboardEventsApi,
+  FretboardEventsContext,
   FretboardMarksContext,
   FretboardRangeContext,
   FretboardShapeContext,
@@ -33,16 +33,16 @@ export function FretboardProviders({
   children,
 }: FretboardProvidersProps): JSX.Element {
   return (
-      <FretboardShapeContext.Provider value={state}>
-        <FretboardRangeContext.Provider value={rangeView}>
-          <FretboardDisplayContext.Provider value={displayView}>
-            <FretboardMarksContext.Provider value={marks}>
-              <FretboardEventsContext.Provider value={events}>
-                {children}
-              </FretboardEventsContext.Provider>
-            </FretboardMarksContext.Provider>
-          </FretboardDisplayContext.Provider>
-        </FretboardRangeContext.Provider>
-      </FretboardShapeContext.Provider>
+    <FretboardShapeContext.Provider value={state}>
+      <FretboardRangeContext.Provider value={rangeView}>
+        <FretboardDisplayContext.Provider value={displayView}>
+          <FretboardMarksContext.Provider value={marks}>
+            <FretboardEventsContext.Provider value={events}>
+              {children}
+            </FretboardEventsContext.Provider>
+          </FretboardMarksContext.Provider>
+        </FretboardDisplayContext.Provider>
+      </FretboardRangeContext.Provider>
+    </FretboardShapeContext.Provider>
   );
 }

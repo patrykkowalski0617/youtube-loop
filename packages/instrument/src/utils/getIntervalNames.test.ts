@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
-import {
-  SCALE_SEMITONE_TEMPLATES,
-  type ScaleSemitoneTemplateDataKey,
-} from "#data";
+
+import { SCALE_SEMITONE_TEMPLATES, type ScaleSemitoneTemplateDataKey } from "#data";
+
 import { getIntervalNames } from "./getIntervalNames";
 
-const templateKeys = Object.keys(
-  SCALE_SEMITONE_TEMPLATES,
-) as ScaleSemitoneTemplateDataKey[];
+const templateKeys = Object.keys(SCALE_SEMITONE_TEMPLATES) as ScaleSemitoneTemplateDataKey[];
 
 const namesOf = (key: ScaleSemitoneTemplateDataKey) =>
   getIntervalNames([...SCALE_SEMITONE_TEMPLATES[key].template]);
@@ -35,15 +32,11 @@ describe("getIntervalNames", () => {
   it.each(templateKeys)("%s names every semitone of the octave", (key) => {
     const names = namesOf(key);
     expect(names.size).toBe(12);
-    expect(Array.from({ length: 12 }, (_, s) => names.get(s)).every(Boolean)).toBe(
-      true,
-    );
+    expect(Array.from({ length: 12 }, (_, s) => names.get(s)).every(Boolean)).toBe(true);
   });
 
   it.each(templateKeys)("%s uses only practical chord names", (key) => {
-    const unknown = [...namesOf(key).values()].filter(
-      (name) => !PRACTICAL_NAMES.includes(name),
-    );
+    const unknown = [...namesOf(key).values()].filter((name) => !PRACTICAL_NAMES.includes(name));
     expect(unknown).toEqual([]);
   });
 
@@ -97,11 +90,7 @@ describe("getIntervalNames", () => {
 
     it("names the ninth, eleventh and thirteenth of a major chord plainly", () => {
       const names = namesOf("ionianScale");
-      expect([names.get(2), names.get(5), names.get(9)]).toEqual([
-        "9",
-        "11",
-        "13",
-      ]);
+      expect([names.get(2), names.get(5), names.get(9)]).toEqual(["9", "11", "13"]);
     });
 
     it("flattens the thirteenth wherever the scale does", () => {

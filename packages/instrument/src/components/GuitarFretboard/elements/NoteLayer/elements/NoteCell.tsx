@@ -1,16 +1,14 @@
 import { memo } from "react";
 
-import type { CellPaint } from "#components/GuitarFretboard/types";
-
-import { NoteLabel } from "#components/ui/NoteLabel";
-import { PitchRing } from "#components/ui/PitchRing";
-
 import { combinePaint } from "#components/GuitarFretboard/helpers/combinePaint";
 import { sameShapeCell } from "#components/GuitarFretboard/helpers/generateShapeGrid";
 import type { GeneratedShape } from "#components/GuitarFretboard/hooks";
+import type { CellPaint } from "#components/GuitarFretboard/types";
+import { NoteLabel } from "#components/ui/NoteLabel";
+import { PitchRing } from "#components/ui/PitchRing";
 import * as C from "../../FretboardCell/parts";
-import * as S from "../parts";
 import { noteCellDisplay, type NoteLayerContext } from "../helpers";
+import * as S from "../parts";
 
 interface NoteCellProps {
   noteObject: GeneratedShape;
@@ -64,10 +62,7 @@ function NoteCellInner({
   const [stringIndex, fretIndex] = noteObject.coordinate;
   const cellKey = `${stringIndex}-${fretIndex}`;
 
-  if (!isRendered)
-    return (
-      <C.FretWrapper data-note-cell={cellKey} $isTargetInteractive={false} />
-    );
+  if (!isRendered) return <C.FretWrapper data-note-cell={cellKey} $isTargetInteractive={false} />;
 
   return (
     <C.FretWrapper data-note-cell={cellKey} $isTargetInteractive={false}>

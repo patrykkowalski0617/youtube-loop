@@ -1,8 +1,7 @@
-import * as S from "./parts";
-
 import { VIEW_BOX } from "./constants";
 import { BeamCones, BeamDefs, ChipRims } from "./elements";
 import { useChordLamps } from "./hooks";
+import * as S from "./parts";
 
 export function ChordBeams() {
   const lamps = useChordLamps();

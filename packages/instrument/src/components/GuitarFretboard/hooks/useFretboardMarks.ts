@@ -1,15 +1,12 @@
 import { createContext, useContext, useMemo } from "react";
 
 import { OUTSIDE_FRETBOARD } from "../constants";
-
 import type { FretboardMarks, Paint } from "../types";
 
 const NONE: readonly never[] = [];
 const NO_PAINT: Paint = new Map();
 
-export const FretboardMarksContext = createContext<FretboardMarks | null>(
-  null,
-);
+export const FretboardMarksContext = createContext<FretboardMarks | null>(null);
 
 export const useFretboardMarks = (): FretboardMarks => {
   const marks = useContext(FretboardMarksContext);
@@ -22,7 +19,4 @@ export const useFretboardMarksValue = ({
   lockedNoteIds = NONE,
   hoverNoteId = null,
 }: Partial<FretboardMarks> = {}): FretboardMarks =>
-  useMemo(
-    () => ({ paint, lockedNoteIds, hoverNoteId }),
-    [paint, lockedNoteIds, hoverNoteId],
-  );
+  useMemo(() => ({ paint, lockedNoteIds, hoverNoteId }), [paint, lockedNoteIds, hoverNoteId]);

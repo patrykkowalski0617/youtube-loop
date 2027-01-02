@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   BASE_CHORDS,
-  UNIFIED_MUSIC_KEYS,
   type BaseChordDataKey,
+  UNIFIED_MUSIC_KEYS,
   type UnifiedMusicKeysDataKey,
 } from "#data";
+
 import {
   getAvailableShapePitchClasses,
   getShapePitchClasses,
@@ -15,32 +16,25 @@ import { getAvailableShapesForChord } from "./getAvailableShapesForChord";
 const CHORDS = Object.keys(BASE_CHORDS) as BaseChordDataKey[];
 const KEYS = Object.keys(UNIFIED_MUSIC_KEYS) as UnifiedMusicKeysDataKey[];
 
-const sorted = (pitchClasses: Set<number>): number[] =>
-  [...pitchClasses].sort((a, b) => a - b);
+const sorted = (pitchClasses: Set<number>): number[] => [...pitchClasses].sort((a, b) => a - b);
 
 describe("getShapePitchClasses", () => {
   it("spells a major seventh arpeggio in C", () => {
-    expect(sorted(getShapePitchClasses("C", "BaseChord1", "M7", 0))).toEqual([
-      0, 4, 7, 11,
-    ]);
+    expect(sorted(getShapePitchClasses("C", "BaseChord1", "M7", 0))).toEqual([0, 4, 7, 11]);
   });
 
   it("spells the whole major scale for the ionian shape", () => {
-    expect(sorted(getShapePitchClasses("C", "BaseChord1", "ionian", 0))).toEqual(
-      [0, 2, 4, 5, 7, 9, 11],
-    );
-  });
-
-  it("moves the whole set when the key moves", () => {
-    expect(sorted(getShapePitchClasses("G", "BaseChord1", "M7", 0))).toEqual([
-      2, 6, 7, 11,
+    expect(sorted(getShapePitchClasses("C", "BaseChord1", "ionian", 0))).toEqual([
+      0, 2, 4, 5, 7, 9, 11,
     ]);
   });
 
+  it("moves the whole set when the key moves", () => {
+    expect(sorted(getShapePitchClasses("G", "BaseChord1", "M7", 0))).toEqual([2, 6, 7, 11]);
+  });
+
   it("keeps the shape the same size in every key", () => {
-    const wrong = KEYS.filter(
-      (key) => getShapePitchClasses(key, "BaseChord1", "M7", 0).size !== 4,
-    );
+    const wrong = KEYS.filter((key) => getShapePitchClasses(key, "BaseChord1", "M7", 0).size !== 4);
 
     expect(wrong).toEqual([]);
   });

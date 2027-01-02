@@ -1,13 +1,13 @@
 import { memo } from "react";
 
-import type { SegmentRange } from "#types";
-import type { Paint } from "#components/GuitarFretboard/types";
 import type { GeneratedShape } from "#components/GuitarFretboard/hooks";
-import * as S from "../parts";
-
+import type { Paint } from "#components/GuitarFretboard/types";
+import type { SegmentRange } from "#types";
+import * as C from "../../FretboardCell/parts";
 import { getFretboardCellFlags } from "../../FretboardRow/helpers/getFretboardCellFlags";
 import { type NoteLayerContext } from "../helpers";
-import * as C from "../../FretboardCell/parts";
+import * as S from "../parts";
+
 import { NoteCell } from "./NoteCell";
 
 interface NoteRowCellsProps {
@@ -50,26 +50,20 @@ function NoteRowCellsInner({
 
         if (context.isPlaying && !isInRange && !isHovered)
           return (
-            <C.FretWrapper
-              key={cellKey}
-              data-note-cell={cellKey}
-              $isTargetInteractive={false}
-            />
+            <C.FretWrapper key={cellKey} data-note-cell={cellKey} $isTargetInteractive={false} />
           );
 
-        const {
-          isPlayableChordCell,
-          isDuplicateNoteId,
-          isHiddenFingering,
-        } = getFretboardCellFlags({
-          noteObject,
-          stringIndex,
-          fretIndex,
-          range,
-          playableChordCellKeys,
-          duplicateNoteId,
-          hiddenFingeringKeys,
-        });
+        const { isPlayableChordCell, isDuplicateNoteId, isHiddenFingering } = getFretboardCellFlags(
+          {
+            noteObject,
+            stringIndex,
+            fretIndex,
+            range,
+            playableChordCellKeys,
+            duplicateNoteId,
+            hiddenFingeringKeys,
+          },
+        );
 
         return (
           <NoteCell

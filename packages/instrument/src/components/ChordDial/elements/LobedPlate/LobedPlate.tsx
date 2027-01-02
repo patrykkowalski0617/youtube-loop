@@ -2,9 +2,8 @@ import { DEGREES_PER_POSITION } from "../../constants";
 import { DIAL_GEOMETRY } from "../../geometry";
 import { useChordDialView } from "../../hooks";
 
-import * as S from "./parts";
-
 import { getLobedOutline } from "./helpers";
+import * as S from "./parts";
 
 const SOFTNESS = 0.02;
 const SAMPLES = 720;

@@ -1,8 +1,5 @@
-import type {
-  BaseChordDataKey,
-  GuitarShapeDataKey,
-  UnifiedMusicKeysDataKey,
-} from "#data";
+import type { BaseChordDataKey, GuitarShapeDataKey, UnifiedMusicKeysDataKey } from "#data";
+
 import { getShapePitchClasses } from "./getAvailableShapePitchClasses";
 import { getAvailableShapesForChord } from "./getAvailableShapesForChord";
 

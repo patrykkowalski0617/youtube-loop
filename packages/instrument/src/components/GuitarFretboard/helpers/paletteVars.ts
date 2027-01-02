@@ -12,11 +12,9 @@ export type PaletteOverrides<T> = {
 
 const PREFIX = "--fretboard";
 
-const toKebab = (key: string) =>
-  key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+const toKebab = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
-const paletteVarName = (path: readonly string[]) =>
-  [PREFIX, ...path.map(toKebab)].join("-");
+const paletteVarName = (path: readonly string[]) => [PREFIX, ...path.map(toKebab)].join("-");
 
 export const paletteVars = <T extends Palette>(
   palette: T,
@@ -35,13 +33,8 @@ export const paletteOverrideVars = (
   overrides: PaletteOverrides<Palette>,
   path: readonly string[] = [],
 ): Record<string, string> =>
-  Object.entries(overrides).reduce<Record<string, string>>(
-    (vars, [key, value]) => {
-      if (typeof value === "string")
-        vars[paletteVarName([...path, key])] = value;
-      else if (value)
-        Object.assign(vars, paletteOverrideVars(value, [...path, key]));
-      return vars;
-    },
-    {},
-  );
+  Object.entries(overrides).reduce<Record<string, string>>((vars, [key, value]) => {
+    if (typeof value === "string") vars[paletteVarName([...path, key])] = value;
+    else if (value) Object.assign(vars, paletteOverrideVars(value, [...path, key]));
+    return vars;
+  }, {});

@@ -1,6 +1,5 @@
-import type { SegmentRange } from "#types";
 import { useSegmentRangeDrag } from "#components/ui";
-
+import type { SegmentRange } from "#types";
 import { STRINGS_CONFIG } from "../constants";
 
 const getIndexRangeArray = (start: number, end: number): number[] => {
@@ -9,9 +8,7 @@ const getIndexRangeArray = (start: number, end: number): number[] => {
   return Array.from({ length: to - from + 1 }, (_, i) => from + i);
 };
 
-const getRangeFromVisibleStrings = (
-  visibleStrings: readonly number[],
-): SegmentRange => {
+const getRangeFromVisibleStrings = (visibleStrings: readonly number[]): SegmentRange => {
   if (!visibleStrings.length) return { start: 0, end: 0 };
 
   return {
@@ -28,6 +25,7 @@ export const useStringRangeDrag = (
     range: getRangeFromVisibleStrings(visibleStrings),
     totalSegments: STRINGS_CONFIG.length,
     orientation: "vertical",
-    onChange: ({ start, end }) =>
-      onVisibleStringsChange(getIndexRangeArray(start, end)),
+    onChange: ({ start, end }) => {
+      onVisibleStringsChange(getIndexRangeArray(start, end));
+    },
   });

@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { BASE_CHORDS, type BaseChord, type BaseChordShape, CAGED_BASE_CHORDS_SHAPES, UNIFIED_MUSIC_KEYS } from "#data";
+import {
+  BASE_CHORDS,
+  type BaseChord,
+  type BaseChordShape,
+  CAGED_BASE_CHORDS_SHAPES,
+  UNIFIED_MUSIC_KEYS,
+} from "#data";
 import { itemAt } from "#utils";
-
 import { numberOfFrets } from "../constants";
+
 import { resolveBaseChordShapes } from "./resolveBaseChordShapes";
 
 const major = BASE_CHORDS.BaseChord1;
@@ -20,8 +26,7 @@ const rootFrets = (shapes: BaseChordShape[], assignment: string) =>
     .map((shape) => Math.min(...shape.coordinates.map(([, fret]) => fret)))
     .sort((a, b) => a - b);
 
-const lowestRoot = (shapes: BaseChordShape[]) =>
-  itemAt(rootFrets(shapes, "A"), 0);
+const lowestRoot = (shapes: BaseChordShape[]) => itemAt(rootFrets(shapes, "A"), 0);
 
 const firstGrip = (shapes: BaseChordShape[], assignment: string) =>
   itemAt(gripsNamed(shapes, assignment), 0);
@@ -33,11 +38,7 @@ describe("resolveBaseChordShapes", () => {
     );
 
     expect([...assignments].sort()).toEqual(
-      [
-        ...new Set(
-          CAGED_BASE_CHORDS_SHAPES.major.map((shape) => shape.CAGEDassigment),
-        ),
-      ].sort(),
+      [...new Set(CAGED_BASE_CHORDS_SHAPES.major.map((shape) => shape.CAGEDassigment))].sort(),
     );
   });
 
@@ -78,9 +79,7 @@ describe("resolveBaseChordShapes", () => {
 
   it("moves a grip along the neck without moving it across the strings", () => {
     const grip = firstGrip(resolveBaseChordShapes(major, inC), "A");
-    const original = CAGED_BASE_CHORDS_SHAPES.major.find(
-      (shape) => shape.CAGEDassigment === "A",
-    )!;
+    const original = CAGED_BASE_CHORDS_SHAPES.major.find((shape) => shape.CAGEDassigment === "A")!;
 
     expect(grip.coordinates.map(([string]) => string)).toEqual(
       original.coordinates.map(([string]) => string),
@@ -97,12 +96,8 @@ describe("resolveBaseChordShapes", () => {
     const full = resolveBaseChordShapes(major, inC, false);
     const playable = resolveBaseChordShapes(major, inC, true);
 
-    expect(firstGrip(playable, "G").coordinates).not.toEqual(
-      firstGrip(full, "G").coordinates,
-    );
-    expect(firstGrip(playable, "A").coordinates).toEqual(
-      firstGrip(full, "A").coordinates,
-    );
+    expect(firstGrip(playable, "G").coordinates).not.toEqual(firstGrip(full, "G").coordinates);
+    expect(firstGrip(playable, "A").coordinates).toEqual(firstGrip(full, "A").coordinates);
   });
 
   it("keeps the grip's own name and base fret alongside the moved coordinates", () => {
@@ -110,9 +105,7 @@ describe("resolveBaseChordShapes", () => {
 
     expect(grip.CAGEDassigment).toBe("E");
     expect(grip.baseFretIndex).toBe(
-      CAGED_BASE_CHORDS_SHAPES.major.find(
-        (shape) => shape.CAGEDassigment === "E",
-      )!.baseFretIndex,
+      CAGED_BASE_CHORDS_SHAPES.major.find((shape) => shape.CAGEDassigment === "E")!.baseFretIndex,
     );
   });
 });

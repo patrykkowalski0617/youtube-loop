@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 
-import type { SegmentRange } from "#types";
 import {
   useFretboardDisplay,
   useFretboardMarks,
@@ -8,6 +7,7 @@ import {
   useFretboardShape,
 } from "#components/GuitarFretboard/hooks";
 import type { Paint } from "#components/GuitarFretboard/types";
+import type { SegmentRange } from "#types";
 import { type NoteLayerContext } from "../helpers";
 
 export interface NoteLayerState {
@@ -20,19 +20,11 @@ export interface NoteLayerState {
 
 export const useNoteLayer = (): NoteLayerState => {
   const { shown: range } = useFretboardRange();
-  const { showIntervals, isPlaying, editable, shapeHidden } =
-    useFretboardDisplay();
+  const { showIntervals, isPlaying, editable, shapeHidden } = useFretboardDisplay();
   const { unifiedMusicKeysDataKey: musicKey } = useFretboardShape();
-  const {
-    paint,
-    hoverNoteId,
-    lockedNoteIds,
-  } = useFretboardMarks();
+  const { paint, hoverNoteId, lockedNoteIds } = useFretboardMarks();
 
-  const activeNoteIds = useMemo(
-    () => new Set<string>(lockedNoteIds),
-    [lockedNoteIds],
-  );
+  const activeNoteIds = useMemo(() => new Set<string>(lockedNoteIds), [lockedNoteIds]);
 
   const context = useMemo<NoteLayerContext>(
     () => ({

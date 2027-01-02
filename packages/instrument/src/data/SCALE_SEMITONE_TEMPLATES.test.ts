@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { SCALE_MASKS, maskAtDegree, type ScaleMaskDataKey } from "./SCALE_MASKS";
+
+import { maskAtDegree, SCALE_MASKS, type ScaleMaskDataKey } from "./SCALE_MASKS";
 import {
   SCALE_SEMITONE_TEMPLATES,
   type ScaleSemitoneTemplateDataKey,
 } from "./SCALE_SEMITONE_TEMPLATES";
 
-const templateKeys = Object.keys(
-  SCALE_SEMITONE_TEMPLATES,
-) as ScaleSemitoneTemplateDataKey[];
+const templateKeys = Object.keys(SCALE_SEMITONE_TEMPLATES) as ScaleSemitoneTemplateDataKey[];
 
 const maskKeys = Object.keys(SCALE_MASKS) as ScaleMaskDataKey[];
 
@@ -24,9 +23,7 @@ describe("SCALE_MASKS", () => {
   });
 
   it("reads the parallel harmonic minor from its seventh degree as the diminished scale", () => {
-    expect(maskAtDegree("parallelHarmonicMinor", 11)).toEqual([
-      0, 1, 3, 4, 6, 8, 9,
-    ]);
+    expect(maskAtDegree("parallelHarmonicMinor", 11)).toEqual([0, 1, 3, 4, 6, 8, 9]);
   });
 
   it("does not confuse the relative minor with the parallel one", () => {
@@ -62,8 +59,6 @@ describe("SCALE_SEMITONE_TEMPLATES", () => {
 
   it("gives the diminished scale a doubly flattened seventh", () => {
     expect(SCALE_SEMITONE_TEMPLATES.ultralocrianScale.template).toContain(9);
-    expect(SCALE_SEMITONE_TEMPLATES.ultralocrianScale.template).not.toContain(
-      10,
-    );
+    expect(SCALE_SEMITONE_TEMPLATES.ultralocrianScale.template).not.toContain(10);
   });
 });

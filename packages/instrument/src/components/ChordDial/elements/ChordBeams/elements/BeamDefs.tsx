@@ -1,5 +1,4 @@
 import { color } from "#components/ui";
-
 import {
   BEAM_BOUNDS,
   BEAM_REACH,
@@ -70,12 +69,7 @@ export function BeamDefs({ lamps }: BeamDefsProps) {
           seed={HAZE.seed}
           result="noise"
         />
-        <feColorMatrix
-          in="noise"
-          type="matrix"
-          values={HAZE.density}
-          result="density"
-        />
+        <feColorMatrix in="noise" type="matrix" values={HAZE.density} result="density" />
         <feComposite
           in="SourceGraphic"
           in2="density"
@@ -86,19 +80,9 @@ export function BeamDefs({ lamps }: BeamDefsProps) {
       </filter>
 
       {lamps.map(({ slot, angle }) => (
-        <mask
-          key={slot}
-          id={`dialWedge${slot}`}
-          maskUnits="userSpaceOnUse"
-          {...BEAM_BOUNDS}
-        >
+        <mask key={slot} id={`dialWedge${slot}`} maskUnits="userSpaceOnUse" {...BEAM_BOUNDS}>
           <path
-            d={conePath(
-              angle,
-              toRadians(WEDGE_SPREAD_DEGREES),
-              SOURCE_RADIUS,
-              BEAM_REACH,
-            )}
+            d={conePath(angle, toRadians(WEDGE_SPREAD_DEGREES), SOURCE_RADIUS, BEAM_REACH)}
             fill={color.fg}
             filter="url(#dialWedgeFade)"
           />

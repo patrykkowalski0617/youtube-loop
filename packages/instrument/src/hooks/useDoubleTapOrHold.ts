@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type TouchEvent } from "react";
+import { type TouchEvent, useCallback, useEffect, useRef } from "react";
 
 const DOUBLE_TAP_MS = 280;
 const HOLD_MS = 500;
@@ -56,9 +56,7 @@ export const useDoubleTapOrHold = (
   const handleTouchStart = useCallback(
     (event: TouchEvent) => {
       const touch = event.touches[0];
-      touchOrigin.current = touch
-        ? { x: touch.clientX, y: touch.clientY }
-        : null;
+      touchOrigin.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
       holdFired.current = false;
       clearHoldTimer();
       holdTimer.current = setTimeout(() => {

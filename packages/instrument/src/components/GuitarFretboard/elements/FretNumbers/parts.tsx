@@ -1,11 +1,10 @@
 import styled, { css } from "styled-components";
 
 import { breakPoint, font, space } from "#components/ui";
-
 import { guitarColor } from "../../colors";
 import {
-  FRETBOARD_WIDTH,
   FRET_NUMBERS_ROW_HEIGHT,
+  FRETBOARD_WIDTH,
   NUMBERS_VISIBILITY_PROPERTY,
 } from "../../constants";
 import { fretboardLPadding, fretboardRPadding } from "../../parts";

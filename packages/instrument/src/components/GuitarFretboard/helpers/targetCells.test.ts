@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { getPianoKeys } from "#components/Piano/helpers";
 import type { TargetChoice } from "#utils";
-
 import { numberOfFrets } from "../constants";
+
 import { computeBrickGrid } from "./computeBrickGrid";
 import { getTargetPaint } from "./targetCells";
 

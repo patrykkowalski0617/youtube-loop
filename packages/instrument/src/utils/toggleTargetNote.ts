@@ -1,4 +1,5 @@
 import type { SharpNoteName } from "#data";
+
 import type { ShapeSelectionKeys } from "./resolveShapeSelection";
 import { resolveTargetNoteEligibility } from "./resolveTargetNoteEligibility";
 import { DEFAULT_TARGET_NOTE_INDICES } from "./targetNotes";
@@ -38,7 +39,5 @@ export const toggleTargetNote = (
     semitoneOffsetFromMajorRoot,
     sharpNoteName,
   );
-  return isEligible && position !== null
-    ? toggleTargetIndex(targetNoteIndices, position)
-    : null;
+  return isEligible && position !== null ? toggleTargetIndex(targetNoteIndices, position) : null;
 };

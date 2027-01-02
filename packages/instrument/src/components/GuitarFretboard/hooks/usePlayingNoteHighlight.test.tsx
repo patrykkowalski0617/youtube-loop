@@ -1,12 +1,14 @@
-import { useRef } from "react";
-import { act, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import type { FretboardCoordinate } from "#data";
-import { markToneColor, PLAYED_TONE_PROPERTY } from "#components/ui";
+import { useRef } from "react";
 
+import { act, render } from "@testing-library/react";
+
+import { markToneColor, PLAYED_TONE_PROPERTY } from "#components/ui";
+import type { FretboardCoordinate } from "#data";
 import { createFretboardController } from "../helpers/createFretboardController";
 import type { NoteBufferPayload, NoteTone } from "../types";
+
 import { usePlayingNoteHighlight } from "./usePlayingNoteHighlight";
 
 const controller = createFretboardController();
@@ -49,10 +51,11 @@ function TwoBoards() {
   );
 }
 
-const play = (
-  coordinate: FretboardCoordinate | null,
-  tone: NoteTone | null = null,
-) => act(() => controller.getState().play({ coordinate, tone }));
+const play = (coordinate: FretboardCoordinate | null, tone: NoteTone | null = null) => {
+  act(() => {
+    controller.getState().play({ coordinate, tone });
+  });
+};
 
 const lit = (container: HTMLElement) =>
   Array.from(container.querySelectorAll("[data-playing]")).map((el) =>
@@ -65,7 +68,9 @@ const marked = (container: HTMLElement) =>
   );
 
 describe("usePlayingNoteHighlight", () => {
-  afterEach(() => play(null));
+  afterEach(() => {
+    play(null);
+  });
 
   it("says which chord is playing the note it lights", () => {
     const { container } = render(<Board />);
@@ -81,9 +86,7 @@ describe("usePlayingNoteHighlight", () => {
     play([0, 5], "target");
     const cell = container.querySelector<HTMLElement>('[data-note-cell="0-5"]');
 
-    expect(cell?.style.getPropertyValue(PLAYED_TONE_PROPERTY)).toBe(
-      markToneColor.target,
-    );
+    expect(cell?.style.getPropertyValue(PLAYED_TONE_PROPERTY)).toBe(markToneColor.target);
   });
 
   it("repaints the same cell when the next strike belongs to another chord", () => {
@@ -143,9 +146,9 @@ describe("usePlayingNoteHighlight", () => {
     const { container, rerender } = render(<Board />);
 
     play([1, 7]);
-    container
-      .querySelectorAll("[data-playing]")
-      .forEach((el) => el.removeAttribute("data-playing"));
+    container.querySelectorAll("[data-playing]").forEach((el) => {
+      el.removeAttribute("data-playing");
+    });
 
     rerender(<Board buffer={payload()} />);
 
@@ -166,22 +169,20 @@ describe("usePlayingNoteHighlight", () => {
 
     play([0, 5], "chordA");
 
-    expect(
-      container.querySelectorAll('[data-board="own"] [data-playing]'),
-    ).toHaveLength(1);
-    expect(
-      container.querySelectorAll('[data-board="other"] [data-playing]'),
-    ).toHaveLength(0);
+    expect(container.querySelectorAll('[data-board="own"] [data-playing]')).toHaveLength(1);
+    expect(container.querySelectorAll('[data-board="other"] [data-playing]')).toHaveLength(0);
   });
 
   it("leaves the note lit when something other than the notes changes", () => {
     const { container } = render(<Board />);
 
     play([1, 7]);
-    container
-      .querySelectorAll("[data-playing]")
-      .forEach((el) => el.removeAttribute("data-playing"));
-    act(() => controller.setState({}));
+    container.querySelectorAll("[data-playing]").forEach((el) => {
+      el.removeAttribute("data-playing");
+    });
+    act(() => {
+      controller.setState({});
+    });
 
     expect(lit(container)).toEqual([]);
   });

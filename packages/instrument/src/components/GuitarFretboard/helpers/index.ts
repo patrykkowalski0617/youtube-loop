@@ -1,5 +1,5 @@
-export * from "./computeBrickGrid";
 export * from "./combinePaint";
+export * from "./computeBrickGrid";
 export * from "./createFretboardController";
 export * from "./fretboardThemeStyle";
 export * from "./getBaseChordCellKeys";

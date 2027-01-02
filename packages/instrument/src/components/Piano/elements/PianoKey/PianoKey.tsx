@@ -2,11 +2,10 @@ import { memo } from "react";
 
 import { NoteLabel } from "#components/ui/NoteLabel";
 import { PitchRing } from "#components/ui/PitchRing";
-
 import type { PianoEvents, PianoKeyModel } from "../../types";
-import { usePianoKeyPress } from "./usePianoKeyPress";
 
 import * as S from "./parts";
+import { usePianoKeyPress } from "./usePianoKeyPress";
 
 interface PianoKeyProps {
   model: PianoKeyModel;

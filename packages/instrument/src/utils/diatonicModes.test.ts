@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  deriveModeNumeral,
-  getModeRootOffset,
-  MODE_ORDER,
-} from "./diatonicModes";
+import { deriveModeNumeral, getModeRootOffset, MODE_ORDER } from "./diatonicModes";
 
 const DIATONIC_DEGREES = [0, 2, 4, 5, 7, 9, 11];
 const CHROMATIC_ONLY = [1, 3, 6, 8, 10];
@@ -29,15 +25,27 @@ describe("the modes themselves", () => {
 
 describe("deriveModeNumeral", () => {
   it("numbers the degrees of the major scale from its own root", () => {
-    expect(DIATONIC_DEGREES.map((degree) => deriveModeNumeral(degree, 0))).toEqual(
-      ["I", "ii", "iii", "IV", "V", "vi", "viiø"],
-    );
+    expect(DIATONIC_DEGREES.map((degree) => deriveModeNumeral(degree, 0))).toEqual([
+      "I",
+      "ii",
+      "iii",
+      "IV",
+      "V",
+      "vi",
+      "viiø",
+    ]);
   });
 
   it("renumbers the same chords from the root of another mode", () => {
-    expect(
-      DIATONIC_DEGREES.map((degree) => deriveModeNumeral(degree, 9)),
-    ).toEqual(["III", "iv", "v", "VI", "VII", "i", "iiø"]);
+    expect(DIATONIC_DEGREES.map((degree) => deriveModeNumeral(degree, 9))).toEqual([
+      "III",
+      "iv",
+      "v",
+      "VI",
+      "VII",
+      "i",
+      "iiø",
+    ]);
   });
 
   it("makes the mode's own root the first degree", () => {
@@ -48,8 +56,7 @@ describe("deriveModeNumeral", () => {
   });
 
   it("has no numeral for a note outside the scale", () => {
-    for (const degree of CHROMATIC_ONLY)
-      expect(deriveModeNumeral(degree, 0)).toBe("");
+    for (const degree of CHROMATIC_ONLY) expect(deriveModeNumeral(degree, 0)).toBe("");
   });
 
   it("writes a minor chord in lower case and a major one in upper", () => {

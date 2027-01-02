@@ -1,15 +1,11 @@
 import { describe, expect, it } from "vitest";
+
 import { resolveTargetSharpNoteNames } from "#utils";
+
 import { resolveTargetNoteEligibility } from "./resolveTargetNoteEligibility";
 
 const dimEligibility = (sharpNoteName: "B" | "D" | "F" | "G#" | "A") =>
-  resolveTargetNoteEligibility(
-    "C",
-    "BaseChord7dim",
-    "dim7",
-    11,
-    sharpNoteName,
-  );
+  resolveTargetNoteEligibility("C", "BaseChord7dim", "dim7", 11, sharpNoteName);
 
 describe("target notes on the diminished chord", () => {
   it("offers the doubly flattened seventh as the fourth chord tone", () => {
@@ -33,14 +29,10 @@ describe("target notes on the diminished chord", () => {
   });
 
   it("resolves the seventh to the note the arpeggio draws", () => {
-    expect(
-      resolveTargetSharpNoteNames("C", "BaseChord7dim", "dim7", 11, [3]),
-    ).toEqual(["G#"]);
+    expect(resolveTargetSharpNoteNames("C", "BaseChord7dim", "dim7", 11, [3])).toEqual(["G#"]);
   });
 
   it("resolves the default target to the third", () => {
-    expect(
-      resolveTargetSharpNoteNames("C", "BaseChord7dim", "dim7", 11, [1]),
-    ).toEqual(["D"]);
+    expect(resolveTargetSharpNoteNames("C", "BaseChord7dim", "dim7", 11, [1])).toEqual(["D"]);
   });
 });

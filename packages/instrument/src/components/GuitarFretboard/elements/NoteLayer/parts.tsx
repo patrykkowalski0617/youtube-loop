@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 
-import { fretboardRPadding } from "../../parts";
 import { borderHalo, keyTonalityHalo, stringMask } from "../../mixins";
+import { fretboardRPadding } from "../../parts";
 
 const overlayGeometry = css`
   position: absolute;
@@ -48,9 +48,7 @@ export const NoteFret = styled.div<{
   z-index: 32;
 
   ${({ $isInKeyTonality, $isVisibleString, $isAvoidNote }) =>
-    $isInKeyTonality && $isVisibleString
-      ? keyTonalityHalo(-1, $isAvoidNote)
-      : ""}
+    $isInKeyTonality && $isVisibleString ? keyTonalityHalo(-1, $isAvoidNote) : ""}
 
   ${({ $isBorderCell }) => ($isBorderCell ? borderHalo(-1) : "")}
 

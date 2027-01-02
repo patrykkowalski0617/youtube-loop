@@ -1,8 +1,11 @@
-import { type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
+
+import { type ReactNode } from "react";
+
 import { renderHook } from "@testing-library/react";
 
 import type { FretboardMarks } from "../types";
+
 import {
   FretboardMarksContext,
   useFretboardMarks,
@@ -10,10 +13,7 @@ import {
 } from "./useFretboardMarks";
 
 const value = (initialProps?: Partial<FretboardMarks>) =>
-  renderHook(
-    (marks?: Partial<FretboardMarks>) => useFretboardMarksValue(marks),
-    { initialProps },
-  );
+  renderHook((marks?: Partial<FretboardMarks>) => useFretboardMarksValue(marks), { initialProps });
 
 describe("useFretboardMarksValue", () => {
   it("marks nothing when the project passes no marks", () => {

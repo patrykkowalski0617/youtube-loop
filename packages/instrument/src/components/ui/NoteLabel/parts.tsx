@@ -1,12 +1,21 @@
 import styled, { css } from "styled-components";
-import { color, dimTone, ember, font, notePill, PLAYED_TONE_PROPERTY, PLAYING_MARK_ATTRIBUTE, WarningMark as WarningMarkBase } from "#components/ui";
+
 import { keyToneFill } from "#components/GuitarFretboard/colors";
 import type { NoteTone } from "#components/GuitarFretboard/types";
-import { frameColor } from "./helpers";
-import type { Variant } from "./NoteLabel";
 import {
-  ghostAvoidColor,
+  color,
+  dimTone,
+  ember,
+  font,
+  notePill,
+  PLAYED_TONE_PROPERTY,
+  PLAYING_MARK_ATTRIBUTE,
+  WarningMark as WarningMarkBase,
+} from "#components/ui";
+
+import {
   GHOST_LABEL_STRENGTH,
+  ghostAvoidColor,
   LEAD_ARROW_HALF_WIDTH,
   LEAD_ARROW_HEIGHT,
   MARK_GLOW,
@@ -14,6 +23,8 @@ import {
   noteCommon,
   SWELL_SCALE,
 } from "./constants";
+import { frameColor } from "./helpers";
+import type { Variant } from "./NoteLabel";
 
 const markRing = `var(${MARK_RING_PROPERTY}, ${notePill.frame})`;
 
@@ -25,8 +36,7 @@ const frameShape = css`
   background: transparent;
 `;
 
-const insetRing = (frameColor: string) =>
-  `inset 0 0 0 ${markRing} ${frameColor}`;
+const insetRing = (frameColor: string) => `inset 0 0 0 ${markRing} ${frameColor}`;
 
 const markFrame = (frameColor: string) => css`
   ${frameShape}
@@ -99,16 +109,17 @@ export const Note = styled.div<{
       height: ${notePill.height};
       width: ${notePill.width};
       border-radius: ${notePill.radius};
-      ${$hasOwnShadow
-        ? css`
-            box-shadow:
-              0 0 8px color-mix(in oklab, ${ember.glow} 18%, transparent),
-              4px 3px 5px 1px
-                color-mix(in oklab, ${color.black} 55%, transparent),
-              inset 0 1px 0 color-mix(in oklab, ${color.white} 35%, transparent),
-              inset 0 -1px 2px color-mix(in oklab, ${color.black} 22%, transparent);
-          `
-        : ""}
+      ${
+        $hasOwnShadow
+          ? css`
+              box-shadow:
+                0 0 8px color-mix(in oklab, ${ember.glow} 18%, transparent),
+                4px 3px 5px 1px color-mix(in oklab, ${color.black} 55%, transparent),
+                inset 0 1px 0 color-mix(in oklab, ${color.white} 35%, transparent),
+                inset 0 -1px 2px color-mix(in oklab, ${color.black} 22%, transparent);
+            `
+          : ""
+      }
     `}
 
   ${({ $variant }) =>
@@ -225,8 +236,7 @@ export const NoteWrapper = styled.div<{
   ${({ $topColor, $bottomColor, $tone, $roleColor }) => {
     if ($topColor && $bottomColor) return splitFrame($topColor, $bottomColor);
     if (!$tone) return "";
-    if ($tone === "chordA" || $tone === "chordB")
-      return glowlessFrame(dimTone(frameColor[$tone]));
+    if ($tone === "chordA" || $tone === "chordB") return glowlessFrame(dimTone(frameColor[$tone]));
     return markFrame($roleColor ?? frameColor[$tone]);
   }}
   ${playedFrames}

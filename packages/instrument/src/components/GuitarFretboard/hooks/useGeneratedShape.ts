@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 
 import { getAvailableShapePitchClasses } from "#utils";
-
 import { computeBrickGrid } from "../helpers/computeBrickGrid";
 import type { GeneratedShape } from "../helpers/generateShapeGrid";
 import type { FretboardShapeState } from "../types";
@@ -19,12 +18,8 @@ export const useGeneratedShape = (
   buildActive: boolean,
 ): GeneratedShape[][] => {
   const availableShapePitchClasses = useMemo(() => {
-    if (!buildActive || !baseChordDataKey || !unifiedMusicKeysDataKey)
-      return undefined;
-    return getAvailableShapePitchClasses(
-      unifiedMusicKeysDataKey,
-      baseChordDataKey,
-    );
+    if (!buildActive || !baseChordDataKey || !unifiedMusicKeysDataKey) return undefined;
+    return getAvailableShapePitchClasses(unifiedMusicKeysDataKey, baseChordDataKey);
   }, [buildActive, unifiedMusicKeysDataKey, baseChordDataKey]);
 
   return useMemo(

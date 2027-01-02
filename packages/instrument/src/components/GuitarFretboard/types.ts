@@ -1,6 +1,6 @@
 import type { FretboardCoordinate, SharpNoteName } from "#data";
-import type { NoteRole } from "#utils";
 import type { RunTone, SegmentRange } from "#types";
+import type { NoteRole } from "#utils";
 
 import type { FretboardTheme } from "./colors";
 import type { BrickGridInput } from "./helpers/computeBrickGrid";

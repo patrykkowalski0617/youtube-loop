@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-} from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, useRef } from "react";
 
 import type { FretboardEvents } from "../types";
 
@@ -23,12 +17,9 @@ const SILENT: FretboardEventsApi = {
 
 export const FretboardEventsContext = createContext<FretboardEventsApi>(SILENT);
 
-export const useFretboardEvents = (): FretboardEventsApi =>
-  useContext(FretboardEventsContext);
+export const useFretboardEvents = (): FretboardEventsApi => useContext(FretboardEventsContext);
 
-export const useFretboardEventsValue = (
-  events: FretboardEvents = {},
-): FretboardEventsApi => {
+export const useFretboardEventsValue = (events: FretboardEvents = {}): FretboardEventsApi => {
   const latest = useRef(events);
   useLayoutEffect(() => {
     latest.current = events;
@@ -36,15 +27,12 @@ export const useFretboardEventsValue = (
 
   return useMemo<FretboardEventsApi>(
     () => ({
-      onRangeChange: (range, cause) =>
-        latest.current.onRangeChange?.(range, cause),
+      onRangeChange: (range, cause) => latest.current.onRangeChange?.(range, cause),
       onMaxSpanChange: (maxSpan) => latest.current.onMaxSpanChange?.(maxSpan),
-      onVisibleStringsChange: (strings) =>
-        latest.current.onVisibleStringsChange?.(strings),
+      onVisibleStringsChange: (strings) => latest.current.onVisibleStringsChange?.(strings),
       onNoteHover: (noteId) => latest.current.onNoteHover?.(noteId),
       onNotePress: (note) => latest.current.onNotePress?.(note),
-      onNoteToggle: (note, action) =>
-        latest.current.onNoteToggle?.(note, action),
+      onNoteToggle: (note, action) => latest.current.onNoteToggle?.(note, action),
       onTargetToggle: (note) => latest.current.onTargetToggle?.(note),
       onPositionPress: (start) => latest.current.onPositionPress?.(start),
     }),

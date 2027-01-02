@@ -1,5 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+
 import type { GeneratedShape } from "#components/GuitarFretboard/hooks";
+
 import { getFretboardCellFlags } from "./getFretboardCellFlags";
 
 const makeNote = (overrides: Partial<GeneratedShape> = {}): GeneratedShape => ({

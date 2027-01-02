@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
-import { color, duration, font } from "#components/ui";
 
+import { color, duration, font } from "#components/ui";
 import {
   DIAL_PROPERTY,
   KNURL_PITCH_DEGREES,
@@ -38,10 +38,9 @@ export const NoteRing = styled.div<{ $diameter: number; $rotation: number }>`
     ${RING_PROPERTY.body},
     repeating-conic-gradient(
       from 0deg,
-      color-mix(in oklab, ${color.fg} 9%, transparent) 0deg
-        ${KNURL_PITCH_DEGREES / 2}deg,
-      color-mix(in oklab, ${color.void} 30%, transparent)
-        ${KNURL_PITCH_DEGREES / 2}deg ${KNURL_PITCH_DEGREES}deg
+      color-mix(in oklab, ${color.fg} 9%, transparent) 0deg ${KNURL_PITCH_DEGREES / 2}deg,
+      color-mix(in oklab, ${color.void} 30%, transparent) ${KNURL_PITCH_DEGREES / 2}deg
+        ${KNURL_PITCH_DEGREES}deg
     ),
     color-mix(in oklab, ${color.fg} 8%, ${color.bg})
   );

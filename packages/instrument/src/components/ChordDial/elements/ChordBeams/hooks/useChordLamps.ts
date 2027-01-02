@@ -3,7 +3,6 @@ import { useMemo } from "react";
 import { DEGREES_PER_POSITION } from "#components/ChordDial/constants";
 import { useChipTints, useChordDialView } from "#components/ChordDial/hooks";
 import { itemAt } from "#utils";
-
 import { beamVariation, lampDelays, slotAngle } from "../helpers";
 
 export const useChordLamps = () => {

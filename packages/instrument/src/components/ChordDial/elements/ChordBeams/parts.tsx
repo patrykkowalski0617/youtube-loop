@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
-import { duration } from "#components/ui";
 
+import { duration } from "#components/ui";
 import { LAYER } from "../../constants";
 import { warmsUp } from "../../mixins";
 

@@ -5,10 +5,7 @@ const THIRD_STEPS = [3, 4];
 
 export const FULL_CHORD_STACK_SIZE = 7;
 
-export const getChordStack = (
-  scaleTemplate: number[],
-  size: number,
-): number[] => {
+export const getChordStack = (scaleTemplate: number[], size: number): number[] => {
   const scalePitchClasses = new Set(scaleTemplate.map(mod12));
 
   const walk = (stack: number[]): number[] | null => {

@@ -1,13 +1,7 @@
-import { useMediaQuery } from "#hooks";
+import { MIN_FRET_RANGE_SPAN, numberOfFrets } from "#components/GuitarFretboard/constants";
+import { useFretboardEvents, useFretboardRange } from "#components/GuitarFretboard/hooks";
 import { useSegmentRangeDrag } from "#components/ui";
-import {
-  MIN_FRET_RANGE_SPAN,
-  numberOfFrets,
-} from "#components/GuitarFretboard/constants";
-import {
-  useFretboardEvents,
-  useFretboardRange,
-} from "#components/GuitarFretboard/hooks";
+import { useMediaQuery } from "#hooks";
 
 export const useFretRangeMarkerDrag = () => {
   const { asked: intent, maxSpan } = useFretboardRange();
@@ -21,7 +15,8 @@ export const useFretRangeMarkerDrag = () => {
     maxSpan: maxSpan == null ? undefined : maxSpan - 1,
     disableMove: isMobile,
     grabFromOutside: true,
-    onChange: ({ start, end }) =>
-      onRangeChange({ start, end: end + 1 }, "user"),
+    onChange: ({ start, end }) => {
+      onRangeChange({ start, end: end + 1 }, "user");
+    },
   });
 };

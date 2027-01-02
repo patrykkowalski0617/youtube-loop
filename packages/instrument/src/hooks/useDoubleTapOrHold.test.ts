@@ -1,6 +1,7 @@
-import type { TouchEvent } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { act, renderHook } from "@testing-library/react";
+import type { TouchEvent } from "react";
 
 import { useDoubleTapOrHold } from "./useDoubleTapOrHold";
 
@@ -11,22 +12,38 @@ const onSingle = vi.fn();
 const onDouble = vi.fn();
 
 const gesture = () => {
-  const { result, unmount } = renderHook(() =>
-    useDoubleTapOrHold(onSingle, onDouble),
-  );
+  const { result, unmount } = renderHook(() => useDoubleTapOrHold(onSingle, onDouble));
 
   const touchAt = (x: number, y: number) =>
     ({ touches: [{ clientX: x, clientY: y }] }) as unknown as TouchEvent;
 
   return {
     unmount,
-    click: () => act(() => result.current.handleClick()),
-    touchStart: (x = 0, y = 0) =>
-      act(() => result.current.handleTouchStart(touchAt(x, y))),
-    touchMove: (x: number, y: number) =>
-      act(() => result.current.handleTouchMove(touchAt(x, y))),
-    touchEnd: () => act(() => result.current.handleTouchEnd()),
-    touchCancel: () => act(() => result.current.handleTouchCancel()),
+    click: () => {
+      act(() => {
+        result.current.handleClick();
+      });
+    },
+    touchStart: (x = 0, y = 0) => {
+      act(() => {
+        result.current.handleTouchStart(touchAt(x, y));
+      });
+    },
+    touchMove: (x: number, y: number) => {
+      act(() => {
+        result.current.handleTouchMove(touchAt(x, y));
+      });
+    },
+    touchEnd: () => {
+      act(() => {
+        result.current.handleTouchEnd();
+      });
+    },
+    touchCancel: () => {
+      act(() => {
+        result.current.handleTouchCancel();
+      });
+    },
   };
 };
 

@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
 import { renderHook } from "@testing-library/react";
 
 import type { useSegmentRangeDrag as segmentRangeDrag } from "#components/ui";
-
 import { STRINGS_CONFIG } from "../constants";
+
 import { useStringRangeDrag } from "./useStringRangeDrag";
 
 type SegmentDragParams = Parameters<typeof segmentRangeDrag>[0];

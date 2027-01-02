@@ -6,7 +6,6 @@ export const ChordDialViewContext = createContext<ChordDialView | null>(null);
 
 export const useChordDialView = (): ChordDialView => {
   const view = useContext(ChordDialViewContext);
-  if (!view)
-    throw new Error("This part of the chord dial is outside a ChordDial.");
+  if (!view) throw new Error("This part of the chord dial is outside a ChordDial.");
   return view;
 };

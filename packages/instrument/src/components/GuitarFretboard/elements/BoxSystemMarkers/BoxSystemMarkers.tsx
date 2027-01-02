@@ -1,21 +1,15 @@
+import { useFretboardEvents, useFretboardRange } from "#components/GuitarFretboard/hooks";
 import type { BoxPosition } from "#data";
 import { usePersistentBoolean } from "#hooks";
 import { itemAt } from "#utils";
-import {
-  useFretboardEvents,
-  useFretboardRange,
-} from "#components/GuitarFretboard/hooks";
-
 import { numberOfFrets } from "../../constants";
-import * as S from "./parts";
 
-import { useFretRangeMarkerDrag } from "./hooks/useFretRangeMarkerDrag";
-
+import { boxSpacerMarker, disabledBoxNames } from "./constants";
 import { MarkerPlate } from "./elements/MarkerPlate";
 import { RangeGrips } from "./elements/RangeGrips";
-
 import { getBoxFretMarkers, getGrabZone, getPositionNav } from "./helpers";
-import { boxSpacerMarker, disabledBoxNames } from "./constants";
+import { useFretRangeMarkerDrag } from "./hooks/useFretRangeMarkerDrag";
+import * as S from "./parts";
 
 interface BoxSystemMarkersProps {
   allBoxes: BoxPosition[];
@@ -30,18 +24,9 @@ export function BoxSystemMarkers({
   pucks = false,
   rangePlate = false,
 }: BoxSystemMarkersProps) {
-  const {
-    shown: range,
-    rangeLocked: lockRange,
-    positions,
-  } = useFretboardRange();
+  const { shown: range, rangeLocked: lockRange, positions } = useFretboardRange();
   const { onPositionPress } = useFretboardEvents();
-  const { markers, hasInRange } = getBoxFretMarkers(
-    allBoxes,
-    inRangeBoxes,
-    numberOfFrets,
-    range,
-  );
+  const { markers, hasInRange } = getBoxFretMarkers(allBoxes, inRangeBoxes, numberOfFrets, range);
   const isDisabled = usePersistentBoolean(!hasInRange);
   const { trackRef, onPointerDown } = useFretRangeMarkerDrag();
 
@@ -65,9 +50,7 @@ export function BoxSystemMarkers({
     };
   });
 
-  const puckSlots = slots.flatMap(({ label }, index) =>
-    label === boxSpacerMarker ? [] : [index],
-  );
+  const puckSlots = slots.flatMap(({ label }, index) => (label === boxSpacerMarker ? [] : [index]));
 
   return (
     <S.BoxSystemMarkers
@@ -87,7 +70,13 @@ export function BoxSystemMarkers({
           $isActiveBox={!!sessionBox && index === range.start}
           $grab={grabbable ? getGrabZone(index, range) : undefined}
           data-in-range={isInRange ? "true" : undefined}
-          onClick={sessionBox ? () => onPositionPress(index) : undefined}
+          onClick={
+            sessionBox
+              ? () => {
+                  onPositionPress(index);
+                }
+              : undefined
+          }
         >
           {pucks ? <S.Name>{label}</S.Name> : label}
         </S.Marker>
@@ -96,21 +85,16 @@ export function BoxSystemMarkers({
         <MarkerPlate
           ends={plated ? [range.start, range.end - 1] : undefined}
           puckSlots={puckSlots.filter(
-            (index) =>
-              !plated || (index > range.start && index < range.end - 1),
+            (index) => !plated || (index > range.start && index < range.end - 1),
           )}
           handles={
             plated && grabbable
-              ? puckSlots.filter(
-                  (index) => index >= range.start && index < range.end,
-                )
+              ? puckSlots.filter((index) => index >= range.start && index < range.end)
               : undefined
           }
         />
       )}
-      {grabbable && !plated && (
-        <RangeGrips range={range} inset={pucks ? 4 : 8} />
-      )}
+      {grabbable && !plated && <RangeGrips range={range} inset={pucks ? 4 : 8} />}
     </S.BoxSystemMarkers>
   );
 }

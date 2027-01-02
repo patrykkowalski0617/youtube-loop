@@ -1,15 +1,11 @@
 import styled from "styled-components";
-import { color, duration } from "#components/ui";
 
+import { color, duration } from "#components/ui";
 import { LAYER } from "../../constants";
 import { ofDial } from "../../geometry";
 import { pointerTurnsIn } from "../../mixins";
 
-import {
-  POINTER_LENGTH,
-  POINTER_REACH,
-  POINTER_WIDTH,
-} from "./constants";
+import { POINTER_LENGTH, POINTER_REACH, POINTER_WIDTH } from "./constants";
 
 export const PointerSwing = styled.div`
   position: absolute;
@@ -29,8 +25,7 @@ export const Pointer = styled.div<{ $angle: number }>`
   width: ${ofDial(POINTER_WIDTH)};
   height: ${ofDial(POINTER_LENGTH)};
   pointer-events: none;
-  filter: drop-shadow(0 0 1px ${color.fg})
-    drop-shadow(1px 2px 3px ${color.shadowCast});
+  filter: drop-shadow(0 0 1px ${color.fg}) drop-shadow(1px 2px 3px ${color.shadowCast});
   transition: transform ${duration.base} ease;
 
   &::before {

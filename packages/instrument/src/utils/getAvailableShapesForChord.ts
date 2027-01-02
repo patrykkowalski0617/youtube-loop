@@ -1,8 +1,4 @@
-import {
-  GUITAR_SHAPES,
-  type BaseChordDataKey,
-  type GuitarShapeDataKey,
-} from "#data";
+import { type BaseChordDataKey, GUITAR_SHAPES, type GuitarShapeDataKey } from "#data";
 
 export interface AvailableShapeOption {
   guitarShapeDataKey: GuitarShapeDataKey;

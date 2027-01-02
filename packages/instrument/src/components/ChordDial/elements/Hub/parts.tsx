@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import { color, font, raisedRim } from "#components/ui";
 
+import { color, font, raisedRim } from "#components/ui";
 import { LAYER, TYPE_RATIO } from "../../constants";
 import { ofDial } from "../../geometry";
 import { centred, disc, hubPressesIn } from "../../mixins";

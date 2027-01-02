@@ -1,5 +1,7 @@
 import styled, { css } from "styled-components";
+
 import { breakPoint, elevation, packageRoot } from "#components/ui";
+
 import { blackShadow, guitarColor } from "./colors";
 import {
   DEFAULT_WOOD_TEXTURE,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { BASE_CHORDS, type BaseChordDataKey } from "#data";
+
 import { MODE_ORDER } from "./diatonicModes";
 import { getBaseChordRoleNumName } from "./getBaseChordRoleNumName";
 
@@ -60,17 +61,24 @@ describe("getBaseChordRoleNumName", () => {
 
   it("names every chord in every mode", () => {
     const nameless = CHORDS.flatMap((chord) =>
-      MODE_ORDER.filter(
-        (mode) => getBaseChordRoleNumName(chord, mode) === "",
-      ).map((mode) => ({ chord, mode })),
+      MODE_ORDER.filter((mode) => getBaseChordRoleNumName(chord, mode) === "").map((mode) => ({
+        chord,
+        mode,
+      })),
     );
 
     expect(nameless).toEqual([]);
   });
 
   it("moves a chord one degree down the numerals for each step of the mode", () => {
-    expect(MODE_ORDER.map((mode) => getBaseChordRoleNumName("BaseChord1", mode))).toEqual(
-      ["I", "VII", "VI", "V", "IV", "III", "II"],
-    );
+    expect(MODE_ORDER.map((mode) => getBaseChordRoleNumName("BaseChord1", mode))).toEqual([
+      "I",
+      "VII",
+      "VI",
+      "V",
+      "IV",
+      "III",
+      "II",
+    ]);
   });
 });

@@ -5,7 +5,6 @@ export const combinePaint = (
   buffered: CellPaint | null,
 ): CellPaint | null => {
   if (!live || !buffered) return live ?? buffered;
-  if (live.tone === "start")
-    return { ...live, second: live.second ?? buffered.tone };
+  if (live.tone === "start") return { ...live, second: live.second ?? buffered.tone };
   return live.tone === "target" ? live : buffered;
 };

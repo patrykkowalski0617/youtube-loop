@@ -1,16 +1,8 @@
 import { useChordDialView } from "#components/ChordDial/hooks";
-import * as S from "../parts";
-
-import {
-  CHIP_RADIUS,
-  CHIP_SIZE,
-  DOME_LIGHT_SPREAD,
-  RIM_STOPS,
-  VIEW_BOX,
-} from "../constants";
-
+import { CHIP_RADIUS, CHIP_SIZE, DOME_LIGHT_SPREAD, RIM_STOPS, VIEW_BOX } from "../constants";
 import { lampState, lampVars, polar, stopColour } from "../helpers";
 import type { ChordLamp } from "../hooks";
+import * as S from "../parts";
 
 interface ChipRimsProps {
   lamps: ChordLamp[];
@@ -56,12 +48,7 @@ export function ChipRims({ lamps }: ChipRimsProps) {
             style={lampVars(variation.intensity, delay)}
             {...lampState(slot, litSlot, playing)}
           >
-            <circle
-              cx={chip.x}
-              cy={chip.y}
-              r={CHIP_SIZE}
-              fill={`url(#dialRim${slot})`}
-            />
+            <circle cx={chip.x} cy={chip.y} r={CHIP_SIZE} fill={`url(#dialRim${slot})`} />
           </S.Lamp>
         );
       })}

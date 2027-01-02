@@ -1,18 +1,11 @@
 import styled, { css, keyframes } from "styled-components";
-import {
-  appearingTransition,
-  breakPoint,
-  font,
-} from "#components/ui";
+
+import { appearingTransition, breakPoint, font } from "#components/ui";
 import { blackShadow, guitarColor } from "../../colors";
 import { ENTRANCE_PROPERTY } from "../../constants";
 import { fretboardLPadding, fretboardRPadding } from "../../parts";
-import {
-  MARKER_PROPERTY,
-  PUCK_SIZE,
-  STRIP_HEIGHT,
-  STRIP_PADDING_LEFT,
-} from "./constants";
+
+import { MARKER_PROPERTY, PUCK_SIZE, STRIP_HEIGHT, STRIP_PADDING_LEFT } from "./constants";
 import type { GrabZone } from "./helpers";
 
 const minSpanWarn = keyframes`
@@ -47,10 +40,7 @@ const puckBody = css`
 const dimpleBody = css`
   width: 8px;
   height: 8px;
-  background: var(
-    ${MARKER_PROPERTY.dimple},
-    color-mix(in oklab, ${bg} 45%, transparent)
-  );
+  background: var(${MARKER_PROPERTY.dimple}, color-mix(in oklab, ${bg} 45%, transparent));
   box-shadow:
     inset 0.5px 0.5px 1px ${blackShadow(0.65)},
     inset -0.5px -0.5px 0 color-mix(in oklab, ${fg} 20%, transparent);
@@ -102,9 +92,7 @@ const puckName = ({ $isInRange, $clickable, $isActiveBox }: PuckState) => {
 };
 
 const puckOpacity = ({ $isInRange, $isActiveBox, $blank }: PuckState) =>
-  $isInRange || $isActiveBox || $blank
-    ? "1"
-    : `var(${MARKER_PROPERTY.puckRestOpacity}, 0.4)`;
+  $isInRange || $isActiveBox || $blank ? "1" : `var(${MARKER_PROPERTY.puckRestOpacity}, 0.4)`;
 
 const puckMarker = (state: PuckState) => css`
   position: relative;
@@ -234,10 +222,12 @@ export const Marker = styled.div<{
     $isInRange &&
     css`
       opacity: 1;
-      ${!$puck &&
-      css`
-        filter: saturate(0);
-      `}
+      ${
+        !$puck &&
+        css`
+          filter: saturate(0);
+        `
+      }
     `}
   ${({ $clickable }) =>
     $clickable &&

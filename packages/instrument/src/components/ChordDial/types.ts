@@ -1,10 +1,6 @@
 import type { PointerEvent } from "react";
 
-import type {
-  BaseChordDataKey,
-  ChordRole,
-  UnifiedMusicKeysDataKey,
-} from "#data";
+import type { BaseChordDataKey, ChordRole, UnifiedMusicKeysDataKey } from "#data";
 import type { Language } from "#i18n";
 import type { DiatonicMode } from "#utils";
 

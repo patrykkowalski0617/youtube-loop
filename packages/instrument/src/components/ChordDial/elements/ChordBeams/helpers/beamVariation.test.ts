@@ -10,9 +10,7 @@ describe("beamVariation", () => {
   });
 
   it("gives no two lamps the same character", () => {
-    const characters = SLOTS.map((slot) =>
-      JSON.stringify(beamVariation(slot)),
-    );
+    const characters = SLOTS.map((slot) => JSON.stringify(beamVariation(slot)));
 
     expect(new Set(characters).size).toBe(SLOTS.length);
   });

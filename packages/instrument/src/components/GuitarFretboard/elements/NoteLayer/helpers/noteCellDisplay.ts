@@ -1,8 +1,7 @@
-import type { UnifiedMusicKeysDataKey } from "#data";
-import { getEnharmonicNoteName } from "#utils";
-
 import type { GeneratedShape } from "#components/GuitarFretboard/hooks";
 import type { CellPaint } from "#components/GuitarFretboard/types";
+import type { UnifiedMusicKeysDataKey } from "#data";
+import { getEnharmonicNoteName } from "#utils";
 
 export interface NoteLayerContext {
   isPlaying: boolean;
@@ -58,12 +57,9 @@ export const noteCellDisplay = (
 
   const isActiveNote = state.isActive;
 
-  const noteName = context.musicKey
-    ? getEnharmonicNoteName(noteObject, context.musicKey)
-    : null;
+  const noteName = context.musicKey ? getEnharmonicNoteName(noteObject, context.musicKey) : null;
 
-  const isNoteVisible =
-    isShapeCell && !state.isHiddenFingering && !context.shapeHidden;
+  const isNoteVisible = isShapeCell && !state.isHiddenFingering && !context.shapeHidden;
 
   const isMarkedNote = state.paint !== null;
 
@@ -72,27 +68,18 @@ export const noteCellDisplay = (
       ? noteObject.intervalName
       : noteName;
 
-  const isGhostNote =
-    isKeyTonalityCell &&
-    state.isVisibleString &&
-    !isNoteVisible &&
-    !isActiveNote;
+  const isGhostNote = isKeyTonalityCell && state.isVisibleString && !isNoteVisible && !isActiveNote;
 
   const isNoteLabelVisible = isNoteVisible || isActiveNote;
 
-  const ghostLabel = context.showIntervals
-    ? noteObject.keyIntervalName
-    : noteName;
+  const ghostLabel = context.showIntervals ? noteObject.keyIntervalName : noteName;
 
   const shown = {
     noteLabel,
     ghostLabel: isGhostNote ? ghostLabel : null,
     isGhostNote,
     isGhostAvoidNote: isGhostNote && noteObject.isAvoidNote,
-    isNoteLabelRendered:
-      noteLabel !== null &&
-      !isGhostNote &&
-      (isNoteLabelVisible || isMarkedNote),
+    isNoteLabelRendered: noteLabel !== null && !isGhostNote && (isNoteLabelVisible || isMarkedNote),
     isNoteLabelVisible,
     isAvoidNote: noteObject.isAvoidNote && isShapeCell,
     isActiveNonShapeNote: isActiveNote && !isShapeCell,
@@ -109,8 +96,7 @@ export const noteCellDisplay = (
   };
 
   const hasCapsule =
-    shown.ghostLabel !== null ||
-    (shown.isNoteLabelRendered && shown.isNoteLabelVisible);
+    shown.ghostLabel !== null || (shown.isNoteLabelRendered && shown.isNoteLabelVisible);
   if (!state.isHovered || hasCapsule) return shown;
 
   return {

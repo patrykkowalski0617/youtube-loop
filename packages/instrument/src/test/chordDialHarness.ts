@@ -1,14 +1,11 @@
 import { createElement, type ReactNode } from "react";
 
-import { ChordDialViewContext } from "#components/ChordDial/hooks";
 import { readDial } from "#components/ChordDial/helpers";
+import { ChordDialViewContext } from "#components/ChordDial/hooks";
 import type { ChordDialView, DialChord } from "#components/ChordDial/types";
 import type { DiatonicMode } from "#utils";
 
-export const chordDialHarness = (
-  mode: DiatonicMode = "ionian",
-  chord: DialChord | null = null,
-) => {
+export const chordDialHarness = (mode: DiatonicMode = "ionian", chord: DialChord | null = null) => {
   const view: ChordDialView = {
     ...readDial("C", mode, chord),
     playing: false,

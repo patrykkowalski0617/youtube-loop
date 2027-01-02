@@ -1,17 +1,11 @@
 import { memo, type ReactNode } from "react";
 
-import {
-  useFretboardDisplay,
-  useFretboardEvents,
-} from "#components/GuitarFretboard/hooks";
-
+import { useFretboardDisplay, useFretboardEvents } from "#components/GuitarFretboard/hooks";
 import { sameShapeCell } from "../../helpers/generateShapeGrid";
-
 import type { GeneratedShape } from "../../hooks";
-import * as S from "./parts";
 
 import { useFretboardCellDisplay, useFretboardCellInteraction } from "./hooks";
-
+import * as S from "./parts";
 import type { FretboardCellProps } from "./types";
 
 function InteractiveFretboardCell({
@@ -51,18 +45,16 @@ function InteractiveFretboardCell({
   );
 }
 
-function PlayingFretboardCell({
-  noteId,
-  children,
-}: {
-  noteId: string;
-  children: ReactNode;
-}) {
+function PlayingFretboardCell({ noteId, children }: { noteId: string; children: ReactNode }) {
   const { onNoteHover } = useFretboardEvents();
   return (
     <S.FretWrapper
-      onMouseEnter={() => onNoteHover(noteId)}
-      onMouseLeave={() => onNoteHover(null)}
+      onMouseEnter={() => {
+        onNoteHover(noteId);
+      }}
+      onMouseLeave={() => {
+        onNoteHover(null);
+      }}
       $isTargetInteractive={false}
     >
       {children}
@@ -70,11 +62,7 @@ function PlayingFretboardCell({
   );
 }
 
-function FretboardCellInner({
-  noteObject,
-  isVisibleString,
-  isInRange,
-}: FretboardCellProps) {
+function FretboardCellInner({ noteObject, isVisibleString, isInRange }: FretboardCellProps) {
   const { isPlaying } = useFretboardDisplay();
 
   const [stringIndex, fretIndex] = noteObject.coordinate;
@@ -93,11 +81,7 @@ function FretboardCellInner({
   );
 
   if (isPlaying) {
-    return (
-      <PlayingFretboardCell noteId={noteObject.noteId}>
-        {content}
-      </PlayingFretboardCell>
-    );
+    return <PlayingFretboardCell noteId={noteObject.noteId}>{content}</PlayingFretboardCell>;
   }
 
   return (
@@ -107,10 +91,7 @@ function FretboardCellInner({
   );
 }
 
-const arePropsEqual = (
-  prev: FretboardCellProps,
-  next: FretboardCellProps,
-): boolean =>
+const arePropsEqual = (prev: FretboardCellProps, next: FretboardCellProps): boolean =>
   prev.isVisibleString === next.isVisibleString &&
   prev.isInRange === next.isInRange &&
   sameShapeCell(prev.noteObject, next.noteObject);

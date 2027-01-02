@@ -1,27 +1,20 @@
 import { type MouseEvent, useCallback, useMemo } from "react";
 
-import { useDoubleTapOrHold } from "#hooks";
 import {
   type GeneratedShape,
   useFretboardDisplay,
   useFretboardEvents,
 } from "#components/GuitarFretboard/hooks";
 import type { FretboardNote } from "#components/GuitarFretboard/types";
-
+import { useDoubleTapOrHold } from "#hooks";
 import type { FretboardCellDisplay, FretboardCellInteraction } from "../types";
 
 export function useFretboardCellInteraction(
   noteObject: GeneratedShape,
   display: FretboardCellDisplay,
 ): FretboardCellInteraction {
-  const {
-    buildActive,
-    isPlaying,
-    sharpNoteName,
-    noteChromatic,
-    isShapeCell,
-    isEnableCandidate,
-  } = display;
+  const { buildActive, isPlaying, sharpNoteName, noteChromatic, isShapeCell, isEnableCandidate } =
+    display;
   const { noteEditing } = useFretboardDisplay();
   const { onNotePress, onNoteToggle, onTargetToggle } = useFretboardEvents();
 
@@ -32,10 +25,7 @@ export function useFretboardCellInteraction(
   );
 
   const isCellInteractive =
-    buildActive &&
-    !isPlaying &&
-    noteEditing &&
-    (isShapeCell || isEnableCandidate);
+    buildActive && !isPlaying && noteEditing && (isShapeCell || isEnableCandidate);
 
   const handleToggleNote = useCallback(() => {
     if (!isCellInteractive || noteChromatic === null) return;

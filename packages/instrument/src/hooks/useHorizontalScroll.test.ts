@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { renderHook } from "@testing-library/react";
 
 import { useHorizontalScroll } from "./useHorizontalScroll";
@@ -16,7 +17,10 @@ const sizeTrack = (scrollWidth: number, clientWidth: number) => {
   });
 };
 
-const mount = () => renderHook(() => useHorizontalScroll({ current: track }));
+const mount = () =>
+  renderHook(() => {
+    useHorizontalScroll({ current: track });
+  });
 
 const wheel = (init: WheelEventInit) => {
   const event = new WheelEvent("wheel", { cancelable: true, ...init });
@@ -93,7 +97,9 @@ describe("useHorizontalScroll", () => {
 
   it("does nothing at all before there is a track to scroll", () => {
     expect(() =>
-      renderHook(() => useHorizontalScroll({ current: null })),
+      renderHook(() => {
+        useHorizontalScroll({ current: null });
+      }),
     ).not.toThrow();
   });
 });

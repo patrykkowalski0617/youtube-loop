@@ -1,8 +1,4 @@
-export type RunTone =
-  | "chordA"
-  | "chordB"
-  | "chordABoundary"
-  | "chordBBoundary";
+export type RunTone = "chordA" | "chordB" | "chordABoundary" | "chordBBoundary";
 
 export type PlayingMark = "start" | "target" | RunTone;
 

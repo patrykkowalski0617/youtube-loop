@@ -19,18 +19,15 @@ const GAP_UNITS = 0.028;
 const CHIP_CLEARANCE_UNITS = 0.012;
 const RIM = 0.5;
 
-const NEIGHBOUR_SPAN =
-  2 * Math.sin((DEGREES_PER_POSITION / 2) * (Math.PI / 180));
+const NEIGHBOUR_SPAN = 2 * Math.sin((DEGREES_PER_POSITION / 2) * (Math.PI / 180));
 
 /** @internal */
 export const getDialGeometry = (): DialGeometry => {
   const chipUnits =
-    (NEIGHBOUR_SPAN * (HUB_UNITS / 2 + 2 * GAP_UNITS + NOTE_UNITS) -
-      CHIP_CLEARANCE_UNITS) /
+    (NEIGHBOUR_SPAN * (HUB_UNITS / 2 + 2 * GAP_UNITS + NOTE_UNITS) - CHIP_CLEARANCE_UNITS) /
     (1 - NEIGHBOUR_SPAN / 2);
 
-  const usedRadius =
-    HUB_UNITS / 2 + GAP_UNITS + NOTE_UNITS + GAP_UNITS + chipUnits + GAP_UNITS;
+  const usedRadius = HUB_UNITS / 2 + GAP_UNITS + NOTE_UNITS + GAP_UNITS + chipUnits + GAP_UNITS;
   const scale = RIM / usedRadius;
 
   const gap = GAP_UNITS * scale;
@@ -54,7 +51,6 @@ export const DIAL_GEOMETRY = getDialGeometry();
 
 export const DIAL_SIZE_VAR = "--dial-size";
 
-export const ofDial = (ratio: number) =>
-  `calc(var(${DIAL_SIZE_VAR}) * ${ratio})`;
+export const ofDial = (ratio: number) => `calc(var(${DIAL_SIZE_VAR}) * ${ratio})`;
 
 export const GROOVE_DIAMETERS = [DIAL_GEOMETRY.chord.radius * 2];

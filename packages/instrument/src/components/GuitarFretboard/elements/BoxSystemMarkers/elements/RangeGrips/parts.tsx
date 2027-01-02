@@ -1,6 +1,7 @@
 import styled, { css } from "styled-components";
-import { breakPoint } from "#components/ui";
+
 import { guitarColor } from "#components/GuitarFretboard/colors";
+import { breakPoint } from "#components/ui";
 import { MARKER_PROPERTY } from "../../constants";
 
 const gripColor = `var(${MARKER_PROPERTY.grip}, var(${MARKER_PROPERTY.text}, ${guitarColor.shared.foreground}))`;
@@ -25,8 +26,7 @@ export const EndGrip = styled.span<{
   $inset: number;
 }>`
   ${grip}
-  left: ${({ $side, $inset }) =>
-    $side === "left" ? `${$inset}px` : `calc(100% - ${$inset}px)`};
+  left: ${({ $side, $inset }) => ($side === "left" ? `${$inset}px` : `calc(100% - ${$inset}px)`)};
   width: 6px;
   height: 12px;
   border-left: 2px solid ${gripColor};
@@ -37,11 +37,7 @@ export const MoveGrip = styled.span`
   ${grip}
   width: 8px;
   height: 14px;
-  background-image: radial-gradient(
-    circle,
-    ${gripColor} 1.2px,
-    transparent 1.6px
-  );
+  background-image: radial-gradient(circle, ${gripColor} 1.2px, transparent 1.6px);
   background-size: 4px 5px;
   ${breakPoint.mobileOnly(css`
     display: none;

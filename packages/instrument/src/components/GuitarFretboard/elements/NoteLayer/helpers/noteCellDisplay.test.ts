@@ -1,32 +1,26 @@
 import { describe, expect, it } from "vitest";
 
 import type { GeneratedShape } from "#components/GuitarFretboard/hooks";
-import {
-  noteCellDisplay,
-  type NoteCellState,
-  type NoteLayerContext,
-} from "./noteCellDisplay";
 
-const cell = (overrides: Partial<GeneratedShape> = {}): GeneratedShape =>
-  ({
-    sharpNoteName: "C",
-    flatNoteName: "C",
-    octaveNumber: 4,
-    isEnharmonic: false,
-    noteId: "C-4",
-    coordinate: [0, 5],
-    isShapeNote: true,
-    isAvoidNote: false,
-    intervalName: "1",
-    keyIntervalName: "1",
-    isInKeyTonality: true,
-    isAvailableShapeNote: false,
-    ...overrides,
-  }) as GeneratedShape;
+import { noteCellDisplay, type NoteCellState, type NoteLayerContext } from "./noteCellDisplay";
 
-const context = (
-  overrides: Partial<NoteLayerContext> = {},
-): NoteLayerContext => ({
+const cell = (overrides: Partial<GeneratedShape> = {}): GeneratedShape => ({
+  sharpNoteName: "C",
+  flatNoteName: "C",
+  octaveNumber: 4,
+  isEnharmonic: false,
+  noteId: "C-4",
+  coordinate: [0, 5],
+  isShapeNote: true,
+  isAvoidNote: false,
+  intervalName: "1",
+  keyIntervalName: "1",
+  isInKeyTonality: true,
+  isAvailableShapeNote: false,
+  ...overrides,
+});
+
+const context = (overrides: Partial<NoteLayerContext> = {}): NoteLayerContext => ({
   isPlaying: false,
   showIntervals: false,
   editable: true,
@@ -49,39 +43,23 @@ const state = (overrides: Partial<NoteCellState> = {}): NoteCellState => ({
 describe("noteCellDisplay", () => {
   it("counts a shape note only inside the fret range", () => {
     expect(noteCellDisplay(cell(), context(), state()).isShapeCell).toBe(true);
-    expect(
-      noteCellDisplay(
-        cell(),
-        context(),
-        state({ isInRange: false }),
-      ).isShapeCell,
-    ).toBe(false);
+    expect(noteCellDisplay(cell(), context(), state({ isInRange: false })).isShapeCell).toBe(false);
   });
 
   it("counts a key-tonality note only inside the fret range", () => {
-    expect(
-      noteCellDisplay(
-        cell(),
-        context(),
-        state({ isInRange: false }),
-      ).isKeyTonalityCell,
-    ).toBe(false);
+    expect(noteCellDisplay(cell(), context(), state({ isInRange: false })).isKeyTonalityCell).toBe(
+      false,
+    );
   });
 
   it("prefers the interval name when intervals are shown", () => {
-    expect(
-      noteCellDisplay(cell(), context({ showIntervals: true }), state())
-        .noteLabel,
-    ).toBe("1");
+    expect(noteCellDisplay(cell(), context({ showIntervals: true }), state()).noteLabel).toBe("1");
   });
 
   it("falls back to the note name when the cell is active", () => {
     expect(
-      noteCellDisplay(
-        cell(),
-        context({ showIntervals: true }),
-        state({ isActive: true }),
-      ).noteLabel,
+      noteCellDisplay(cell(), context({ showIntervals: true }), state({ isActive: true }))
+        .noteLabel,
     ).toBe("C");
   });
 
@@ -92,19 +70,14 @@ describe("noteCellDisplay", () => {
       isAvailableShapeNote: true,
     });
 
-    expect(noteCellDisplay(candidate, context(), state()).isBorderCell).toBe(
-      true,
+    expect(noteCellDisplay(candidate, context(), state()).isBorderCell).toBe(true);
+    expect(noteCellDisplay(candidate, context({ editable: false }), state()).isBorderCell).toBe(
+      false,
     );
-    expect(
-      noteCellDisplay(candidate, context({ editable: false }), state())
-        .isBorderCell,
-    ).toBe(false);
   });
 
   it("reports no label when there is no key to name the note in", () => {
-    expect(
-      noteCellDisplay(cell(), context({ musicKey: null }), state()).noteLabel,
-    ).toBeNull();
+    expect(noteCellDisplay(cell(), context({ musicKey: null }), state()).noteLabel).toBeNull();
   });
 });
 
@@ -122,15 +95,12 @@ describe("noteCellDisplay — what the cell shows", () => {
   });
 
   it("shows a shape note", () => {
-    expect(noteCellDisplay(cell(), context(), state()).isNoteVisible).toBe(
-      true,
-    );
+    expect(noteCellDisplay(cell(), context(), state()).isNoteVisible).toBe(true);
   });
 
   it("hides a shape note whose fingering is the one being deduplicated away", () => {
     expect(
-      noteCellDisplay(cell(), context(), state({ isHiddenFingering: true }))
-        .isNoteVisible,
+      noteCellDisplay(cell(), context(), state({ isHiddenFingering: true })).isNoteVisible,
     ).toBe(false);
   });
 
@@ -146,12 +116,10 @@ describe("noteCellDisplay — what the cell shows", () => {
     const silent = cell({ isShapeNote: false, isInKeyTonality: false });
     expect(noteCellDisplay(silent, context(), state()).isRendered).toBe(false);
     expect(
-      noteCellDisplay(silent, context(), state({ paint: { tone: "target" } }))
-        .isRendered,
+      noteCellDisplay(silent, context(), state({ paint: { tone: "target" } })).isRendered,
     ).toBe(true);
     expect(
-      noteCellDisplay(silent, context(), state({ paint: { tone: "chordA" } }))
-        .isRendered,
+      noteCellDisplay(silent, context(), state({ paint: { tone: "chordA" } })).isRendered,
     ).toBe(true);
   });
 
@@ -171,10 +139,9 @@ describe("noteCellDisplay — what the cell shows", () => {
     const inKey = cell({ isShapeNote: false, isInKeyTonality: true });
 
     expect(noteCellDisplay(inKey, context(), state()).isRendered).toBe(true);
-    expect(
-      noteCellDisplay(inKey, context(), state({ isVisibleString: false }))
-        .isRendered,
-    ).toBe(false);
+    expect(noteCellDisplay(inKey, context(), state({ isVisibleString: false })).isRendered).toBe(
+      false,
+    );
   });
 });
 
@@ -189,21 +156,16 @@ describe("noteCellDisplay — the notes of the key the shape leaves out", () => 
     });
 
   it("labels them with their degree over the base chord", () => {
-    const display = noteCellDisplay(
-      keyTone(),
-      context({ showIntervals: true }),
-      state(),
-    );
+    const display = noteCellDisplay(keyTone(), context({ showIntervals: true }), state());
 
     expect(display.isGhostNote).toBe(true);
     expect(display.ghostLabel).toBe("9");
   });
 
   it("names them like every other note when intervals are off", () => {
-    expect(
-      noteCellDisplay(keyTone(), context({ showIntervals: false }), state())
-        .ghostLabel,
-    ).toBe("C");
+    expect(noteCellDisplay(keyTone(), context({ showIntervals: false }), state()).ghostLabel).toBe(
+      "C",
+    );
   });
 
   it("leaves the label off a cell that already shows its own note", () => {
@@ -225,13 +187,9 @@ describe("noteCellDisplay — the notes of the key the shape leaves out", () => 
   });
 
   it("steps aside for an active note", () => {
-    expect(
-      noteCellDisplay(
-        keyTone(),
-        context(),
-        state({ isActive: true }),
-      ).isGhostNote,
-    ).toBe(false);
+    expect(noteCellDisplay(keyTone(), context(), state({ isActive: true })).isGhostNote).toBe(
+      false,
+    );
   });
 
   it("keeps its own label under a target's frame", () => {
@@ -284,8 +242,7 @@ describe("noteCellDisplay — the notes of the key the shape leaves out", () => 
 
   it("stays off a hidden string", () => {
     expect(
-      noteCellDisplay(keyTone(), context(), state({ isVisibleString: false }))
-        .isGhostNote,
+      noteCellDisplay(keyTone(), context(), state({ isVisibleString: false })).isGhostNote,
     ).toBe(false);
   });
 
@@ -298,27 +255,21 @@ describe("noteCellDisplay — the notes of the key the shape leaves out", () => 
 
   it("dirties an avoid note of the key", () => {
     expect(
-      noteCellDisplay(keyTone({ isAvoidNote: true }), context(), state())
-        .isGhostAvoidNote,
+      noteCellDisplay(keyTone({ isAvoidNote: true }), context(), state()).isGhostAvoidNote,
     ).toBe(true);
   });
 
   it("leaves the avoid tint to the note itself where the shape is shown", () => {
-    const display = noteCellDisplay(
-      cell({ isAvoidNote: true }),
-      context(),
-      state(),
-    );
+    const display = noteCellDisplay(cell({ isAvoidNote: true }), context(), state());
 
     expect(display.isGhostAvoidNote).toBe(false);
     expect(display.isAvoidNote).toBe(true);
   });
 
   it("keeps the shape avoid tint off a cell outside the shape", () => {
-    expect(
-      noteCellDisplay(keyTone({ isAvoidNote: true }), context(), state())
-        .isAvoidNote,
-    ).toBe(false);
+    expect(noteCellDisplay(keyTone({ isAvoidNote: true }), context(), state()).isAvoidNote).toBe(
+      false,
+    );
   });
 });
 
@@ -343,7 +294,6 @@ describe("noteCellDisplay — the chord-only bead, where the shape is hidden", (
     expect(display.isNoteVisible).toBe(true);
     expect(display.isGhostNote).toBe(false);
   });
-
 });
 
 describe("noteCellDisplay under the pointer of a pitch", () => {
@@ -363,18 +313,10 @@ describe("noteCellDisplay under the pointer of a pitch", () => {
   });
 
   it("leaves a capsule that is already there as it is", () => {
-    const resting = noteCellDisplay(
-      cell(),
-      context({ showIntervals: true }),
-      state(),
-    );
+    const resting = noteCellDisplay(cell(), context({ showIntervals: true }), state());
 
     expect(
-      noteCellDisplay(
-        cell(),
-        context({ showIntervals: true }),
-        state({ isHovered: true }),
-      ),
+      noteCellDisplay(cell(), context({ showIntervals: true }), state({ isHovered: true })),
     ).toEqual(resting);
   });
 });

@@ -1,5 +1,5 @@
-import { markColor, runToneColor } from "#components/ui";
 import type { CellPaint, NoteTone } from "#components/GuitarFretboard/types";
+import { markColor, runToneColor } from "#components/ui";
 
 interface SplitArrow {
   color: string;
@@ -17,11 +17,7 @@ export const frameColor: Record<NoteTone, string> = {
   ...markColor,
 };
 
-export const splitTones = ({
-  tone,
-  second,
-  arrow,
-}: CellPaint): SplitTones | null => {
+export const splitTones = ({ tone, second, arrow }: CellPaint): SplitTones | null => {
   if (!second) return null;
   if (!arrow)
     return {

@@ -1,4 +1,5 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+
 import { getNotes } from "./getNotes";
 
 describe("getNotes()", () => {
@@ -47,9 +48,7 @@ describe("getNotes()", () => {
 
   it("should throw an error for an invalid noteObject name", () => {
     // @ts-expect-error: It tests runtime validation for invalid input
-    expect(() => getNotes({ firstNote: "H" })).toThrowError(
-      'Note "H" is not a valid noteObject.',
-    );
+    expect(() => getNotes({ firstNote: "H" })).toThrowError('Note "H" is not a valid noteObject.');
   });
 
   it("should return the exact requested number of notes", () => {

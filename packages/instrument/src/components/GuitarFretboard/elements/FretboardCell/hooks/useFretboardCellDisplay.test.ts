@@ -1,5 +1,6 @@
-import { describe, it, expect, beforeEach } from "vitest";
-import { renderHook, act } from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { act, renderHook } from "@testing-library/react";
 
 import type { GeneratedShape } from "#components/GuitarFretboard/hooks";
 import { fretboardEventSpies } from "#test/fretboardEventSpies";
@@ -8,6 +9,7 @@ import {
   resetFretboardHarness,
   useFretboardHarness,
 } from "#test/fretboardHarness";
+
 import { useFretboardCellDisplay } from "./useFretboardCellDisplay";
 
 const makeNote = (overrides: Partial<GeneratedShape> = {}): GeneratedShape => ({
@@ -72,9 +74,7 @@ describe("useFretboardCellDisplay()", () => {
 
   describe("noteChromatic", () => {
     it("is the note's index in the chromatic scale", () => {
-      expect(
-        render(makeNote({ sharpNoteName: "D" })).result.current.noteChromatic,
-      ).toBe(2);
+      expect(render(makeNote({ sharpNoteName: "D" })).result.current.noteChromatic).toBe(2);
     });
 
     it("is null for a cell with no note name", () => {
@@ -87,13 +87,17 @@ describe("useFretboardCellDisplay()", () => {
   describe("hover handlers", () => {
     it("reports the hovered note on mouse enter", () => {
       const { result } = render(makeNote());
-      act(() => result.current.handleMouseEnter());
+      act(() => {
+        result.current.handleMouseEnter();
+      });
       expect(spies.onNoteHover).toHaveBeenLastCalledWith("C-4");
     });
 
     it("reports no hovered note on mouse leave", () => {
       const { result } = render(makeNote());
-      act(() => result.current.handleMouseLeave());
+      act(() => {
+        result.current.handleMouseLeave();
+      });
       expect(spies.onNoteHover).toHaveBeenLastCalledWith(null);
     });
   });

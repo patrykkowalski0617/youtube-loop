@@ -1,9 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import { BASE_CHORDS, type BaseChord, type BaseChordDataKey, type FretboardCoordinate, GUITAR_SHAPES, type GuitarShape, type GuitarShapeDataKey, NOTES_SHARP, SCALE_SEMITONE_TEMPLATES } from "#data";
+import {
+  BASE_CHORDS,
+  type BaseChord,
+  type BaseChordDataKey,
+  type FretboardCoordinate,
+  GUITAR_SHAPES,
+  type GuitarShape,
+  type GuitarShapeDataKey,
+  NOTES_SHARP,
+  SCALE_SEMITONE_TEMPLATES,
+} from "#data";
 import { getIntervalNames, getNotes, mod12 } from "#utils";
-
 import { numberOfFrets, STRINGS_CONFIG } from "../constants";
+
 import { generateShapeGrid } from "./generateShapeGrid";
 
 interface Params {
@@ -24,23 +34,13 @@ const legacyGenerate = ({
   availableShapePitchClasses,
 }: Params) => {
   const scaleOffset = semitoneOffsetFromMajorRoot;
-  const customPitchClassSet = customShapePitchClasses
-    ? new Set(customShapePitchClasses)
-    : null;
+  const customPitchClassSet = customShapePitchClasses ? new Set(customShapePitchClasses) : null;
   const tonalitySet = new Set(
-    SCALE_SEMITONE_TEMPLATES.ionianScale.template.map(
-      (i) => (keyOffset + i) % 12,
-    ),
+    SCALE_SEMITONE_TEMPLATES.ionianScale.template.map((i) => (keyOffset + i) % 12),
   );
-  const baseDiff = mod12(
-    semitoneOffsetFromMajorRoot - baseChord.semitoneOffsetFromMajorRoot,
-  );
-  const normalizedShapeTemplate = Array.from(
-    new Set(guitarShape.intervals.map((v) => mod12(v))),
-  );
-  const avoidNoteSet = new Set(
-    SCALE_SEMITONE_TEMPLATES[baseChord.baseScaleDataKey].avoidNotes,
-  );
+  const baseDiff = mod12(semitoneOffsetFromMajorRoot - baseChord.semitoneOffsetFromMajorRoot);
+  const normalizedShapeTemplate = Array.from(new Set(guitarShape.intervals.map((v) => mod12(v))));
+  const avoidNoteSet = new Set(SCALE_SEMITONE_TEMPLATES[baseChord.baseScaleDataKey].avoidNotes);
   const intervalNames = getIntervalNames([
     ...SCALE_SEMITONE_TEMPLATES[baseChord.baseScaleDataKey].template,
   ]);
@@ -53,9 +53,7 @@ const legacyGenerate = ({
     const scaleCut = notes48.slice(scaleOffset + keyOffset);
     const scaleTemplate = scaleCut.map((note, i) => {
       const intervalIndex = i % 12;
-      const noteChromatic = NOTES_SHARP.indexOf(
-        note.sharpNoteName as (typeof NOTES_SHARP)[number],
-      );
+      const noteChromatic = NOTES_SHARP.indexOf(note.sharpNoteName);
       const isShapeNote = customPitchClassSet
         ? customPitchClassSet.has(noteChromatic)
         : normalizedShapeTemplate.includes(intervalIndex);
@@ -63,11 +61,9 @@ const legacyGenerate = ({
       const intervalName = isShapeNote
         ? (intervalNames.get(intervalIndexFromBaseChord) ?? null)
         : null;
-      const isAvoidNote =
-        isShapeNote && avoidNoteSet.has(intervalIndexFromBaseChord);
+      const isAvoidNote = isShapeNote && avoidNoteSet.has(intervalIndexFromBaseChord);
       const isInKeyTonality = tonalitySet.has(noteChromatic);
-      const isAvailableShapeNote =
-        availableShapePitchClasses?.has(noteChromatic) ?? false;
+      const isAvailableShapeNote = availableShapePitchClasses?.has(noteChromatic) ?? false;
       return {
         ...note,
         isShapeNote,
@@ -82,23 +78,18 @@ const legacyGenerate = ({
       (note) => note.sharpNoteName === stringFirstNoteNoteId,
     );
     const lastStringIndex = firstStringIndex + numberOfFrets;
-    const startNoteIndex = NOTES_SHARP.indexOf(
-      string.firstNoteSharpNoteName as (typeof NOTES_SHARP)[number],
-    );
-    return scaleTemplate
-      .slice(firstStringIndex, lastStringIndex)
-      .map((note, fretIndex) => {
-        const totalSemitone = startNoteIndex + fretIndex;
-        const octaveNumber =
-          string.firstNoteOctaveNumber + Math.floor(totalSemitone / 12);
-        const noteId = `${note.sharpNoteName}-${octaveNumber}`;
-        return {
-          ...note,
-          octaveNumber,
-          noteId,
-          coordinate: [stringIndex, fretIndex] as FretboardCoordinate,
-        };
-      });
+    const startNoteIndex = NOTES_SHARP.indexOf(string.firstNoteSharpNoteName);
+    return scaleTemplate.slice(firstStringIndex, lastStringIndex).map((note, fretIndex) => {
+      const totalSemitone = startNoteIndex + fretIndex;
+      const octaveNumber = string.firstNoteOctaveNumber + Math.floor(totalSemitone / 12);
+      const noteId = `${note.sharpNoteName}-${octaveNumber}`;
+      return {
+        ...note,
+        octaveNumber,
+        noteId,
+        coordinate: [stringIndex, fretIndex] as FretboardCoordinate,
+      };
+    });
   });
 };
 

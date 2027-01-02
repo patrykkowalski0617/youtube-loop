@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 
 import { _4 } from "#data";
 import { useMediaQuery } from "#hooks";
-
 import { numberOfFrets } from "../constants";
 import type { FretboardRangeView } from "../types";
+
 import type { FretboardEventsApi } from "./useFretboardEvents";
 
 interface Geometry {
@@ -26,23 +26,16 @@ const measure = (container: HTMLElement): Geometry | null => {
   const stride = r1.left - r0.left;
   if (stride <= 0) return null;
 
-  const fret0Center =
-    r0.left - containerRect.left + container.scrollLeft + r0.width / 2;
+  const fret0Center = r0.left - containerRect.left + container.scrollLeft + r0.width / 2;
   return { fret0Center, stride };
 };
 
 const applySpacers = (container: HTMLElement, span: number) => {
   const content = container.querySelector<HTMLElement>("[data-fb-content]");
-  const lead = container.querySelector<HTMLElement>(
-    '[data-fb-spacer="leading"]',
-  );
-  const trail = container.querySelector<HTMLElement>(
-    '[data-fb-spacer="trailing"]',
-  );
+  const lead = container.querySelector<HTMLElement>('[data-fb-spacer="leading"]');
+  const trail = container.querySelector<HTMLElement>('[data-fb-spacer="trailing"]');
   const first = container.querySelector<HTMLElement>('[data-fret="0"]');
-  const last = container.querySelector<HTMLElement>(
-    `[data-fret="${numberOfFrets - 1}"]`,
-  );
+  const last = container.querySelector<HTMLElement>(`[data-fret="${numberOfFrets - 1}"]`);
   if (!content || !lead || !trail || !first || !last) return;
 
   const contentRect = content.getBoundingClientRect();
@@ -111,18 +104,12 @@ export const useFretboardCenteredRange = (
       const geometry = measure(container);
       if (!geometry) return;
 
-      const fit = Math.max(
-        _4,
-        Math.floor(container.clientWidth / geometry.stride),
-      );
+      const fit = Math.max(_4, Math.floor(container.clientWidth / geometry.stride));
       onMaxSpanChange(fit);
 
       const current = intentRef.current;
       if (current.end - current.start > fit) {
-        onRangeChange(
-          { start: current.start, end: current.start + fit },
-          "fit",
-        );
+        onRangeChange({ start: current.start, end: current.start + fit }, "fit");
         return;
       }
       const span = rangeRef.current;
@@ -164,18 +151,12 @@ export const useFretboardCenteredRange = (
         const geometry = measure(container);
         if (!geometry) return;
 
-        const viewportCenterX =
-          container.scrollLeft + container.clientWidth / 2;
-        const midFret =
-          (viewportCenterX - geometry.fret0Center) / geometry.stride;
+        const viewportCenterX = container.scrollLeft + container.clientWidth / 2;
+        const midFret = (viewportCenterX - geometry.fret0Center) / geometry.stride;
 
         const { start: prevStart, end: prevEnd } = intentRef.current;
         const span = prevEnd - prevStart;
-        const start = clamp(
-          Math.round(midFret - (span - 1) / 2),
-          0,
-          numberOfFrets - span,
-        );
+        const start = clamp(Math.round(midFret - (span - 1) / 2), 0, numberOfFrets - span);
         const end = start + span;
 
         if (start !== prevStart || end !== prevEnd) {
@@ -206,7 +187,9 @@ export const useFretboardCenteredRange = (
       applySpacers(container, range.end - range.start);
       centerScroll(container);
     });
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+    };
   }, [isMobile, range, scrollRef]);
 
   const span = range.end - range.start;

@@ -5,4 +5,3 @@ export interface FretboardRowProps {
   stringIndex: StringValidIndex;
   rowNotes: GeneratedShape[];
 }
-

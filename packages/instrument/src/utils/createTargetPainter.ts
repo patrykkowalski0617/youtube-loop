@@ -1,5 +1,5 @@
-import { NOTES_SHARP, type SharpNoteName } from "#data";
 import type { CellPaint } from "#components/GuitarFretboard/types";
+import { NOTES_SHARP } from "#data";
 
 import { calculateMatrixData } from "./calculateMatrixData";
 import { mod12 } from "./mod12";
@@ -19,8 +19,7 @@ export type TargetPainter = (note: PaintedNote) => CellPaint | null;
 
 const NOTHING: TargetPainter = () => null;
 
-const chromaticOf = (name: string): number =>
-  (NOTES_SHARP as readonly string[]).indexOf(name);
+const chromaticOf = (name: string): number => (NOTES_SHARP as readonly string[]).indexOf(name);
 
 export const createTargetPainter = (
   state: ShapeSelectionKeys,
@@ -46,7 +45,7 @@ export const createTargetPainter = (
     baseChordDataKey,
     guitarShapeDataKey,
     semitoneOffsetFromMajorRoot,
-  ).sharpNoteNames[0] as SharpNoteName;
+  ).sharpNoteNames[0]!;
   const chosen =
     targets === "all"
       ? null

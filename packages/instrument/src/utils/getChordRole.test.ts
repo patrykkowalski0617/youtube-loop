@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { BASE_CHORDS, type BaseChordDataKey } from "#data";
 
-import { getChordRole } from "./getChordRole";
 import { MODE_ORDER } from "./diatonicModes";
+import { getChordRole } from "./getChordRole";
 
 const DIATONIC_IN_ORDER: BaseChordDataKey[] = [
   "BaseChord1",
@@ -17,17 +17,15 @@ const DIATONIC_IN_ORDER: BaseChordDataKey[] = [
 
 describe("getChordRole", () => {
   it("groups the degrees of the major scale the classical way", () => {
-    expect(DIATONIC_IN_ORDER.map((chord) => getChordRole(chord, "ionian"))).toEqual(
-      [
-        "tonic",
-        "subdominant",
-        "tonic",
-        "subdominant",
-        "dominant",
-        "tonic",
-        "dominant",
-      ],
-    );
+    expect(DIATONIC_IN_ORDER.map((chord) => getChordRole(chord, "ionian"))).toEqual([
+      "tonic",
+      "subdominant",
+      "tonic",
+      "subdominant",
+      "dominant",
+      "tonic",
+      "dominant",
+    ]);
   });
 
   it("makes each mode's own degree the tonic", () => {
@@ -60,12 +58,8 @@ describe("getChordRole", () => {
 
   it("keeps the authored role for a borrowed chord, whatever the mode", () => {
     for (const mode of MODE_ORDER) {
-      expect(getChordRole("BaseChord3Ph", mode)).toBe(
-        BASE_CHORDS.BaseChord3Ph.role,
-      );
-      expect(getChordRole("BaseChord7dim", mode)).toBe(
-        BASE_CHORDS.BaseChord7dim.role,
-      );
+      expect(getChordRole("BaseChord3Ph", mode)).toBe(BASE_CHORDS.BaseChord3Ph.role);
+      expect(getChordRole("BaseChord7dim", mode)).toBe(BASE_CHORDS.BaseChord7dim.role);
     }
   });
 });

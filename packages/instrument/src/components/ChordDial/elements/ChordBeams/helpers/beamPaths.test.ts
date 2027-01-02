@@ -48,23 +48,16 @@ describe("conePath", () => {
 
 describe("shadowPoints", () => {
   const radii = (points: string): number[] =>
-    points
-      .split(" ")
-      .map((pair) => Math.hypot(...pair.split(",").map(Number)));
+    points.split(" ").map((pair) => Math.hypot(...pair.split(",").map(Number)));
 
   it("starts where the blocker's tangents touch it, not at its centre", () => {
     const [nearest] = radii(shadowPoints(slotAngle(0), 100, 40, 300));
 
-    expect(nearest).toBeCloseTo(
-      Math.sqrt(100 * 100 - 40 * 40),
-      1,
-    );
+    expect(nearest).toBeCloseTo(Math.sqrt(100 * 100 - 40 * 40), 1);
   });
 
   it("reaches out to the far edge it was given", () => {
-    const furthest = Math.max(
-      ...radii(shadowPoints(slotAngle(0), 100, 40, 300)),
-    );
+    const furthest = Math.max(...radii(shadowPoints(slotAngle(0), 100, 40, 300)));
 
     expect(furthest).toBeCloseTo(300, 0);
   });

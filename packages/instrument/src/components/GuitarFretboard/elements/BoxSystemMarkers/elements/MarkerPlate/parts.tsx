@@ -1,4 +1,5 @@
 import styled, { css } from "styled-components";
+
 import { guitarColor } from "#components/GuitarFretboard/colors";
 import { MARKER_PROPERTY } from "#components/GuitarFretboard/elements/BoxSystemMarkers/constants";
 

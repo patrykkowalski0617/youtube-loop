@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+
 import { BASE_CHORDS, GUITAR_SHAPES } from "#data";
+
 import { generateShapeGrid } from "./generateShapeGrid";
 
 const labelsFor = (
@@ -44,22 +46,22 @@ describe("generateShapeGrid interval labels", () => {
 
   it("labels the whole diminished arpeggio by chord degree", () => {
     const labels = labelsFor("BaseChord7dim", "dim7");
-    expect([
-      labels.get("B"),
-      labels.get("D"),
-      labels.get("F"),
-      labels.get("G#"),
-    ]).toEqual(["1", "b3", "b5", "bb7"]);
+    expect([labels.get("B"), labels.get("D"), labels.get("F"), labels.get("G#")]).toEqual([
+      "1",
+      "b3",
+      "b5",
+      "bb7",
+    ]);
   });
 
   it("leaves the major seventh arpeggio unmarked", () => {
     const labels = labelsFor("BaseChord1", "M7");
-    expect([
-      labels.get("C"),
-      labels.get("E"),
-      labels.get("G"),
-      labels.get("B"),
-    ]).toEqual(["1", "3", "5", "7"]);
+    expect([labels.get("C"), labels.get("E"), labels.get("G"), labels.get("B")]).toEqual([
+      "1",
+      "3",
+      "5",
+      "7",
+    ]);
   });
 
   it("labels the lydian tritone #11, not T", () => {

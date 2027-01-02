@@ -1,7 +1,6 @@
-import { useLayoutEffect, type RefObject } from "react";
+import { type RefObject, useLayoutEffect } from "react";
 
 import { markToneColor, PLAYED_TONE_PROPERTY, PLAYING_MARK_ATTRIBUTE } from "#components/ui";
-
 import { type FretboardController } from "../helpers/createFretboardController";
 import type { NoteBufferPayload, NoteTone } from "../types";
 
@@ -15,8 +14,7 @@ const wearTheMark = (cell: Element, tone: NoteTone | null): void => {
 
 const dropTheMark = (cell: Element): void => {
   cell.removeAttribute(PLAYING_MARK_ATTRIBUTE);
-  if (cell instanceof HTMLElement)
-    cell.style.removeProperty(PLAYED_TONE_PROPERTY);
+  if (cell instanceof HTMLElement) cell.style.removeProperty(PLAYED_TONE_PROPERTY);
 };
 
 export const usePlayingNoteHighlight = (
@@ -29,9 +27,7 @@ export const usePlayingNoteHighlight = (
     let currentTone: NoteTone | null = null;
 
     const cellsAt = (key: string): Element[] =>
-      Array.from(
-        rootRef.current?.querySelectorAll(`[data-note-cell="${key}"]`) ?? [],
-      );
+      Array.from(rootRef.current?.querySelectorAll(`[data-note-cell="${key}"]`) ?? []);
 
     const write = (nextCell: string | null, nextTone: NoteTone | null) => {
       if (nextCell === currentCell && nextTone === currentTone) return;

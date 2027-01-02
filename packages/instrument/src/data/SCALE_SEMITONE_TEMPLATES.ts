@@ -1,27 +1,14 @@
-import {
-  _1,
-  _4,
-  _5,
-  _m2,
-  _M2,
-  _m3,
-  _M3,
-  _m6,
-  _M6,
-  _m7,
-  _M7,
-  _T,
-} from "./INTERVAL_SEMITONES";
+import { _1, _4, _5, _M2, _m2, _M3, _m3, _M6, _m6, _M7, _m7, _T } from "./INTERVAL_SEMITONES";
 import { maskAtDegree, type ScaleMaskDataKey } from "./SCALE_MASKS";
 
-export type ScaleMode = {
+export interface ScaleMode {
   mask: ScaleMaskDataKey;
   keyDegree: number;
   perfectConsonances: number[];
   guideTones: number[];
   color: number[];
   avoidNotes: number[];
-};
+}
 
 export type SemitoneScale = ScaleMode & {
   template: number[];
@@ -117,5 +104,4 @@ export const SCALE_SEMITONE_TEMPLATES = Object.fromEntries(
   ]),
 ) as { [K in keyof typeof SCALE_MODES]: SemitoneScale };
 
-export type ScaleSemitoneTemplateDataKey =
-  keyof typeof SCALE_SEMITONE_TEMPLATES;
+export type ScaleSemitoneTemplateDataKey = keyof typeof SCALE_SEMITONE_TEMPLATES;

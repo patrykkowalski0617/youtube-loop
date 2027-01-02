@@ -1,10 +1,7 @@
 import { useEffect } from "react";
 
 const applyDevicePixel = (): void => {
-  document.documentElement.style.setProperty(
-    "--device-px",
-    `${1 / window.devicePixelRatio}px`,
-  );
+  document.documentElement.style.setProperty("--device-px", `${1 / window.devicePixelRatio}px`);
 };
 
 export const useDevicePixelGrid = (): void => {
@@ -14,16 +11,14 @@ export const useDevicePixelGrid = (): void => {
     const watch = (): void => {
       controller?.abort();
       controller = new AbortController();
-      window
-        .matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
-        .addEventListener(
-          "change",
-          () => {
-            applyDevicePixel();
-            watch();
-          },
-          { signal: controller.signal },
-        );
+      window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener(
+        "change",
+        () => {
+          applyDevicePixel();
+          watch();
+        },
+        { signal: controller.signal },
+      );
     };
 
     applyDevicePixel();

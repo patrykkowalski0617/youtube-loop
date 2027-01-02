@@ -4,6 +4,7 @@ import type {
   SharpNoteName,
   UnifiedMusicKeysDataKey,
 } from "#data";
+
 import { calculateMatrixData } from "./calculateMatrixData";
 import { itemAt } from "./itemAt";
 import { getNoteRole } from "./noteRole";
@@ -30,16 +31,13 @@ export const resolveTargetNoteEligibility = (
     semitoneOffsetFromMajorRoot,
   );
 
-  const position = data.chordNoteIndices.findIndex(
-    (i) => data.sharpNoteNames[i] === sharpNoteName,
-  );
+  const position = data.chordNoteIndices.findIndex((i) => data.sharpNoteNames[i] === sharpNoteName);
   if (position === -1) {
     return { position: null, isEligible: false, reason: "notInChord" };
   }
 
   const semitoneFromRoot = itemAt(data.chordNoteIndices, position) % 12;
-  const isAvoidNote =
-    getNoteRole(baseChordDataKey, semitoneFromRoot) === "warn";
+  const isAvoidNote = getNoteRole(baseChordDataKey, semitoneFromRoot) === "warn";
 
   return {
     position,

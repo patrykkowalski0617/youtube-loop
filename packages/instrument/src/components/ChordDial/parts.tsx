@@ -1,11 +1,8 @@
 import styled from "styled-components";
+
 import { color, elevation, packageRoot, space } from "#components/ui";
 
-import {
-  DIAL_PROPERTY,
-  DIAL_VIEWPORT_SHARE,
-  GROOVE_WIDTH,
-} from "./constants";
+import { DIAL_PROPERTY, DIAL_VIEWPORT_SHARE, GROOVE_WIDTH } from "./constants";
 import { DIAL_MAX_SIZE } from "./footprint";
 import { DIAL_SIZE_VAR } from "./geometry";
 import { centred, dialSettlesIn, disc, plateMaterial } from "./mixins";
@@ -61,8 +58,7 @@ export const Groove = styled.div<{ $diameter: number }>`
   ${centred}
   ${disc}
   pointer-events: none;
-  box-shadow: inset 1px 1px 1px
-    color-mix(in oklab, ${color.void} 55%, transparent);
+  box-shadow: inset 1px 1px 1px color-mix(in oklab, ${color.void} 55%, transparent);
 
   &::before {
     content: "";

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+
 import { getChordStack, itemAt, mod12 } from "#utils";
+
 import { BASE_CHORDS, type BaseChordDataKey } from "./BASE_CHORDS";
 import { GUITAR_SHAPES, type GuitarShapeDataKey } from "./GUITAR_SHAPES";
 import { SCALE_SEMITONE_TEMPLATES } from "./SCALE_SEMITONE_TEMPLATES";
@@ -28,9 +30,7 @@ const shapePitchClasses = (
   chord: BaseChordDataKey,
   shapeOffset: number,
 ): number[] => {
-  const root = mod12(
-    shapeOffset - BASE_CHORDS[chord].semitoneOffsetFromMajorRoot,
-  );
+  const root = mod12(shapeOffset - BASE_CHORDS[chord].semitoneOffsetFromMajorRoot);
   return GUITAR_SHAPES[shape].intervals
     .map((interval) => mod12(interval + root))
     .sort((a, b) => a - b);
@@ -38,9 +38,7 @@ const shapePitchClasses = (
 
 describe("BASE_CHORDS", () => {
   it.each(chordKeys)("%s names a scale that exists", (chord) => {
-    expect(
-      SCALE_SEMITONE_TEMPLATES[BASE_CHORDS[chord].baseScaleDataKey],
-    ).toBeDefined();
+    expect(SCALE_SEMITONE_TEMPLATES[BASE_CHORDS[chord].baseScaleDataKey]).toBeDefined();
   });
 
   it.each(chordKeys)("%s builds a four note chord from its scale", (chord) => {
@@ -66,9 +64,7 @@ describe("BASE_CHORDS", () => {
 
     it("stack four notes a minor third apart", () => {
       const tetrad = tetradOf("BaseChord7dim");
-      expect(tetrad.slice(1).map((note, i) => note - itemAt(tetrad, i))).toEqual([
-        3, 3, 3,
-      ]);
+      expect(tetrad.slice(1).map((note, i) => note - itemAt(tetrad, i))).toEqual([3, 3, 3]);
     });
 
     it("leave the minor seventh out of the chord entirely", () => {

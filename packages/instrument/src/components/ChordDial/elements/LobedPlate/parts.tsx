@@ -1,7 +1,8 @@
 import styled, { css } from "styled-components";
-import { color } from "#components/ui";
+
 import { PLATE_PROPERTY } from "#components/ChordDial/constants";
 import { plateMaterial } from "#components/ChordDial/mixins";
+import { color } from "#components/ui";
 
 const overDial = css`
   position: absolute;
@@ -23,10 +24,7 @@ export const Outline = styled.svg`
 
 export const OutlinePath = styled.polygon`
   fill: none;
-  stroke: var(
-    ${PLATE_PROPERTY.outline},
-    color-mix(in oklab, ${color.fg} 26%, transparent)
-  );
+  stroke: var(${PLATE_PROPERTY.outline}, color-mix(in oklab, ${color.fg} 26%, transparent));
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
 `;

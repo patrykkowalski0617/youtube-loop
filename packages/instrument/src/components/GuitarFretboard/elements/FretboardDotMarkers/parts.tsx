@@ -1,4 +1,5 @@
 import styled, { css } from "styled-components";
+
 import { guitarColor } from "../../colors";
 import { fretboardRPadding } from "../../parts";
 
@@ -29,11 +30,7 @@ export const Marker = styled.div<{
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background-color: color-mix(
-      in oklab,
-      ${guitarColor.dot.mid} 50%,
-      ${guitarColor.instrument}
-    );
+    background-color: color-mix(in oklab, ${guitarColor.dot.mid} 50%, ${guitarColor.instrument});
     box-shadow:
       0 0 3px 0 ${guitarColor.shared.background} inset,
       0 0 1px 0 ${guitarColor.shared.background} inset;

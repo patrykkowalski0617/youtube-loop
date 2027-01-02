@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { color, dimTone, runToneColor } from "./tokens";
 
 describe("dimTone", () => {

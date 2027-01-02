@@ -12,9 +12,11 @@ describe("combinePaint", () => {
   it("splits a live start with the buffer's tone and keeps its arrow", () => {
     const arrow = { tone: "target" as const, up: true };
 
-    expect(
-      combinePaint({ tone: "start", arrow }, { tone: "target" }),
-    ).toEqual({ tone: "start", second: "target", arrow });
+    expect(combinePaint({ tone: "start", arrow }, { tone: "target" })).toEqual({
+      tone: "start",
+      second: "target",
+      arrow,
+    });
   });
 
   it("puts the buffer's target over a live run tone", () => {

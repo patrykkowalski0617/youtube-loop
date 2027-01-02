@@ -1,9 +1,5 @@
-import {
-  FRETBOARD_WIDTH,
-  numberOfFrets,
-} from "#components/GuitarFretboard/constants";
+import { FRETBOARD_WIDTH, numberOfFrets } from "#components/GuitarFretboard/constants";
 import { fretboardRPadding } from "#components/GuitarFretboard/parts";
-
 import {
   PLATE_FILLET,
   PLATE_HEIGHT,
@@ -12,9 +8,9 @@ import {
   STRIP_HEIGHT,
   STRIP_PADDING_LEFT,
 } from "../../constants";
-import * as S from "./parts";
 
 import { getEndRimPaths, getPlatePath } from "./helpers";
+import * as S from "./parts";
 
 const WIDTH = parseFloat(FRETBOARD_WIDTH);
 const LEFT = parseFloat(STRIP_PADDING_LEFT);
@@ -52,7 +48,8 @@ export function MarkerPlate({ puckSlots, ends, handles }: MarkerPlateProps) {
       to: LEFT + CELL * (ends[1] + 1),
     };
   const reachPath =
-    reach && getPlatePath({
+    reach &&
+    getPlatePath({
       ...SHAPE,
       ...reach,
       left: LEFT,
@@ -77,28 +74,17 @@ export function MarkerPlate({ puckSlots, ends, handles }: MarkerPlateProps) {
       </S.Edge>
       {reach && (
         <>
-          <S.Glass
-            aria-hidden
-            data-plate-reach=""
-            style={{ clipPath: `path("${reachPath}")` }}
-          />
-          <S.Edge
-            aria-hidden
-            data-plate-reach=""
-            width={WIDTH}
-            height={STRIP_HEIGHT}
-          >
+          <S.Glass aria-hidden data-plate-reach="" style={{ clipPath: `path("${reachPath}")` }} />
+          <S.Edge aria-hidden data-plate-reach="" width={WIDTH} height={STRIP_HEIGHT}>
             <S.EdgeLine d={reachPath} />
             {getEndRimPaths({
               ...SHAPE,
               left: reach.from,
               right: reach.to,
               inset: RIM_INSET,
-            }).map(
-              (rim) => (
-                <S.EndRim key={rim} d={rim} />
-              ),
-            )}
+            }).map((rim) => (
+              <S.EndRim key={rim} d={rim} />
+            ))}
           </S.Edge>
         </>
       )}

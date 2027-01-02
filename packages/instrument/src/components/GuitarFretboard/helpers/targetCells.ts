@@ -1,11 +1,7 @@
 import type { SegmentRange } from "#types";
-import {
-  createTargetPainter,
-  DEFAULT_TARGET_NOTE_INDICES,
-  type TargetChoice,
-} from "#utils";
-
+import { createTargetPainter, DEFAULT_TARGET_NOTE_INDICES, type TargetChoice } from "#utils";
 import type { CellPaint, Paint } from "../types";
+
 import { type BrickGridInput, computeBrickGrid } from "./computeBrickGrid";
 
 export const getTargetPaint = (

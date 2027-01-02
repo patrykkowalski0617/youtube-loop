@@ -34,10 +34,7 @@ const getModeTonic = (shift: number, mode: DiatonicMode) =>
 const getKeyShift = (key: UnifiedMusicKeysDataKey | null): number =>
   key === null ? 0 : Math.max(0, UNIFIED_KEYS_ORDERED.indexOf(key));
 
-function resolveBaseChordKey(
-  baseChordKey: BaseChordDataKey,
-  mode: DiatonicMode,
-): BaseChordDataKey {
+function resolveBaseChordKey(baseChordKey: BaseChordDataKey, mode: DiatonicMode): BaseChordDataKey {
   if (mode !== "aeolian") return baseChordKey;
   if (baseChordKey === "BaseChord3") return "BaseChord3Ph";
   if (baseChordKey === "BaseChord3Ph") return "BaseChord3";
@@ -61,9 +58,7 @@ const findLitChord = (
   );
   if (chordKey === musicKey) return { slot, baseChordKey };
 
-  const equivalent = (
-    Object.keys(BASE_CHORDS) as BaseChordDataKey[]
-  ).find(
+  const equivalent = (Object.keys(BASE_CHORDS) as BaseChordDataKey[]).find(
     (key) =>
       BASE_CHORDS[key].semitoneOffsetFromMajorRoot === slot &&
       BASE_CHORDS[key].modeExtendedName === chord.modeExtendedName,

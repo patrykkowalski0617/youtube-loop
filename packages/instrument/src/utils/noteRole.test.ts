@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  BASE_CHORDS,
-  SCALE_SEMITONE_TEMPLATES,
-  type BaseChordDataKey,
-} from "#data";
+import { BASE_CHORDS, type BaseChordDataKey, SCALE_SEMITONE_TEMPLATES } from "#data";
+
 import { getNoteRole } from "./noteRole";
 
 const CHORDS = Object.keys(BASE_CHORDS) as BaseChordDataKey[];
@@ -53,9 +50,7 @@ describe("getNoteRole", () => {
   });
 
   it("calls the root a perfect consonance for every chord", () => {
-    const wrong = CHORDS.filter(
-      (chord) => getNoteRole(chord, 0) !== "perfectConsonance",
-    );
+    const wrong = CHORDS.filter((chord) => getNoteRole(chord, 0) !== "perfectConsonance");
 
     expect(wrong).toEqual([]);
   });
@@ -67,9 +62,7 @@ describe("getNoteRole", () => {
   });
 
   it("gives every chord at least one guide tone", () => {
-    const toneless = CHORDS.filter(
-      (chord) => !rolesOf(chord).includes("guideTone"),
-    );
+    const toneless = CHORDS.filter((chord) => !rolesOf(chord).includes("guideTone"));
 
     expect(toneless).toEqual([]);
   });
@@ -77,18 +70,12 @@ describe("getNoteRole", () => {
   it("gives every semitone of every chord a role", () => {
     const roles = new Set(CHORDS.flatMap(rolesOf));
 
-    expect([...roles].sort()).toEqual([
-      "color",
-      "guideTone",
-      "perfectConsonance",
-      "warn",
-    ]);
+    expect([...roles].sort()).toEqual(["color", "guideTone", "perfectConsonance", "warn"]);
   });
 
   it("sorts every note into one role only, so the lookup order cannot matter", () => {
     const doubled = CHORDS.flatMap((chord) => {
-      const template =
-        SCALE_SEMITONE_TEMPLATES[BASE_CHORDS[chord].baseScaleDataKey];
+      const template = SCALE_SEMITONE_TEMPLATES[BASE_CHORDS[chord].baseScaleDataKey];
       const sets = [
         template.perfectConsonances,
         template.guideTones,
@@ -97,8 +84,7 @@ describe("getNoteRole", () => {
       ];
 
       return SEMITONES.filter(
-        (semitone) =>
-          sets.filter((set) => set.includes(semitone)).length > 1,
+        (semitone) => sets.filter((set) => set.includes(semitone)).length > 1,
       ).map((semitone) => ({ chord, semitone }));
     });
 

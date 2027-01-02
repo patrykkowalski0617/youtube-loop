@@ -13,10 +13,9 @@ import {
   WIDE_BEAM_OPACITY,
   WIDE_SPREAD_DEGREES,
 } from "../constants";
-import * as S from "../parts";
-
 import { conePath, lampState, lampVars, toRadians, warmCore } from "../helpers";
 import type { ChordLamp } from "../hooks";
+import * as S from "../parts";
 
 interface BeamConesProps {
   lamps: ChordLamp[];

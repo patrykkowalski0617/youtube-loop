@@ -1,18 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
 import { renderHook } from "@testing-library/react";
 
+import { MIN_FRET_RANGE_SPAN, numberOfFrets } from "#components/GuitarFretboard/constants";
 import type { useSegmentRangeDrag as segmentRangeDrag } from "#components/ui";
-
-import {
-  MIN_FRET_RANGE_SPAN,
-  numberOfFrets,
-} from "#components/GuitarFretboard/constants";
 import { fretboardEventSpies } from "#test/fretboardEventSpies";
 import {
   FretboardHarness,
   resetFretboardHarness,
   useFretboardHarness,
 } from "#test/fretboardHarness";
+
 import { useFretRangeMarkerDrag } from "./useFretRangeMarkerDrag";
 
 type SegmentDragParams = Parameters<typeof segmentRangeDrag>[0];

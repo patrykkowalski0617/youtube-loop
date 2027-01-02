@@ -1,5 +1,7 @@
-import { type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
+
+import { type ReactNode } from "react";
+
 import { fireEvent, render, screen } from "@testing-library/react";
 
 import {
@@ -32,9 +34,7 @@ function Board({
   });
   return (
     <FretboardRangeContext.Provider value={rangeView}>
-      <FretboardEventsContext.Provider value={events}>
-        {children}
-      </FretboardEventsContext.Provider>
+      <FretboardEventsContext.Provider value={events}>{children}</FretboardEventsContext.Provider>
     </FretboardRangeContext.Provider>
   );
 }

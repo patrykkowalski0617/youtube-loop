@@ -1,10 +1,7 @@
-import { type CSSProperties } from "react";
-
 import { useChipTints, useChordDialView } from "../../hooks";
 
-import * as S from "./parts";
-
 import { CHIP_ORBIT, CHIP_ROLE_VAR } from "./constants";
+import * as S from "./parts";
 
 export function OuterRing() {
   const { chips, litSlot, chipRole } = useChordDialView();
@@ -22,12 +19,10 @@ export function OuterRing() {
             $rimmed={chipRole === "rim"}
             data-lit={lit ? "" : undefined}
             aria-current={lit ? "true" : undefined}
-            style={
-              {
-                "--point-index": slot,
-                [CHIP_ROLE_VAR]: tints[index],
-              } as CSSProperties
-            }
+            style={{
+              "--point-index": slot,
+              [CHIP_ROLE_VAR]: tints[index],
+            }}
           >
             <S.ChipLabel>{label}</S.ChipLabel>
           </S.Chip>

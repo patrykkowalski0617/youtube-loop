@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { type RefObject, useEffect } from "react";
 
 export const useHorizontalScroll = (ref: RefObject<HTMLDivElement | null>) => {
   useEffect(() => {
@@ -21,6 +21,8 @@ export const useHorizontalScroll = (ref: RefObject<HTMLDivElement | null>) => {
 
     el.addEventListener("wheel", onWheel, { passive: false });
 
-    return () => el.removeEventListener("wheel", onWheel);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+    };
   }, [ref]);
 };

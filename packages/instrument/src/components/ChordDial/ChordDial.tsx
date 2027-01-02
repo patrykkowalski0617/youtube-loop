@@ -2,11 +2,9 @@ import { useMemo } from "react";
 
 import { LanguageContext } from "#i18n";
 
-import { ChordDialViewContext } from "./hooks";
-
 import { DialFace } from "./elements/DialFace";
-
 import { readDial } from "./helpers";
+import { ChordDialViewContext } from "./hooks";
 import type { ChordDialProps } from "./types";
 
 export function ChordDial({
@@ -20,10 +18,7 @@ export function ChordDial({
   chipRole = "glow",
   onFaceGrab,
 }: ChordDialProps) {
-  const reading = useMemo(
-    () => readDial(musicKey, mode, chord),
-    [musicKey, mode, chord],
-  );
+  const reading = useMemo(() => readDial(musicKey, mode, chord), [musicKey, mode, chord]);
   const view = useMemo(
     () => ({
       ...reading,

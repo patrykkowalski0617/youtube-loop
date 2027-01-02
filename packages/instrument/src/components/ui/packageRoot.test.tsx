@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { render } from "@testing-library/react";
 import styled from "styled-components";
 
@@ -6,20 +7,14 @@ import { guitarColor as guitarPalette } from "#components/GuitarFretboard/colors
 import { itemAt } from "#utils";
 
 import * as tokens from "./tokens";
-import {
-  COLOR_PROPERTY,
-  markColor,
-  packageRoot,
-  PACKAGE_VARIABLES,
-} from "./tokens";
+import { COLOR_PROPERTY, markColor, PACKAGE_VARIABLES, packageRoot } from "./tokens";
 
 const HOST_OR_LOCAL = new Set(["--chord-a", "--chord-b", "--device-px"]);
 
 const readVariables = (value: unknown): string[] => {
   if (typeof value === "string")
     return [...value.matchAll(/(?<=var\()--[a-z0-9-]+/g)].map(([name]) => name);
-  if (value && typeof value === "object")
-    return Object.values(value).flatMap(readVariables);
+  if (value && typeof value === "object") return Object.values(value).flatMap(readVariables);
   return [];
 };
 
@@ -39,15 +34,15 @@ const rootClass = (): string => {
 const minified = (css: string) => css.replaceAll(", ", ",");
 
 const ruleOf = (className: string) =>
-  injectedCss().match(new RegExp(`\\.${className}\\{([^}]*)\\}`))?.[1] ?? "";
+  new RegExp(`\\.${className}\\{([^}]*)\\}`).exec(injectedCss())?.[1] ?? "";
 
 describe("packageRoot", () => {
   it("declares on its own root every variable the package draws with", () => {
     const rule = ruleOf(rootClass());
 
-    Object.keys(PACKAGE_VARIABLES).forEach((name) =>
-      expect(rule).toContain(`${name}:`),
-    );
+    Object.keys(PACKAGE_VARIABLES).forEach((name) => {
+      expect(rule).toContain(`${name}:`);
+    });
   });
 
   it("declares every variable its tokens read, save the ones the host or a part sets", () => {
@@ -56,7 +51,9 @@ describe("packageRoot", () => {
     [...read]
       .filter((name) => !HOST_OR_LOCAL.has(name))
       .filter((name) => !/^--(fretboard|instrument-color)-/.test(name))
-      .forEach((name) => expect(PACKAGE_VARIABLES, name).toHaveProperty([name]));
+      .forEach((name) => {
+        expect(PACKAGE_VARIABLES, name).toHaveProperty([name]);
+      });
   });
 
   it("names the font it expects instead of inheriting the page's", () => {
@@ -70,19 +67,17 @@ describe("packageRoot", () => {
     );
 
     expect(Object.values(COLOR_PROPERTY)).toHaveLength(semantic.length);
-    semantic.forEach((name) =>
+    semantic.forEach((name) => {
       expect(minified(rule)).toContain(
-        minified(
-          `${name}:var(--instrument-color-${name.slice(2)},${PACKAGE_VARIABLES[name]})`,
-        ),
-      ),
-    );
+        minified(`${name}:var(--instrument-color-${name.slice(2)},${PACKAGE_VARIABLES[name]})`),
+      );
+    });
   });
 
   it("names its colour properties clear of the neck's palette", () => {
-    Object.values(COLOR_PROPERTY).forEach((property) =>
-      expect(property).toMatch(/^--instrument-color-/),
-    );
+    Object.values(COLOR_PROPERTY).forEach((property) => {
+      expect(property).toMatch(/^--instrument-color-/);
+    });
     expect(Object.keys(guitarPalette)).not.toContain("color");
   });
 

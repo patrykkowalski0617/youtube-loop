@@ -1,8 +1,7 @@
+import { GROOVE_DIAMETERS } from "../geometry";
+import { useChordDialView, useDialEntrance, useFaceGrab } from "../hooks";
 import * as S from "../parts";
 
-import { useChordDialView, useDialEntrance, useFaceGrab } from "../hooks";
-
-import { GROOVE_DIAMETERS } from "../geometry";
 import { ChordBeams } from "./ChordBeams";
 import { Hub } from "./Hub";
 import { InnerRing } from "./InnerRing";
@@ -27,9 +26,7 @@ export function DialFace() {
         {lobed ? (
           <LobedPlate />
         ) : (
-          GROOVE_DIAMETERS.map((diameter) => (
-            <S.Groove key={diameter} $diameter={diameter} />
-          ))
+          GROOVE_DIAMETERS.map((diameter) => <S.Groove key={diameter} $diameter={diameter} />)
         )}
         {chipRole === "glow" && <ChordBeams />}
         <InnerRing />

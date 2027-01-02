@@ -8,14 +8,10 @@ import {
   getNotes,
   resolveShapeSelection,
 } from "#utils";
-
 import type { PianoKeyModel, PianoProps } from "../types";
 
 type PianoKeysParams = Required<
-  Pick<
-    PianoProps,
-    "state" | "firstNoteId" | "numberOfKeys" | "showIntervals" | "showCandidates"
-  >
+  Pick<PianoProps, "state" | "firstNoteId" | "numberOfKeys" | "showIntervals" | "showCandidates">
 > &
   Pick<PianoProps, "targetNoteIndices" | "targetState">;
 
@@ -62,19 +58,13 @@ export const getPianoKeys = ({
     firstOctave: Number(firstOctave),
     length: numberOfKeys,
   }).map((note) => {
-    const pitchClass = NOTES_SHARP.indexOf(
-      note.sharpNoteName as (typeof NOTES_SHARP)[number],
-    );
+    const pitchClass = NOTES_SHARP.indexOf(note.sharpNoteName);
     const found = classify?.(pitchClass);
 
     const isShapeNote = found?.isShapeNote ?? false;
     const isKeyNote = found?.isInKeyTonality ?? false;
-    const noteName = musicKey
-      ? getEnharmonicNoteName(note, musicKey)
-      : note.sharpNoteName;
-    const interval = isShapeNote
-      ? found?.intervalName
-      : found?.keyIntervalName;
+    const noteName = musicKey ? getEnharmonicNoteName(note, musicKey) : note.sharpNoteName;
+    const interval = isShapeNote ? found?.intervalName : found?.keyIntervalName;
 
     const paint = paintOf({
       sharpNoteName: note.sharpNoteName,
@@ -89,14 +79,11 @@ export const getPianoKeys = ({
       pitchClass,
       isWhite: !note.isEnharmonic,
       isChordNote: chordPitchClasses.has(pitchClass),
-      label: isLabelled
-        ? ((showIntervals ? interval : null) ?? noteName)
-        : null,
+      label: isLabelled ? ((showIntervals ? interval : null) ?? noteName) : null,
       isShapeNote,
       isKeyNote,
       isAvoidNote: found?.isAvoidNote ?? false,
-      isCandidate:
-        !isShapeNote && !isKeyNote && (found?.isAvailableShapeNote ?? false),
+      isCandidate: !isShapeNote && !isKeyNote && (found?.isAvailableShapeNote ?? false),
       paint,
       noteName,
     };

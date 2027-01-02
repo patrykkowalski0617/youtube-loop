@@ -1,8 +1,4 @@
-import {
-  type BaseChord,
-  type GuitarShape,
-  SCALE_SEMITONE_TEMPLATES,
-} from "#data";
+import { type BaseChord, type GuitarShape, SCALE_SEMITONE_TEMPLATES } from "#data";
 
 import { getIntervalNames } from "./getIntervalNames";
 import { mod12 } from "./mod12";
@@ -33,19 +29,13 @@ export const createNoteClassifier = ({
   customShapePitchClasses,
   availableShapePitchClasses,
 }: NoteClassifierParams): ((pitchClass: number) => NoteClassification) => {
-  const customPitchClassSet = customShapePitchClasses
-    ? new Set(customShapePitchClasses)
-    : null;
+  const customPitchClassSet = customShapePitchClasses ? new Set(customShapePitchClasses) : null;
 
   const tonalitySet = new Set(
-    SCALE_SEMITONE_TEMPLATES.ionianScale.template.map(
-      (i) => (keyOffset + i) % 12,
-    ),
+    SCALE_SEMITONE_TEMPLATES.ionianScale.template.map((i) => (keyOffset + i) % 12),
   );
 
-  const baseDiff = mod12(
-    semitoneOffsetFromMajorRoot - baseChord.semitoneOffsetFromMajorRoot,
-  );
+  const baseDiff = mod12(semitoneOffsetFromMajorRoot - baseChord.semitoneOffsetFromMajorRoot);
 
   const shapeTemplate = new Set(guitarShape.intervals.map((v) => mod12(v)));
 
@@ -54,9 +44,7 @@ export const createNoteClassifier = ({
   const intervalNames = getIntervalNames(scale.template);
 
   return (pitchClass) => {
-    const intervalIndex = mod12(
-      pitchClass - semitoneOffsetFromMajorRoot - keyOffset,
-    );
+    const intervalIndex = mod12(pitchClass - semitoneOffsetFromMajorRoot - keyOffset);
     const isShapeNote = customPitchClassSet
       ? customPitchClassSet.has(pitchClass)
       : shapeTemplate.has(intervalIndex);
@@ -66,13 +54,11 @@ export const createNoteClassifier = ({
 
     return {
       isShapeNote,
-      isAvoidNote:
-        (isShapeNote || isInKeyTonality) && avoidNoteSet.has(fromBaseChord),
+      isAvoidNote: (isShapeNote || isInKeyTonality) && avoidNoteSet.has(fromBaseChord),
       intervalName: isShapeNote ? intervalName : null,
       keyIntervalName: isInKeyTonality ? intervalName : null,
       isInKeyTonality,
-      isAvailableShapeNote:
-        availableShapePitchClasses?.has(pitchClass) ?? false,
+      isAvailableShapeNote: availableShapePitchClasses?.has(pitchClass) ?? false,
     };
   };
 };

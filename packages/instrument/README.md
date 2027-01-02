@@ -16,13 +16,13 @@ cannot say.
 
 Import only from these. Anything deeper is internal.
 
-| Entry | What it holds |
-|---|---|
-| `@patryk/instrument/fretboard` | `GuitarFretboard`, `createFretboardController` and the functions over its cells |
-| `@patryk/instrument/piano` | `Piano` |
-| `@patryk/instrument/dial` | `ChordDial` |
+| Entry                              | What it holds                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- |
+| `@patryk/instrument/fretboard`     | `GuitarFretboard`, `createFretboardController` and the functions over its cells          |
+| `@patryk/instrument/piano`         | `Piano`                                                                                  |
+| `@patryk/instrument/dial`          | `ChordDial`                                                                              |
 | `@patryk/instrument/dialFootprint` | `DIAL_MAX_SIZE` alone, so a layout can reserve the dial's space without loading the dial |
-| `@patryk/instrument/theory` | the music knowledge base and the functions over it |
+| `@patryk/instrument/theory`        | the music knowledge base and the functions over it                                       |
 
 Inside the package, modules reach each other through the subpath imports
 (`#data`, `#utils`, `#components/...`) declared in its `package.json`.
@@ -45,10 +45,10 @@ exception, it may be a fresh object every render.
 ```ts
 interface FretboardShapeState {
   unifiedMusicKeysDataKey: UnifiedMusicKeysDataKey | null; // the key: "C" … "B"
-  baseChordDataKey: BaseChordDataKey | null;               // the chord function: "BaseChord1" …
-  guitarShapeDataKey: GuitarShapeDataKey | null;           // the shape: "M7", "minor_pent", "dorian" …
-  semitoneOffsetFromMajorRoot: number | null;              // where the shape is rooted, in semitones from the key's major root
-  customShapePitchClasses?: number[] | null;               // a hand-made shape instead of a catalogue one
+  baseChordDataKey: BaseChordDataKey | null; // the chord function: "BaseChord1" …
+  guitarShapeDataKey: GuitarShapeDataKey | null; // the shape: "M7", "minor_pent", "dorian" …
+  semitoneOffsetFromMajorRoot: number | null; // where the shape is rooted, in semitones from the key's major root
+  customShapePitchClasses?: number[] | null; // a hand-made shape instead of a catalogue one
 }
 ```
 
@@ -57,8 +57,8 @@ the neck shows no shape.
 
 - **Keys.** `UnifiedMusicKeysDataKey` is one of `C Db D Eb E F G Ab A Bb B`.
 - **Chords.** `BaseChordDataKey` is one of `BaseChord1 BaseChord1_7 BaseChord2
-  BaseChord3 BaseChord3Ph BaseChord4 BaseChord4_7 BaseChord5 BaseChord6
-  BaseChord6_M7 BaseChord7 BaseChord7dim`. These are the chord's function in
+BaseChord3 BaseChord3Ph BaseChord4 BaseChord4_7 BaseChord5 BaseChord6
+BaseChord6_M7 BaseChord7 BaseChord7dim`. These are the chord's function in
   the key (I, ii, iii, …), not its letter name.
 - **Shapes.** `GuitarShapeDataKey` comes from `GUITAR_SHAPES`. It covers
   arpeggios (`M7`, `m7`, `dominant`, `m7b5`, `dim7`, …), pentatonics
@@ -83,11 +83,11 @@ covers frets 3–7. The smallest useful window is four frets
 
 The board takes the window as one, two or three values:
 
-| Prop | Meaning |
-|---|---|
-| `range` | what was asked for: the user's drag, a scroll, a key change |
-| `shownRange` | what the neck shows, if the project corrected `range` |
-| `playedRange` | what an exercise plays, if that differs again |
+| Prop          | Meaning                                                     |
+| ------------- | ----------------------------------------------------------- |
+| `range`       | what was asked for: the user's drag, a scroll, a key change |
+| `shownRange`  | what the neck shows, if the project corrected `range`       |
+| `playedRange` | what an exercise plays, if that differs again               |
 
 A project with no correction of its own passes `range` alone. The other two
 exist for projects that widen or narrow the window themselves.
@@ -111,26 +111,26 @@ The other range props:
 
 ### View
 
-| Prop | Effect |
-|---|---|
-| `visibleStrings` | indices of the strings in play, `0` being the high E and `5` the low E. Strings outside the list are drawn as out of play; the user can drag across the strings to change it (`onVisibleStringsChange`) |
-| `showIntervals` | label notes with their interval (`1`, `3`, `b7` …) instead of their note name |
-| `isPlaying` | playback is running: the neck keeps the shape it had and the editing gestures are off |
-| `editable` | `false` hides candidates, border cells and the repeated-note warning, for a board the user only reads |
-| `shapeHidden` | hide the shape notes; marks stay. For blind exercises |
-| `fingeringVariant` | `null` shows every fingering in the window; a number hides the alternate fingerings except that one |
-| `noteEditing` | the cells' gestures fire and the cursor shows it. See `onNoteToggle` / `onTargetToggle` |
+| Prop               | Effect                                                                                                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `visibleStrings`   | indices of the strings in play, `0` being the high E and `5` the low E. Strings outside the list are drawn as out of play; the user can drag across the strings to change it (`onVisibleStringsChange`) |
+| `showIntervals`    | label notes with their interval (`1`, `3`, `b7` …) instead of their note name                                                                                                                           |
+| `isPlaying`        | playback is running: the neck keeps the shape it had and the editing gestures are off                                                                                                                   |
+| `editable`         | `false` hides candidates, border cells and the repeated-note warning, for a board the user only reads                                                                                                   |
+| `shapeHidden`      | hide the shape notes; marks stay. For blind exercises                                                                                                                                                   |
+| `fingeringVariant` | `null` shows every fingering in the window; a number hides the alternate fingerings except that one                                                                                                     |
+| `noteEditing`      | the cells' gestures fire and the cursor shows it. See `onNoteToggle` / `onTargetToggle`                                                                                                                 |
 
 ### Marks
 
 Everything an exercise or a player paints over the shape. Every field is
 optional.
 
-| Field | Type | |
-|---|---|---|
-| `paint` | `Paint` | the cells to frame in colour, see [Paint](#paint) |
-| `lockedNoteIds` | `readonly string[]` | notes held lit, as `NoteId`s (`"C#-3"`) |
-| `hoverNoteId` | `string \| null` | the note lit as hovered, usually fed back from `onNoteHover` |
+| Field           | Type                |                                                              |
+| --------------- | ------------------- | ------------------------------------------------------------ |
+| `paint`         | `Paint`             | the cells to frame in colour, see [Paint](#paint)            |
+| `lockedNoteIds` | `readonly string[]` | notes held lit, as `NoteId`s (`"C#-3"`)                      |
+| `hoverNoteId`   | `string \| null`    | the note lit as hovered, usually fed back from `onNoteHover` |
 
 `FretboardCoordinate` is `[string, fret]`.
 
@@ -143,7 +143,7 @@ does not decide what deserves a frame; the project does.
 ```ts
 interface CellPaint {
   tone: NoteTone;
-  second?: NoteTone;                       // splits the frame in two halves
+  second?: NoteTone; // splits the frame in two halves
   arrow?: { tone: NoteTone; up: boolean }; // drawn on a split frame only
 }
 ```
@@ -172,9 +172,9 @@ interface FretboardEvents {
 
 interface FretboardNote {
   coordinate: FretboardCoordinate;
-  noteId: string;               // "C#-3"
+  noteId: string; // "C#-3"
   sharpNoteName: SharpNoteName | null;
-  pitchClass: number | null;    // 0–11
+  pitchClass: number | null; // 0–11
 }
 ```
 
@@ -182,16 +182,16 @@ Every callback is optional. The board wraps the object once and always calls
 the latest one. Passing fresh arrow functions on every render costs nothing,
 and no effect re-subscribes.
 
-| Event | Fires when |
-|---|---|
-| `onRangeChange` | the window should move. `cause` says why: `"user"` for a marker drag or a scroll, `"fit"` when the board had to shrink the window to the screen. Pass the range back as `range` |
-| `onMaxSpanChange` | the number of frets that fit the screen changed (see `maxSpan`) |
-| `onVisibleStringsChange` | the user dragged across the strings |
-| `onNoteHover` | the pointer entered a note, or left (`null`) |
-| `onNotePress` | any press on a note |
-| `onNoteToggle` | with `noteEditing`: a single tap asks to switch the note on or off |
-| `onTargetToggle` | with `noteEditing`: a double tap or a hold asks to make the note a target, or stop |
-| `onPositionPress` | a navigator marker was pressed (see `positions`) |
+| Event                    | Fires when                                                                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onRangeChange`          | the window should move. `cause` says why: `"user"` for a marker drag or a scroll, `"fit"` when the board had to shrink the window to the screen. Pass the range back as `range` |
+| `onMaxSpanChange`        | the number of frets that fit the screen changed (see `maxSpan`)                                                                                                                 |
+| `onVisibleStringsChange` | the user dragged across the strings                                                                                                                                             |
+| `onNoteHover`            | the pointer entered a note, or left (`null`)                                                                                                                                    |
+| `onNotePress`            | any press on a note                                                                                                                                                             |
+| `onNoteToggle`           | with `noteEditing`: a single tap asks to switch the note on or off                                                                                                              |
+| `onTargetToggle`         | with `noteEditing`: a double tap or a hold asks to make the note a target, or stop                                                                                              |
+| `onPositionPress`        | a navigator marker was pressed (see `positions`)                                                                                                                                |
 
 A cell reports gestures, not edits. Whether a toggle changes anything is for
 the project to decide, then reflect in `state` or `marks`.
@@ -240,13 +240,13 @@ board's lifetime. It carries what changes too often to go through React:
 
 A keyboard that shows the same state as the fretboard, from the same data.
 
-| What | On the keys |
-|---|---|
-| the base chord | the neck's chord marker, behind the label |
-| a shape note | a solid label |
-| a note of the key outside the shape | a faint label, as on the neck |
-| an avoid note | either label tinted red |
-| a candidate (with `showCandidates`) | an empty outline |
+| What                                | On the keys                               |
+| ----------------------------------- | ----------------------------------------- |
+| the base chord                      | the neck's chord marker, behind the label |
+| a shape note                        | a solid label                             |
+| a note of the key outside the shape | a faint label, as on the neck             |
+| an avoid note                       | either label tinted red                   |
+| a candidate (with `showCandidates`) | an empty outline                          |
 
 Every octave is marked alike. The chord markers need only the key and the chord;
 the labels need all four keys of the state.
@@ -271,16 +271,16 @@ Data keys never change with the language.
 Every value a page may set is a custom property. The names are constants, next
 to what reads them:
 
-| What | Where |
-|---|---|
-| colours by role | `COLOR_PROPERTY` in `components/ui/tokens.ts` |
-| the font | `--fretboard-font`, in the same file |
-| shadows cast on the page | `ELEVATION_PROPERTY`, in the same file; unset, an element casts none |
+| What                                   | Where                                                                                     |
+| -------------------------------------- | ----------------------------------------------------------------------------------------- |
+| colours by role                        | `COLOR_PROPERTY` in `components/ui/tokens.ts`                                             |
+| the font                               | `--fretboard-font`, in the same file                                                      |
+| shadows cast on the page               | `ELEVATION_PROPERTY`, in the same file; unset, an element casts none                      |
 | the dial's plate, ring, notes and size | `PLATE_PROPERTY`, `RING_PROPERTY`, `DIAL_PROPERTY` in `components/ChordDial/constants.ts` |
-| the position strip | `MARKER_PROPERTY` in `BoxSystemMarkers/constants.ts` |
-| the neck's arrival | `ENTRANCE_PROPERTY` in `components/GuitarFretboard/constants.ts` |
-| the neck's palette | `--fretboard-<group>-<key>`, one for each key of `guitarColor`; or the `theme` prop |
-| the piano | `components/Piano/constants.ts` |
+| the position strip                     | `MARKER_PROPERTY` in `BoxSystemMarkers/constants.ts`                                      |
+| the neck's arrival                     | `ENTRANCE_PROPERTY` in `components/GuitarFretboard/constants.ts`                          |
+| the neck's palette                     | `--fretboard-<group>-<key>`, one for each key of `guitarColor`; or the `theme` prop       |
+| the piano                              | `components/Piano/constants.ts`                                                           |
 
 - Set them on `:root` or on any element above the instrument. They reach into a
   shadow root.

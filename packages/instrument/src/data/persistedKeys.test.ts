@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { MODE_ORDER } from "#utils";
 
 import { BASE_CHORDS } from "./BASE_CHORDS";
@@ -7,20 +8,7 @@ import { GUITAR_SHAPES } from "./GUITAR_SHAPES";
 import { UNIFIED_MUSIC_KEYS } from "./UNIFIED_MUSIC_KEYS";
 
 const SAVED_KEYS = {
-  unifiedMusicKeysDataKey: [
-    "C",
-    "Db",
-    "D",
-    "Eb",
-    "E",
-    "F",
-    "F#",
-    "G",
-    "Ab",
-    "A",
-    "Bb",
-    "B",
-  ],
+  unifiedMusicKeysDataKey: ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"],
   baseChordDataKey: [
     "BaseChord1",
     "BaseChord1_7",
@@ -76,15 +64,7 @@ const SAVED_KEYS = {
     "halfWhole",
     "locrian",
   ],
-  diatonicMode: [
-    "ionian",
-    "dorian",
-    "phrygian",
-    "lydian",
-    "mixolydian",
-    "aeolian",
-    "locrian",
-  ],
+  diatonicMode: ["ionian", "dorian", "phrygian", "lydian", "mixolydian", "aeolian", "locrian"],
   boxName: ["C", "B", "A", "G", "F", "E", "D", "C#", "D#", "F#", "G#", "A#"],
 };
 
@@ -102,9 +82,7 @@ describe("keys that saved bricks, presets and progress refer to", () => {
   it.each(fields)(
     "keeps every %s that has ever been saved, so a rename cannot orphan old saves",
     (field) => {
-      const missing = SAVED_KEYS[field].filter(
-        (key) => !CURRENT_KEYS[field].includes(key),
-      );
+      const missing = SAVED_KEYS[field].filter((key) => !CURRENT_KEYS[field].includes(key));
       expect(
         missing,
         `${field} removed or renamed — saved data still refers to it. Keep the key and change only its displayed name.`,
@@ -115,13 +93,8 @@ describe("keys that saved bricks, presets and progress refer to", () => {
   it.each(fields)(
     "lists every %s here as soon as it exists, so a new key is frozen from its first save",
     (field) => {
-      const unlisted = CURRENT_KEYS[field].filter(
-        (key) => !SAVED_KEYS[field].includes(key),
-      );
-      expect(
-        unlisted,
-        `new ${field} — add it to SAVED_KEYS in this file.`,
-      ).toEqual([]);
+      const unlisted = CURRENT_KEYS[field].filter((key) => !SAVED_KEYS[field].includes(key));
+      expect(unlisted, `new ${field} — add it to SAVED_KEYS in this file.`).toEqual([]);
     },
   );
 });

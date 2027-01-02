@@ -1,18 +1,8 @@
 import { css, keyframes } from "styled-components";
 
-import {
-  color,
-  ease,
-  settleFrames,
-  stillWhenReducedMotion,
-} from "#components/ui";
+import { color, ease, settleFrames, stillWhenReducedMotion } from "#components/ui";
 
-import {
-  DEGREES_PER_POSITION,
-  ENTRANCE,
-  HUB_PRESS_SCALE,
-  PLATE_PROPERTY,
-} from "./constants";
+import { DEGREES_PER_POSITION, ENTRANCE, HUB_PRESS_SCALE, PLATE_PROPERTY } from "./constants";
 import { ofDial } from "./geometry";
 
 export interface OrbitProps {
@@ -59,8 +49,7 @@ export const orbit = css<OrbitProps>`
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%)
-    rotate(calc(var(--point-index) * ${DEGREES_PER_POSITION}deg))
+  transform: translate(-50%, -50%) rotate(calc(var(--point-index) * ${DEGREES_PER_POSITION}deg))
     translateY(calc(${({ $radius }) => ofDial($radius)} * -1))
     rotate(calc(var(--point-index) * ${-DEGREES_PER_POSITION}deg));
 `;
@@ -72,8 +61,8 @@ const duringEntrance = (rules: ReturnType<typeof css>) => css`
 `;
 
 export const dialSettlesIn = duringEntrance(css`
-  animation: ${settleFrames} ${ENTRANCE.stageDuration}ms ${ease.inOut}
-    ${ENTRANCE.dialStart}ms backwards;
+  animation: ${settleFrames} ${ENTRANCE.stageDuration}ms ${ease.inOut} ${ENTRANCE.dialStart}ms
+    backwards;
   ${stillWhenReducedMotion}
 `);
 
@@ -120,29 +109,16 @@ const warmUp = keyframes`
   }
 `;
 
-const turnsAt = (
-  frames: ReturnType<typeof keyframes>,
-  turn: number,
-  delay: number,
-) =>
+const turnsAt = (frames: ReturnType<typeof keyframes>, turn: number, delay: number) =>
   duringEntrance(css`
     --entrance-turn: ${turn}deg;
-    animation: ${frames} ${ENTRANCE.stageDuration}ms ${ease.inOut} ${delay}ms
-      backwards;
+    animation: ${frames} ${ENTRANCE.stageDuration}ms ${ease.inOut} ${delay}ms backwards;
     ${stillWhenReducedMotion}
   `);
 
-export const pointerTurnsIn = turnsAt(
-  turnIn,
-  -ENTRANCE.pointerTurn,
-  ENTRANCE.pointerStart,
-);
+export const pointerTurnsIn = turnsAt(turnIn, -ENTRANCE.pointerTurn, ENTRANCE.pointerStart);
 
-export const ringTurnsIn = turnsAt(
-  nudge,
-  ENTRANCE.ringTurn,
-  ENTRANCE.ringStart,
-);
+export const ringTurnsIn = turnsAt(nudge, ENTRANCE.ringTurn, ENTRANCE.ringStart);
 
 export const warmsUp = duringEntrance(css`
   animation: ${warmUp} ${ENTRANCE.stageDuration}ms ${ease.out}
@@ -163,7 +139,6 @@ const press = keyframes`
 `;
 
 export const hubPressesIn = duringEntrance(css`
-  animation: ${press} ${ENTRANCE.stageDuration}ms ${ease.inOut}
-    ${ENTRANCE.pointerStart}ms backwards;
+  animation: ${press} ${ENTRANCE.stageDuration}ms ${ease.inOut} ${ENTRANCE.pointerStart}ms backwards;
   ${stillWhenReducedMotion}
 `);

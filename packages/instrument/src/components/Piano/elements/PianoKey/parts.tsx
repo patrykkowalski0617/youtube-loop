@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 
-import { instrumentElBRadius, notePill } from "#components/ui";
+import { keyToneFill } from "#components/GuitarFretboard/colors";
 import {
   baseChordMarkerSurface,
   borderHalo,
@@ -9,8 +9,7 @@ import {
   keyTonalityHalo,
   stringMask,
 } from "#components/GuitarFretboard/mixins";
-import { keyToneFill } from "#components/GuitarFretboard/colors";
-
+import { instrumentElBRadius, notePill } from "#components/ui";
 import { pianoColor } from "../../colors";
 import {
   BLACK_KEY_HEIGHT,
@@ -23,6 +22,7 @@ import {
   MARKER_WIDTH,
   WHITE_KEY_WIDTH,
 } from "../../constants";
+
 import { blackKeyShift, keySurface } from "./mixins";
 
 const CANDIDATE_FRAME_ON_WHITE_STRENGTH = 0.6;
@@ -57,8 +57,7 @@ export const KeyWrapper = styled.div<KeyProps>`
         `}
 
   &:first-child ${Key} {
-    border-radius: ${BODY_RADIUS} 0 ${instrumentElBRadius}
-      ${instrumentElBRadius};
+    border-radius: ${BODY_RADIUS} 0 ${instrumentElBRadius} ${instrumentElBRadius};
 
     &::before,
     &::after {
@@ -67,8 +66,7 @@ export const KeyWrapper = styled.div<KeyProps>`
   }
 
   &:last-child ${Key} {
-    border-radius: 0 ${BODY_RADIUS} ${instrumentElBRadius}
-      ${instrumentElBRadius};
+    border-radius: 0 ${BODY_RADIUS} ${instrumentElBRadius} ${instrumentElBRadius};
   }
 `;
 
@@ -142,8 +140,7 @@ export const Chip = styled.div<{
   isolation: isolate;
   z-index: 40;
 
-  ${({ $isKeyNote, $isAvoidNote }) =>
-    $isKeyNote ? keyTonalityHalo(-1, $isAvoidNote) : ""}
+  ${({ $isKeyNote, $isAvoidNote }) => ($isKeyNote ? keyTonalityHalo(-1, $isAvoidNote) : "")}
 
   ${({ $isCandidate }) => ($isCandidate ? borderHalo(-1) : "")}
 
@@ -158,12 +155,14 @@ export const Chip = styled.div<{
       ? css`
           ${stringMask(-2)}
 
-          ${$isWhite &&
-          css`
-            &::before {
-              background: ${pianoColor.chipBacking};
-            }
-          `}
+          ${
+            $isWhite &&
+            css`
+              &::before {
+                background: ${pianoColor.chipBacking};
+              }
+            `
+          }
         `
       : ""}
 `;

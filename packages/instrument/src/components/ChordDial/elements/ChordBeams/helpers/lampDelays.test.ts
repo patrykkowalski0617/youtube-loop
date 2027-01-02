@@ -11,9 +11,7 @@ describe("lampDelays", () => {
     const delays = lampDelays(7, rollOf(0.5));
 
     expect(delays.filter((delay) => delay === 0)).toHaveLength(6);
-    expect(delays.filter((delay) => delay !== 0)).toEqual([
-      ENTRANCE.lampLateDelay,
-    ]);
+    expect(delays.filter((delay) => delay !== 0)).toEqual([ENTRANCE.lampLateDelay]);
   });
 
   it("picks the late lamp by the roll it is given", () => {

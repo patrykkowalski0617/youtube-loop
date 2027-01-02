@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
+
 import type React from "react";
 
-import { ignoreThrow } from "#utils";
 import type { SegmentRange } from "#types";
+import { ignoreThrow } from "#utils";
 
 type Orientation = "horizontal" | "vertical";
 type DragType = "start" | "end" | "move";
@@ -70,8 +71,7 @@ export const useSegmentRangeDrag = ({
   });
 
   const isVertical = () => orientationRef.current === "vertical";
-  const posOf = (e: PointerEvent | React.PointerEvent) =>
-    isVertical() ? e.clientY : e.clientX;
+  const posOf = (e: PointerEvent | React.PointerEvent) => (isVertical() ? e.clientY : e.clientX);
 
   const readGeometry = (): { origin: number; stride: number } | null => {
     const track = trackRef.current;
@@ -102,14 +102,12 @@ export const useSegmentRangeDrag = ({
         ds.element.dataset.dragging = "";
         didDragRef.current = true;
 
-        ignoreThrow(() => ds.element.setPointerCapture(ds.pointerId));
+        ignoreThrow(() => {
+          ds.element.setPointerCapture(ds.pointerId);
+        });
         document.body.style.userSelect = "none";
         document.body.style.cursor =
-          ds.type === "move"
-            ? "grabbing"
-            : isVertical()
-              ? "ns-resize"
-              : "ew-resize";
+          ds.type === "move" ? "grabbing" : isVertical() ? "ns-resize" : "ew-resize";
       }
 
       e.preventDefault();
@@ -127,10 +125,7 @@ export const useSegmentRangeDrag = ({
 
       if (ds.type === "move") {
         const width = ds.initialRange.end - ds.initialRange.start;
-        const s = Math.max(
-          0,
-          Math.min(ds.initialRange.start + diff, last - width),
-        );
+        const s = Math.max(0, Math.min(ds.initialRange.start + diff, last - width));
         next.start = s;
         next.end = s + width;
       } else if (ds.type === "start") {
@@ -160,7 +155,9 @@ export const useSegmentRangeDrag = ({
       if (!ds) return;
       ds.element.classList.remove("at-min");
       delete ds.element.dataset.dragging;
-      ignoreThrow(() => ds.element.releasePointerCapture(ds.pointerId));
+      ignoreThrow(() => {
+        ds.element.releasePointerCapture(ds.pointerId);
+      });
       document.body.style.userSelect = "";
       document.body.style.cursor = "";
       dragRef.current = null;

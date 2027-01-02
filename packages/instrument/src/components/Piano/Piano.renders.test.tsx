@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { fireEvent, render } from "@testing-library/react";
 
-import { getPianoKeys } from "./helpers";
 import { DEFAULT_FIRST_NOTE_ID, DEFAULT_NUMBER_OF_KEYS } from "./constants";
+import { getPianoKeys } from "./helpers";
 import { Piano } from "./Piano";
 import type { PianoState } from "./types";
 
@@ -46,7 +47,9 @@ describe("Piano redraws", { timeout: 30_000 }, () => {
     const view = render(<Piano state={STATE} />);
 
     expect(
-      redrawnBy(() => view.rerender(<Piano state={{ ...STATE }} />)),
+      redrawnBy(() => {
+        view.rerender(<Piano state={{ ...STATE }} />);
+      }),
     ).toBe(0);
   });
 
@@ -54,13 +57,13 @@ describe("Piano redraws", { timeout: 30_000 }, () => {
     const next: PianoState = { ...STATE, guitarShapeDataKey: "major_pent" };
     const before = keysOf(STATE);
     const changed = keysOf(next).filter(
-      (key, index) =>
-        key.label !== null &&
-        JSON.stringify(key) !== JSON.stringify(before[index]),
+      (key, index) => key.label !== null && JSON.stringify(key) !== JSON.stringify(before[index]),
     );
     const view = render(<Piano state={STATE} />);
 
-    const redrawn = redrawnBy(() => view.rerender(<Piano state={next} />));
+    const redrawn = redrawnBy(() => {
+      view.rerender(<Piano state={next} />);
+    });
 
     expect(changed.length).toBeGreaterThan(0);
     expect(redrawn).toBe(changed.length);
@@ -85,9 +88,9 @@ describe("Piano pitch under the pointer", { timeout: 30_000 }, () => {
   it("names and rings the hovered key, and draws no other again", () => {
     const view = render(<Piano state={STATE} />);
 
-    const redrawn = redrawnBy(() =>
-      view.rerender(<Piano state={STATE} hoverNoteId={silent.noteId} />),
-    );
+    const redrawn = redrawnBy(() => {
+      view.rerender(<Piano state={STATE} hoverNoteId={silent.noteId} />);
+    });
 
     expect(redrawn).toBe(1);
     expect(keyOf(view.container).textContent).toBe(silent.noteName);

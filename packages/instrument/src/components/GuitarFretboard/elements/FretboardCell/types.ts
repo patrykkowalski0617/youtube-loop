@@ -1,4 +1,5 @@
 import type { MouseEvent, TouchEvent } from "react";
+
 import type { SharpNoteName } from "#data";
 import type { GeneratedShape } from "../../hooks";
 

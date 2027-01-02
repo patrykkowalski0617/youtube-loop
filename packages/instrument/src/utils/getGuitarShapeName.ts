@@ -4,6 +4,7 @@ import {
   UNIFIED_MUSIC_KEYS,
   type UnifiedMusicKeysDataKey,
 } from "#data";
+
 import { getEnharmonicNoteName } from "./getEnharmonicNoteName";
 import { getNotes } from "./getNotes";
 import { itemAt } from "./itemAt";
@@ -23,8 +24,7 @@ export const getGuitarShapeName = ({
   semitoneOffsetFromMajorRoot,
 }: GetShapeNameProps) => {
   const guitarShape = GUITAR_SHAPES[guitarShapeDataKey];
-  const musicKeyOffset =
-    UNIFIED_MUSIC_KEYS[unifiedMusicKeysDataKey].semitonOffsetFromC;
+  const musicKeyOffset = UNIFIED_MUSIC_KEYS[unifiedMusicKeysDataKey].semitonOffsetFromC;
   const totalOffset = musicKeyOffset + semitoneOffsetFromMajorRoot;
   const notes = getNotes({ length: 24 });
 

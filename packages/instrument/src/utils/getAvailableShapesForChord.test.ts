@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { BASE_CHORDS, type BaseChordDataKey, GUITAR_SHAPES } from "#data";
+
 import { getAvailableShapesForChord } from "./getAvailableShapesForChord";
 
 const CHORDS = Object.keys(BASE_CHORDS) as BaseChordDataKey[];
@@ -22,9 +23,7 @@ describe("getAvailableShapesForChord", () => {
       (shape) => shape.guitarShapeDataKey === "minor_pent",
     );
 
-    expect(pentatonics.map((shape) => shape.semitoneOffsetFromMajorRoot)).toEqual(
-      [9, 4],
-    );
+    expect(pentatonics.map((shape) => shape.semitoneOffsetFromMajorRoot)).toEqual([9, 4]);
   });
 
   it("offers only the diminished arpeggio over a diminished chord", () => {
@@ -34,20 +33,19 @@ describe("getAvailableShapesForChord", () => {
   });
 
   it("offers at least one shape for every chord in the knowledge base", () => {
-    const barren = CHORDS.filter(
-      (chord) => getAvailableShapesForChord(chord).length === 0,
-    );
+    const barren = CHORDS.filter((chord) => getAvailableShapesForChord(chord).length === 0);
 
     expect(barren).toEqual([]);
   });
 
   it("only offers shapes that name this chord themselves", () => {
     const wrong = CHORDS.flatMap((chord) =>
-      getAvailableShapesForChord(chord).filter(({ guitarShapeDataKey, semitoneOffsetFromMajorRoot }) => {
-        const offsets =
-          GUITAR_SHAPES[guitarShapeDataKey].semitoneOffsetFromMajorRoot?.[chord];
-        return !offsets?.includes(semitoneOffsetFromMajorRoot);
-      }),
+      getAvailableShapesForChord(chord).filter(
+        ({ guitarShapeDataKey, semitoneOffsetFromMajorRoot }) => {
+          const offsets = GUITAR_SHAPES[guitarShapeDataKey].semitoneOffsetFromMajorRoot?.[chord];
+          return !offsets?.includes(semitoneOffsetFromMajorRoot);
+        },
+      ),
     );
 
     expect(wrong).toEqual([]);

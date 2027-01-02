@@ -17,9 +17,7 @@ export const getBaseChordPitchClasses = (
 ): Set<number> => {
   const chord = BASE_CHORDS[baseChordDataKey];
   const shapes =
-    CAGED_BASE_CHORDS_SHAPES[
-      chord.CAGEDchordShape as keyof typeof CAGED_BASE_CHORDS_SHAPES
-    ] ?? [];
+    CAGED_BASE_CHORDS_SHAPES[chord.CAGEDchordShape as keyof typeof CAGED_BASE_CHORDS_SHAPES] ?? [];
   const offset =
     UNIFIED_MUSIC_KEYS[unifiedMusicKeysDataKey].semitonOffsetFromC +
     chord.semitoneOffsetFromMajorRoot;
@@ -28,9 +26,7 @@ export const getBaseChordPitchClasses = (
     shapes.flatMap(({ baseFretIndex, coordinates }) =>
       coordinates.map(([stringIndex, fret]) =>
         mod12(
-          NOTES_SHARP.indexOf(
-            itemAt(STRINGS_CONFIG, stringIndex).firstNoteSharpNoteName,
-          ) +
+          NOTES_SHARP.indexOf(itemAt(STRINGS_CONFIG, stringIndex).firstNoteSharpNoteName) +
             baseFretIndex +
             fret +
             offset,

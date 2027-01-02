@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { render, screen } from "@testing-library/react";
 
 import { ChordDial } from "./ChordDial";
@@ -16,14 +17,10 @@ describe("ChordDial", () => {
   });
 
   it("follows the chord it is handed in the same render", () => {
-    const { container, rerender } = render(
-      <ChordDial musicKey="C" mode="ionian" playing />,
-    );
+    const { container, rerender } = render(<ChordDial musicKey="C" mode="ionian" playing />);
     expect(lit(container)).toBeNull();
 
-    rerender(
-      <ChordDial musicKey="C" mode="ionian" chord={DOMINANT} playing />,
-    );
+    rerender(<ChordDial musicKey="C" mode="ionian" chord={DOMINANT} playing />);
 
     expect(lit(container)).toBe("V");
     expect(screen.getByText("C Major")).toBeDefined();
@@ -31,9 +28,7 @@ describe("ChordDial", () => {
   });
 
   it("lets every function glow alike while nothing plays", () => {
-    const { container } = render(
-      <ChordDial musicKey="C" mode="ionian" chord={DOMINANT} />,
-    );
+    const { container } = render(<ChordDial musicKey="C" mode="ionian" chord={DOMINANT} />);
 
     expect(lit(container)).toBeNull();
     expect(container.querySelectorAll("[data-lit]")).toHaveLength(0);
@@ -41,9 +36,7 @@ describe("ChordDial", () => {
   });
 
   it("puts out every lamp but the played one while playing", () => {
-    const { container } = render(
-      <ChordDial musicKey="C" mode="ionian" chord={DOMINANT} playing />,
-    );
+    const { container } = render(<ChordDial musicKey="C" mode="ionian" chord={DOMINANT} playing />);
     const lamps = container.querySelectorAll("svg g[style]");
     const on = container.querySelectorAll("svg g[style][data-lit]");
     const dark = container.querySelectorAll("svg g[style][data-dark]");
@@ -53,9 +46,7 @@ describe("ChordDial", () => {
   });
 
   it("marks a scale it is not sure of", () => {
-    render(
-      <ChordDial musicKey="C" mode="dorian" chord={DOMINANT} certain={false} />,
-    );
+    render(<ChordDial musicKey="C" mode="dorian" chord={DOMINANT} certain={false} />);
 
     expect(screen.getByText("D Dorian?")).toBeDefined();
   });

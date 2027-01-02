@@ -1,7 +1,6 @@
 import { css } from "styled-components";
 
 import { instrumentElBRadius } from "#components/ui";
-
 import { pianoColor } from "../../colors";
 import {
   BLACK_KEY_HEIGHT,
@@ -115,8 +114,7 @@ const whiteKey = (keyName: string) => css`
   ${keyBase}
   height: ${WHITE_KEY_HEIGHT}px;
   overflow: hidden;
-  outline: 1px solid
-    color-mix(in oklab, ${pianoColor.accent} 70%, ${pianoColor.edge});
+  outline: 1px solid color-mix(in oklab, ${pianoColor.accent} 70%, ${pianoColor.edge});
   outline-offset: -1px;
 
   &::before,
@@ -145,14 +143,9 @@ const blackKey = () => css`
     z-index: 9;
     background-color: ${pianoColor.dark};
     border-color: ${restingBorder};
-    border-right-color: color-mix(
-      in oklab,
-      ${pianoColor.metal} 90%,
-      ${pianoColor.dark}
-    );
+    border-right-color: color-mix(in oklab, ${pianoColor.metal} 90%, ${pianoColor.dark});
     border-left-width: 2px;
-    box-shadow: 3px 3px 6px 3px
-      color-mix(in oklab, ${pianoColor.dark} 90%, transparent);
+    box-shadow: 3px 3px 6px 3px color-mix(in oklab, ${pianoColor.dark} 90%, transparent);
   }
 `;
 

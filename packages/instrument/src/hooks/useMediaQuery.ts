@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export const useMediaQuery = (screenBreakpoint: string) => {
   const [isMatching, setIsMatching] = useState(() => {

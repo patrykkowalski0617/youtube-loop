@@ -1,6 +1,6 @@
 import { type MouseEvent } from "react";
-import { useDoubleTapOrHold } from "#hooks";
 
+import { useDoubleTapOrHold } from "#hooks";
 import type { PianoEvents, PianoKeyModel } from "../../types";
 
 export const usePianoKeyPress = (
@@ -8,8 +8,7 @@ export const usePianoKeyPress = (
   events: PianoEvents | null,
 ) => {
   const note = { noteId, sharpNoteName: keyName, pitchClass };
-  const toggleNote = () =>
-    events?.onNoteToggle(note, isShapeNote ? "disable" : "enable");
+  const toggleNote = () => events?.onNoteToggle(note, isShapeNote ? "disable" : "enable");
   const toggleTarget = () => {
     if (isShapeNote) events?.onTargetToggle(note);
   };

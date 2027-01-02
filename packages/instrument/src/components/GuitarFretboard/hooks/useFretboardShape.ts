@@ -3,9 +3,7 @@ import { createContext, useContext, useMemo } from "react";
 import { OUTSIDE_FRETBOARD } from "../constants";
 import type { FretboardShapeState } from "../types";
 
-export const FretboardShapeContext = createContext<FretboardShapeState | null>(
-  null,
-);
+export const FretboardShapeContext = createContext<FretboardShapeState | null>(null);
 
 export const useFretboardShape = (): FretboardShapeState => {
   const state = useContext(FretboardShapeContext);

@@ -1,5 +1,7 @@
-import { createElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { createElement, type ReactNode } from "react";
+
 import { act, renderHook } from "@testing-library/react";
 
 import {
@@ -10,6 +12,7 @@ import {
 } from "#components/GuitarFretboard/hooks";
 import { fretboardEventSpies } from "#test/fretboardEventSpies";
 import type { FretboardCellDisplay } from "../types";
+
 import { useFretboardCellInteraction } from "./useFretboardCellInteraction";
 
 const note = (): GeneratedShape => ({
@@ -50,22 +53,14 @@ const board =
     return createElement(
       FretboardDisplayContext.Provider,
       { value: displayView },
-      createElement(
-        FretboardEventsContext.Provider,
-        { value: events },
-        children,
-      ),
+      createElement(FretboardEventsContext.Provider, { value: events }, children),
     );
   };
 
-const cell = (
-  noteEditing: boolean,
-  overrides: Partial<FretboardCellDisplay> = {},
-) =>
-  renderHook(
-    () => useFretboardCellInteraction(note(), { ...display(), ...overrides }),
-    { wrapper: board(noteEditing) },
-  ).result;
+const cell = (noteEditing: boolean, overrides: Partial<FretboardCellDisplay> = {}) =>
+  renderHook(() => useFretboardCellInteraction(note(), { ...display(), ...overrides }), {
+    wrapper: board(noteEditing),
+  }).result;
 
 const PRESSED = {
   coordinate: [0, 2],
@@ -85,7 +80,9 @@ describe("what a cell reports to the host", () => {
   it("reports every press, whether the host edits notes or not", () => {
     const result = cell(false);
 
-    act(() => result.current.handleClick());
+    act(() => {
+      result.current.handleClick();
+    });
 
     expect(events.onNotePress).toHaveBeenCalledWith(PRESSED);
   });
@@ -93,7 +90,9 @@ describe("what a cell reports to the host", () => {
   it("asks to retarget a shape note on a single tap", () => {
     const result = cell(true);
 
-    act(() => result.current.handleClick());
+    act(() => {
+      result.current.handleClick();
+    });
     act(() => vi.advanceTimersByTime(300));
 
     expect(events.onTargetToggle).toHaveBeenCalledWith(PRESSED);
@@ -103,8 +102,12 @@ describe("what a cell reports to the host", () => {
   it("asks to switch a shape note off on a double tap", () => {
     const result = cell(true);
 
-    act(() => result.current.handleClick());
-    act(() => result.current.handleClick());
+    act(() => {
+      result.current.handleClick();
+    });
+    act(() => {
+      result.current.handleClick();
+    });
 
     expect(events.onNoteToggle).toHaveBeenCalledWith(PRESSED, "disable");
     expect(events.onTargetToggle).not.toHaveBeenCalled();
@@ -114,9 +117,9 @@ describe("what a cell reports to the host", () => {
     const result = cell(true, { isShapeCell: false, isEnableCandidate: true });
     const preventDefault = vi.fn();
 
-    act(() =>
-      result.current.handleContextMenu({ preventDefault } as never),
-    );
+    act(() => {
+      result.current.handleContextMenu({ preventDefault } as never);
+    });
 
     expect(events.onNoteToggle).toHaveBeenCalledWith(PRESSED, "enable");
     expect(preventDefault).toHaveBeenCalled();
@@ -125,8 +128,12 @@ describe("what a cell reports to the host", () => {
   it("asks for nothing while the host has no brick to edit", () => {
     const result = cell(false);
 
-    act(() => result.current.handleClick());
-    act(() => result.current.handleClick());
+    act(() => {
+      result.current.handleClick();
+    });
+    act(() => {
+      result.current.handleClick();
+    });
     act(() => vi.advanceTimersByTime(300));
 
     expect(result.current.isCellInteractive).toBe(false);
@@ -137,7 +144,9 @@ describe("what a cell reports to the host", () => {
   it("never retargets a note that is not part of the shape", () => {
     const result = cell(true, { isShapeCell: false, isEnableCandidate: true });
 
-    act(() => result.current.handleClick());
+    act(() => {
+      result.current.handleClick();
+    });
     act(() => vi.advanceTimersByTime(300));
 
     expect(events.onTargetToggle).not.toHaveBeenCalled();

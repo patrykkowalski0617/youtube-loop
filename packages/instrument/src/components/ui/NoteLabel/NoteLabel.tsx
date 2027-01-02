@@ -1,8 +1,10 @@
 import { type JSX } from "react";
+
 import type { CellPaint } from "#components/GuitarFretboard/types";
 import { toneColor } from "../tokens";
-import * as S from "./parts";
+
 import { splitTones } from "./helpers";
+import * as S from "./parts";
 
 export type Variant = "fretboard" | "piano";
 interface NoteLabelProps {
@@ -53,16 +55,9 @@ export function NoteLabel({
       >
         {noteLabel}
       </S.Note>
-      {split?.arrow && (
-        <S.LeadArrow
-          $color={split.arrow.color}
-          $pointsUp={split.arrow.pointsUp}
-        />
-      )}
+      {split?.arrow && <S.LeadArrow $color={split.arrow.color} $pointsUp={split.arrow.pointsUp} />}
       {isDuplicateNoteId && isVisible && (
-        <S.WarningMark message="This note appears twice in the shape.">
-          !
-        </S.WarningMark>
+        <S.WarningMark message="This note appears twice in the shape.">!</S.WarningMark>
       )}
     </S.NoteWrapper>
   );

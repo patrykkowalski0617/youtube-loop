@@ -13,12 +13,7 @@ const boundsOf = (reach: number) => ({
   height: reach * 2,
 });
 
-export const VIEW_BOX = [
-  -SVG_UNITS / 2,
-  -SVG_UNITS / 2,
-  SVG_UNITS,
-  SVG_UNITS,
-].join(" ");
+export const VIEW_BOX = [-SVG_UNITS / 2, -SVG_UNITS / 2, SVG_UNITS, SVG_UNITS].join(" ");
 
 export const SOURCE_RADIUS = units(center.diameter / 2);
 

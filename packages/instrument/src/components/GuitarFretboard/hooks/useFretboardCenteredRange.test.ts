@@ -1,14 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { act, renderHook } from "@testing-library/react";
 
+import { resetFretboardHarness, useFretboardHarness } from "#test/fretboardHarness";
 import type { SegmentRange } from "#types";
-import {
-  resetFretboardHarness,
-  useFretboardHarness,
-} from "#test/fretboardHarness";
-
 import { numberOfFrets } from "../constants";
 import type { FretboardEvents } from "../types";
+
 import { useFretboardCenteredRange } from "./useFretboardCenteredRange";
 import { useFretboardEventsValue } from "./useFretboardEvents";
 
@@ -28,7 +26,9 @@ let scrolled: FrameRequestCallback[];
 
 const flush = () => {
   const pending = scrolled.splice(0);
-  pending.forEach((callback) => callback(0));
+  pending.forEach((callback) => {
+    callback(0);
+  });
 };
 
 const rect = (left: number, width: number) =>
@@ -61,15 +61,13 @@ const buildContainer = () => {
   Object.defineProperty(container, "clientWidth", { get: () => CLIENT_WIDTH });
 
   container.getBoundingClientRect = () => rect(0, CLIENT_WIDTH);
-  content.getBoundingClientRect = () =>
-    rect(-container.scrollLeft, CONTENT_WIDTH);
+  content.getBoundingClientRect = () => rect(-container.scrollLeft, CONTENT_WIDTH);
 
   content.append(lead);
   for (let fret = 0; fret < numberOfFrets; fret++) {
     const cell = document.createElement("div");
     cell.setAttribute("data-fret", String(fret));
-    cell.getBoundingClientRect = () =>
-      rect(fret * STRIDE - container.scrollLeft, STRIDE);
+    cell.getBoundingClientRect = () => rect(fret * STRIDE - container.scrollLeft, STRIDE);
     content.append(cell);
   }
   content.append(trail);
@@ -85,7 +83,7 @@ const mount = (rangeLocked = false) => {
     const asked = useFretboardHarness((s) => s.range);
     const shown = useFretboardHarness((s) => s.shownRange ?? s.range);
     const events = useFretboardEventsValue(recordingEvents);
-    return useFretboardCenteredRange(
+    useFretboardCenteredRange(
       scrollRef,
       {
         asked,
@@ -99,7 +97,9 @@ const mount = (rangeLocked = false) => {
     );
   });
 
-  act(() => flush());
+  act(() => {
+    flush();
+  });
 
   return { container, lead, trail, ...rendered };
 };
@@ -119,8 +119,9 @@ const settleProgrammaticScroll = (container: HTMLDivElement) => {
   });
 };
 
-const moveRange = (range: SegmentRange) =>
+const moveRange = (range: SegmentRange) => {
   useFretboardHarness.setState({ range, shownRange: range });
+};
 
 const state = () => {
   const { range, maxSpan = null } = useFretboardHarness.getState();
@@ -134,7 +135,9 @@ const recordingEvents: FretboardEvents = {
     causes.push(cause);
     moveRange(range);
   },
-  onMaxSpanChange: (maxSpan) => useFretboardHarness.setState({ maxSpan }),
+  onMaxSpanChange: (maxSpan) => {
+    useFretboardHarness.setState({ maxSpan });
+  },
 };
 
 beforeEach(() => {
@@ -190,22 +193,20 @@ describe("useFretboardCenteredRange", () => {
     const { container } = mount();
     const middleFret = (7 + 12 - 1) / 2;
 
-    expect(container.scrollLeft).toBe(
-      FRET_0_CENTER + middleFret * STRIDE - CLIENT_WIDTH / 2,
-    );
+    expect(container.scrollLeft).toBe(FRET_0_CENTER + middleFret * STRIDE - CLIENT_WIDTH / 2);
   });
 
   it("re-centres when the window is moved from somewhere else", () => {
     const { container } = mount();
 
-    act(() =>
-      moveRange({ start: 0, end: 5 }),
-    );
-    act(() => flush());
+    act(() => {
+      moveRange({ start: 0, end: 5 });
+    });
+    act(() => {
+      flush();
+    });
 
-    expect(container.scrollLeft).toBe(
-      FRET_0_CENTER + 2 * STRIDE - CLIENT_WIDTH / 2,
-    );
+    expect(container.scrollLeft).toBe(FRET_0_CENTER + 2 * STRIDE - CLIENT_WIDTH / 2);
   });
 
   it("pads the ends so the first and last fret can still reach the middle", () => {
@@ -218,10 +219,12 @@ describe("useFretboardCenteredRange", () => {
   it("widens the padding as the window narrows", () => {
     const { lead } = mount();
 
-    act(() =>
-      moveRange({ start: 7, end: 11 }),
-    );
-    act(() => flush());
+    act(() => {
+      moveRange({ start: 7, end: 11 });
+    });
+    act(() => {
+      flush();
+    });
 
     expect(Number.parseFloat(lead.style.flexBasis)).toBeGreaterThan(50);
   });
@@ -271,7 +274,9 @@ describe("useFretboardCenteredRange", () => {
     const landed = FRET_0_CENTER + 7 * STRIDE - CLIENT_WIDTH / 2;
 
     scrollTo(container, landed);
-    act(() => flush());
+    act(() => {
+      flush();
+    });
 
     expect(container.scrollLeft).toBe(landed);
   });
@@ -297,10 +302,12 @@ describe("useFretboardCenteredRange", () => {
     const { container } = mount();
     settleProgrammaticScroll(container);
 
-    act(() =>
-      moveRange({ start: 5, end: 11 }),
-    );
-    act(() => flush());
+    act(() => {
+      moveRange({ start: 5, end: 11 });
+    });
+    act(() => {
+      flush();
+    });
     settleProgrammaticScroll(container);
 
     expect(state().intent).toEqual({ start: 5, end: 11 });

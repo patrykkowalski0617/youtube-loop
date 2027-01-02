@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { NOTES_SHARP, _4  } from "#data";
-
+import { _4, NOTES_SHARP } from "#data";
 import { numberOfFrets, STRINGS_CONFIG } from "../constants";
-import { computeBrickGrid, type BrickGridInput } from "./computeBrickGrid";
+
+import { type BrickGridInput, computeBrickGrid } from "./computeBrickGrid";
 import type { GeneratedShape } from "./generateShapeGrid";
 
 const majorSeventhInC: BrickGridInput = {
@@ -21,8 +21,7 @@ const shapeNoteNames = (grid: GeneratedShape[][]): string[] => {
   return NOTES_SHARP.filter((name) => names.has(name));
 };
 
-const anyShapeNote = (grid: GeneratedShape[][]) =>
-  grid.flat().some((note) => note.isShapeNote);
+const anyShapeNote = (grid: GeneratedShape[][]) => grid.flat().some((note) => note.isShapeNote);
 
 describe("computeBrickGrid", () => {
   it("covers the whole neck, whatever the brick holds", () => {
@@ -33,35 +32,24 @@ describe("computeBrickGrid", () => {
   });
 
   it("marks every place the brick's shape sounds", () => {
-    expect(shapeNoteNames(computeBrickGrid(majorSeventhInC))).toEqual([
-      "C",
-      "E",
-      "G",
-      "B",
-    ]);
+    expect(shapeNoteNames(computeBrickGrid(majorSeventhInC))).toEqual(["C", "E", "G", "B"]);
   });
 
   it("carries the shape into the brick's own key", () => {
     expect(
-      shapeNoteNames(
-        computeBrickGrid({ ...majorSeventhInC, unifiedMusicKeysDataKey: "A" }),
-      ),
+      shapeNoteNames(computeBrickGrid({ ...majorSeventhInC, unifiedMusicKeysDataKey: "A" })),
     ).toEqual(["C#", "E", "G#", "A"]);
   });
 
   it("moves the shape off the root by the degree the brick sits on", () => {
     expect(
-      shapeNoteNames(
-        computeBrickGrid({ ...majorSeventhInC, semitoneOffsetFromMajorRoot: _4 }),
-      ),
+      shapeNoteNames(computeBrickGrid({ ...majorSeventhInC, semitoneOffsetFromMajorRoot: _4 })),
     ).toEqual(["C", "E", "F", "A"]);
   });
 
   it("reads the root degree as a real position, not as a missing one", () => {
     expect(
-      anyShapeNote(
-        computeBrickGrid({ ...majorSeventhInC, semitoneOffsetFromMajorRoot: 0 }),
-      ),
+      anyShapeNote(computeBrickGrid({ ...majorSeventhInC, semitoneOffsetFromMajorRoot: 0 })),
     ).toBe(true);
   });
 
@@ -74,9 +62,7 @@ describe("computeBrickGrid", () => {
     ];
 
     for (const missing of incomplete)
-      expect(anyShapeNote(computeBrickGrid({ ...majorSeventhInC, ...missing }))).toBe(
-        false,
-      );
+      expect(anyShapeNote(computeBrickGrid({ ...majorSeventhInC, ...missing }))).toBe(false);
   });
 
   it("still draws the full neck when the brick is incomplete", () => {

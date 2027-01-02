@@ -22,22 +22,13 @@ export const resolveShapeSelection = ({
   guitarShapeDataKey,
   semitoneOffsetFromMajorRoot,
 }: ShapeSelectionKeys): NoteClassifierParams | null => {
-  const baseChord = baseChordDataKey
-    ? BASE_CHORDS[baseChordDataKey]
-    : undefined;
-  const guitarShape = guitarShapeDataKey
-    ? GUITAR_SHAPES[guitarShapeDataKey]
-    : undefined;
+  const baseChord = baseChordDataKey ? BASE_CHORDS[baseChordDataKey] : undefined;
+  const guitarShape = guitarShapeDataKey ? GUITAR_SHAPES[guitarShapeDataKey] : undefined;
   const unifiedMusicKey = unifiedMusicKeysDataKey
     ? UNIFIED_MUSIC_KEYS[unifiedMusicKeysDataKey]
     : null;
 
-  if (
-    !baseChord ||
-    !guitarShape ||
-    !unifiedMusicKey ||
-    semitoneOffsetFromMajorRoot === null
-  )
+  if (!baseChord || !guitarShape || !unifiedMusicKey || semitoneOffsetFromMajorRoot === null)
     return null;
 
   return {

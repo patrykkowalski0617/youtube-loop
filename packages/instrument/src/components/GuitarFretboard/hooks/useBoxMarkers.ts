@@ -25,8 +25,7 @@ export const useBoxMarkers = (
   })();
 
   const inRangeBoxes = allBoxes.filter(
-    ({ baseFretIndex }) =>
-      baseFretIndex >= range.start && baseFretIndex < range.end,
+    ({ baseFretIndex }) => baseFretIndex >= range.start && baseFretIndex < range.end,
   );
 
   return { allBoxes, inRangeBoxes };

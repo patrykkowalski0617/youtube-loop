@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { renderHook } from "@testing-library/react";
 
 import {
@@ -6,11 +7,11 @@ import {
   resetFretboardHarness,
   useFretboardHarness,
 } from "#test/fretboardHarness";
+
 import { useNoteLayer } from "./useNoteLayer";
 
 const context = () =>
-  renderHook(() => useNoteLayer(), { wrapper: FretboardHarness }).result
-    .current.context;
+  renderHook(() => useNoteLayer(), { wrapper: FretboardHarness }).result.current.context;
 
 beforeEach(resetFretboardHarness);
 

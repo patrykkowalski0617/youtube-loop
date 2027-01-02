@@ -1,16 +1,10 @@
-import { type CSSProperties } from "react";
 import { getModeRootOffset, mod12 } from "#utils";
-
 import { DEGREES_PER_POSITION } from "../../constants";
 import { getRingNoteNames } from "../../helpers";
 import { useChordDialView, usePointerAngle } from "../../hooks";
-import * as S from "./parts";
 
-import {
-  NOTE_ORBIT,
-  NOTE_RING_DIAMETER,
-  NOTE_RING_INNER_RADIUS,
-} from "./constants";
+import { NOTE_ORBIT, NOTE_RING_DIAMETER, NOTE_RING_INNER_RADIUS } from "./constants";
+import * as S from "./parts";
 
 export function InnerRing() {
   const { mode, shift, tonic } = useChordDialView();
@@ -22,17 +16,9 @@ export function InnerRing() {
   return (
     <>
       <S.RingTurn>
-        <S.NoteRing
-          data-note-ring=""
-          $diameter={NOTE_RING_DIAMETER}
-          $rotation={rotation}
-        >
+        <S.NoteRing data-note-ring="" $diameter={NOTE_RING_DIAMETER} $rotation={rotation}>
           {chromaticNotes.map((note, index) => (
-            <S.Note
-              key={index}
-              {...NOTE_ORBIT}
-              style={{ "--point-index": index } as CSSProperties}
-            >
+            <S.Note key={index} {...NOTE_ORBIT} style={{ "--point-index": index }}>
               <S.NoteFace
                 $diameter={NOTE_ORBIT.$diameter}
                 $rotation={-rotation}

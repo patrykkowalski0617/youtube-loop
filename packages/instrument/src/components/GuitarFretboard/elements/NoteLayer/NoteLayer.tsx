@@ -1,17 +1,16 @@
 import { type JSX } from "react";
 
+import type { NoteBufferPayload } from "#components/GuitarFretboard";
+import { useFretboardDisplay } from "#components/GuitarFretboard/hooks";
+import type { Paint } from "#components/GuitarFretboard/types";
 import type { StringValidIndex } from "#data";
 import type { SegmentRange } from "#types";
-import type { Paint } from "#components/GuitarFretboard/types";
-import { useFretboardDisplay } from "#components/GuitarFretboard/hooks";
-import type { NoteBufferPayload } from "#components/GuitarFretboard";
-import * as S from "./parts";
-
-import { useNoteLayer } from "./hooks";
 
 import { MarkerBuffer } from "./elements/MarkerBuffer";
 import { NoteRowCells } from "./elements/NoteRowCells";
 import { type NoteLayerContext } from "./helpers";
+import { useNoteLayer } from "./hooks";
+import * as S from "./parts";
 
 interface NoteBufferProps {
   buffer: NoteBufferPayload;
@@ -39,9 +38,7 @@ function NoteBuffer({
           key={stringIndex}
           rowNotes={rowNotes}
           stringIndex={stringIndex}
-          isVisibleString={visibleStrings.includes(
-            stringIndex as StringValidIndex,
-          )}
+          isVisibleString={visibleStrings.includes(stringIndex as StringValidIndex)}
           context={context}
           paint={paint}
           range={range}
@@ -57,11 +54,7 @@ function NoteBuffer({
   );
 }
 
-export function NoteLayer({
-  buffer,
-}: {
-  buffer: NoteBufferPayload;
-}): JSX.Element {
+export function NoteLayer({ buffer }: { buffer: NoteBufferPayload }): JSX.Element {
   const shared = useNoteLayer();
 
   return (

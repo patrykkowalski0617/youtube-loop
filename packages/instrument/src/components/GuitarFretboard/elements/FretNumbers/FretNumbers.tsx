@@ -1,6 +1,7 @@
 import { type JSX } from "react";
 
 import { numberOfFrets } from "../../constants";
+
 import * as S from "./parts";
 
 export function FretNumbers(): JSX.Element {

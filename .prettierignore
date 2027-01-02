@@ -4,4 +4,3 @@ coverage/
 node_modules/
 docs/fixtures/
 package-lock.json
-packages/

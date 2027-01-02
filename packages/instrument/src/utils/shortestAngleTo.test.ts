@@ -25,9 +25,7 @@ describe("shortestAngleTo", () => {
 
   it("never travels more than half a turn", () => {
     for (let target = 0; target < 360; target += 30) {
-      expect(Math.abs(shortestAngleTo(200, target) - 200)).toBeLessThanOrEqual(
-        180,
-      );
+      expect(Math.abs(shortestAngleTo(200, target) - 200)).toBeLessThanOrEqual(180);
     }
   });
 });

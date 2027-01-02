@@ -1,15 +1,12 @@
 import { describe, expect, it } from "vitest";
-import {
-  SCALE_SEMITONE_TEMPLATES,
-  type ScaleSemitoneTemplateDataKey,
-} from "#data";
+
+import { SCALE_SEMITONE_TEMPLATES, type ScaleSemitoneTemplateDataKey } from "#data";
+
 import { FULL_CHORD_STACK_SIZE, getChordStack } from "./getChordStack";
 import { itemAt } from "./itemAt";
 import { mod12 } from "./mod12";
 
-const templateKeys = Object.keys(
-  SCALE_SEMITONE_TEMPLATES,
-) as ScaleSemitoneTemplateDataKey[];
+const templateKeys = Object.keys(SCALE_SEMITONE_TEMPLATES) as ScaleSemitoneTemplateDataKey[];
 
 const templateOf = (key: ScaleSemitoneTemplateDataKey) => [
   ...SCALE_SEMITONE_TEMPLATES[key].template,
@@ -43,26 +40,17 @@ describe("getChordStack", () => {
 
   describe("scales whose stack is not obvious", () => {
     it("gives the diminished chord a doubly flattened seventh, not a minor seventh", () => {
-      const stack = getChordStack(
-        templateOf("ultralocrianScale"),
-        FULL_CHORD_STACK_SIZE,
-      );
+      const stack = getChordStack(templateOf("ultralocrianScale"), FULL_CHORD_STACK_SIZE);
       expect(stack.slice(0, 4)).toEqual([0, 3, 6, 9]);
     });
 
     it("skips the major third when phrygian dominant reaches its eleventh", () => {
-      const stack = getChordStack(
-        templateOf("phrygianDominantScale"),
-        FULL_CHORD_STACK_SIZE,
-      );
+      const stack = getChordStack(templateOf("phrygianDominantScale"), FULL_CHORD_STACK_SIZE);
       expect(stack).toEqual([0, 4, 7, 10, 13, 17, 20]);
     });
 
     it("raises the eleventh in lydian", () => {
-      const stack = getChordStack(
-        templateOf("lydianScale"),
-        FULL_CHORD_STACK_SIZE,
-      );
+      const stack = getChordStack(templateOf("lydianScale"), FULL_CHORD_STACK_SIZE);
       expect(stack).toEqual([0, 4, 7, 11, 14, 18, 21]);
     });
   });

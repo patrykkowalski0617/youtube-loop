@@ -4,8 +4,8 @@ import { abyss, guitarColor } from "../../colors";
 import {
   FRETBOARD_BOTTOM_CLIP,
   FRETBOARD_TOP_CLIP,
-  NUT_SLOT_HEIGHTS,
   numberOfFrets,
+  NUT_SLOT_HEIGHTS,
   STRING_HEIGHTS,
   stringHeight,
   stringTop,
@@ -59,8 +59,7 @@ export const FretboardRow = styled.div<{
         top: ${FRETBOARD_TOP_CLIP};
         height: calc(600% - ${FRETBOARD_TOP_CLIP} - ${FRETBOARD_BOTTOM_CLIP});
         border-radius: 2px;
-        box-shadow: 4px 0px 5px 0px
-          color-mix(in oklab, ${abyss()} 60%, transparent);
+        box-shadow: 4px 0px 5px 0px color-mix(in oklab, ${abyss()} 60%, transparent);
         clip-path: inset(0 -12px);
         z-index: 1;
         pointer-events: none;
@@ -140,5 +139,4 @@ export const FretboardRow = styled.div<{
       }
     `,
   )}
-
 `;
