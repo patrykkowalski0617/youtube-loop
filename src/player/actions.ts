@@ -78,7 +78,7 @@ function persistSettings(): void {
   if (videoId) void saveVideoSettings(videoId, settings);
 }
 
-function persistGlobal(): void {
+export function persistGlobal(): void {
   void saveGlobalSettings(playerState().global);
 }
 

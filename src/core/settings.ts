@@ -13,7 +13,9 @@ import { normalizeTagNames } from "./tags";
 import { type GlobalSettings, type VideoSettings } from "./types";
 import {
   defaultWindows,
+  INSTRUMENT_IDS,
   normalizeInstrument,
+  normalizeInstruments,
   normalizeWindowIds,
   normalizeWindows,
 } from "./windows";
@@ -42,6 +44,7 @@ export const defaultGlobalSettings = (): GlobalSettings => ({
   lang: null,
   windows: defaultWindows(),
   lastInstrument: "fretboard",
+  instruments: [...INSTRUMENT_IDS],
   sweptWindows: [],
   showIntervals: false,
   fragmentListOpen: false,
@@ -91,6 +94,7 @@ export function normalizeGlobalSettings(raw: unknown): GlobalSettings {
     showIntervals: booleanOr(r.showIntervals, d.showIntervals),
     fragmentListOpen: booleanOr(r.fragmentListOpen, d.fragmentListOpen),
     lastInstrument: normalizeInstrument(r.lastInstrument),
+    instruments: normalizeInstruments(r.instruments),
     sweptWindows: normalizeWindowIds(r.sweptWindows),
     performance: soundOnly
       ? "light"

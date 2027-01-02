@@ -110,6 +110,7 @@ export interface GlobalSettings {
   lang: string | null;
   windows: WindowLayout;
   lastInstrument: WindowId;
+  instruments: WindowId[];
   sweptWindows: WindowId[];
   showIntervals: boolean;
   fragmentListOpen: boolean;

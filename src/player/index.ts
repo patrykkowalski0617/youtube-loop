@@ -1,5 +1,6 @@
 export * from "./actions";
 export * from "./fragmentActions";
+export * from "./instrumentActions";
 export * from "./loop";
 export * from "./marks";
 export * from "./pickerActions";

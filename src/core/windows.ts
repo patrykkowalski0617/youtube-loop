@@ -18,6 +18,16 @@ export type WindowLayout = Record<WindowId, WindowPrefs>;
 
 export const INSTRUMENT_IDS: readonly WindowId[] = ["fretboard", "piano"];
 
+export function normalizeInstruments(raw: unknown): WindowId[] {
+  const chosen = Array.isArray(raw) ? INSTRUMENT_IDS.filter((id) => raw.includes(id)) : [];
+  return chosen.length ? chosen : [...INSTRUMENT_IDS];
+}
+
+export function toggledInstrument(chosen: WindowId[], id: WindowId): WindowId[] {
+  if (!chosen.includes(id)) return normalizeInstruments([...chosen, id]);
+  return chosen.length > 1 ? chosen.filter((other) => other !== id) : chosen;
+}
+
 export function patchWindows(
   windows: WindowLayout,
   id: WindowId,
