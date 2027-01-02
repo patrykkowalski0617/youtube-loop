@@ -5,7 +5,7 @@ import { installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 import { flushAsync } from "../testing/flush";
 
 import { playerState, setPlayerState } from "./store";
-import { shownInView, swapInstruments, toggleViewItem } from "./viewActions";
+import { swapInstruments, toggleViewItem } from "./viewActions";
 import { toggleWindow } from "./windowToggle";
 
 describe("choosing what is on screen", () => {
@@ -25,40 +25,47 @@ describe("choosing what is on screen", () => {
     expect(normalizeInstrumentOrder(["piano"])).toEqual(["piano", "fretboard"]);
   });
 
-  it("stands the piano in for a neck that is switched off", () => {
-    toggleViewItem("fretboard");
+  it("switches off a minimized instrument without bringing it up", () => {
+    toggleWindow("piano");
+    toggleWindow("piano");
+    expect(playerState().global.windows.piano.mode).toBe("minimized");
 
-    expect(shownInView()).toEqual(["piano"]);
-    expect(playerState().global.view).toEqual(["piano", "chord"]);
-    expect(playerState().global.windows.fretboard.mode).toBe("closed");
-  });
-
-  it("stands the neck in for a piano that is switched off", () => {
-    toggleViewItem("fretboard");
     toggleViewItem("piano");
 
-    expect(shownInView()).toEqual(["fretboard"]);
+    expect(playerState().global.view).toEqual(["fretboard", "chord"]);
+    expect(playerState().global.windows.piano.mode).toBe("closed");
+  });
+
+  it("shows at once what is switched on", () => {
+    toggleViewItem("piano");
+    toggleViewItem("piano");
+
+    expect(playerState().global.view).toEqual(["fretboard", "piano", "chord"]);
+    expect(playerState().global.windows.piano.mode).toBe("open");
+  });
+
+  it("stands the other instrument in when the only one is switched off", () => {
+    toggleViewItem("piano");
+    toggleViewItem("fretboard");
+
+    expect(playerState().global.view).toEqual(["piano", "chord"]);
+    expect(playerState().global.windows.piano.mode).toBe("open");
+    expect(playerState().global.windows.fretboard.mode).toBe("closed");
+
+    toggleViewItem("piano");
+    expect(playerState().global.view).toEqual(["fretboard", "chord"]);
+    expect(playerState().global.windows.fretboard.mode).toBe("open");
   });
 
   it("puts the instrument switched on last underneath, and swaps on demand", () => {
-    toggleViewItem("piano");
-    expect(shownInView()).toEqual(["fretboard", "piano"]);
+    toggleWindow("piano");
     expect(playerState().global.instrumentOrder).toEqual(["fretboard", "piano"]);
 
     swapInstruments();
     expect(playerState().global.instrumentOrder).toEqual(["piano", "fretboard"]);
 
-    toggleWindow("fretboard");
-    toggleWindow("fretboard");
-    expect(playerState().global.instrumentOrder).toEqual(["piano", "fretboard"]);
-  });
-
-  it("turns the wheel on and off by itself", () => {
-    toggleViewItem("chord");
-    expect(shownInView()).toEqual(["fretboard", "chord"]);
-
-    toggleViewItem("chord");
-    expect(shownInView()).toEqual(["fretboard"]);
-    expect(playerState().global.view).toEqual(["fretboard", "piano"]);
+    toggleViewItem("piano");
+    toggleViewItem("piano");
+    expect(playerState().global.instrumentOrder).toEqual(["fretboard", "piano"]);
   });
 });

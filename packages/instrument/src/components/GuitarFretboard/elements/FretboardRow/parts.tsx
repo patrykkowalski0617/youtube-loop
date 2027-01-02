@@ -63,6 +63,7 @@ export const FretboardRow = styled.div<{
           color-mix(in oklab, ${abyss()} 60%, transparent);
         clip-path: inset(0 -12px);
         z-index: 1;
+        pointer-events: none;
       }
 
       &::before {
@@ -72,6 +73,7 @@ export const FretboardRow = styled.div<{
         border-radius: 2px;
         clip-path: inset(${FRETBOARD_TOP_CLIP} 0 ${FRETBOARD_BOTTOM_CLIP} 0);
         z-index: 2;
+        pointer-events: none;
         background-image:
           linear-gradient(
             90deg,

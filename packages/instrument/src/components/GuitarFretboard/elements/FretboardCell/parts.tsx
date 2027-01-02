@@ -45,6 +45,7 @@ export const Fret = styled.div<{
 `;
 
 export const Nut = styled.div`
+  pointer-events: none;
   width: 16px;
   position: absolute;
   border-radius: 4px;

@@ -3,12 +3,6 @@ import { INSTRUMENT_IDS, lowered, toggledView, type WindowId } from "../core";
 import { persistGlobal, setWindowMode } from "./actions";
 import { playerState, updateGlobal } from "./store";
 
-/** @internal */
-export function shownInView(): WindowId[] {
-  const { view, windows } = playerState().global;
-  return view.filter((id) => windows[id].mode === "open");
-}
-
 export function openBelow(id: WindowId): void {
   if (!INSTRUMENT_IDS.includes(id)) return;
   updateGlobal({ instrumentOrder: lowered(playerState().global.instrumentOrder, id) });
@@ -20,7 +14,7 @@ export function swapInstruments(): void {
 }
 
 export function toggleViewItem(id: WindowId): void {
-  const change = toggledView(playerState().global.view, shownInView(), id);
+  const change = toggledView(playerState().global.view, id);
   updateGlobal({ view: change.view });
   if (change.open) {
     openBelow(change.open);

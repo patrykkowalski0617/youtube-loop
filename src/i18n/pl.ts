@@ -64,7 +64,7 @@ export const pl: Dictionary = {
     labelsHeading: "Opisy nut",
     generalTab: "Ogólne",
     viewTab: "Widok",
-    viewHeading: "Na ekranie",
+    viewHeading: "Włączone",
     viewHint: "Gryfu i pianina nie można wyłączyć naraz.",
     videoHeading: "Wideo",
     videoOn: "Włączone",

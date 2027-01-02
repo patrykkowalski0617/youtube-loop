@@ -3,7 +3,7 @@ import { type CSSProperties, lazy, Suspense, useRef } from "react";
 import { GlassLens } from "@/components/GlassLens";
 import { useDockArrangement, useWindowPlacement } from "@/components/WindowFrame";
 import { LeaveButton } from "@/components/WindowHead";
-import { useLanguage, usePresence, useTranslation, useWindowShown } from "@/hooks";
+import { useLanguage, usePlayerStore, usePresence, useTranslation, useWindowShown } from "@/hooks";
 import { setWindowMode } from "@/player";
 import { raiseWindow, useWindowStackStore } from "@/store";
 
@@ -22,6 +22,7 @@ export function ChordWindow() {
   const language = useLanguage();
   const depth = useWindowStackStore((s) => s.order.indexOf("chord"));
   const shown = useWindowShown("chord");
+  const playing = usePlayerStore((s) => s.playing);
   const ref = useRef<HTMLDivElement>(null);
   const startDrag = useWindowPlacement("chord", ref, shown, isDialFace);
   useDockArrangement("chord", ref, shown);
@@ -35,6 +36,7 @@ export function ChordWindow() {
       hidden={!present}
       data-motion
       data-phase={phase}
+      data-playing={playing || undefined}
       onAnimationEnd={(event) => {
         if (event.target === event.currentTarget) rest();
       }}

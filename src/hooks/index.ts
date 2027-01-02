@@ -14,6 +14,5 @@ export * from "./useSettledPosition";
 export * from "./useShownFragments";
 export * from "./useSurfaceNode";
 export * from "./useTranslation";
-export * from "./useViewShown";
 export * from "./useWatchPage";
 export * from "./useWindowShown";

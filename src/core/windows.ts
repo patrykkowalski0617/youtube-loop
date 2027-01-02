@@ -33,12 +33,8 @@ export interface ViewChange {
   close: WindowId | null;
 }
 
-export function toggledView(
-  view: readonly WindowId[],
-  shown: readonly WindowId[],
-  id: WindowId,
-): ViewChange {
-  if (!shown.includes(id)) {
+export function toggledView(view: readonly WindowId[], id: WindowId): ViewChange {
+  if (!view.includes(id)) {
     return {
       view: TASK_ITEM_IDS.filter((v) => v === id || view.includes(v)),
       open: id,
@@ -46,7 +42,7 @@ export function toggledView(
     };
   }
   const other = INSTRUMENT_IDS.includes(id) ? INSTRUMENT_IDS.find((v) => v !== id) : undefined;
-  const stand = other && !shown.includes(other) ? other : null;
+  const stand = other && !view.includes(other) ? other : null;
   return {
     view: TASK_ITEM_IDS.filter((v) => v !== id && (v === stand || view.includes(v))),
     open: stand,

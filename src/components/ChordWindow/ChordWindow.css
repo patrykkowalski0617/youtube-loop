@@ -33,3 +33,10 @@
   display: flex;
   pointer-events: auto;
 }
+
+.ytloop-chord-dial[data-playing] {
+  --chord-dial-plate: var(--glass-plate-solid);
+  --chord-dial-plate-backdrop: none;
+  --chord-dial-note-ring: var(--glass-plate-solid);
+  --chord-dial-note-ring-backdrop: none;
+}

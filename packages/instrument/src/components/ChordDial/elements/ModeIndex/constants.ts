@@ -5,7 +5,7 @@ const { center, gap } = DIAL_GEOMETRY;
 
 const HUB_OUTER_RADIUS = center.diameter / 2;
 
-const TIP_REACH_IN_GAPS = 2.1;
+const TIP_REACH_IN_GAPS = 1.45;
 
 const BASE_INSET = 0.94;
 
