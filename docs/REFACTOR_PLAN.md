@@ -3,8 +3,8 @@
 Goal: bring the code to the quality the rules in `CLAUDE.md` describe, and make
 each problem found here unable to come back unnoticed. Measured on 2027-01-02
 between v3.66.1 and v3.66.4. Status: accepted by the
-user on 2027-01-02. Work starts once v3.68.0 is committed and pushed and both
-sessions working on it have confirmed that.
+user and carried out on 2027-01-02, in v3.68.1 to v3.68.25. What is below is the
+record of it; the rules that came out of it are in `CLAUDE.md`.
 
 ## The rule of this plan
 
@@ -111,8 +111,14 @@ Every step is its own commit with a version bump, and `npm run check` is green a
 | S3  | Missing tests (done)           | `sync` and `background`, then `player`, then recognition in `core` (short synthetic signals with a clear answer), then `audio` messages and gestures.                                                            | `core`, `storage`, `sync` and `player` at 90% of lines or more, `audio` at 60%. |
 | S4  | One source of truth (done)     | P14 to P18: `core/pitch`, one path algorithm, one drag primitive, one inline text field, CSS. Recognition must give identical results before and after; CSS goes through `npm run css:compare`.                  | The V4 and V6 baselines are empty.                                              |
 | S5  | Structure (done)               | P19 and P20: `actions.ts` split by topic, and `player/marks` no longer in a cycle with `store`. Includes the rename in T26.                                                                                      | No cycles; no `.ts` file over the limit except dictionaries.                    |
-| S6  | Instrument package             | Shape Picker is removed first. Then P21: automatic fixes as a separate commit, types, dead exports and tests for the two range hooks. Rendering measured with a throttled CPU before and after.                  | The package passes the same checks as `src`.                                    |
-| S7  | Close                          | P24, P25. `CLAUDE.md` and `/finish` point to the guards instead of repeating them by hand, and the baselines are removed.                                                                                        | Every P has its cure and its vaccine.                                           |
+| S6  | Instrument package (done)      | Shape Picker is removed first. Then P21: automatic fixes as a separate commit, types, dead exports and tests for the two range hooks. Rendering measured with a throttled CPU before and after.                  | The package passes the same checks as `src`.                                    |
+| S7  | Close (done)                   | P24, P25. `CLAUDE.md` and `/finish` point to the guards instead of repeating them by hand, and the baselines are removed.                                                                                        | Every P has its cure and its vaccine.                                           |
+
+S7 added two checks that were not planned. `check:advisories` closes P25.
+`check:extension` opens the finished extension in Chrome: a newer Vite took away
+a function name that styled-components needs, which broke the neck in the built
+extension while every test passed. `CHANGELOG.md` is gone (P24): the git log says
+the same and the hook keeps its versions right.
 
 S0 missed one target: `npm run check:quick` takes about two and a half minutes
 after a change in `core`, because nearly every test depends on it.

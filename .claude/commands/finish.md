@@ -16,20 +16,20 @@ Run a simplification pass over your files: refactoring, reorganisation, duplicat
 
 Then:
 
-1. **Tests for every helper and hook you added or changed.** Always — this command overrides the "only after the user confirms" rule, because invoking it _is_ that confirmation. Global state (stores) is excluded. Make each new test able to fail: break the code it covers, watch it go red, restore.
+Comments, missing test files, unused code, copied code, layers, file size, names of files and folders, raw colours and the version are checked by `npm run check`, the build and the `commit-msg` hook. Do not go over them by hand; what follows is what no check can see.
+
+1. **Tests that say what matters about every helper and hook you added or changed.** The guard only sees that a test file exists. Always — this command overrides the "only after the user confirms" rule, because invoking it _is_ that confirmation. Global state (stores) is excluded. Make each new test able to fail: break the code it covers, watch it go red, restore.
 2. **Logic is kept out of view components.**
 3. **No magic numbers or other magic values** — every meaningful value is self-describing and held in a named constant.
-4. **Re-read the project guidelines (`CLAUDE.md`) and your memory, and walk your diff against them.** Comments, file and folder structure, imports and barrels, design tokens, component size, bundling traps — whatever applies to what you touched. Say which guidelines you checked and what you found; do not answer "all fine" without naming them.
+4. **Re-read the project guidelines (`CLAUDE.md`) and your memory, and walk your diff against them.** The golden rule, the look, the screens, where logic belongs, mechanisms removed on purpose — whatever applies to what you touched and is not covered by a check. Say which guidelines you checked and what you found; do not answer "all fine" without naming them.
 
 Do not change how the application behaves. This is reorganising code, not changing behaviour.
 
 Before committing, prove these rather than assuming them:
 
 - The task itself is finished, not parked.
-- List every helper and hook file among your changes, name the test file covering each, and say which you wrote in this pass. A missing test blocks the commit.
 - Account for every new file you created — a scratch probe either becomes a real test or is deleted.
 - List what you deferred during this task, why, and what brings it back (`docs/OPEN_THREADS.md`).
-- `manifest.json` version was bumped.
 
 Then run `npm run check` and `npm run build`. Expect failures from the other instance's work in progress: a failure outside your files is not yours to fix, and not a reason to hold your commit — say which failures you are attributing elsewhere and why.
 
