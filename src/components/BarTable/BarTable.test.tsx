@@ -8,7 +8,6 @@ import {
   type BeatGrid,
   defaultVideoSettings,
   emptyHistory,
-  type FretPoint,
   type HeardChord,
   HEARING_VERSION,
   isCorrected,
@@ -36,7 +35,7 @@ const grid: BeatGrid = {
   heard: { version: HEARING_VERSION, phrase: 0, rows: [] },
 };
 
-const points: FretPoint[] = withDetectedPoints(
+const points = withDetectedPoints(
   [],
   grid.downbeats.map((time, i) => ({
     time,

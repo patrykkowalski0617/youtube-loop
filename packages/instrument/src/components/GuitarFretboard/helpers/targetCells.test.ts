@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import { getPianoKeys } from "#components/Piano/helpers";
-import type { TargetChoice } from "#utils";
+import type { ShapeSelectionKeys, TargetChoice } from "#utils";
 import { numberOfFrets } from "../constants";
 
 import { computeBrickGrid } from "./computeBrickGrid";
 import { getTargetPaint } from "./targetCells";
 
-const state = {
+const state: ShapeSelectionKeys = {
   unifiedMusicKeysDataKey: "C",
   baseChordDataKey: "BaseChord5",
   guitarShapeDataKey: "dominant",
   semitoneOffsetFromMajorRoot: 7,
-} as never;
+};
 
 const WHOLE_NECK = { start: 0, end: numberOfFrets };
 

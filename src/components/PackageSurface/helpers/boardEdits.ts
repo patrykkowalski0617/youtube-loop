@@ -1,4 +1,3 @@
-import { type FretboardShapeState } from "@patryk/instrument/fretboard";
 import { toggleShapeNote, toggleTargetNote } from "@patryk/instrument/theory";
 
 import { type FretboardState } from "@/core";
@@ -28,7 +27,7 @@ export function withTargetToggled(
   state: FretboardState,
   sharpNoteName: NonNullable<Parameters<typeof toggleTargetNote>[2]>,
 ): FretboardState | null {
-  const board: FretboardShapeState = boardStateOf(state);
+  const board = boardStateOf(state);
   const targetNoteIndices = toggleTargetNote(board, state.targetNoteIndices, sharpNoteName);
   return targetNoteIndices && { ...state, targetNoteIndices };
 }

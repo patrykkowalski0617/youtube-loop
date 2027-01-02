@@ -18,6 +18,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `npm run guards` — `scripts/checkGuards.mjs`: logic without a test file, the same declaration in several files, unused tokens, classes and texts.
 - `npm run layers` — dependency-cruiser: no import cycles, each folder imports only what its layer allows (`.dependency-cruiser.js`).
 - `npm run copies` — jscpd: the share of copied code stays under the limit in `.jscpd.json`.
+- `npm run check:advisories` — `scripts/checkAdvisories.mjs`: fails on a known security hole in any dependency, apart from the few packages that never reach the extension (T29). CI runs it. If npm 11.0.0 crashes while fixing one, use a newer npm.
 - `npm run test:coverage` — fails below the least coverage per folder in `vitest.config.ts`. CI runs it; run it before pushing. The numbers only go up.
 - `npm test` — Vitest once for both suites (`test:app`, `test:instrument`), in the `vmThreads` pool: as isolated as separate processes and about four times faster; `npm run test:watch` for watch mode. "Cannot find module" for a file you have just renamed is a stale cache: `npx vitest --clearCache`.
 

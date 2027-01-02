@@ -1,7 +1,6 @@
 import {
   BASE_CHORDS,
   type BaseChordDataKey,
-  type ChordRole,
   UNIFIED_MUSIC_KEYS,
   type UnifiedMusicKeysDataKey,
 } from "#data";
@@ -72,7 +71,7 @@ const chipsFor = (mode: DiatonicMode, lit: LitChord | null): DialChip[] =>
       lit?.slot === slot
         ? lit.baseChordKey
         : resolveBaseChordKey(itemAt(OUTER_BASE_CHORD_KEYS, degree), mode);
-    const role: ChordRole = getChordRole(key, mode);
+    const role = getChordRole(key, mode);
     return { slot, label: getBaseChordRoleNumName(key, mode), role };
   });
 

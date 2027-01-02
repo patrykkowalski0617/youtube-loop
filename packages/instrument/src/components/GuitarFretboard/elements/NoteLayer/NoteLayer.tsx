@@ -3,7 +3,6 @@ import { type JSX } from "react";
 import { useFretboardDisplay } from "#components/GuitarFretboard/hooks";
 import type { NoteBufferPayload } from "#components/GuitarFretboard/types";
 import type { Paint } from "#components/GuitarFretboard/types";
-import type { StringValidIndex } from "#data";
 import type { SegmentRange } from "#types";
 
 import { MarkerBuffer } from "./elements/MarkerBuffer";
@@ -38,7 +37,7 @@ function NoteBuffer({
           key={stringIndex}
           rowNotes={rowNotes}
           stringIndex={stringIndex}
-          isVisibleString={visibleStrings.includes(stringIndex as StringValidIndex)}
+          isVisibleString={visibleStrings.includes(stringIndex)}
           context={context}
           paint={paint}
           range={range}

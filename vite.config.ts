@@ -44,6 +44,6 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     sourcemap: false,
-    rollupOptions: { input: { analyzer: ANALYZER_PAGE } },
+    rolldownOptions: { input: { analyzer: ANALYZER_PAGE } },
   },
 });

@@ -4,7 +4,7 @@ import { STRINGS_CONFIG } from "#utils/stringsConfig";
 
 export { STRINGS_CONFIG };
 
-export const DEFAULT_WOOD_TEXTURE: string = WoodImage;
+export const DEFAULT_WOOD_TEXTURE = WoodImage;
 
 export const MIN_FRET_RANGE_SPAN = _4;
 

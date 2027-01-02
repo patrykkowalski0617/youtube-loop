@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { getFirestore } from "firebase/firestore/lite";
+
 import { deleteRemoteVideo, fetchRemoteVideos, pushRemoteVideo } from "./firestoreVideos";
 
-const DB = {} as Parameters<typeof fetchRemoteVideos>[0];
 const documents = vi.hoisted(() => new Map<string, unknown>());
 vi.mock("firebase/firestore/lite", () => ({
+  getFirestore: () => ({}),
   collection: (_db: unknown, ...path: string[]) => path.join("/"),
   doc: (folder: string, id: string) => `${folder}/${id}`,
   setDoc: (path: string, data: unknown) => Promise.resolve(documents.set(path, data)),
@@ -16,6 +18,8 @@ vi.mock("firebase/firestore/lite", () => ({
         .map(([path, data]) => ({ id: path.split("/").at(-1), data: () => data })),
     }),
 }));
+
+const DB = getFirestore();
 
 describe("videos in the cloud", () => {
   it("keeps each user's videos apart, by their id", async () => {

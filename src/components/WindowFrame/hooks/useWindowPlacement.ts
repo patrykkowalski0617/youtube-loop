@@ -18,7 +18,5 @@ export function useWindowPlacement(
     [id],
   );
   useSettledPosition(ref, shown, settle);
-  return useDragHandle(ref, isHandle, (node: HTMLElement, grab: Grab) =>
-    beginWindowDrag(id, node, grab),
-  );
+  return useDragHandle(ref, isHandle, (node, grab: Grab) => beginWindowDrag(id, node, grab));
 }
