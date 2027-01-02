@@ -4,6 +4,7 @@ import { MODE_NAMES } from "./modeNames";
 
 export const en = {
   saveFailed: "Changes are not being saved. Reload the page before you go on.",
+  reloadPage: "Reload page",
   panel: {
     tempo: "Speed",
     title: "Loop Fragments",

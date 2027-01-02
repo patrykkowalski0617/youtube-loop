@@ -8,6 +8,15 @@ export function SaveNotice() {
   return (
     <p className="ytloop-save-notice" role="alert" lang={language}>
       {t.saveFailed}
+      <button
+        type="button"
+        className="ytloop-icon-btn"
+        onClick={() => {
+          window.location.reload();
+        }}
+      >
+        {t.reloadPage}
+      </button>
     </p>
   );
 }
