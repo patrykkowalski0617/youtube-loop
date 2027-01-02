@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { againstBaseline } from "./baseline.mjs";
 import { repeatedIn } from "./repeated.mjs";
-import { needsTest } from "./untested.mjs";
+import { isTestOf, needsTest } from "./untested.mjs";
 import { repeatedSelectorLists, unusedClasses, unusedStrings, unusedTokens } from "./unused.mjs";
 
 describe("againstBaseline", () => {
@@ -21,6 +21,18 @@ describe("needsTest", () => {
     expect(needsTest("src/core/a.ts", "export const A = 1;")).toBe(false);
     expect(needsTest("src/core/index.ts", "export const a = () => 1;")).toBe(false);
     expect(needsTest("src/components/X/X.tsx", "export function X() {}")).toBe(false);
+  });
+});
+
+describe("isTestOf", () => {
+  it("knows a test by the name of the file it tests, whatever part of it it covers", () => {
+    expect(isTestOf("src/core/a.ts", "a.test.ts")).toBe(true);
+    expect(isTestOf("src/core/a.ts", "a.labels.test.ts")).toBe(true);
+  });
+
+  it("is not taken in by a longer name or by a file that is no test", () => {
+    expect(isTestOf("src/core/a.ts", "ab.test.ts")).toBe(false);
+    expect(isTestOf("src/core/a.ts", "a.css")).toBe(false);
   });
 });
 
