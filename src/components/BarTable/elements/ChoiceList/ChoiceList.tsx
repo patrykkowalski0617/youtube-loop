@@ -1,3 +1,5 @@
+import { ESCAPE_KEY } from "@/components/ui";
+
 interface Choice {
   id: string;
   name: string;
@@ -16,7 +18,7 @@ export function ChoiceList({ label, groups, onChoose }: ChoiceListProps) {
         value=""
         aria-label={label}
         onKeyDown={(e) => {
-          if (e.key !== "Escape") e.stopPropagation();
+          if (e.key !== ESCAPE_KEY) e.stopPropagation();
         }}
         onChange={(e) => {
           onChoose(e.target.value);

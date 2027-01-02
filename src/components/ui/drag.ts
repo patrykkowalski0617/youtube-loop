@@ -34,6 +34,25 @@ export function placeAt(node: HTMLElement, { left, top }: Point): void {
   node.style.bottom = "auto";
 }
 
+export function followPointer(
+  onMove: (e: PointerEvent) => void,
+  onEnd: (e: PointerEvent) => void,
+): () => void {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const stop = (): void => {
+    controller.abort();
+  };
+  const end = (e: PointerEvent): void => {
+    stop();
+    onEnd(e);
+  };
+  window.addEventListener("pointermove", onMove, { signal });
+  window.addEventListener("pointerup", end, { signal });
+  window.addEventListener("pointercancel", end, { signal });
+  return stop;
+}
+
 export function beginDrag(
   node: HTMLElement,
   grab: Grab,
@@ -42,25 +61,10 @@ export function beginDrag(
   const rect = node.getBoundingClientRect();
   const offX = grab.clientX - rect.left;
   const offY = grab.clientY - rect.top;
-  const controller = new AbortController();
-  const { signal } = controller;
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      const box = boxOf(node);
-      const viewport = viewportBox();
-      const point = clampToBox({ left: e.clientX - offX, top: e.clientY - offY }, box, viewport);
-      onMove(point, toPanelSpot(point, box, viewport));
-    },
-    { signal },
-  );
-  const drop = (): void => {
-    controller.abort();
-    onDrop();
-  };
-  window.addEventListener("pointerup", drop, { signal });
-  window.addEventListener("pointercancel", drop, { signal });
-  return () => {
-    controller.abort();
-  };
+  return followPointer((e) => {
+    const box = boxOf(node);
+    const viewport = viewportBox();
+    const point = clampToBox({ left: e.clientX - offX, top: e.clientY - offY }, box, viewport);
+    onMove(point, toPanelSpot(point, box, viewport));
+  }, onDrop);
 }

@@ -1,12 +1,10 @@
 import { type MouseEvent, type PointerEvent, useLayoutEffect, useRef } from "react";
 
+import { ENTER_KEY, ESCAPE_KEY, swallow } from "@/components/ui";
 import { useKeyShield, useTranslation } from "@/hooks";
 import { setDraft, useFragmentSelection } from "@/store";
 
 import { finishNote } from "./helpers";
-
-const ENTER_KEY = "Enter";
-const ESCAPE_KEY = "Escape";
 
 const answerKey = (e: KeyboardEvent): void => {
   if (e.key === ENTER_KEY) finishNote(true);
@@ -31,8 +29,7 @@ export function NoteEditor() {
     ref.current?.select();
   }, []);
   const clear = (e: PointerEvent): void => {
-    e.preventDefault();
-    e.stopPropagation();
+    swallow(e);
     setDraft("");
     ref.current?.focus();
   };

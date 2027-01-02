@@ -1,5 +1,6 @@
 import { type CSSProperties, useEffect, useMemo, useRef } from "react";
 
+import { ESCAPE_KEY } from "@/components/ui";
 import { ViewSwitches } from "@/components/ViewSwitches";
 import { arrangeWindows } from "@/components/WindowFrame";
 import { useOutsidePointerDown, useTranslation } from "@/hooks";
@@ -16,7 +17,7 @@ export function TaskbarMenu({ at, onClose }: TaskbarMenuProps) {
   useOutsidePointerDown(inside, onClose);
   useEffect(() => {
     const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === ESCAPE_KEY) onClose();
     };
     window.addEventListener("keydown", escape, true);
     return () => {

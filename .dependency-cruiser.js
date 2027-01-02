@@ -23,7 +23,12 @@ export default {
     only("i18n", ["core"], "Texts and their formatters use core only."),
     only("youtube", ["core"], "What knows YouTube's page does not know the extension."),
     only("storage", ["core"], "Storage keeps data, it does not act on it."),
-    only("audio", ["core"], "The analyser runs apart from the page."),
+    only("extension", [], "What asks Chrome about the extension itself needs nothing else."),
+    only(
+      "audio",
+      ["core", "extension", "youtube"],
+      "The analyser runs apart from the page; its tap asks youtube where the video is.",
+    ),
     only("sync", ["core", "storage"], "Sync mirrors the storage."),
     only("background", ["core", "storage", "sync"], "The service worker runs the sync."),
     {

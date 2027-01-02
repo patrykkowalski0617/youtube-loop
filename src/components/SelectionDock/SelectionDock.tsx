@@ -1,5 +1,6 @@
 import { type CSSProperties, type MouseEvent } from "react";
 
+import { swallow } from "@/components/ui";
 import { joinClasses } from "@/core";
 import { useLoopedGroup, useTranslation } from "@/hooks";
 import { addMergedAsNew, loopRange, mergeFragments, playerState } from "@/player";
@@ -14,11 +15,6 @@ interface SelectionDockProps {
   className: string;
   style?: CSSProperties | undefined;
 }
-
-const swallow = (e: MouseEvent): void => {
-  e.preventDefault();
-  e.stopPropagation();
-};
 
 export function SelectionDock({ className, style }: SelectionDockProps) {
   const t = useTranslation();

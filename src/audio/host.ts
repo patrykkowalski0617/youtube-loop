@@ -1,3 +1,5 @@
+import { extensionUrl } from "../extension";
+
 import {
   ANALYZE_DONE,
   ANALYZE_PROGRESS,
@@ -49,7 +51,7 @@ export function analyzeAudio(
   duration: number,
   { signal, onProgress, onPulse }: AnalysisWatch,
 ): Promise<HeardSong> {
-  const url = chrome.runtime.getURL(ANALYZER_PATH);
+  const url = extensionUrl(ANALYZER_PATH);
   const origin = new URL(url).origin;
   const frame = document.createElement("iframe");
   frame.id = FRAME_ID;

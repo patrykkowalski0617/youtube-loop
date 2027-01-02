@@ -1,3 +1,4 @@
+import { drawn } from "./drawn";
 import { POSTS, REELS, ROLLER_RADIUS, ROLLERS, type Round } from "./face";
 
 const SPEED_STEPS = 20;
@@ -19,8 +20,6 @@ const FULL_PACK = 70;
 
 export const ROLLER_SPEED = FULL_PACK / ROLLER_RADIUS;
 
-const rounded = (value: number): number => Number(value.toFixed(2));
-
 export function packRadius(share: number): number {
   const wound = Math.min(1, Math.max(0, share));
   return Math.sqrt(EMPTY_PACK ** 2 + wound * (FULL_PACK ** 2 - EMPTY_PACK ** 2));
@@ -39,8 +38,8 @@ function straight(from: Bend, to: Bend): [Touch, Touch] {
     y: (down * lean + across * upright) / length,
   };
   const touch = ({ x, y, radius, turn }: Bend): Touch => ({
-    x: rounded(x + turn * radius * normal.x),
-    y: rounded(y + turn * radius * normal.y),
+    x: drawn(x + turn * radius * normal.x),
+    y: drawn(y + turn * radius * normal.y),
   });
   return [touch(from), touch(to)];
 }

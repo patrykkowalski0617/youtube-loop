@@ -1,10 +1,9 @@
 import { type FocusEvent, type KeyboardEvent, useLayoutEffect, useRef } from "react";
 
-import { isFocused } from "@/components/ui";
+import { ENTER_KEY, isFocused } from "@/components/ui";
 import { type ScrubbableOptions } from "../../helpers";
 import { useScrub } from "../../hooks";
 
-const ENTER_KEY = "Enter";
 const DECIMAL_INPUT = "decimal";
 
 interface ScrubFieldProps {

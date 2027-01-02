@@ -1,5 +1,5 @@
-const VIDEO_SELECTOR =
-  "#movie_player video.html5-main-video, video.html5-main-video, #movie_player video";
+export const PLAYER_VIDEO_SELECTOR = "#movie_player video";
+const VIDEO_SELECTOR = `#movie_player video.html5-main-video, video.html5-main-video, ${PLAYER_VIDEO_SELECTOR}`;
 const TITLE_SELECTOR =
   "ytd-watch-metadata #title h1, #title h1.ytd-watch-metadata, h1.ytd-watch-metadata";
 const DOCUMENT_TITLE_SUFFIX = /\s*-\s*YouTube\s*$/;

@@ -1,13 +1,4 @@
-import { type MouseEvent } from "react";
-
-import { TRASH_SVG } from "@/components/ui";
-
-const TRASH_ICON = { __html: TRASH_SVG };
-
-const swallow = (e: MouseEvent): void => {
-  e.preventDefault();
-  e.stopPropagation();
-};
+import { swallow, TRASH_ICON } from "@/components/ui";
 
 export function BarRemove({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (

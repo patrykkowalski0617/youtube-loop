@@ -1,8 +1,1 @@
-[
-  "ENTER_KEY: src/components/NoteEditor/NoteEditor.tsx, src/components/Panel/elements/ScrubField/ScrubField.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/elements/RenameField/RenameField.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/elements/TagEditor/TagEditor.tsx",
-  "ESCAPE_KEY: src/components/NoteEditor/NoteEditor.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/elements/RenameField/RenameField.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/elements/TagEditor/TagEditor.tsx",
-  "PRIMARY_BUTTON: src/components/Panel/helpers/scrubbable.ts, src/components/Panel/hooks/useRepsDrag.ts, src/components/Timeline/hooks/usePointDrag.ts",
-  "TRASH_ICON: src/components/Panel/elements/FragmentRow/FragmentRow.tsx, src/components/SavedTab/elements/SavedCard/SavedCard.tsx, src/components/SavedTab/elements/SavedCard/elements/SavedTags/SavedTags.tsx, src/components/Timeline/elements/BarRemove/BarRemove.tsx",
-  "rounded: src/components/BarTable/elements/TapeDeck/helpers/reelShape.ts, src/components/BarTable/elements/TapeDeck/helpers/tape.ts",
-  "swallow: src/components/NoteEditor/hooks/useFragmentGestures.ts, src/components/SelectionDock/SelectionDock.tsx, src/components/Timeline/elements/BarRemove/BarRemove.tsx, src/components/Timeline/elements/DraftBar/DraftBar.tsx, src/components/Timeline/elements/PointMarker/PointMarker.tsx"
-]
+[]

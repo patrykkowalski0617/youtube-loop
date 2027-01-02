@@ -76,11 +76,11 @@ export default tseslint.config(
   },
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/**/*.test.{ts,tsx}", "src/{testing,storage,sync,background}/**"],
+    ignores: ["src/**/*.test.{ts,tsx}", "src/{testing,extension,storage,sync,background}/**"],
     rules: {
       "no-restricted-globals": [
         "error",
-        { name: "chrome", message: "chrome.* belongs to storage, sync and background." },
+        { name: "chrome", message: "chrome.* belongs to extension, storage, sync and background." },
       ],
     },
   },

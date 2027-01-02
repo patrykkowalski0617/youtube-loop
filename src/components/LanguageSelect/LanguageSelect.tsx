@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useLayoutEffect, useRef, useState } from "react";
 
-import { GLOBE_SVG } from "@/components/ui";
+import { ESCAPE_KEY, GLOBE_SVG } from "@/components/ui";
 import { steppedIndex } from "@/core";
 import { useLanguage, useTranslation } from "@/hooks";
 import { type Language, LANGUAGE_LABELS, LANGUAGES } from "@/i18n";
@@ -13,7 +13,7 @@ const SELECTED_OPTION_CLASS = `${OPTION_CLASS} selected`;
 const FLIP_CLASS = "up";
 const VIEWPORT_PADDING_PX = 8;
 const STEPS: Partial<Record<string, number>> = { ArrowDown: 1, ArrowUp: -1 };
-const CLOSING_KEYS = new Set(["Escape", "Tab"]);
+const CLOSING_KEYS = new Set([ESCAPE_KEY, "Tab"]);
 
 const optionsOf = (menu: HTMLElement): HTMLButtonElement[] => [
   ...menu.querySelectorAll<HTMLButtonElement>(`.${OPTION_CLASS}`),

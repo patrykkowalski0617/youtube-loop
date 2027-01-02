@@ -1,4 +1,4 @@
-import { isFocused } from "@/components/ui";
+import { createPressDrag, isFocused, upwards } from "@/components/ui";
 import {
   nudgeValue,
   SCRUB_DEAD_ZONE_PX,
@@ -8,7 +8,6 @@ import {
 } from "@/core";
 
 const DRAGGING_CLASS = "is-scrubbing";
-const PRIMARY_BUTTON = 0;
 const ARROW_UP = "ArrowUp";
 const ARROW_DOWN = "ArrowDown";
 const TOWARDS_MORE = 1;
@@ -31,21 +30,17 @@ function apply(input: HTMLInputElement, value: number, options: ScrubbableOption
 export function makeScrubbable(input: HTMLInputElement, options: ScrubbableOptions): () => void {
   const controller = new AbortController();
   const { signal } = controller;
-  let pointerId: number | null = null;
-  let originY = 0;
+  const drag = createPressDrag(upwards, SCRUB_DEAD_ZONE_PX);
   let base = 0;
-  let moved = false;
+  let scrubbing = false;
 
   input.addEventListener(
     "pointerdown",
     (e) => {
-      if (e.button !== PRIMARY_BUTTON) return;
+      if (!drag.press(e, input)) return;
       e.preventDefault();
-      pointerId = e.pointerId;
-      originY = e.clientY;
       base = options.read(input.value);
-      moved = false;
-      input.setPointerCapture(e.pointerId);
+      scrubbing = false;
     },
     { signal },
   );
@@ -53,11 +48,10 @@ export function makeScrubbable(input: HTMLInputElement, options: ScrubbableOptio
   input.addEventListener(
     "pointermove",
     (e) => {
-      if (pointerId !== e.pointerId) return;
-      const deltaUp = originY - e.clientY;
-      if (!moved && Math.abs(deltaUp) < SCRUB_DEAD_ZONE_PX) return;
-      if (!moved) options.onScrub?.(true);
-      moved = true;
+      const deltaUp = drag.travelled(e);
+      if (deltaUp === null) return;
+      if (!scrubbing) options.onScrub?.(true);
+      scrubbing = true;
       input.classList.add(DRAGGING_CLASS);
       e.preventDefault();
       apply(input, scrubValue(base, deltaUp, options.step, e, options.range), options);
@@ -74,11 +68,10 @@ export function makeScrubbable(input: HTMLInputElement, options: ScrubbableOptio
   };
 
   const endDrag = (e: PointerEvent): void => {
-    if (pointerId !== e.pointerId) return;
+    if (!drag.release(e)) return;
     if (input.hasPointerCapture(e.pointerId)) input.releasePointerCapture(e.pointerId);
-    pointerId = null;
     input.classList.remove(DRAGGING_CLASS);
-    if (moved) {
+    if (scrubbing) {
       options.onScrub?.(false);
       e.preventDefault();
       return;

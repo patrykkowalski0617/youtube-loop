@@ -1,9 +1,10 @@
+import { PLAYER_VIDEO_SELECTOR } from "../youtube";
+
 import { TAP_REPLY, TAP_REQUEST, type TapReply } from "./protocol";
 
 const AUDIO_PREFIX = "audio";
 const KEPT_SOURCES = 3;
 const BYTE_LIMIT = 200 * 1024 * 1024;
-const VIDEO_SELECTOR = "#movie_player video";
 
 interface Track {
   chunks: Uint8Array[];
@@ -59,7 +60,7 @@ function hookMediaSource(): void {
 }
 
 function playingAudio(): TapReply {
-  const video = document.querySelector<HTMLVideoElement>(VIDEO_SELECTOR);
+  const video = document.querySelector<HTMLVideoElement>(PLAYER_VIDEO_SELECTOR);
   const source = video ? sourceUrls.get(video.src)?.deref() : undefined;
   const { chunks, complete } = (source && tracks.get(source)) ?? { chunks: [], complete: true };
   const joined = new Uint8Array(sizeOf(chunks));

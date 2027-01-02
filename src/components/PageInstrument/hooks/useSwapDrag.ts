@@ -1,5 +1,6 @@
 import { type PointerEvent as ReactPointerEvent } from "react";
 
+import { followPointer, PRIMARY_BUTTON } from "@/components/ui";
 import { type Place, startsDrag, swapsPlaces } from "../helpers";
 
 const OWN_DRAG_SELECTOR = "[data-fb-strip]";
@@ -23,7 +24,7 @@ const ownsTheDrag = (event: ReactPointerEvent): boolean =>
 
 export function useSwapDrag(place: Place, enabled: boolean, onSwap: () => void) {
   return (event: ReactPointerEvent<HTMLElement>) => {
-    if (!enabled || event.button !== 0 || ownsTheDrag(event)) return;
+    if (!enabled || event.button !== PRIMARY_BUTTON || ownsTheDrag(event)) return;
     const node = event.currentTarget;
     const from = { x: event.clientX, y: event.clientY };
     const home = node.offsetTop;
@@ -48,9 +49,6 @@ export function useSwapDrag(place: Place, enabled: boolean, onSwap: () => void) 
       follow();
     };
     const end = (at: PointerEvent) => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", end);
-      window.removeEventListener("pointercancel", end);
       if (!dragging) return;
       dragging = false;
       node.removeAttribute(DRAGGING_ATTRIBUTE);
@@ -58,8 +56,6 @@ export function useSwapDrag(place: Place, enabled: boolean, onSwap: () => void) 
       swallowNextClick();
       if (swapped && at.type === "pointercancel") onSwap();
     };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", end);
-    window.addEventListener("pointercancel", end);
+    followPointer(move, end);
   };
 }

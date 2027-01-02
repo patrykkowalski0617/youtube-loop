@@ -1,5 +1,4 @@
-import { type MouseEvent } from "react";
-
+import { swallow } from "@/components/ui";
 import { type LanePlacement } from "@/core";
 import { useTranslation } from "@/hooks";
 import { BarShell } from "../BarShell";
@@ -8,11 +7,6 @@ interface DraftBarProps {
   placement: LanePlacement;
   duration: number;
 }
-
-const swallow = (e: MouseEvent): void => {
-  e.preventDefault();
-  e.stopPropagation();
-};
 
 export function DraftBar({ placement, duration }: DraftBarProps) {
   const t = useTranslation();

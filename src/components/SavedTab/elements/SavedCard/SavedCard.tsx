@@ -1,4 +1,4 @@
-import { TRASH_SVG } from "@/components/ui";
+import { TRASH_ICON } from "@/components/ui";
 import { normalizeTagNames, type PlayedSummary, type SavedEntry } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { playedText } from "@/i18n";
@@ -14,7 +14,6 @@ import { UndoRow } from "./elements/UndoRow";
 const ITEM_CLASS = "ytloop-saved-item";
 const CURRENT_ITEM_CLASS = `${ITEM_CLASS} current`;
 const PENDING_SUFFIX = " pending";
-const TRASH_ICON = { __html: TRASH_SVG };
 
 const closeWhenApplied = (applied: boolean): void => {
   if (applied) setDrawerOpen(false);

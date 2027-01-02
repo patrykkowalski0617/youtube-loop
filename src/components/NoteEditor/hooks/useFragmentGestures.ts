@@ -1,5 +1,6 @@
 import { type MouseEvent } from "react";
 
+import { swallow } from "@/components/ui";
 import { type Fragment } from "@/core";
 import { useLoopedGroup, useTranslation } from "@/hooks";
 import { type NoteSurface, startEditing } from "@/store";
@@ -11,11 +12,6 @@ interface FragmentGestures {
   onContextMenu: (e: MouseEvent) => void;
   onDoubleClick: (e: MouseEvent) => void;
 }
-
-const swallow = (e: MouseEvent): void => {
-  e.preventDefault();
-  e.stopPropagation();
-};
 
 export function useFragmentGestures(fragment: Fragment, surface: NoteSurface): FragmentGestures {
   const t = useTranslation();

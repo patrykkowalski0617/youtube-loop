@@ -1,6 +1,7 @@
-import { type CSSProperties, memo, type MouseEvent } from "react";
+import { type CSSProperties, memo } from "react";
 
 import { roleOf } from "@/components/PackageSurface";
+import { swallow } from "@/components/ui";
 import { formatTimePrecise, type FretPoint, joinClasses, PERCENT } from "@/core";
 import { useTranslation } from "@/hooks";
 import { goToPoint, removePoint } from "@/player";
@@ -22,11 +23,6 @@ interface PointMarkerProps {
   name?: string | undefined;
   nameRow?: number | undefined;
 }
-
-const swallow = (e: MouseEvent): void => {
-  e.preventDefault();
-  e.stopPropagation();
-};
 
 export const PointMarker = memo(function PointMarker({
   point,

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { TagChip } from "@/components/TagChip";
-import { TRASH_SVG } from "@/components/ui";
+import { TRASH_ICON } from "@/components/ui";
 import { findTag } from "@/core";
 import { usePlayerStore, useTranslation } from "@/hooks";
 import { removeTagFrom } from "@/player";
@@ -11,7 +11,6 @@ import { RenameField } from "./elements/RenameField";
 import { TagEditor } from "./elements/TagEditor";
 
 const UNKNOWN_HUE = 0;
-const TRASH_ICON = { __html: TRASH_SVG };
 
 interface SavedTagsProps {
   videoId: string;

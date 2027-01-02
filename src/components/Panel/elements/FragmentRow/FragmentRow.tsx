@@ -4,7 +4,7 @@ import {
   useFragmentGestures,
   useFragmentMarks,
 } from "@/components/NoteEditor";
-import { TRASH_SVG } from "@/components/ui";
+import { TRASH_ICON } from "@/components/ui";
 import { type Fragment } from "@/core";
 import { useTranslation } from "@/hooks";
 import { removeFragment } from "@/player";
@@ -14,7 +14,6 @@ import { RowText } from "../RowText";
 const ROW_CLASS = "ytloop-fragment-row";
 const LOAD_CLASS = "ytloop-fragment-load";
 const LOAD_EDITING_CLASS = `${LOAD_CLASS} is-editing`;
-const TRASH_ICON = { __html: TRASH_SVG };
 
 interface FragmentRowProps {
   fragment: Fragment;

@@ -2,6 +2,7 @@ import { type KeyboardEvent } from "react";
 
 import { everyChoice, relativeMinorOf, tonicNameOf } from "@/components/PackageSurface";
 import { Segmented } from "@/components/Segmented";
+import { ESCAPE_KEY } from "@/components/ui";
 import { WindowHead } from "@/components/WindowHead";
 import { BAR_PARTS, joinClasses } from "@/core";
 import { useTranslation } from "@/hooks";
@@ -46,7 +47,7 @@ export function BarFixPanel({ fix }: BarFixPanelProps) {
     }));
   const hasLikely = everyChoice(fix.choices).some(({ isLikely }) => isLikely);
   const closeOnEscape = (e: KeyboardEvent): void => {
-    if (e.key !== "Escape") return;
+    if (e.key !== ESCAPE_KEY) return;
     e.stopPropagation();
     fix.close();
   };

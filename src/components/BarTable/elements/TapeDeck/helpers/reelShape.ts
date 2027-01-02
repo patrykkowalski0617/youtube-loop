@@ -1,3 +1,4 @@
+import { drawn } from "./drawn";
 import { REEL_RADIUS } from "./face";
 
 const WINDOWS = 6;
@@ -11,10 +12,8 @@ export const SPINDLE_HOLE = { cx: 0, cy: 0, r: 8 };
 export const THREAD_HOLE = { cx: 0, cy: 18, r: 5 };
 export const REEL_BOX = [-REEL_RADIUS, -REEL_RADIUS, 2 * REEL_RADIUS, 2 * REEL_RADIUS].join();
 
-const rounded = (value: number): number => Number(value.toFixed(2));
-
 const around = (angle: number, radius: number): string =>
-  `${rounded(Math.cos(angle) * radius)} ${rounded(Math.sin(angle) * radius)}`;
+  `${drawn(Math.cos(angle) * radius)} ${drawn(Math.sin(angle) * radius)}`;
 
 const spokeAngle = (radius: number): number => Math.asin(SPOKE / radius);
 
