@@ -106,7 +106,7 @@ describe("BarTable chord correction", () => {
 
   it("stays open for the next chord, which a press in the table chooses", () => {
     press(t.fixBar(1));
-    fireEvent.click(cells()[THIRD_BAR]!);
+    fireEvent.click(screen.getByRole("button", { name: cells()[THIRD_BAR]?.title ?? "" }));
     expect(screen.queryByRole("group", { name: t.fixBar(THIRD_BAR + 1) })).not.toBeNull();
     press("Bm");
     press(t.no);
