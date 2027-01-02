@@ -28,13 +28,13 @@ export const getRingNoteNames = (shift: number) =>
     ? CHROMATIC_SCALE_NOTES_FLAT
     : CHROMATIC_SCALE_NOTES_SHARP;
 
-export const getModeTonic = (shift: number, mode: DiatonicMode) =>
+const getModeTonic = (shift: number, mode: DiatonicMode) =>
   itemAt(getRingNoteNames(shift), mod12(getModeRootOffset(mode) - shift));
 
-export const getKeyShift = (key: UnifiedMusicKeysDataKey | null): number =>
+const getKeyShift = (key: UnifiedMusicKeysDataKey | null): number =>
   key === null ? 0 : Math.max(0, UNIFIED_KEYS_ORDERED.indexOf(key));
 
-export function resolveBaseChordKey(
+function resolveBaseChordKey(
   baseChordKey: BaseChordDataKey,
   mode: DiatonicMode,
 ): BaseChordDataKey {

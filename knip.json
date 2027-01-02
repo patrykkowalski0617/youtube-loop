@@ -1,12 +1,19 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreWorkspaces": ["packages/*"],
-  "entry": [
-    "src/content/index.ts!",
-    "src/background/serviceWorker.ts!",
-    "src/audio/beatAudioTap.iife.ts!",
-    "src/audio/analyzerPage.ts!",
-    "src/youtube/videoQuality.iife.ts!"
-  ],
-  "project": ["src/**/*.{ts,tsx}!", "!src/testing/**!"]
+  "includeEntryExports": true,
+  "workspaces": {
+    ".": {
+      "entry": [
+        "src/content/index.ts!",
+        "src/background/serviceWorker.ts!",
+        "src/audio/beatAudioTap.iife.ts!",
+        "src/audio/analyzerPage.ts!",
+        "src/youtube/videoQuality.iife.ts!"
+      ],
+      "project": ["src/**/*.{ts,tsx}!", "!src/testing/**!"]
+    },
+    "packages/instrument": {
+      "project": ["src/**/*.{ts,tsx}!", "!src/test/**!"]
+    }
+  }
 }

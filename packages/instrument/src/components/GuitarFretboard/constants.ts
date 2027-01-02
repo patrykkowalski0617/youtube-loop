@@ -66,6 +66,3 @@ export const stringHeight = (height: string): string =>
 
 export const stringTop = (height: string): string =>
   `round(calc(${FRET_ROW_HEIGHT} / 2 - ${stringHeight(height)} / 2), ${DEVICE_PIXEL})`;
-
-export const isFullStringRange = (visibleStrings: readonly number[]): boolean =>
-  visibleStrings.length === STRINGS_CONFIG.length;

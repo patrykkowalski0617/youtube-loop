@@ -27,9 +27,9 @@ export interface DialReading {
   litSlot: number | null;
 }
 
-export type PlateShape = "round" | "lobed";
+type PlateShape = "round" | "lobed";
 
-export type ChipRole = "glow" | "rim";
+type ChipRole = "glow" | "rim";
 
 export interface ChordDialView extends DialReading {
   playing: boolean;

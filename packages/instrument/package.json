@@ -7,12 +7,10 @@
   "sideEffects": false,
   "exports": {
     "./theory": "./src/theory.ts",
-    "./ui": "./src/ui.ts",
     "./fretboard": "./src/fretboard.ts",
     "./piano": "./src/piano.ts",
     "./dial": "./src/dial.ts",
-    "./dialFootprint": "./src/dialFootprint.ts",
-    "./testing": "./src/testing.ts"
+    "./dialFootprint": "./src/dialFootprint.ts"
   },
   "imports": {
     "#*": [

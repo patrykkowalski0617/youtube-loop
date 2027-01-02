@@ -1,26 +1,13 @@
 #ytloop-instrument,
 .ytloop-chord-dial {
   --instrument-color-background: var(--c-ink-850);
-  --instrument-color-background-strong: var(--c-ink-850);
-  --instrument-color-sheet: var(--c-ink-850);
   --instrument-color-foreground: var(--c-bone-glaze);
   --instrument-color-muted-foreground: color-mix(in oklab, var(--c-bone-50) 80%, var(--c-ink-850));
   --instrument-color-void: var(--c-ink-950);
   --instrument-color-primary: var(--c-bone-500);
-  --instrument-color-secondary: var(--c-graphite-600);
-  --instrument-color-brand: var(--c-lamp-amber);
-  --instrument-color-brand-active: var(--c-ember-ink);
-  --instrument-color-led: var(--c-ember-ink);
-  --instrument-color-hover-glow: var(--c-bone-500);
-  --instrument-color-ember: var(--c-ember);
-  --instrument-color-ember-dark: var(--c-ember-deep);
-  --instrument-color-ember-hot: var(--c-ember-ink);
   --instrument-color-ember-glow: var(--c-ember-dim);
   --instrument-color-caution: var(--c-lamp-amber);
   --instrument-color-caution-foreground: var(--c-bone-900);
-  --instrument-color-info: var(--c-tempo);
-  --instrument-color-info-foreground: var(--c-bone-50);
-  --instrument-color-base-chord: var(--c-lamp-blue);
   --instrument-color-role-tonic: var(--c-lamp-blue);
   --instrument-color-role-subdominant: var(--c-lamp-green);
   --instrument-color-role-dominant: var(--c-brand);
@@ -29,7 +16,6 @@
   --instrument-color-tone-color: var(--c-lamp-violet);
   --instrument-color-tone-avoid: var(--c-brand-dark);
   --instrument-color-warn: var(--c-brand);
-  --instrument-color-warn-foreground: var(--c-bone-50);
   --fretboard-instrument: var(--c-bone-100);
   --fretboard-shared-foreground: var(--c-bone-glaze);
   --fretboard-shared-white: var(--c-bone-glaze);

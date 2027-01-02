@@ -12,7 +12,7 @@ const fitsInRange = (
 ): boolean =>
   coordinates.every(([, fret]) => fret >= range.start && fret < range.end);
 
-export const selectBaseChordShapes = <T extends BaseChordShape>(
+const selectBaseChordShapes = <T extends BaseChordShape>(
   shapes: T[],
   range: SegmentRange,
 ): T[] => {

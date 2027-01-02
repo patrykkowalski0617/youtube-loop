@@ -3,7 +3,7 @@ import type { ShapeSelectionKeys } from "./resolveShapeSelection";
 import { resolveTargetNoteEligibility } from "./resolveTargetNoteEligibility";
 import { DEFAULT_TARGET_NOTE_INDICES } from "./targetNotes";
 
-export const toggleTargetIndex = (
+const toggleTargetIndex = (
   targetNoteIndices: readonly number[] | undefined,
   position: number,
 ): number[] => {

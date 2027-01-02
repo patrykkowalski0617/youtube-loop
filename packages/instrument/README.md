@@ -1,167 +1,44 @@
 # @patryk/instrument
 
 A guitar fretboard, a piano and a chord dial for React, together with the music
-knowledge base they are built on. A project picks a key, a chord and a
-shape; the fretboard shows the matching notes.
+knowledge base they are built on. YouTube Loop is its only user; the package
+lives in this repository and follows the same checks as `src`.
 
 The package draws things and reports gestures. It does not play sound, keep
-state, run exercises or decide anything about the page around it. What a
-gesture means, and what happens next, is for the project to decide.
+state or decide anything about the page around it. Every component is
+controlled: it shows what it is given and nothing changes until a new value is
+passed back.
 
-Proprietary — see [LICENSE](LICENSE). No use outside the owner's projects.
-
-- [Entries](#entries)
-- [Quick start](#quick-start)
-- [The fretboard](#the-fretboard)
-  - [Props](#fretboard-props)
-  - [Shape state](#shape-state)
-  - [Ranges](#ranges)
-  - [View](#view)
-  - [Marks](#marks)
-  - [Events](#fretboard-events)
-  - [The controller](#the-controller)
-- [The piano](#the-piano)
-- [The chord dial](#the-chord-dial)
-- [Language](#language)
-- [Look](#look)
-  - [What the project must provide](#what-the-project-must-provide)
-  - [Colours](#colours)
-  - [Elevation shadows](#elevation-shadows)
-  - [Fretboard palette](#fretboard-palette)
-  - [Wood texture](#wood-texture)
-- [Shadow DOM](#shadow-dom)
-- [Music theory](#music-theory)
-- [The design base](#the-design-base)
-- [Testing](#testing)
-- [Behaviour worth knowing](#behaviour-worth-knowing)
+Props and functions are described by their types. This file holds what the types
+cannot say.
 
 ## Entries
 
-Import only from these. Anything deeper is internal and may change without
-notice.
+Import only from these. Anything deeper is internal.
 
 | Entry | What it holds |
 |---|---|
-| `@patryk/instrument/fretboard` | `GuitarFretboard`, `createFretboardController`, the fretboard's types, constants, helpers and context hooks |
-| `@patryk/instrument/piano` | `Piano`, its props and state types |
-| `@patryk/instrument/dial` | `ChordDial`, its types, and the `Language` type |
-| `@patryk/instrument/theory` | the music knowledge base and the functions over it |
-| `@patryk/instrument/ui` | the design base: tokens, materials, animations, a few generic components and hooks |
+| `@patryk/instrument/fretboard` | `GuitarFretboard`, `createFretboardController` and the functions over its cells |
+| `@patryk/instrument/piano` | `Piano` |
+| `@patryk/instrument/dial` | `ChordDial` |
 | `@patryk/instrument/dialFootprint` | `DIAL_MAX_SIZE` alone, so a layout can reserve the dial's space without loading the dial |
-| `@patryk/instrument/testing` | `stubMatchMedia`, a `window.matchMedia` stub for tests |
+| `@patryk/instrument/theory` | the music knowledge base and the functions over it |
 
-`/dial` is heavier than the others. Load it lazily if the dial is not on the
-first screen.
+Inside the package, modules reach each other through the subpath imports
+(`#data`, `#utils`, `#components/...`) declared in its `package.json`.
 
-## Quick start
-
-A fretboard and a dial, wired together with plain React state.
-
-```tsx
-import { useState } from "react";
-
-import { ChordDial } from "@patryk/instrument/dial";
-import {
-  createFretboardController,
-  type FretboardShapeState,
-  GuitarFretboard,
-} from "@patryk/instrument/fretboard";
-import {
-  type DiatonicMode,
-  getDefaultShapeSelection,
-  type SegmentRange,
-} from "@patryk/instrument/theory";
-
-const INITIAL_SHAPE: FretboardShapeState = {
-  unifiedMusicKeysDataKey: "C",
-  baseChordDataKey: "BaseChord1",
-  guitarShapeDataKey: "M7",
-  semitoneOffsetFromMajorRoot: 0,
-};
-
-export function Guitar() {
-  const [controller] = useState(createFretboardController);
-  const [state, setState] = useState<FretboardShapeState>(INITIAL_SHAPE);
-  const [mode, setMode] = useState<DiatonicMode>("ionian");
-  const [range, setRange] = useState<SegmentRange>({ start: 3, end: 8 });
-
-  return (
-    <>
-      <GuitarFretboard
-        controller={controller}
-        state={state}
-        range={range}
-        events={{ onRangeChange: setRange }}
-      />
-      <ChordDial
-        musicKey={state.unifiedMusicKeysDataKey}
-        mode={mode}
-        events={{
-          onChordPick: (pick) => {
-            const shape = getDefaultShapeSelection(pick.musicKey, pick.baseChordKey);
-            if (shape)
-              setState({
-                unifiedMusicKeysDataKey: pick.musicKey,
-                baseChordDataKey: pick.baseChordKey,
-                ...shape,
-              });
-            setMode(pick.mode);
-          },
-          onModeChange: setMode,
-        }}
-      />
-    </>
-  );
-}
-```
-
-Every component is **controlled**. It shows what it is given and reports what
-the user did. Nothing changes until the project passes a new value back. A
-fretboard whose `onRangeChange` is ignored does not move.
-
-Without the [elevation shadows](#elevation-shadows) and the
-[font](#what-the-project-must-provide) this renders correctly, but flat and in
-a fallback typeface.
+An export that nothing outside its file uses fails `npm run deadcode`, also when
+an entry lists it.
 
 ## The fretboard
 
-```tsx
-import { GuitarFretboard } from "@patryk/instrument/fretboard";
-```
+A 25-column neck (the open string plus 24 frets) with six strings and the
+position strip beneath it. It is `FRETBOARD_WIDTH` wide and scrolls horizontally
+in a narrower container.
 
-A 25-column neck (the open string plus 24 frets) with six strings, the box
-position strip beneath it. It is 1400 px wide (`FRETBOARD_WIDTH`) and scrolls horizontally in a narrower
-container.
-
-### Fretboard props
-
-| Prop | Type | Default | |
-|---|---|---|---|
-| `controller` | `FretboardController` | — **required** | see [The controller](#the-controller) |
-| `state` | `FretboardShapeState` | — **required** | what to show, see [Shape state](#shape-state) |
-| `range` | `SegmentRange` | — **required** | the fret window, see [Ranges](#ranges) |
-| `shownRange` | `SegmentRange` | `range` | |
-| `playedRange` | `SegmentRange` | `range` | |
-| `maxSpan` | `number \| null` | `null` | |
-| `rangeLocked` | `boolean` | `false` | |
-| `positions` | `readonly FretboardPosition[]` | `[]` | |
-| `visibleStrings` | `readonly number[]` | all six | see [View](#view) |
-| `showIntervals` | `boolean` | `false` | |
-| `isPlaying` | `boolean` | `false` | |
-| `editable` | `boolean` | `true` | |
-| `shapeHidden` | `boolean` | `false` | |
-| `fingeringVariant` | `number \| null` | `null` | |
-| `noteEditing` | `boolean` | `false` | |
-| `marks` | `Partial<FretboardMarks>` | none | see [Marks](#marks) |
-| `events` | `FretboardEvents` | none | see [Events](#fretboard-events) |
-| `theme` | `FretboardTheme` | built-in palette | see [Fretboard palette](#fretboard-palette) |
-| `woodTexture` | `string` (URL) | built-in texture | see [Wood texture](#wood-texture) |
-| `overlay` | `ReactNode` | none | drawn over the neck, across all its frets; it takes no pointer events. Place things by percentage of the neck, `numberOfFrets` wide |
-
-Objects and arrays passed as props should keep their identity between renders
-when their content has not changed (`useState`, `useMemo`, module constants).
-The board memoizes on them. `events` is the exception: it may be a fresh
-object every render (see [Events](#fretboard-events)).
+Objects and arrays passed as props keep their identity between renders while
+their content has not changed: the board memoizes on them. `events` is the
+exception, it may be a fresh object every render.
 
 ### Shape state
 
@@ -191,7 +68,7 @@ the neck shows no shape.
   for valid combinations instead of building them by hand:
   - `getDefaultShapeSelection(key, chord)` gives the default shape and offset
     for a chord.
-  - `getSortedShapeOptions` and `getAvailableShapesForChord` list all of them.
+  - `getAvailableShapesForChord(chord)` lists all of them.
 - **Stable keys.** Data keys are permanent. A displayed name may change; a key
   never does. That makes them safe to store.
 - **Custom shapes.** `customShapePitchClasses` (0–11, relative to C) replaces
@@ -213,9 +90,7 @@ The board takes the window as one, two or three values:
 | `playedRange` | what an exercise plays, if that differs again |
 
 A project with no correction of its own passes `range` alone. The other two
-exist for projects that widen or narrow the window themselves. The original
-app shows a form that does not fit in five frets as a six-fret window, but
-plays only its nearest five-fret part.
+exist for projects that widen or narrow the window themselves.
 
 - **Box marker glow.** The box markers' glow follows `range`. A window the
   project widened on its own initiative therefore does not replay the glow.
@@ -240,7 +115,7 @@ The other range props:
 |---|---|
 | `visibleStrings` | indices of the strings in play, `0` being the high E and `5` the low E. Strings outside the list are drawn as out of play; the user can drag across the strings to change it (`onVisibleStringsChange`) |
 | `showIntervals` | label notes with their interval (`1`, `3`, `b7` …) instead of their note name |
-| `isPlaying` | playback is running. The neck stops repainting from `state` and shows what the controller is given |
+| `isPlaying` | playback is running: the neck keeps the shape it had and the editing gestures are off |
 | `editable` | `false` hides candidates, border cells and the repeated-note warning, for a board the user only reads |
 | `shapeHidden` | hide the shape notes; marks stay. For blind exercises |
 | `fingeringVariant` | `null` shows every fingering in the window; a number hides the alternate fingerings except that one |
@@ -277,10 +152,6 @@ interface CellPaint {
 or `"chordBBoundary"`. `chordA` and `chordB` are drawn without a glow. With an
 `arrow`, its tone takes the upper half when it points up and the lower half when
 it points down.
-
-Two layers can paint a cell: `marks.paint`, and the `paint` of the payload on
-the controller. A live `start` over a painted payload cell splits the frame; a
-live `target` stays; otherwise the payload's tone wins.
 
 Keep the map and its values the same objects while nothing changes: a cell whose
 paint is the same object is not drawn again.
@@ -360,41 +231,14 @@ const paint = useMemo(() => getTargetPaint(state, range, targets), [state, range
 
 ### The controller
 
-```ts
-const [controller] = useState(createFretboardController);
-```
-
-A small store. Create one per board, keep it for the board's lifetime, and pass
-it as `controller`. It carries what changes too often to go through React:
-
-| Method | |
-|---|---|
-| `play(note)` | light the note being played. `note` is `{ coordinate, tone }`; `{ coordinate: null, tone: null }` clears it. Call it on every strike |
-| `show(payload)` | paint the front layer now |
-| `prepare(payload)` | paint the back layer, unseen |
-| `reveal()` | swap the layers in one frame |
-
-- **`play(note)`.**
-  - `tone` is one of `"start"`, `"target"`, a `RunTone` or `null`.
-- **Repainting.** The board calls `show` itself whenever `state` or the view
-  changes. A project only needs `show`, `prepare` and `reveal` to change the
-  shape **during playback** without a dropped frame. Prepare the next shape
-  ahead of time, then reveal it on the beat.
-- **Building a payload.** Use `noteBufferPayload(state, grid, paint, view)`,
-  with `grid` from `computeBrickGrid(state)`.
-- **Reading.** `controller.getState()` and `controller.subscribe(selector,
-  listener)` are available.
+`createFretboardController()` makes a small store, one per board, kept for the
+board's lifetime. It carries what changes too often to go through React:
+`play({ coordinate, tone })` lights the note being played, and
+`play({ coordinate: null, tone: null })` clears it.
 
 ## The piano
 
-```tsx
-import { Piano } from "@patryk/instrument/piano";
-
-<Piano state={state} showIntervals />;
-```
-
-A keyboard that shows the same state as the fretboard, from the same data. It
-only displays: hovering and pressing do nothing, and it has no events.
+A keyboard that shows the same state as the fretboard, from the same data.
 
 | What | On the keys |
 |---|---|
@@ -404,567 +248,54 @@ only displays: hovering and pressing do nothing, and it has no events.
 | an avoid note | either label tinted red |
 | a candidate (with `showCandidates`) | an empty outline |
 
-Every octave shown is marked alike. The chord markers need only the key and
-the chord; the labels need all four keys of the state.
-
-| Prop | Type | Default | |
-|---|---|---|---|
-| `state` | `PianoState` | — **required** | the [shape state](#shape-state); `customShapePitchClasses` always applies |
-| `firstNoteId` | `NoteId` | `"E-2"` | the lowest key |
-| `numberOfKeys` | `number` | `49` | how many keys, black ones included |
-| `showIntervals` | `boolean` | `false` | label notes with their interval instead of their name |
-| `showCandidates` | `boolean` | `false` | outline notes outside the key and the shape that another shape of this chord has |
-
-A white key is 48 px wide, so the default keyboard is about 1400 px; in a
-narrower container it scrolls horizontally. Keep `state` identical between
-renders when its content has not changed.
-
-The keys have colours of their own, apart from the neck's palette and the
-colour roles: `--piano-key`, `--piano-accent`, `--piano-metal`,
-`--piano-edge`, `--piano-dark`, `--piano-rim` and `--piano-chip-backing`
-(the dark ground under a faint label on a white key). Labels are the neck's
-own, so they follow the neck's palette.
+Every octave is marked alike. The chord markers need only the key and the chord;
+the labels need all four keys of the state.
 
 ## The chord dial
 
-```tsx
-import { ChordDial } from "@patryk/instrument/dial";
-```
+The dial shows a chord inside its key: the ring stands on the key, the chips
+around it are the chords of that key and mode, and the chip of `chord` is lit
+while `playing`. It is read, not operated; `onFaceGrab` reports a press on its
+face so that the page can move it.
 
-A dial for choosing a chord. Turning the inner ring changes the key. The
-pointer picks the mode. The chips around the dial are the chords of that key
-and mode; pressing one picks it. A switch beside the dial adds the borrowed
-chords.
-
-| Prop | Type | Default | |
-|---|---|---|---|
-| `musicKey` | `UnifiedMusicKeysDataKey \| null` | — **required** | the key the ring shows |
-| `mode` | `DiatonicMode` | — **required** | `"ionian"` … `"locrian"` |
-| `showDiatonicModes` | `boolean` | `false` | offer all seven modes; `false` offers major and minor only |
-| `selectedChord` | `BaseChordDataKey \| null` | `null` | the saved chord; its chip is ringed, see below |
-| `language` | `Language` | `"en"` | |
-| `events` | `ChordDialEvents` | none | |
-
-```ts
-interface ChordDialEvents {
-  onChordPick?: (pick: ChordDialPick) => void; // { musicKey, baseChordKey, mode }
-  onChordPreview?: (pick: ChordDialPick | null) => void;
-  onModeChange?: (mode: DiatonicMode) => void;
-  onFaceGrab?: (event: React.PointerEvent<HTMLDivElement>) => void;
-}
-```
-
-- **Picking a chord.** A pick does not choose a shape. Pair it with
-  `getDefaultShapeSelection(pick.musicKey, pick.baseChordKey)`, as in the
-  [quick start](#quick-start), and let the user change the shape afterwards.
-- **The centre.** It names the scale with its root, as the note ring spells it
-  ("C Major", "D Mixolydian"); a long name takes two lines within the same
-  button. The black pointer beside it picks the mode, and is caught a little
-  beyond what is drawn.
-- **Previewing a chord.** `onChordPreview` reports the chord under the pointer
-  or under keyboard focus, in the same shape as a pick, and `null` when it is
-  left. Show it without saving it. It fires from the event itself, so a board
-  or piano driven from it changes in the next frame. A touch screen has no
-  hover and reports nothing.
-- **Marking the saved chord.** Pass `selectedChord` and, when the dial opens,
-  that chord's chip carries a ring. The ring is shown only while the note ring
-  stands on `musicKey`, and not while a chip is hovered and the chips show its
-  intervals. A borrowed chord is ringed only with the borrowed chords switched
-  on. `--chord-dial-chip-selected` colours the ring; unset, it takes the chip's
-  own role colour.
-- **Moving the dial.** The dial never moves itself and does not know where it
-  is. Pass `onFaceGrab` to let the user move it by its face: the large ribbed
-  disc with the grooves.
-  - **What reports.** It fires on a primary-button `pointerdown` whose target
-    is the face itself; the grooves let presses through, so they count.
-  - **What does not.** Never a chip, the note ring or a note, the mode
-    pointer, the hub or the borrowed switch. The corners outside the circle do
-    not report either. While chips slide into place they ignore presses, and a
-    press there lands on the face.
-  - **The project's part.** Moving the dial, keeping it on screen and storing
-    its position are the project's. So are `preventDefault` and
-    `stopPropagation`: the package calls neither. Typically: remember the
-    pointer's offset, follow `pointermove` on `window` until `pointerup` or
-    `pointercancel`, and apply a transform to an element around the dial.
-  - **With a handler.** The face shows `cursor: grab`, then `grabbing` while
-    held, and takes `touch-action: none`, so a touch on the dial does not
-    scroll the page. The controls keep their own cursors.
-  - **Without a handler.** Nothing changes in how the dial looks or behaves.
-- **Size.** The dial is `min(360px, <share> of the viewport width)`. Reserve
-  `DIAL_MAX_SIZE` (from `/dialFootprint`) plus its padding if the layout must
-  not shift while the dial loads.
-- **Entrance animation.** The dial settles in, the pointer and ring turn, the
-  hub presses and the lamps flicker on. This plays **once per page load**, on
-  the first dial that mounts. A later open shows the dial at rest; a reload
-  plays it again. It is skipped entirely under `prefers-reduced-motion`.
+The dial settles in once per page load, on the first dial that mounts, and not
+at all under `prefers-reduced-motion`.
 
 ## Language
 
-`Language` is `"en" | "pl"`. Each component takes `language` and carries its
-own dictionary. A project only says which language; it never supplies strings.
-Data keys never change with the language; only displayed names do.
+`ChordDial` takes `language` (`"en" | "pl"`) and carries its own dictionary.
+Data keys never change with the language.
 
 ## Look
 
-The look follows one rule: one light from the top left. Every control is a
-real object with a lit edge, a shaded edge and a body. See
-[docs/design-language.md](../../docs/design-language.md).
+Every value a page may set is a custom property. The names are constants, next
+to what reads them:
 
-### What the project must provide
-
-- **The font.** The package draws in **IBM Plex Sans** (`FONT_FAMILY` in
-  `/ui`) unless the project names its own, so that the whole page speaks in
-  one typeface. Set `--fretboard-font` (`FONT_PROPERTY` in `/ui`) on `:root`
-  to a `font-family` list:
-
-  ```css
-  :root {
-    --fretboard-font: "Roboto", sans-serif;
-  }
-  ```
-
-  The property inherits into every element of the package, a shadow root
-  included. Unset, the package falls back to
-  `"IBM Plex Sans", sans-serif`.
-
-  Either way the package never fetches a font: register the one it draws in
-  on the document yourself. IBM Plex Sans has to be provided only by a
-  project that does not set its own font. The original app links it from
-  Google Fonts in `index.html`. A Chrome extension must ship the files:
-  Chrome ignores `@font-face` declared inside a shadow root, and a page's CSP
-  may block Google.
-
-  The package uses the weights 300 (chord chips, the hub's mode name), 400,
-  500, 700 (note labels, the note count)
-  and 900 (warning badges). Bring those faces, or a variable font covering
-  them. A missing face does not break the layout, but it changes the look:
-  the browser draws 300 and 500 with the nearest face it has, usually 400,
-  and fakes 700 and 900 by thickening the 400 strokes.
-- **The elevation shadows** (below), if the elements should stand above the
-  page.
-- **A dark page.** The package is drawn for a dark surface
-  (`color-scheme: dark`).
-
-Everything else the package brings scoped to its own root elements: its CSS
-variables, a box-sizing reset and its font stack. Nothing is written to `:root`
-or `body`, and nothing leaks into the page.
-
-### Colours
-
-The dial and the neck's labels choose colours by **role**. A project may give any role its own value:
-
-```css
-.my-dial {
-  --instrument-color-role-tonic: #e5484d;
-  --instrument-color-background: #221c1a;
-}
-```
-
-- **Scope.** Set a property on `:root` for the whole page, or on any element
-  to repaint only what is beneath it. A wrapper around the dial repaints the
-  dial and leaves the neck alone.
-- **Shadow DOM.** Works the same inside a shadow root.
-- **Derived shades.** Surfaces, borders, hover states and the bright cores of
-  the lamps are mixed from these values, so they follow.
-- **Names.** Exported typed as `COLOR_PROPERTY` from `/ui`
-  (`COLOR_PROPERTY.roleTonic`).
-- **Not covered.** The neck has its own palette
-  ([Fretboard palette](#fretboard-palette)). Black and white, used for shade
-  and highlight, are fixed. The raw colour steps (`--c-*`) are private.
-
-**Roles that must stay distinguishable**, because the colour alone carries the
-meaning:
-
-- `role-tonic`, `role-subdominant`, `role-dominant` from one another;
-  `role-tonic` and `role-dominant` also mark the two chords of a run;
-- `tone-perfect`, `tone-guide`, `tone-color`, `tone-avoid` from one another;
-- and `foreground` / `muted-foreground` against `background`, at WCAG AA
-  contrast.
-
-| Property | Used for | Default |
-|---|---|---|
-| `--instrument-color-background` | the ground of panels and the dial | neutral 900, `oklch(0.216 0 0)` |
-| `--instrument-color-background-strong` | a stronger ground | neutral 900 |
-| `--instrument-color-sheet` | sheet surfaces | neutral 900 |
-| `--instrument-color-foreground` | text, and what surfaces, edges and highlights are mixed from | neutral 50, `oklch(0.970 0 0)` |
-| `--instrument-color-muted-foreground` | secondary text | neutral 200, `oklch(0.802 0 0)` |
-| `--instrument-color-void` | the darkest tone: grooves, wells | neutral 950, `oklch(0.132 0 0)` |
-| `--instrument-color-role-tonic` | tonic chords; the first chord of a two-chord run | blue, `oklch(0.812 0.150 225)` |
-| `--instrument-color-role-subdominant` | subdominant chords | green, `oklch(0.825 0.150 162)` |
-| `--instrument-color-role-dominant` | dominant chords; the second chord of a run | red, `oklch(0.720 0.245 25.5)` |
-| `--instrument-color-tone-perfect` | root and perfect consonances | white |
-| `--instrument-color-tone-guide` | guide tones (3 and 7) | amber, `oklch(0.812 0.176 70)` |
-| `--instrument-color-tone-color` | colour tones | violet, `oklch(0.745 0.145 305)` |
-| `--instrument-color-tone-avoid` | avoid notes | red, `oklch(0.678 0.210 26.4)` |
-| `--instrument-color-primary` | the focus ring | rust, `oklch(0.679 0.215 39.4)` |
-| `--instrument-color-secondary` | secondary accent | dark rust, `oklch(0.461 0.104 48)` |
-| `--instrument-color-brand` | the accent of an active or emphasised control | amber, `oklch(0.812 0.176 70)` |
-| `--instrument-color-brand-active` | the accent while active | light amber, `oklch(0.868 0.152 76)` |
-| `--instrument-color-led` | lamps and the lit top edge of a control | pale amber, `oklch(0.813 0.073 70.2)` |
-| `--instrument-color-hover-glow` | the edge of a hovered control | rust, `oklch(0.621 0.140 45.3)` |
-| `--instrument-color-ember` | the lit edge of an ember surface | ember, `oklch(0.546 0.184 32.3)` |
-| `--instrument-color-ember-dark` | the unlit fill | ember, `oklch(0.179 0.036 39.9)` |
-| `--instrument-color-ember-hot` | the hottest point of a glow | ember, `oklch(0.934 0.044 63.5)` |
-| `--instrument-color-ember-glow` | the glow itself | ember, `oklch(0.640 0.196 34.1)` |
-| `--instrument-color-warn` | warnings, and the avoid notes' tint on the neck's labels | red, `oklch(0.678 0.210 26.4)` |
-| `--instrument-color-warn-foreground` | text on `warn` | pale red, `oklch(0.874 0.046 20.4)` |
-| `--instrument-color-caution` | warning badges | amber, `oklch(0.812 0.176 70)` |
-| `--instrument-color-caution-foreground` | text on `caution` | neutral 950 |
-| `--instrument-color-info` | information | teal, `oklch(0.624 0.106 195.7)` |
-| `--instrument-color-info-foreground` | text on `info` | pale teal, `oklch(0.977 0.006 195.5)` |
-| `--instrument-color-base-chord` | the base chord's mark | blue, `oklch(0.650 0.140 253)` |
-
-### Elevation shadows
-
-The package casts **no shadow onto the page**. How high an element stands over
-the page belongs to the project that places it, so the project can match it to
-its own shadow scale.
-
-Each element that stands on the page reads its cast shadow from a CSS custom
-property. When the property is unset, the element casts no shadow.
-
-| Property | Element |
+| What | Where |
 |---|---|
-| `--fretboard-elevation` | the neck |
-| `--piano-elevation` | the piano |
-| `--chord-dial-elevation` | the dial |
-| `--chord-dial-switch-elevation` | the borrowed-chords switch beside the dial |
+| colours by role | `COLOR_PROPERTY` in `components/ui/tokens.ts` |
+| the font | `--fretboard-font`, in the same file |
+| shadows cast on the page | `ELEVATION_PROPERTY`, in the same file; unset, an element casts none |
+| the dial's plate, ring, notes and size | `PLATE_PROPERTY`, `RING_PROPERTY`, `DIAL_PROPERTY` in `components/ChordDial/constants.ts` |
+| the position strip | `MARKER_PROPERTY` in `BoxSystemMarkers/constants.ts` |
+| the neck's arrival | `ENTRANCE_PROPERTY` in `components/GuitarFretboard/constants.ts` |
+| the neck's palette | `--fretboard-<group>-<key>`, one for each key of `guitarColor`; or the `theme` prop |
+| the piano | `components/Piano/constants.ts` |
 
-The values are `box-shadow` lists. Set them on `:root`, or on an element
-above the ones they are for. Custom properties
-inherit through a shadow root, so one declaration covers every case. The names are `ELEVATION_PROPERTY` in `/ui`.
-
-The values the original app uses:
-
-```css
-:root {
-  --shadow-cast: oklch(0 0 0 / 0.85);
-  --shadow-contact: oklch(0 0 0 / 0.65);
-  --shadow-floating:
-    18px 40px 38px -14px var(--shadow-cast),
-    12px 18px 26px -8px var(--shadow-contact),
-    0 4px 8px var(--shadow-contact),
-    -8px -17px 30px -6px var(--shadow-contact);
-
-  --fretboard-elevation:
-    10px 22px 18px -8px hsl(0 0% 0% / 0.95),
-    10px 10px 18px -4px hsl(0 0% 0% / 0.8),
-    0 3px 6px hsl(0 0% 0% / 0.75);
-  --chord-dial-elevation: var(--shadow-floating);
-  --chord-dial-switch-elevation: var(--shadow-floating);
-}
-```
-
-The shading that gives an object its shape stays in the package: inset edges,
-the dial's grooves, the hub and the chips standing on the dial. Those are
-shadows inside the object, not cast over the page.
-
-### The dial's plate
-
-The plate of the chord dial is knurled metal. A project that wants another
-material replaces it with these custom properties, set like the elevation
-shadows above.
-
-| Property | Value | Unset |
-|---|---|---|
-| `--chord-dial-plate` | a `background` | the knurled metal |
-| `--chord-dial-plate-backdrop` | a `backdrop-filter`, for a translucent plate | `none` |
-| `--chord-dial-chip-base` | a colour under the glass of the chord chips | `transparent` |
-| `--chord-dial-note-ring` | a `background` for the turning ring of note names | the knurled ring |
-| `--chord-dial-note-ring-backdrop` | a `backdrop-filter`, for a translucent ring | `none` |
-
-### The dial's keys and size
-
-`chipRole="rim"` on `ChordDial` shows each chord's function as a ring on the
-chip instead of the light behind its glass. `"glow"` is the default.
-
-| Property | Value | Unset |
-|---|---|---|
-| `--chord-dial-size` | the dial's diameter, a length | `min(360px, 88vw)` |
-| `--chord-dial-note-size` | a `font-size` for the note names | 0.031 of the diameter |
-| `--chord-dial-note-background` | a `background` for a note's disc | dark |
-| `--chord-dial-note-foreground` | the colour of a note's name | a muted light |
-| `--chord-dial-note-shadow` | a `box-shadow` list for a note's disc | a recess |
-| `--chord-dial-note-root-background` | a `background` for the key's note | light |
-| `--chord-dial-note-root-foreground` | the colour of the key note's name | dark |
-| `--chord-dial-note-root-shadow` | a `box-shadow` list for the key's note | a recess |
-| `--chord-dial-chip-foreground` | the colour of a chip's text | the foreground |
-| `--chord-dial-chip-hover` | a `filter` on the chip under the pointer | `none` |
-| `--chord-dial-chip-pressed` | a `filter` on a pressed chip | a brightening, on touch only |
-
-The ring takes the role colours, `--instrument-color-role-*`.
-
-### The lobed plate
-
-`plateShape="lobed"` on `ChordDial` draws the plate with an outline of its own,
-which the chord chips peek out of by a thirtieth of their size; the plate
-swells around each one. `"round"`, the default, draws none of this. The
-outline is a circle of 0.462 of the dial's size, with a lobe of radius 0.103 on
-each chip, centred on the chip. A
-lobed plate has no rim shadows and no elevation.
-
-| Property | Value | Unset |
-|---|---|---|
-| `--chord-dial-plate-outline` | the colour of the line around a lobed plate | a faint light |
-
-`--chord-dial-plate` and `--chord-dial-plate-backdrop` fill it too.
-
-### The position markers
-
-The strip under the neck is the window's handle: its two end markers stretch
-it and the ones between drag it whole, which on a phone is left to scrolling.
-The cursor says so, and grips appear while the pointer is over the strip or a
-drag is on. A locked range and a board with positions show
-neither.
-
-#### Pucks on glass
-
-`positionStrip="pucks"` puts every name on a round puck, presses a dimple where
-a dot stood and lays them on a narrow plate that widens around each puck.
-`"flat"`, the default, draws none of this.
-
-| Property | Value | Unset |
-|---|---|---|
-| `--fretboard-markers-plate` | a `background` | a faint glass |
-| `--fretboard-markers-plate-backdrop` | a `backdrop-filter` | `none` |
-| `--fretboard-markers-plate-outline` | the colour of the line around the plate | a faint light |
-| `--fretboard-markers-puck` | a `background` | dark metal |
-| `--fretboard-markers-dimple` | a `background` | a dark hollow |
-| `--fretboard-markers-foreground` | the colour of the names | white |
-| `--fretboard-markers-rest-opacity` | the `opacity` of a name outside the range | `0.75` |
-| `--fretboard-markers-puck-rest-opacity` | the `opacity` of a puck outside the range | `0.4` |
-| `--fretboard-markers-grip` | the colour of the grips | the foreground |
-| `--fretboard-markers-grip-base` | the colour of the solid key under each grip | dark metal |
-
-#### A plate under the range only
-
-`rangePlate`, on a strip of pucks, draws the plate from the first cell of the
-range to its last, ending round the outline of the end pucks, and nowhere else.
-While the pointer is over the strip or a drag is on, each end of the plate
-reaches out to the edge of its cell and thickens into a handle, coloured by
-`--fretboard-markers-grip`. The whole end cell takes the resize cursor. There
-are no separate grips; a locked range shows no handles.
-
-#### Their plate, on the flat strip
-
-The note names and dots under the neck stand on nothing by default. These
-custom properties put a plate behind them and recolour them at rest.
-
-| Property | Value | Unset |
-|---|---|---|
-| `--fretboard-markers-plate` | a `background` | no plate |
-| `--fretboard-markers-plate-backdrop` | a `backdrop-filter` | `none` |
-| `--fretboard-markers-plate-edge` | a `box-shadow` list | `none` |
-| `--fretboard-markers-foreground` | the colour of the names and dots | the inherited one |
-| `--fretboard-markers-rest-opacity` | the `opacity` of a name or dot outside the range | `0.2` |
-
-### Sliding the neck and the strip in
-
-A project that animates the board's arrival can move the neck and the position
-strip apart. Set these on an element around the board; unset, nothing moves.
-
-| Property | Value | Unset |
-|---|---|---|
-| `--fretboard-board-animation` | an `animation` for the fret numbers and the neck, as one pane | `none` |
-| `--fretboard-board-transform-origin` | that pane's `transform-origin` | `50% 50%` |
-| `--fretboard-strip-animation` | an `animation` for the position strip with its glass and grips | `none` |
-
-- Declare the `@keyframes` in the same document or shadow root as the board.
-- The board sits in a horizontally scrolling box, which clips whatever leaves it.
-- While an ancestor's `opacity` is animated, glass inside it blurs nothing. Use
-  `animation-fill-mode: backwards`, not `forwards` or `both`, so that the glass
-  comes back when the animation ends.
-- Animate the arrival only. Notes and shapes must appear at once.
-
-### Reaching the parts
-
-Style and hit-test these parts by their attributes. How the elements nest
-around them is not part of the public surface.
-
-| Attribute | Part |
-|---|---|
-| `data-fb-numbers` | the fret numbers row |
-| `data-fb-neck` | the neck: the wood, strings and notes |
-| `data-fb-strip` | the position strip with its glass and grips |
-
-`--fretboard-numbers-visibility`, set on an element around the board, is the
-`visibility` of the fret numbers row; unset, the row is visible with its board.
-The row keeps its place when hidden.
-
-### Fretboard palette
-
-The neck has a palette of its own, separate from the rest of the design base.
-Override any part of it with `theme`, a partial copy of the palette:
-
-```tsx
-<GuitarFretboard theme={{ instrument: color.info, wood: { base: color.secondary } }} … />
-```
-
-| Group | Keys |
-|---|---|
-| top level | `instrument` (the note colour), `string` |
-| `wood` | `base`, `headstock`, `headstockFade`, `sheenLow`, `sheenMid`, `sheenHigh`, `sheenEdge`, `crownSheen` |
-| `fret` | `top`, `high`, `rim`, `midHigh`, `mid`, `midLow`, `low`, `shadow`, `shadowDeep`, `base` |
-| `nut` | `highlight`, `mid` |
-| `neutral` | `muted` |
-| `sheen` | `warm`, `bright`, `brightSoft`, `nut` |
-| `marker` | `surface`, `border`, `innerShadow`, `innerLight`, `innerGlow`, `rim` |
-| `finger` | `body`, `edge`, `nail`, `cast` |
-| `dot` | `mid`, `border` |
-| `boxMarker` | `glowHot`, `glowSoft` |
-| `shared` | `foreground`, `white`, `background`, `accent`, `warn`, `shine`, `shineGlow` |
-
-- **CSS variables.** Each key is also a CSS custom property named
-  `--fretboard-<group>-<key>` in kebab case, for example
-  `--fretboard-wood-base` or `--fretboard-instrument`. Set them in a stylesheet
-  instead of passing `theme`.
-- **Defaults.** Keys left out keep their default.
-- **Typing.** The type is `FretboardTheme`.
-
-### Wood texture
-
-`woodTexture` is the URL of an image laid over the wood. When omitted, the
-package's own texture is used: `DEFAULT_WOOD_TEXTURE`, bundled as an asset.
-
-Pass a URL whenever a relative asset path would resolve against the wrong
-origin. Inside a browser extension's content script, for example, pass
-`chrome.runtime.getURL("wood.webp")` and list the file in
-`web_accessible_resources`.
-
-## Shadow DOM
-
-Everything works inside a shadow root, which is how YouTube Loop embeds it.
-Point styled-components at the root, and render into it:
-
-```tsx
-import { createPortal } from "react-dom";
-import { StyleSheetManager } from "styled-components";
-
-createPortal(
-  <StyleSheetManager target={shadowRoot}>
-    <GuitarFretboard … />
-  </StyleSheetManager>,
-  shadowRoot,
-);
-```
-
-- **What you provide.** Register the font on the document, not inside the
-  root, and set `--fretboard-font` and the
-  [elevation properties](#elevation-shadows) on `:root`; all of them reach
-  inside.
+- Set them on `:root` or on any element above the instrument. They reach into a
+  shadow root.
+- The tonic, subdominant and dominant colours must stay distinguishable from one
+  another, and so must the four tones: there the colour alone carries the
+  meaning.
+- The package never fetches a font. Register it on the document, not inside a
+  shadow root: Chrome ignores `@font-face` declared there.
+- While an ancestor's `opacity` is animated, glass inside it blurs nothing. An
+  arrival animation uses `animation-fill-mode: backwards`, so that the glass
+  comes back when it ends. Only the arrival is animated: notes appear at once.
+- A page may find the parts of the board by `data-fb-numbers`, `data-fb-neck` and
+  `data-fb-strip`. How the elements nest around them is not to be relied on.
 
 ## Music theory
 
-```ts
-import { … } from "@patryk/instrument/theory";
-```
-
-The hand-curated music knowledge base, and the functions over it. A mistake
-here is a music theory bug everywhere, so the data is only ever read.
-
-| Data | |
-|---|---|
-| `UNIFIED_MUSIC_KEYS` | the twelve keys, by `UnifiedMusicKeysDataKey` |
-| `BASE_CHORDS` | the chord functions, by `BaseChordDataKey`; `semitoneOffsetFromMajorRoot` places each in the key |
-| `GUITAR_SHAPES` | arpeggios, pentatonics, modes and scales, by `GuitarShapeDataKey`; each lists which chords it fits and at which offsets |
-| `SCALE_SEMITONE_TEMPLATES` | the scale templates |
-| `BOX_POSITIONS` | the twelve box positions, one per chromatic root (not the five CAGED shapes) |
-| `CAGED_BASE_CHORDS_SHAPES` | CAGED chord shapes |
-| `NOTES_SHARP`, `NOTES_FLAT` | the twelve note names |
-| `INTERVAL_SEMITONES` constants | `_1`, `_m2`, `_M2` … `_M7`, `_m9`, `_M9` |
-
-| Function | |
-|---|---|
-| `getNotes({ firstNote, firstOctave, length })` | the one way to generate notes; returns `NoteObject[]` (`sharpNoteName`, `flatNoteName`, `octaveNumber`, `isEnharmonic`, `noteId`). A `NoteId` is `"C#-2"` |
-| `getDefaultShapeSelection(key, chord)` | the default shape and offset for a chord |
-| `getSortedShapeOptions(key, chord)` | every shape option for a chord, in display order |
-| `getAvailableShapesForChord(chord)` | every `{ guitarShapeDataKey, semitoneOffsetFromMajorRoot }` that fits a chord |
-| `getShapePitchClasses`, `getAvailableShapePitchClasses` | the pitch classes of a shape, and of every shape a chord allows |
-| `getGuitarShapeName({ guitarShapeDataKey, unifiedMusicKeysDataKey, semitoneOffsetFromMajorRoot })` | `{ guitarShapeNoteName, guitarShapeLabel, guitarShapeType }`, e.g. `C` + `M7 Arp` |
-| `getBaseChordName`, `getBaseChordRoleNumName` | a chord's displayed name and roman numeral |
-| `getChordRole(chord, mode)` | a chord's harmonic role: tonic, subdominant or dominant |
-| `getNoteRole(chord, semitoneFromChordRoot)` | a note's role over a chord: `perfectConsonance`, `guideTone`, `color` or `warn` |
-| `getChordStack(scaleTemplate, size)` | the semitones of a chord stacked in thirds inside a scale |
-| `getEnharmonicNoteName(note, key)` | the spelling a key prefers |
-| `resolveTargetSharpNoteNames(key, chord, shape, offset, indices)` | the names of the chord tones at the given indices |
-| `toggleShapeNote(state, pitchClass, "enable" \| "disable")` | the shape keys and custom set after the change, or `null` for an incomplete state |
-| `toggleTargetNote(state, indices \| undefined, sharpNoteName)` | the new target indices, or `null` when the note cannot be a target |
-| `toggleTargetIndex(indices \| undefined, position)` | the same switch by position in the chord |
-| `resolveTargetNoteEligibility(key, chord, shape, offset, sharpNoteName)` | `{ position, isEligible, reason }` |
-| `matchShapeByPitchClasses(key, chord, pitchClasses)` | the catalogue shape with exactly these notes, or `null` |
-| `MODE_ORDER`, `MAJOR_MODE`, `MINOR_MODE`, `modeDisplayName`, `isBasicMode`, `getModeRootOffset` | the diatonic modes |
-| `mod12` | a modulo that stays positive |
-
-The fretboard entry adds the grid functions behind the board:
-
-| Function | |
-|---|---|
-| `computeBrickGrid(state)` | the full `GeneratedShape[][]` (strings × frets) for a shape state; each cell has `isShapeNote`, `intervalName` and `coordinate` |
-| `resolveBaseChordShapes`, `getBaseChordCellKeys`, `resolveAbsoluteFrets` | the chord shape's cells on the neck |
-| `noteBufferPayload` | a controller payload (see [The controller](#the-controller)) |
-| `STRINGS_CONFIG`, `stringIndexes`, `numberOfFrets` | the tuning (standard, high E first) and the neck's size |
-
-## The design base
-
-```ts
-import { … } from "@patryk/instrument/ui";
-```
-
-The tokens and pieces the package draws with. A project may draw its own UI
-with them to look like the package.
-
-- **Raw colours.** Use `color.*`; never write raw colour values.
-- **`color.*`** — semantic colour roles, all `var(--…)` references: `bg`,
-  `surface`, `fg`, `fgMuted`, `border`, `brand`, `warn`, `info`, `focusRing`,
-  `shadowCast`, `shadowContact`, `scrim` and more.
-- **`ember.*`** — the lit, glowing colours.
-- **Scales**:
-  - `space._1` … (4, 8, 12, 16, 24, 32, 48, 64 px)
-  - `font`, `radius`, `element` heights
-  - `duration`, `ease`, `zIndex`, `breakPoint`
-- **Materials and mixins**:
-  - `packageRoot` — the scoped variables and reset, for a project element that
-    hosts package styling
-  - `raisedRim`, `recessedRim`
-  - `HAIRLINE_TOP_SHADOW`, `customScrollbar`
-  - `stillWhenReducedMotion`, `settleFrames` and the other animations
-- **Colour inputs** — `COLOR_PROPERTY` (see [Colours](#colours)).
-- **Elevation** — `ELEVATION_PROPERTY` and `elevation(name)` (see
-  [Elevation shadows](#elevation-shadows)).
-- **Font** — `FONT_FAMILY`, the default typeface, and `FONT_PROPERTY`, the
-  custom property that replaces it (see
-  [What the project must provide](#what-the-project-must-provide)).
-- **Components and hooks**:
-  - `Led`, `WarningMark`
-  - `useMediaQuery`, `useHorizontalScroll`, `useDoubleTapOrHold`,
-    `usePersistentBoolean`, `useDevicePixelGrid`, `useSegmentRangeDrag`
-- **The CSS variables themselves** — `PACKAGE_VARIABLES`.
-
-## Testing
-
-- **Media queries.** The board reads media queries. In jsdom, stub them:
-
-  ```ts
-  import { stubMatchMedia } from "@patryk/instrument/testing";
-
-  const media = stubMatchMedia({ "(max-width: 767px)": true });
-  media.set("(max-width: 767px)", false); // fires the listeners
-  media.restore();
-  ```
-
-- **Stubbing the dial.** In a test that does not need the real dial, stub
-  `@patryk/instrument/dial` with `vi.mock`. Loading it is the slowest part of a
-  test that renders it.
-
-## Behaviour worth knowing
-
-- **Instant shape changes.** A new shape appears on the neck in the same frame
-  it is passed in. During playback, use the controller's `prepare` / `reveal`
-  to keep it that way.
-- **Who owns the range.** On a phone the board may shrink the window to the
-  screen (`onRangeChange(…, "fit")`). A project that ignores the event keeps a
-  window wider than the screen. Treat `"fit"` differently from `"user"` if the
-  user's own moves mean something to you.
-- **No state of its own.** There is no global store and no singleton, except
-  the dial's once-per-page entrance flag. Two boards on one page each need
-  their own controller.
+The knowledge base in `src/data` is curated by hand. A mistake there is a music
+theory bug everywhere, so the data is only ever read.

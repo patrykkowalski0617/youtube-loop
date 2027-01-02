@@ -2,11 +2,12 @@ import type { CellPaint } from "#components/GuitarFretboard/types";
 import type { SharpNoteName } from "#data";
 import type { NoteId, ShapeSelectionKeys, TargetChoice } from "#utils";
 
+/** @internal */
 export interface PianoState extends ShapeSelectionKeys {
   customShapePitchClasses?: number[] | null;
 }
 
-export interface PianoNote {
+interface PianoNote {
   noteId: NoteId;
   sharpNoteName: SharpNoteName;
   pitchClass: number;

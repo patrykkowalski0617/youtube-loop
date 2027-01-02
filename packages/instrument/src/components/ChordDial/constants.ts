@@ -88,7 +88,7 @@ export const TYPE_RATIO = {
   modeAlias: 0.031,
   note: 0.031,
 } as const;
-export const DIAL_POSITIONS = 12;
+const DIAL_POSITIONS = 12;
 export const DEGREES_PER_POSITION = 360 / DIAL_POSITIONS;
 export const RING_PROPERTY = {
   body: "--chord-dial-note-ring",

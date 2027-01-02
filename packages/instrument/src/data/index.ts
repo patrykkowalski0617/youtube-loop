@@ -4,7 +4,6 @@ export * from "./CAGED_BASE_CHORDS_SHAPES";
 export * from "./GUITAR_SHAPES";
 export * from "./INTERVAL_SEMITONES";
 export * from "./NOTE_NAMES";
-export * from "./PROGRESSION_TEMPLATES";
 export * from "./SCALE_MASKS";
 export * from "./SCALE_SEMITONE_TEMPLATES";
 export * from "./UNIFIED_MUSIC_KEYS";

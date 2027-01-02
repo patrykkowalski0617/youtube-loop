@@ -1,15 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  BASIC_MODES,
   deriveModeNumeral,
   getModeRootOffset,
-  isBasicMode,
-  isMajorFamilyMode,
-  MAJOR_MODE,
-  MINOR_MODE,
   MODE_ORDER,
-  modeDisplayName,
 } from "./diatonicModes";
 
 const DIATONIC_DEGREES = [0, 2, 4, 5, 7, 9, 11];
@@ -30,36 +24,6 @@ describe("the modes themselves", () => {
 
   it("roots each mode on its own degree of the major scale", () => {
     expect(MODE_ORDER.map(getModeRootOffset)).toEqual(DIATONIC_DEGREES);
-  });
-
-  it("calls ionian major and aeolian minor", () => {
-    expect(MAJOR_MODE).toBe("ionian");
-    expect(MINOR_MODE).toBe("aeolian");
-    expect(BASIC_MODES).toEqual(["ionian", "aeolian"]);
-  });
-
-  it("counts only those two as the basic modes", () => {
-    expect(MODE_ORDER.filter(isBasicMode)).toEqual(["ionian", "aeolian"]);
-  });
-
-  it("puts the modes with a major third in the major family", () => {
-    expect(MODE_ORDER.filter(isMajorFamilyMode)).toEqual([
-      "ionian",
-      "lydian",
-      "mixolydian",
-    ]);
-  });
-
-  it("shows a mode name capitalised", () => {
-    expect(MODE_ORDER.map(modeDisplayName)).toEqual([
-      "Ionian",
-      "Dorian",
-      "Phrygian",
-      "Lydian",
-      "Mixolydian",
-      "Aeolian",
-      "Locrian",
-    ]);
   });
 });
 

@@ -7,23 +7,17 @@ export type DiatonicMode =
   | "aeolian"
   | "locrian";
 
-type ModeFamily = "major" | "minor";
-
-interface DiatonicModeInfo {
-  rootOffset: number;
-  family: ModeFamily;
-}
-
-const DIATONIC_MODES: Record<DiatonicMode, DiatonicModeInfo> = {
-  ionian: { rootOffset: 0, family: "major" },
-  dorian: { rootOffset: 2, family: "minor" },
-  phrygian: { rootOffset: 4, family: "minor" },
-  lydian: { rootOffset: 5, family: "major" },
-  mixolydian: { rootOffset: 7, family: "major" },
-  aeolian: { rootOffset: 9, family: "minor" },
-  locrian: { rootOffset: 11, family: "minor" },
+const MODE_ROOT_OFFSETS: Record<DiatonicMode, number> = {
+  ionian: 0,
+  dorian: 2,
+  phrygian: 4,
+  lydian: 5,
+  mixolydian: 7,
+  aeolian: 9,
+  locrian: 11,
 };
 
+/** @internal */
 export const MODE_ORDER: DiatonicMode[] = [
   "ionian",
   "dorian",
@@ -34,22 +28,8 @@ export const MODE_ORDER: DiatonicMode[] = [
   "locrian",
 ];
 
-export const MAJOR_MODE: DiatonicMode = "ionian";
-export const MINOR_MODE: DiatonicMode = "aeolian";
-
 export const getModeRootOffset = (mode: DiatonicMode): number =>
-  DIATONIC_MODES[mode].rootOffset;
-
-export const isMajorFamilyMode = (mode: DiatonicMode): boolean =>
-  DIATONIC_MODES[mode].family === "major";
-
-export const modeDisplayName = (mode: DiatonicMode): string =>
-  mode.charAt(0).toUpperCase() + mode.slice(1);
-
-export const BASIC_MODES: DiatonicMode[] = [MAJOR_MODE, MINOR_MODE];
-
-export const isBasicMode = (mode: DiatonicMode): boolean =>
-  mode === MAJOR_MODE || mode === MINOR_MODE;
+  MODE_ROOT_OFFSETS[mode];
 
 const DIATONIC_OFFSETS = [0, 2, 4, 5, 7, 9, 11];
 

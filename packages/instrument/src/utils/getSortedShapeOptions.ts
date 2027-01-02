@@ -12,7 +12,7 @@ import {
 import { getGuitarShapeName } from "./getGuitarShapeName";
 import { getNotes } from "./getNotes";
 
-export interface ShapeOption extends AvailableShapeOption {
+interface ShapeOption extends AvailableShapeOption {
   value: string;
   labelRootNote: string;
   labelShapeName: string;
@@ -21,6 +21,7 @@ export interface ShapeOption extends AvailableShapeOption {
 const OCTAVE_SEMITONES = 12;
 const REFERENCE_NOTE_SPAN = OCTAVE_SEMITONES * 2;
 
+/** @internal */
 export const getSortedShapeOptions = (
   unifiedMusicKeysDataKey: UnifiedMusicKeysDataKey | null,
   baseChordDataKey: BaseChordDataKey | null,
