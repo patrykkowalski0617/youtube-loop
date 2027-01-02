@@ -7,7 +7,7 @@ vi.mock("../App", () => ({ mountApp: () => undefined }));
 
 const STORAGE_DELAY_MS = 20;
 const START_MS = 200;
-const SETTLE_MS = 400;
+const LOADED = { timeout: 5_000 };
 const PLAYER = '<div id="movie_player"><video class="html5-main-video"></video></div>';
 
 const wait = (ms: number) =>
@@ -29,6 +29,13 @@ const stopListeningAfterTest = (target: EventTarget) => {
 const open = async (videoId: string) => {
   history.replaceState(null, "", `/watch?v=${videoId}`);
   await import("./index");
+};
+
+const loaded = async (videoId: string, start: number) => {
+  const { playerState } = await import("../player");
+  await vi.waitFor(() => {
+    expect(playerState()).toMatchObject({ videoId, settings: { start } });
+  }, LOADED);
 };
 
 const changePage = async (times: number) => {
@@ -74,22 +81,20 @@ describe("start of the page", () => {
     document.body.innerHTML = "";
     await open("one");
     document.body.innerHTML = PLAYER;
-    await wait(START_MS);
-    const { runtime, playerState } = await import("../player");
+    await loaded("one", 1);
+    const { runtime } = await import("../player");
     expect(runtime.video).toBe(document.querySelector("video"));
-    expect(playerState().settings.start).toBe(1);
   });
 
   it("loads the next video after a navigation, announced twice", async () => {
     document.body.innerHTML = PLAYER;
     await open("one");
-    await wait(START_MS);
+    await loaded("one", 1);
     globalReads = 0;
     history.replaceState(null, "", "/watch?v=two");
     document.dispatchEvent(new Event("yt-navigate-finish", { bubbles: true }));
-    await wait(SETTLE_MS);
-    const { playerState } = await import("../player");
-    expect(playerState()).toMatchObject({ videoId: "two", settings: { start: 3 } });
+    await loaded("two", 3);
+    await wait(START_MS);
     expect(globalReads).toBe(1);
   });
 });
