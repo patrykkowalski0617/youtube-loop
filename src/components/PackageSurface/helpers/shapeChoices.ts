@@ -21,7 +21,7 @@ const OTHER_ROOT_COST = 25;
 const FOREIGN_NOTE_COST = 20;
 const SCALE_WORD = / Scale$/;
 
-export interface ShapeName {
+interface ShapeName {
   id: string;
   name: string;
   root: string | null;
