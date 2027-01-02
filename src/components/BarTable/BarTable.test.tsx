@@ -96,7 +96,7 @@ describe("BarTable chord correction", () => {
     correctThirdBar();
     press(t.no);
     expect(corrected()).toBe(1);
-    expect(document.querySelectorAll(".is-own")).toHaveLength(1);
+    expect(cells().filter(({ title }) => title.includes(t.corrected))).toHaveLength(1);
   });
 
   it("stops asking once the correction is undone", () => {
@@ -107,7 +107,7 @@ describe("BarTable chord correction", () => {
 
   it("gives a chosen shape to every place of that chord", () => {
     press(t.fixBar(THIRD_BAR + 1));
-    press("E Major Pent");
+    press("E Major Pent, C# Minor Pent");
     const shapes = playerState().settings.points.map(({ state }) => state?.shape?.shapeKey);
     expect(shapes.filter((key) => key === "major_pent")).toHaveLength(BARS / 2);
     act(() => {

@@ -21,12 +21,15 @@ const OTHER_ROOT_COST = 25;
 const FOREIGN_NOTE_COST = 20;
 const SCALE_WORD = / Scale$/;
 
-export interface NamedShape extends ShapeChoice {
+export interface ShapeName {
   id: string;
   name: string;
   root: string | null;
   label: string;
-  twins: string[];
+}
+
+export interface NamedShape extends ShapeChoice {
+  names: ShapeName[];
 }
 
 interface RankedShape extends NamedShape {
@@ -48,13 +51,16 @@ const missingFrom = (notes: Set<number>, other: Set<number>): number =>
 const isNearlySame = (a: RankedShape, b: RankedShape): boolean =>
   Math.max(missingFrom(a.notes, b.notes), missingFrom(b.notes, a.notes)) <= LARGEST_LIKENESS;
 
-const twinsOf = (shape: RankedShape, all: RankedShape[]): string[] =>
-  all
-    .filter(
-      ({ id, notes }) =>
-        id !== shape.id && notes.size === shape.notes.size && !missingFrom(notes, shape.notes),
-    )
-    .map(({ name }) => name);
+const isSame = (a: RankedShape, b: RankedShape): boolean =>
+  a.notes.size === b.notes.size && !missingFrom(a.notes, b.notes);
+
+const groupedByNotes = (shapes: RankedShape[]): RankedShape[] =>
+  shapes
+    .filter((shape, i) => shapes.findIndex((other) => isSame(other, shape)) === i)
+    .map((shape) => ({
+      ...shape,
+      names: shapes.filter((other) => isSame(other, shape)).flatMap(({ names }) => names),
+    }));
 
 function rankedShapes(state: FretboardState): RankedShape[] {
   const [musicKey, chordKey] = [musicKeyOf(state.musicKey), chordKeyOf(state.baseChordKey)];
@@ -73,35 +79,39 @@ function rankedShapes(state: FretboardState): RankedShape[] {
         semitoneOffsetFromMajorRoot: offset,
       });
       const label = guitarShapeLabel ?? "";
-      const name = `${guitarShapeNoteName} ${label}`.trim();
       const rootCost = offset % PITCH_COUNT === chordRoot ? 0 : OTHER_ROOT_COST;
       return {
-        id: shapeIdOf({ shapeKey, offset }),
         shapeKey,
         offset,
-        name,
-        root: rootCost ? guitarShapeNoteName : null,
-        label: label.replace(SCALE_WORD, ""),
-        twins: [],
+        names: [
+          {
+            id: shapeIdOf({ shapeKey, offset }),
+            name: `${guitarShapeNoteName} ${label}`.trim(),
+            root: rootCost ? guitarShapeNoteName : null,
+            label: label.replace(SCALE_WORD, ""),
+          },
+        ],
         type: GUITAR_SHAPES[shapeKey].type,
         notes,
         rank: popularityOf(shapeKey) - rootCost - FOREIGN_NOTE_COST * missingFrom(notes, keyNotes),
       };
     })
-    .sort((a, b) => b.rank - a.rank)
-    .map((shape, _, all) => ({ ...shape, twins: twinsOf(shape, all) }));
+    .sort((a, b) => b.rank - a.rank);
 }
 
 export function shapeChoices(state: FretboardState): ShapeChoices {
-  const ranked = rankedShapes(state);
+  const everyShape = rankedShapes(state);
   const usual = getDefaultShapeSelection(
     musicKeyOf(state.musicKey),
     chordKeyOf(state.baseChordKey),
   );
-  const first = ranked.find(
-    ({ shapeKey, offset }) =>
-      shapeKey === usual?.guitarShapeDataKey && offset === usual.semitoneOffsetFromMajorRoot,
-  );
+  const isUsual = ({ shapeKey, offset }: RankedShape): boolean =>
+    shapeKey === usual?.guitarShapeDataKey && offset === usual.semitoneOffsetFromMajorRoot;
+  const ranked = groupedByNotes([
+    ...everyShape.filter(isUsual),
+    ...everyShape.filter((shape) => !isUsual(shape)),
+  ]);
+  const first = ranked.find(isUsual);
   const distinct = ranked.reduce<RankedShape[]>((chosen, shape) => {
     const isRepeated = shape === first || chosen.some((known) => isNearlySame(known, shape));
     return isRepeated || shape.rank <= 0 ? chosen : [...chosen, shape];

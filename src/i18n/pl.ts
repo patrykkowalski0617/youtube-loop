@@ -360,7 +360,7 @@ export const pl: Dictionary = {
     rest: "Pozostałe",
     likely: "Pasuje do tego, co tu słychać",
     otherChord: "Inny akord",
-    shapesFor: (chord: string) => `Kształt dla ${chord}`,
+    shapesFor: (chord: string) => `Graj na ${chord}`,
     useShape: (shape: string, chord: string) => `${shape}: użyj dla każdego ${chord} w tym utworze`,
     otherShapes: "Inne kształty",
     sameNotes: (shapes: string) => `Te same dźwięki co: ${shapes}`,

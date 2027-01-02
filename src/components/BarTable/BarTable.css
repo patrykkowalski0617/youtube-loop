@@ -191,10 +191,6 @@
   outline-offset: -2px;
 }
 
-.ytloop-window .ytloop-bar-chord.is-own {
-  border-bottom-style: dotted;
-}
-
 @media (hover: hover) {
   .ytloop-window .ytloop-bar-fix:hover {
     background: var(--c-bone-50);
@@ -330,13 +326,18 @@
 }
 
 .ytloop-window .ytloop-bars-shape {
+  display: flex;
   flex: none;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
   gap: var(--space-1);
   width: 100%;
-  height: var(--control-height-lg);
-  padding: 0 var(--space-2);
+  height: auto;
+  min-height: var(--control-height-lg);
+  padding: var(--space-2);
   font-size: var(--text-body);
+  line-height: 1.2;
   text-align: left;
 }
 

@@ -342,7 +342,7 @@ export const en = {
     rest: "Other chords",
     likely: "Fits what is heard here",
     otherChord: "Other chord",
-    shapesFor: (chord: string) => `Shape for ${chord}`,
+    shapesFor: (chord: string) => `Play over ${chord}`,
     useShape: (shape: string, chord: string) => `${shape}: use for every ${chord} in this song`,
     otherShapes: "Other shapes",
     sameNotes: (shapes: string) => `The same notes as: ${shapes}`,

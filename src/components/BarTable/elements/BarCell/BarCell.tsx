@@ -11,7 +11,6 @@ const RENAMED_CLASS = "is-renamed";
 const SPLIT_CLASS = "is-split";
 const CROWDED_CLASS = "is-crowded";
 const CURRENT_CLASS = "current";
-const OWN_CLASS = "is-own";
 const START_CLASS = "is-start";
 const LONG_CLASS = "is-long";
 const LONG_NAME_LETTERS = 5;
@@ -73,11 +72,7 @@ export function BarCell({
     >
       {renamed === null ? (
         bar.chords.map((point) => (
-          <span
-            key={point.id}
-            className={joinClasses(NAME_CLASS, isCorrected(point) && OWN_CLASS)}
-            data-role={roleOf(point.state)}
-          >
+          <span key={point.id} className={NAME_CLASS} data-role={roleOf(point.state)}>
             {shortChordName(point.state, songKey)}
           </span>
         ))

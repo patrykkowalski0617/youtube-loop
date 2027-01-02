@@ -5,8 +5,6 @@ import { useTranslation } from "@/hooks";
 import { previewState } from "@/store";
 import { type ShapeFix } from "../../hooks";
 
-const SAME_NOTES_SIGN = "=";
-
 const endPreview = (): void => {
   previewState(null);
 };
@@ -15,19 +13,22 @@ export function ShapeColumn({ fix }: { fix: ShapeFix }) {
   const t = useTranslation();
   useEffect(() => endPreview, []);
   const label = t.bars.shapesFor(fix.chord);
-  const titleOf = ({ name, twins }: NamedShape): string =>
-    [t.bars.useShape(name, fix.chord), twins.length && t.bars.sameNotes(twins.join(", "))]
+  const titleOf = ({ names: [first, ...rest] }: NamedShape): string =>
+    [
+      t.bars.useShape(first?.name ?? "", fix.chord),
+      rest.length && t.bars.sameNotes(rest.map(({ name }) => name).join(", ")),
+    ]
       .filter(Boolean)
       .join(". ");
   const listed = (shapes: NamedShape[]) =>
     shapes.map((shape) => (
       <button
-        key={shape.id}
+        key={shape.names[0]?.id}
         type="button"
         className="ytloop-icon-btn ytloop-bars-shape"
-        aria-label={shape.name}
+        aria-label={shape.names.map(({ name }) => name).join(", ")}
         title={titleOf(shape)}
-        aria-pressed={shape.id === fix.current}
+        aria-pressed={shape.names.some(({ id }) => id === fix.current)}
         onPointerEnter={() => {
           previewState(fix.stateWith(shape));
         }}
@@ -41,11 +42,12 @@ export function ShapeColumn({ fix }: { fix: ShapeFix }) {
           fix.choose(shape);
         }}
       >
-        <span>
-          {shape.root ? <i>{shape.root} </i> : null}
-          {shape.label}
-        </span>
-        {shape.twins.length ? <i aria-hidden="true">{SAME_NOTES_SIGN}</i> : null}
+        {shape.names.map(({ id, root, label: shapeLabel }) => (
+          <span key={id}>
+            {root ? <i>{root} </i> : null}
+            {shapeLabel}
+          </span>
+        ))}
       </button>
     ));
   return (
