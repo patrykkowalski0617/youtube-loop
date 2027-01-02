@@ -5,7 +5,17 @@ const CONCURRENCY = 2;
 const MS_PER_SECOND = 1000;
 const QUICK_FLAG = "--quick";
 
-const STATIC_STEPS = ["typecheck", "lint", "deadcode", "format:check", "lint:css", "structure"];
+const STATIC_STEPS = [
+  "typecheck",
+  "lint",
+  "deadcode",
+  "copies",
+  "layers",
+  "format:check",
+  "lint:css",
+  "structure",
+  "guards",
+];
 const FULL_TESTS = ["test:app", "test:instrument"];
 const QUICK_TESTS = ["test:app:changed", "test:instrument:changed"];
 

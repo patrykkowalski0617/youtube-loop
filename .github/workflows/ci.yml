@@ -22,3 +22,16 @@ jobs:
         with:
           name: extension
           path: release/*.zip
+
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run fretboard:types
+      - run: npm run test:coverage

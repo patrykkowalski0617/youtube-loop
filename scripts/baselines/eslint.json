@@ -1,0 +1,42 @@
+{
+  "src/audio/beatAudioTap.iife.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/audio/host.ts": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "src/components/BarTable/hooks/useChordFix.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/components/PageInstrument/elements/FretboardBoard/FretboardBoard.tsx": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "src/core/audioStream.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/core/beatTracker.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/player/actions.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/player/loop.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  }
+}

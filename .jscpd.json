@@ -1,0 +1,7 @@
+{
+  "pattern": "**/*.{ts,tsx,css}",
+  "ignore": ["**/*.test.*"],
+  "reporters": ["consoleFull"],
+  "noTips": true,
+  "threshold": 0.4
+}

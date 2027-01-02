@@ -7,7 +7,16 @@ import tseslint from "typescript-eslint";
 
 import { noComments } from "./scripts/eslint/noComments.js";
 
-const COMPONENT_MAX_LINES = 150;
+const MAX_LINES = 150;
+const DEFAULT_EXPORT = {
+  selector: "ExportDefaultDeclaration",
+  message: "Named exports only.",
+};
+const YOUTUBE_SELECTOR = {
+  selector: String.raw`Literal[value=/#movie_player|\bytp-|\bytd-|\.html5-/]`,
+  message: "Only src/youtube knows YouTube's page.",
+};
+const PAGE_GLOBALS = ["document", "window", "navigator", "localStorage", "chrome"];
 
 export default tseslint.config(
   { ignores: ["dist/", "release/", "coverage/", "node_modules/", "docs/fixtures/", "packages/"] },
@@ -38,13 +47,7 @@ export default tseslint.config(
         },
       ],
       "simple-import-sort/exports": "error",
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: "ExportDefaultDeclaration",
-          message: "Named exports only.",
-        },
-      ],
+      "no-restricted-syntax": ["error", DEFAULT_EXPORT],
       "no-restricted-imports": [
         "error",
         { patterns: [{ group: ["../../../*"], message: "Use the @/ alias past two levels up." }] },
@@ -60,21 +63,43 @@ export default tseslint.config(
     rules: { "local/no-comments": "error" },
   },
   {
-    files: ["src/**/*.tsx"],
-    ignores: ["src/**/*.test.tsx"],
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.{ts,tsx}", "src/testing/**", "src/i18n/{en,pl}.ts"],
     rules: {
-      "max-lines": [
+      "max-lines": ["error", { max: MAX_LINES, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.{ts,tsx}", "src/testing/**", "src/youtube/**"],
+    rules: { "no-restricted-syntax": ["error", DEFAULT_EXPORT, YOUTUBE_SELECTOR] },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.{ts,tsx}", "src/{testing,storage,sync,background}/**"],
+    rules: {
+      "no-restricted-globals": [
         "error",
-        { max: COMPONENT_MAX_LINES, skipBlankLines: true, skipComments: true },
+        { name: "chrome", message: "chrome.* belongs to storage, sync and background." },
       ],
     },
   },
   {
-    files: ["vite.config.ts", "vitest.config.ts", "eslint.config.js", "knip.config.ts"],
+    files: ["src/core/**/*.ts"],
+    ignores: ["src/**/*.test.ts"],
+    rules: {
+      "no-restricted-globals": [
+        "error",
+        ...PAGE_GLOBALS.map((name) => ({ name, message: "core is pure: pass it in." })),
+      ],
+    },
+  },
+  {
+    files: ["vite.config.ts", "vitest.config.ts", "eslint.config.js", ".dependency-cruiser.js"],
     rules: { "no-restricted-syntax": "off" },
   },
   {
-    files: ["eslint.config.js", "scripts/**/*.{js,mjs}"],
+    files: ["eslint.config.js", ".dependency-cruiser.js", "scripts/**/*.{js,mjs}"],
     ...tseslint.configs.disableTypeChecked,
     languageOptions: {
       ...tseslint.configs.disableTypeChecked.languageOptions,

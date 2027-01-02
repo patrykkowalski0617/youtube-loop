@@ -9,13 +9,21 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 ## Commands
 
 - `npm run dev` — Vite dev server with extension HMR; load `dist/` unpacked.
-- `npm run build` — production build into `dist/` plus `release/youtube-loop-<version>.zip`.
-- `npm run check` — structure + typecheck + lint (JS and CSS) + format check + dead code (knip) + all tests, two steps at a time (`scripts/check.mjs`). Must pass before any commit.
+- `npm run build` — production build, then `check:bundle` (no Firebase in what the page loads, a size limit), into `dist/` plus `release/youtube-loop-<version>.zip`.
+- `npm run check` — structure + typecheck + lint (JS and CSS) + format check + dead code (knip) + copied code + layers + guards + all tests, two steps at a time (`scripts/check.mjs`). Must pass before any commit.
 - `npm run check:quick` — the same static checks, but only the tests related to uncommitted changes. For use while working, never instead of the full check.
 - `npm run structure` — `scripts/checkStructure.mjs`: file and folder naming, hooks only in `hooks/`, component folder shape.
 - `npm run deadcode` — knip in production mode: unused files, exports and dependencies. An export used only by its test is marked `/** @internal */`.
 - `npm run css:compare -- <before.css> <after.css>` — `scripts/compareCss.mjs`: fails if a build lost or gained a rule, or reordered two rules that compete for the same element and property. Run it on the built stylesheet whenever CSS moves.
+- `npm run guards` — `scripts/checkGuards.mjs`: logic without a test file, the same declaration in several files, unused tokens, classes and texts.
+- `npm run layers` — dependency-cruiser: no import cycles, each folder imports only what its layer allows (`.dependency-cruiser.js`).
+- `npm run copies` — jscpd: the share of copied code stays under the limit in `.jscpd.json`.
+- `npm run test:coverage` — fails below the least coverage per folder in `vitest.config.ts`. CI runs it; run it before pushing. The numbers only go up.
 - `npm test` — Vitest once for both suites (`test:app`, `test:instrument`), in the `vmThreads` pool: as isolated as separate processes and about four times faster; `npm run test:watch` for watch mode.
+
+Known problems the checks still accept are listed in `scripts/baselines/`. These
+lists only get shorter: a new problem is fixed, never added, and an entry that
+no longer applies has to be taken out.
 
 ## Layout
 
@@ -34,7 +42,7 @@ Tests: Vitest. Lint: ESLint + Prettier. Node version in `.nvmrc`.
 - `src/i18n/` — every user-visible string, and the formatters that turn statistics into text.
 - `src/styles/` — CSS. `tokens.css` holds every colour and shared measure; other files use `var(--…)` only. `content.css` is the page stylesheet (tokens, `@property`, styles on YouTube's own nodes); `surface.css` lists every stylesheet that renders inside the shadow roots, and a new component stylesheet is added there, not imported by its component.
 - `src/testing/` — helpers used only by tests (a `chrome.*` mock). Never imported by production modules.
-- `scripts/` — the structure check, the knip wrapper and the local ESLint rule (`no-comments`).
+- `scripts/` — the checks (`guards/`, `baselines/`), the knip wrapper, the local ESLint rule (`no-comments`) and the `commit-msg` hook (`hooks/`, switched on by `npm install`).
 - `docs/` — plan, open threads, things that look removable but are not, and `fixtures/` for reference material no tool reads.
 
 Every folder has an `index.ts` that only re-exports (`export *`). Import a unit
@@ -122,13 +130,14 @@ consulted for changes.
 ## Verification
 
 - `npm run check` covers all of `src`; confirm `tsconfig.json` includes still match after moving files.
-- After touching `src/sync`, `src/store` or any barrel, rebuild and confirm the Firebase SDK is still absent from the content-script chunk: `npm run build`, then grep the chunk named in `dist/manifest.json` under `content_scripts` for `firestore`. A barrel that re-exports `sync/firebase` drags ~160 KB of SDK onto every YouTube page.
+- After touching `src/sync`, `src/store` or any barrel, run `npm run build`: it fails if the Firebase SDK got into a chunk the page loads. A barrel that re-exports `sync/firebase` drags ~160 KB of SDK onto every YouTube page.
 - Report faithfully: failed tests are shown, skipped steps are named, done means verified.
 
 ## Git
 
 - Commit each finished, verified change yourself, without asking; one change = one commit. The user is the sole author; no `Co-Authored-By`, no AI attribution, never Claude as author, co-author or contributor.
 - Subject: short, sentence case, ends with `(vX.Y.Z)`. Body: prose explaining what was wrong and the non-obvious reasoning — the code has no comments, so the log is the explanatory record.
+- The `commit-msg` hook refuses a subject whose version is not the staged `manifest.json`, a version that did not go up, and attribution lines.
 - Write the message to a file and use `git commit -F`. Stage by naming each path.
 
 ## Finishing a task

@@ -1,0 +1,18 @@
+[
+  "class ytloop-chord-dock",
+  "class ytloop-sr",
+  "class ytloop-tint",
+  "selector list in src/styles/hardware.css: #ytloop-taskbar .ytloop-task",
+  "string chordFirst",
+  "string filterHeading",
+  "string neverPlayed",
+  "string noPractice",
+  "string pickPoint",
+  "token --accent-strong",
+  "token --border-strong",
+  "token --control-bg",
+  "token --drawer-width",
+  "token --glass-edge",
+  "token --shape-window-width",
+  "token --tape-step"
+]
