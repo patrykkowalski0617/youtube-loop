@@ -61,9 +61,6 @@ function correctThirdBar(): void {
 describe("BarTable chord correction", () => {
   beforeEach(() => {
     installChromeMock();
-    HTMLElement.prototype.showPopover = vi.fn(function (this: HTMLElement) {
-      this.removeAttribute("popover");
-    });
     setPlayerState({
       videoId: "video",
       markHistory: emptyHistory(),
@@ -105,6 +102,36 @@ describe("BarTable chord correction", () => {
     correctThirdBar();
     act(undoMarks);
     expect(screen.queryByRole("button", { name: t.yes })).toBeNull();
+  });
+
+  it("stays open for the next chord, which a press in the table chooses", () => {
+    press(t.fixBar(1));
+    fireEvent.click(cells()[THIRD_BAR]!);
+    expect(screen.queryByRole("group", { name: t.fixBar(THIRD_BAR + 1) })).not.toBeNull();
+    press("Bm");
+    press(t.no);
+    expect(screen.queryByRole("group", { name: t.fixBar(THIRD_BAR + 1) })).not.toBeNull();
+    press(t.closeFix);
+    expect(screen.queryByRole("group", { name: t.fixBar(THIRD_BAR + 1) })).toBeNull();
+  });
+
+  it("keeps one change when another chord is chosen right after", () => {
+    press(t.fixBar(THIRD_BAR + 1));
+    press("Bm");
+    press("F#m");
+    expect(names()).toEqual(["E", "A", "F#m", "A", "E", "A", "E", "A"]);
+    act(undoMarks);
+    expect(names()).toEqual(UNTOUCHED);
+  });
+
+  it("names the key anew after the chords are corrected", () => {
+    press(t.fixBar(2));
+    expect(screen.queryByRole("group", { name: t.inKey("A major") })).not.toBeNull();
+    press("Bm");
+    press(t.yes);
+    expect(screen.queryByRole("group", { name: t.inKey("B dorian") })).not.toBeNull();
+    act(undoMarks);
+    expect(screen.queryByRole("group", { name: t.inKey("A major") })).not.toBeNull();
   });
 
   it("gives a chosen shape to every place of that chord", () => {

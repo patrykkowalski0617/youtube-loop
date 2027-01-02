@@ -11,6 +11,8 @@ const ROW_START_GAIN = 2;
 const FROM_DOMINANT_GAIN = 0.5;
 const FROM_SUBDOMINANT_GAIN = 0.25;
 const LAST_CHORD_GAIN = 1;
+const LEADING_NOTE_GAIN = 1;
+const CHORDS_NEARBY = 4;
 const KEY_CHANGE_COST = 6;
 const TRIADS: Record<ChordFamily, number[]> = {
   major: [0, 4, 7],
@@ -63,12 +65,18 @@ function evidence({ chords, rowStarts, barSeconds }: Song): number[][] {
   return chords.map((chord, i) => {
     const bars = (chord.end - chord.start) / barSeconds;
     const isNearChord = (time: number): boolean => Math.abs(time - chord.start) < ROW_REACH_SECONDS;
+    const next = chords[i + 1];
+    const nearby = chords.slice(Math.max(0, i - CHORDS_NEARBY), i + CHORDS_NEARBY + 1);
     const opensRow = i === 0 || rowStarts.some(isNearChord);
     return CENTRE_KINDS.map((kind) => {
       const heard = Math.min(1, bars);
       const fit = -FOREIGN_NOTE_COST * foreignNotes(chord, kind) * heard;
       const rarity = -kind.rarity * bars;
-      if (!isHome(chord, kind)) return fit + rarity;
+      const isUnresolved = !next || !isHome(next, kind);
+      const leads =
+        isMinorDominant(chord, kind) && isUnresolved && nearby.some((other) => isHome(other, kind));
+      const leading = leads ? LEADING_NOTE_GAIN * heard : 0;
+      if (!isHome(chord, kind)) return fit + rarity + leading;
       const opening = opensRow ? ROW_START_GAIN : 0;
       const closing = i === chords.length - 1 ? LAST_CHORD_GAIN : 0;
       const arrival = arrivalGain(chords[i - 1], kind);

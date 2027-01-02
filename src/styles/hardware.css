@@ -2,8 +2,7 @@
 #ytloop-taskbar,
 #ytloop-taskbar .ytloop-task-menu,
 .ytloop-drawer,
-#ytloop-drawer .ytloop-lang-menu,
-.ytloop-window .ytloop-bars-fix {
+#ytloop-drawer .ytloop-lang-menu {
   border: 1px solid;
   border-color: var(--chassis-rim);
   background: var(--chassis);
@@ -12,8 +11,7 @@
 .ytloop-window,
 #ytloop-taskbar,
 #ytloop-taskbar .ytloop-task-menu,
-#ytloop-drawer .ytloop-lang-menu,
-.ytloop-window .ytloop-bars-fix {
+#ytloop-drawer .ytloop-lang-menu {
   box-shadow: var(--elevation-floating);
 }
 

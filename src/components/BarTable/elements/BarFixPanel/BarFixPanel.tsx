@@ -1,10 +1,11 @@
-import { type KeyboardEvent, useLayoutEffect, useRef } from "react";
+import { type KeyboardEvent } from "react";
 
 import { everyChoice, relativeMinorOf, tonicNameOf } from "@/components/PackageSurface";
 import { Segmented } from "@/components/Segmented";
 import { WindowHead } from "@/components/WindowHead";
 import { BAR_PARTS, joinClasses } from "@/core";
 import { useTranslation } from "@/hooks";
+import { alsoOffered } from "../../helpers";
 import { type ChordFix } from "../../hooks";
 import { ChoiceList } from "../ChoiceList";
 import { ShapeColumn } from "../ShapeColumn";
@@ -20,10 +21,6 @@ export function BarFixPanel({ fix }: BarFixPanelProps) {
   const t = useTranslation();
   const title = t.bars.fixBar((fix.target ?? 0) + 1);
   const parts = BAR_PARTS.map((value) => ({ value, label: t.bars.parts[value] }));
-  const panel = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    panel.current?.showPopover();
-  }, []);
   const { centre } = fix;
   const minorTonic = centre && relativeMinorOf(centre);
   const titleOf = (leadsToMinor: boolean, isLikely: boolean): string | undefined =>
@@ -35,10 +32,10 @@ export function BarFixPanel({ fix }: BarFixPanelProps) {
       label: centre ? t.bars.inKey(t.keys.named(tonicNameOf(centre), centre.mode)) : "",
       choices: fix.choices.inKey,
     },
-    { label: t.bars.alsoUsed, choices: fix.choices.alsoUsed },
-    { label: t.bars.alsoLikely, choices: fix.choices.alsoLikely },
-  ].filter(({ choices }) => choices.length);
+    { label: t.bars.alsoPossible, choices: alsoOffered(fix.choices, fix.present) },
+  ];
   const lists = [
+    { label: t.bars.alsoUsed, choices: fix.choices.alsoUsed },
     { label: t.bars.alsoLikely, choices: fix.choices.alsoLikely },
     { label: t.bars.rest, choices: fix.choices.others },
   ]
@@ -55,14 +52,19 @@ export function BarFixPanel({ fix }: BarFixPanelProps) {
   };
   return (
     <div
-      ref={panel}
-      popover="manual"
       className="ytloop-bars-fix"
-      role="dialog"
+      role="group"
       aria-label={title}
+      data-window-extension
       onKeyDown={closeOnEscape}
     >
-      <WindowHead title={title} leave="close" leaveLabel={t.bars.closeFix} onLeave={fix.close} />
+      <WindowHead
+        title={title}
+        movable
+        leave="close"
+        leaveLabel={t.bars.closeFix}
+        onLeave={fix.close}
+      />
       <div className="ytloop-bars-controls">
         {fix.canSplit ? (
           <Segmented choices={parts} current={fix.part} onPick={fix.setPart} />
@@ -80,7 +82,7 @@ export function BarFixPanel({ fix }: BarFixPanelProps) {
                   type="button"
                   className={joinClasses(KEY_CLASS, isLikely && LIKELY_CLASS)}
                   title={titleOf(leadsToMinor, isLikely)}
-                  aria-pressed={name === fix.before}
+                  aria-pressed={name === fix.present}
                   onClick={() => {
                     fix.choose(name);
                   }}

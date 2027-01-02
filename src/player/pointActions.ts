@@ -17,6 +17,8 @@ import { showPoint } from "./pointTracking";
 import { runtime } from "./runtime";
 import { isLooping, playerState } from "./store";
 
+const JUST_INSIDE_SECONDS = 0.001;
+
 export function removePoint(id: string): void {
   commitMarks({ points: withoutPoint(playerState().settings.points, id) }, false);
 }
@@ -57,7 +59,7 @@ export function goToTime(time: number): void {
   if (isLooping(state) && isOutsideLoop(time, start, end)) setEnabled(false);
   cancelTail();
   runtime.soughtTime = time;
-  video.currentTime = time;
+  video.currentTime = time + JUST_INSIDE_SECONDS;
 }
 
 export function goToPoint(id: string): void {

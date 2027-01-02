@@ -34,6 +34,9 @@ function spanOf({ beats, downbeats }: BeatGrid, index: number, part: BarPart): S
   return { from: part === "second" ? middle : from, to, early };
 }
 
+export const partStart = (grid: BeatGrid, index: number, part: BarPart): number | null =>
+  spanOf(grid, index, part)?.from ?? null;
+
 const chordsOf = (points: FretPoint[]): FretPoint[] => points.filter(({ state }) => state);
 
 const isInside = ({ time }: FretPoint, { from, to, early }: Span): boolean =>

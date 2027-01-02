@@ -24,7 +24,7 @@ const SCALE_WORD = / Scale$/;
 interface ShapeName {
   id: string;
   name: string;
-  root: string | null;
+  root: string;
   label: string;
 }
 
@@ -87,7 +87,7 @@ function rankedShapes(state: FretboardState): RankedShape[] {
           {
             id: shapeIdOf({ shapeKey, offset }),
             name: `${guitarShapeNoteName} ${label}`.trim(),
-            root: rootCost ? guitarShapeNoteName : null,
+            root: guitarShapeNoteName,
             label: label.replace(SCALE_WORD, ""),
           },
         ],

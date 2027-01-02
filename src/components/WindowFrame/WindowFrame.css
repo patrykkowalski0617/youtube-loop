@@ -53,7 +53,6 @@
 }
 
 .ytloop-window-bars {
-  anchor-name: --ytloop-bars-window;
   bottom: calc(anchor(--ytloop-dock-bars top, 0px) + var(--space-3) + var(--ytloop-dock-lift, 0px));
   left: var(
     --ytloop-dock-left,
@@ -64,6 +63,11 @@
     )
   );
   width: calc(var(--bar-table-width) + 2 * var(--space-4));
+}
+
+.ytloop-window-bars:has([data-window-extension]) {
+  width: calc(var(--bar-table-width) + 2 * var(--space-4) + var(--bar-editor-width));
+  padding-right: calc(var(--space-4) + var(--bar-editor-width));
 }
 
 @media (max-width: 599px) {

@@ -8,7 +8,7 @@ export function BarFixQuestion({ fix }: { fix: ChordFix }) {
       <output className="ytloop-bars-question ytloop-bars-push">
         {t.bars.alsoRepeats(fix.repeats.length)}
       </output>
-      <button type="button" className="ytloop-icon-btn" onClick={fix.close}>
+      <button type="button" className="ytloop-icon-btn" onClick={fix.refuse}>
         {t.bars.no}
       </button>
       <button type="button" className="ytloop-icon-btn" onClick={fix.applyToRepeats}>

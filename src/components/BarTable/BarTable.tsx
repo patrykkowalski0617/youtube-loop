@@ -56,8 +56,8 @@ export function BarTable({ shown }: { shown: boolean }) {
       setPicked(bar.index);
       return;
     }
-    if (fix.choosing) fix.close();
-    goToTime(bar.start);
+    if (fix.choosing) fix.edit(bar);
+    else goToTime(bar.start);
   };
   const choosePicking = (next: boolean): void => {
     fix.close();

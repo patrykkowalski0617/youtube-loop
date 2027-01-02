@@ -314,30 +314,21 @@
 }
 
 .ytloop-window .ytloop-bars-fix {
-  position: fixed;
-  inset: anchor(--ytloop-bars-window top) auto anchor(--ytloop-bars-window bottom)
-    calc(anchor(--ytloop-bars-window right) + var(--space-2));
-  width: max-content;
-  height: auto;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--bar-editor-width);
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
-  margin: 0;
   padding: var(--space-4);
-  border: 1px solid;
-  border-radius: var(--radius-md);
-  color: var(--fg);
-  position-try-fallbacks: flip-inline, --ytloop-screen-edge;
-}
-
-@position-try --ytloop-screen-edge {
-  right: var(--space-4);
-  left: auto;
+  border-left: 1px solid var(--border);
 }
 
 .ytloop-window .ytloop-bars-key-groups {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .ytloop-window .ytloop-bars-key-group {
@@ -363,7 +354,19 @@
   font-size: var(--text-title);
 }
 
-.ytloop-window .ytloop-bars-shapes {
+.ytloop-window .ytloop-bars-key-group:first-child {
+  flex: none;
+  width: calc(2 * var(--bar-key-width) + var(--space-2));
+}
+
+.ytloop-window .ytloop-bars-key-group:nth-child(2) {
+  flex: none;
+  width: var(--bar-also-width);
+}
+
+.ytloop-window .ytloop-bars-key-group.ytloop-bars-shapes {
+  flex: 1;
+  min-width: 0;
   padding-left: var(--space-4);
   border-left: 1px solid var(--border);
 }
@@ -372,8 +375,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  box-sizing: content-box;
-  width: var(--bar-shape-width);
   height: calc(var(--bar-table-height) - 2 * var(--space-6));
   padding-right: var(--space-2);
   overflow-y: auto;
@@ -398,7 +399,7 @@
   font-size: var(--text-body);
   line-height: 1.2;
   text-align: left;
-  white-space: normal;
+  white-space: nowrap;
 }
 
 .ytloop-window .ytloop-bars-shape i {
@@ -494,4 +495,11 @@
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+@media (max-width: 1340px) {
+  .ytloop-window .ytloop-bars-controls > label {
+    position: absolute;
+    clip-path: inset(50%);
+  }
 }

@@ -358,6 +358,7 @@ export const pl: Dictionary = {
     parts: { whole: "Cały takt", first: "1. połowa", second: "2. połowa" },
     inKey: (key: string) => `Tonacja ${key}`,
     leadsTo: (minor: string) => `Prowadzi do ${minor} (harmonic minor)`,
+    alsoPossible: "Inne możliwe",
     alsoUsed: "Inne w utworze",
     alsoLikely: "Inne pasujące",
     rest: "Pozostałe",

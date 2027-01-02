@@ -50,6 +50,21 @@ describe("tonalCentres", () => {
     expect(namesOf(repeated("Bbm Gb Ebm F"))).toEqual(["Bb aeolian"]);
   });
 
+  it("hears the minor key a major dominant leads to, even when rows open elsewhere", () => {
+    expect(namesOf(repeated("Ebm Db Bbm F Gb Db F F"), 8)).toEqual(["Bb aeolian"]);
+  });
+
+  it("never chooses a minor key whose own chord is not played", () => {
+    expect(namesOf(repeated("E Bm"), 8)).toEqual(["E mixolydian"]);
+    expect(namesOf(repeated("E D A"), 3)).toEqual(["E mixolydian"]);
+  });
+
+  it("keeps a major key with a borrowed major chord", () => {
+    expect(namesOf(repeated("G B C Cm"))).toEqual(["G ionian"]);
+    expect(namesOf(repeated("C E F G"))).toEqual(["C ionian"]);
+    expect(namesOf(repeated("F A Dm Bb C F"), 6)).toEqual(["F ionian"]);
+  });
+
   it("does not change the key for a passing chord", () => {
     const song = [...repeated("C Am F G", 4), ..."C E Am D".split(" "), ...repeated("C Am F G", 4)];
     expect(namesOf(song)).toEqual(["C ionian"]);

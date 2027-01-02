@@ -283,10 +283,11 @@
   --point-size: 10px;
   --point-drop: var(--space-1);
   --point-name-row: 12px;
-  --bar-table-width: clamp(416px, 100vw - 864px, 528px);
+  --bar-table-width: clamp(400px, 100vw - 880px, 528px);
   --bar-row-height: 40px;
   --bar-key-width: 56px;
-  --bar-shape-width: 128px;
+  --bar-also-width: 72px;
+  --bar-editor-width: 440px;
   --bar-choice-width: 128px;
   --tape: color-mix(in oklab, var(--c-ember-deep) 32%, var(--c-graphite-900));
   --tape-edge: color-mix(in oklab, var(--c-ember-deep) 50%, var(--c-bone-600));

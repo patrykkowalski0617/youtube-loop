@@ -340,6 +340,7 @@ export const en = {
     parts: { whole: "Whole bar", first: "1st half", second: "2nd half" },
     inKey: (key: string) => `Key ${key}`,
     leadsTo: (minor: string) => `Leads to ${minor} (harmonic minor)`,
+    alsoPossible: "Also possible",
     alsoUsed: "Also in song",
     alsoLikely: "Also heard here",
     rest: "Other chords",

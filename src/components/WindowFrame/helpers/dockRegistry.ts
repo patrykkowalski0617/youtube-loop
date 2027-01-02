@@ -1,6 +1,8 @@
 import { arrangeDocked, DOCKED_IDS, type WindowId, yieldingToFit } from "@/core";
 import { moveWindow, persistWindows, playerState, setWindowMode } from "@/player";
 
+import { extensionWidth } from "./extension";
+
 const DOCK_LEFT_PROPERTY = "--ytloop-dock-left";
 const DOCK_LIFT_PROPERTY = "--ytloop-dock-lift";
 const ABOVE_KEY_PX = 12;
@@ -28,7 +30,7 @@ function measure() {
     if (!node || !key || node.hidden || mode !== "open" || spot) return [];
     const box = key.getBoundingClientRect();
     baseline = Math.max(baseline, window.innerHeight - box.top + ABOVE_KEY_PX);
-    const centre = box.left + box.width / 2;
+    const centre = box.left + (box.width + extensionWidth(node)) / 2;
     return [{ id, node, centre, width: node.offsetWidth, height: node.offsetHeight }];
   });
   const room = {

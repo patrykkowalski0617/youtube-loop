@@ -44,8 +44,7 @@ export function ShapeColumn({ fix }: { fix: ShapeFix }) {
       >
         {shape.names.map(({ id, root, label: shapeLabel }) => (
           <span key={id}>
-            {root ? <i>{root} </i> : null}
-            {shapeLabel}
+            <i>{root}</i> {shapeLabel}
           </span>
         ))}
       </button>
