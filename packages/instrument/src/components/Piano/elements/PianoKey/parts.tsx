@@ -4,14 +4,19 @@ import { instrumentElBRadius, notePill } from "#components/ui";
 import {
   baseChordMarkerSurface,
   borderHalo,
+  HALO_BORDER,
+  haloGeometry,
   keyTonalityHalo,
   stringMask,
 } from "#components/GuitarFretboard/mixins";
+import { keyToneFill } from "#components/GuitarFretboard/colors";
 
 import { pianoColor } from "../../colors";
 import {
   BLACK_KEY_HEIGHT,
+  BLACK_KEY_WIDTH,
   BODY_RADIUS,
+  KEY_BORDER,
   LABEL_INSET,
   MARKER_HEIGHT,
   MARKER_RADIUS,
@@ -19,6 +24,10 @@ import {
   WHITE_KEY_WIDTH,
 } from "../../constants";
 import { blackKeyShift, keySurface } from "./mixins";
+
+const CANDIDATE_FRAME_ON_WHITE_STRENGTH = 0.6;
+const blackKeyFaceWidth = `${BLACK_KEY_WIDTH}px + ${3 * KEY_BORDER}px`;
+const frameOverWhiteKeys = `calc((${notePill.width} - (${blackKeyFaceWidth})) / 2)`;
 
 const labelTop = `${BLACK_KEY_HEIGHT - LABEL_INSET}px - ${notePill.height}`;
 const markerOverhang = `(${MARKER_HEIGHT}px - ${notePill.height}) / 2`;
@@ -82,6 +91,28 @@ export const Marker = styled.div<{ $isWhite: boolean }>`
   ${baseChordMarkerSurface}
 `;
 
+const candidateFrameOnWhite = css`
+  &::after {
+    border-color: ${pianoColor.candidateFrame};
+    opacity: ${CANDIDATE_FRAME_ON_WHITE_STRENGTH};
+  }
+`;
+
+const candidateFrameOnBlack = css`
+  ${candidateFrameOnWhite}
+
+  &::after {
+    z-index: -2;
+  }
+
+  &::before {
+    ${haloGeometry}
+    border: ${HALO_BORDER} solid ${keyToneFill};
+    clip-path: inset(0 ${frameOverWhiteKeys});
+    z-index: -1;
+  }
+`;
+
 export const Chip = styled.div<{
   $isWhite: boolean;
   $isKeyNote: boolean;
@@ -116,8 +147,14 @@ export const Chip = styled.div<{
 
   ${({ $isCandidate }) => ($isCandidate ? borderHalo(-1) : "")}
 
-  ${({ $isGhost, $isCandidate, $isWhite }) =>
-    $isGhost || ($isCandidate && $isWhite)
+  ${({ $isCandidate, $isGhost, $isWhite }) => {
+    if (!$isCandidate) return "";
+    if ($isWhite) return candidateFrameOnWhite;
+    return $isGhost ? "" : candidateFrameOnBlack;
+  }}
+
+  ${({ $isGhost, $isWhite }) =>
+    $isGhost
       ? css`
           ${stringMask(-2)}
 

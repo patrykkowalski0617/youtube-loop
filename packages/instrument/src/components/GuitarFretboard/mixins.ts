@@ -11,7 +11,7 @@ import {
 
 const STRING_MASK_STRENGTH = 0.62;
 
-const haloGeometry = css`
+export const haloGeometry = css`
   content: "";
   position: absolute;
   inset: 0;
@@ -40,10 +40,12 @@ export const stringMask = (zIndex: number) => css`
   }
 `;
 
+export const HALO_BORDER = "1.5px";
+
 export const borderHalo = (zIndex: number) => css`
   &::after {
     ${haloGeometry}
-    border: 1.5px solid ${keyToneFill};
+    border: ${HALO_BORDER} solid ${keyToneFill};
     z-index: ${zIndex};
   }
 `;
