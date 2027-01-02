@@ -17,6 +17,7 @@ export interface TapRequest {
 export interface TapReply {
   type: typeof TAP_REPLY;
   bytes: ArrayBuffer;
+  complete: boolean;
 }
 
 export interface AnalyzeRequest {

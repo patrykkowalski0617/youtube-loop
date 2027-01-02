@@ -8,7 +8,7 @@ import {
   MS_PER_SECOND,
   SCRUB_BEFORE_START_TOLERANCE_SECONDS,
 } from "../core";
-import { useFakeVideo } from "../testing/fakeVideo";
+import { playFakeVideo } from "../testing/fakeVideo";
 
 import {
   onTimeUpdate,
@@ -76,14 +76,14 @@ afterEach(() => {
 
 describe("toggleLoopPlayback", () => {
   it("pauses a playing video where it is", () => {
-    const video = useFakeVideo({ paused: false, currentTime: PLAYHEAD });
+    const video = playFakeVideo({ paused: false, currentTime: PLAYHEAD });
     toggleLoopPlayback();
     expect(video.paused).toBe(true);
     expect(video.currentTime).toBe(PLAYHEAD);
   });
 
   it("plays a paused video from the loop start", () => {
-    const video = useFakeVideo({ currentTime: PLAYHEAD });
+    const video = playFakeVideo({ currentTime: PLAYHEAD });
     toggleLoopPlayback();
     expect(video.paused).toBe(false);
     expect(video.currentTime).toBe(LOOP_START);
@@ -91,14 +91,14 @@ describe("toggleLoopPlayback", () => {
 
   it("plays from the very beginning when no start is set", () => {
     updateSettings({ start: null });
-    const video = useFakeVideo({ currentTime: PLAYHEAD });
+    const video = playFakeVideo({ currentTime: PLAYHEAD });
     toggleLoopPlayback();
     expect(video.currentTime).toBe(0);
   });
 
   it("keeps the looper's tempo off the video while the loop is off", () => {
     updateSettings({ enabled: false, constEnabled: true, constSpeed: LOOPER_SPEED });
-    const video = useFakeVideo({ currentTime: PLAYHEAD });
+    const video = playFakeVideo({ currentTime: PLAYHEAD });
     toggleLoopPlayback();
     expect(video.playbackRate).toBe(NEUTRAL_SPEED);
     expect(video.currentTime).toBe(LOOP_START);
@@ -106,7 +106,7 @@ describe("toggleLoopPlayback", () => {
 
   it("applies the looper's tempo while the loop is on", () => {
     updateSettings({ constEnabled: true, constSpeed: LOOPER_SPEED });
-    const video = useFakeVideo({ currentTime: PLAYHEAD });
+    const video = playFakeVideo({ currentTime: PLAYHEAD });
     toggleLoopPlayback();
     expect(video.playbackRate).toBe(LOOPER_SPEED);
   });
@@ -114,7 +114,7 @@ describe("toggleLoopPlayback", () => {
 
 describe("play state enforcement", () => {
   it("pauses the video again when something restarts it right after a stop", () => {
-    const video = useFakeVideo({ paused: false, currentTime: MID_LOOP });
+    const video = playFakeVideo({ paused: false, currentTime: MID_LOOP });
     stopPlayback();
     video.paused = false;
     vi.advanceTimersByTime(ENFORCE_WINDOW_MS / 2);
@@ -122,7 +122,7 @@ describe("play state enforcement", () => {
   });
 
   it("lets go of the requested state once the enforcement window is over", () => {
-    useFakeVideo({ paused: false, currentTime: MID_LOOP });
+    playFakeVideo({ paused: false, currentTime: MID_LOOP });
     stopPlayback();
     vi.advanceTimersByTime(ENFORCE_WINDOW_MS);
     expect(runtime.desiredPlayState).toBeNull();
@@ -131,14 +131,14 @@ describe("play state enforcement", () => {
 
 describe("resumePlayback", () => {
   it("plays on from where the video stands inside the loop", () => {
-    const video = useFakeVideo({ currentTime: MID_LOOP });
+    const video = playFakeVideo({ currentTime: MID_LOOP });
     resumePlayback();
     expect(video.paused).toBe(false);
     expect(video.currentTime).toBe(MID_LOOP);
   });
 
   it("starts the next pass when the video stands at the loop end", () => {
-    const video = useFakeVideo({ currentTime: LOOP_END });
+    const video = playFakeVideo({ currentTime: LOOP_END });
     resumePlayback();
     expect(video.paused).toBe(false);
     expect(video.currentTime).toBe(LOOP_START);
@@ -146,14 +146,14 @@ describe("resumePlayback", () => {
 
   it("does not jump back while the loop is off", () => {
     updateSettings({ enabled: false });
-    const video = useFakeVideo({ currentTime: LOOP_END });
+    const video = playFakeVideo({ currentTime: LOOP_END });
     resumePlayback();
     expect(video.currentTime).toBe(LOOP_END);
   });
 
   it("cancels a running gap", () => {
     updateGlobal({ tail: TAIL_SECONDS });
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     expect(runtime.inTail).toBe(true);
     resumePlayback();
@@ -165,14 +165,14 @@ describe("resumePlayback", () => {
 
 describe("togglePlayback", () => {
   it("resumes a paused video, starting the next pass at the loop end", () => {
-    const video = useFakeVideo({ currentTime: LOOP_END });
+    const video = playFakeVideo({ currentTime: LOOP_END });
     togglePlayback();
     expect(video.paused).toBe(false);
     expect(video.currentTime).toBe(LOOP_START);
   });
 
   it("pauses a playing video where it stands", () => {
-    const video = useFakeVideo({ paused: false, currentTime: MID_LOOP });
+    const video = playFakeVideo({ paused: false, currentTime: MID_LOOP });
     togglePlayback();
     expect(video.paused).toBe(true);
     expect(video.currentTime).toBe(MID_LOOP);
@@ -188,7 +188,7 @@ describe("togglePlayback", () => {
 
 describe("playFromStart", () => {
   it("seeks to the loop start and plays", () => {
-    const video = useFakeVideo({ currentTime: PLAYHEAD });
+    const video = playFakeVideo({ currentTime: PLAYHEAD });
     playFromStart();
     expect(video.currentTime).toBe(LOOP_START);
     expect(video.paused).toBe(false);
@@ -198,21 +198,21 @@ describe("playFromStart", () => {
 describe("onTimeUpdate", () => {
   it("leaves the video alone while the loop is off", () => {
     updateSettings({ enabled: false });
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     expect(video.currentTime).toBe(LOOP_END);
     expect(playerState().stats.reps).toBe(0);
   });
 
   it("does nothing inside the loop", () => {
-    const video = useFakeVideo({ paused: false, currentTime: MID_LOOP });
+    const video = playFakeVideo({ paused: false, currentTime: MID_LOOP });
     onTimeUpdate();
     expect(video.currentTime).toBe(MID_LOOP);
     expect(playerState().stats.reps).toBe(0);
   });
 
   it("counts the end within its tolerance as reached", () => {
-    const video = useFakeVideo({
+    const video = playFakeVideo({
       paused: false,
       currentTime: LOOP_END - LOOP_END_TOLERANCE_SECONDS,
     });
@@ -221,7 +221,7 @@ describe("onTimeUpdate", () => {
   });
 
   it("records a repetition and starts the next pass at the end", () => {
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     expect(playerState().stats.reps).toBe(1);
     expect(playerState().statsUndo).not.toBeNull();
@@ -230,14 +230,14 @@ describe("onTimeUpdate", () => {
   });
 
   it("plays the next pass even when the video paused at the end", () => {
-    const video = useFakeVideo({ paused: true, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: true, currentTime: LOOP_END });
     onTimeUpdate();
     expect(video.paused).toBe(false);
   });
 
   it("pauses for the gap and starts the next pass when it runs out", () => {
     updateGlobal({ tail: TAIL_SECONDS });
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     expect(video.paused).toBe(true);
     expect(runtime.inTail).toBe(true);
@@ -249,7 +249,7 @@ describe("onTimeUpdate", () => {
 
   it("ignores time updates during the gap", () => {
     updateGlobal({ tail: TAIL_SECONDS });
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     onTimeUpdate();
     expect(playerState().stats.reps).toBe(1);
@@ -258,7 +258,7 @@ describe("onTimeUpdate", () => {
 
   it("does not restart after the gap when the loop was switched off meanwhile", () => {
     updateGlobal({ tail: TAIL_SECONDS });
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     updateSettings({ enabled: false });
     vi.advanceTimersByTime(TAIL_SECONDS * MS_PER_SECOND);
@@ -267,7 +267,7 @@ describe("onTimeUpdate", () => {
   });
 
   it("pulls the playhead back when it is dragged well before the start", () => {
-    const video = useFakeVideo({
+    const video = playFakeVideo({
       paused: false,
       currentTime: LOOP_START - SCRUB_BEFORE_START_TOLERANCE_SECONDS * 2,
     });
@@ -277,14 +277,14 @@ describe("onTimeUpdate", () => {
 
   it("tolerates a playhead just before the start", () => {
     const justBefore = LOOP_START - SCRUB_BEFORE_START_TOLERANCE_SECONDS / 2;
-    const video = useFakeVideo({ paused: false, currentTime: justBefore });
+    const video = playFakeVideo({ paused: false, currentTime: justBefore });
     onTimeUpdate();
     expect(video.currentTime).toBe(justBefore);
   });
 
   it("ignores everything when no end is set", () => {
     updateSettings({ end: null });
-    const video = useFakeVideo({ paused: false, currentTime: PLAYHEAD });
+    const video = playFakeVideo({ paused: false, currentTime: PLAYHEAD });
     onTimeUpdate();
     expect(video.currentTime).toBe(PLAYHEAD);
   });
@@ -297,7 +297,7 @@ describe("onTimeUpdate", () => {
       speedTarget: RAMP_TARGET,
     });
     resetSpeed();
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     expect(video.playbackRate).toBeCloseTo(RAMP_START + RAMP_STEP, SPEED_DIGITS);
   });
@@ -310,7 +310,7 @@ describe("onTimeUpdate", () => {
       speedTarget: RAMP_TARGET,
     });
     resetSpeed();
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     expect(video.playbackRate).toBeCloseTo(RAMP_TARGET, SPEED_DIGITS);
   });
@@ -318,14 +318,18 @@ describe("onTimeUpdate", () => {
   it("reapplies the fixed tempo on every new pass", () => {
     updateSettings({ constEnabled: true, constSpeed: LOOPER_SPEED });
     resetSpeed();
-    const video = useFakeVideo({ paused: false, currentTime: LOOP_END });
+    const video = playFakeVideo({ paused: false, currentTime: LOOP_END });
     onTimeUpdate();
     expect(video.playbackRate).toBe(LOOPER_SPEED);
   });
 
   it("records the slowest rate seen during the pass as its tempo", () => {
     updateSettings({ constEnabled: true, constSpeed: FASTER_RATE });
-    const video = useFakeVideo({ paused: false, currentTime: MID_LOOP, playbackRate: SLOWER_RATE });
+    const video = playFakeVideo({
+      paused: false,
+      currentTime: MID_LOOP,
+      playbackRate: SLOWER_RATE,
+    });
     onTimeUpdate();
     video.playbackRate = FASTER_RATE;
     video.currentTime = LOOP_END;
@@ -334,7 +338,7 @@ describe("onTimeUpdate", () => {
   });
 
   it("records no tempo when no tempo mode is on", () => {
-    useFakeVideo({ paused: false, currentTime: LOOP_END, playbackRate: SLOWER_RATE });
+    playFakeVideo({ paused: false, currentTime: LOOP_END, playbackRate: SLOWER_RATE });
     onTimeUpdate();
     expect(playerState().stats.reps).toBe(1);
     expect(playerState().stats.bestTempo).toBe(0);
@@ -350,7 +354,7 @@ describe("the repetition counter", () => {
 
   it("counts down and stops the video after the last pass", () => {
     updateSettings({ loopReps: 2 });
-    const video = useFakeVideo({ paused: false, currentTime: MID_LOOP });
+    const video = playFakeVideo({ paused: false, currentTime: MID_LOOP });
     armReps();
     playToEnd(video);
     expect(playerState().repsLeft).toBe(1);
@@ -363,7 +367,7 @@ describe("the repetition counter", () => {
 
   it("starts a fresh run when a spent loop is played again", () => {
     updateSettings({ loopReps: 2 });
-    const video = useFakeVideo({ currentTime: LOOP_END });
+    const video = playFakeVideo({ currentTime: LOOP_END });
     setPlayerState({ repsLeft: 0 });
     resumePlayback();
     expect(playerState().repsLeft).toBe(2);

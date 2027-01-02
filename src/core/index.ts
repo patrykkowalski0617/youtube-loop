@@ -44,6 +44,7 @@ export * from "./scrub";
 export * from "./segment";
 export * from "./settings";
 export * from "./shortcuts";
+export * from "./singleRun";
 export * from "./songKey";
 export * from "./songPulse";
 export * from "./speed";

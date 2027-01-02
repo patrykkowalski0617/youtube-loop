@@ -25,7 +25,8 @@ export function capturedAudio(): Promise<ArrayBuffer> {
       if (event.source !== window || reply?.type !== TAP_REPLY || !reply.bytes) return;
       clearTimeout(timer);
       window.removeEventListener("message", onReply);
-      resolve(reply.bytes);
+      if (reply.complete) resolve(reply.bytes);
+      else reject(new Error("too-long"));
     };
     const timer = setTimeout(() => {
       window.removeEventListener("message", onReply);

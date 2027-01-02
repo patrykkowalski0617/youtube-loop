@@ -62,7 +62,7 @@ async function listen(
     if (isCurrent(videoId)) {
       video.currentTime = time;
       if (playing) void video.play().catch(() => undefined);
-    }
+    } else setPlayerState({ playing: !video.paused });
   }
 }
 

@@ -35,7 +35,7 @@ export function fakeVideo(state: FakeVideoState = {}): FakeVideo {
   return video;
 }
 
-export function useFakeVideo(state: FakeVideoState = {}): FakeVideo {
+export function playFakeVideo(state: FakeVideoState = {}): FakeVideo {
   const video = fakeVideo(state);
   runtime.video = video as unknown as HTMLVideoElement;
   return video;

@@ -59,7 +59,7 @@ export async function loadWholeAudio(
       else video.currentTime = Math.max(0, covered - SEEK_BACK_SECONDS);
     }
   } finally {
-    video.pause();
+    if (stillWanted()) video.pause();
     video.muted = muted;
     video.playbackRate = playbackRate;
   }

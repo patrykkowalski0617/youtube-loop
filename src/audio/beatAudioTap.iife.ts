@@ -5,8 +5,16 @@ const KEPT_SOURCES = 3;
 const BYTE_LIMIT = 200 * 1024 * 1024;
 const VIDEO_SELECTOR = "#movie_player video";
 
-const tracks = new Map<MediaSource, Uint8Array[]>();
-const sourceUrls = new Map<string, MediaSource>();
+interface Track {
+  chunks: Uint8Array[];
+  complete: boolean;
+}
+
+const tracks = new Map<MediaSource, Track>();
+const sourceUrls = new Map<string, WeakRef<MediaSource>>();
+
+const sizeOf = (chunks: Uint8Array[]): number =>
+  chunks.reduce((sum, chunk) => sum + chunk.length, 0);
 
 function copyOf(data: BufferSource): Uint8Array {
   return ArrayBuffer.isView(data)
@@ -15,12 +23,17 @@ function copyOf(data: BufferSource): Uint8Array {
 }
 
 function keep(source: MediaSource, data: BufferSource): void {
-  const chunks = tracks.get(source) ?? [];
+  const track = tracks.get(source) ?? { chunks: [], complete: true };
   tracks.delete(source);
-  tracks.set(source, chunks);
+  tracks.set(source, track);
   for (const stale of [...tracks.keys()].slice(0, -KEPT_SOURCES)) tracks.delete(stale);
-  const held = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
-  if (held + data.byteLength <= BYTE_LIMIT) chunks.push(copyOf(data));
+  if (sizeOf(track.chunks) + data.byteLength <= BYTE_LIMIT) track.chunks.push(copyOf(data));
+  else track.complete = false;
+}
+
+function rememberUrl(url: string, source: MediaSource): void {
+  for (const [known, held] of sourceUrls) if (!held.deref()) sourceUrls.delete(known);
+  sourceUrls.set(url, new WeakRef(source));
 }
 
 function hookMediaSource(): void {
@@ -40,29 +53,29 @@ function hookMediaSource(): void {
   const createObjectUrl = URL.createObjectURL.bind(URL);
   URL.createObjectURL = (value: Blob | MediaSource): string => {
     const url = createObjectUrl(value);
-    if (value instanceof MediaSource) sourceUrls.set(url, value);
+    if (value instanceof MediaSource) rememberUrl(url, value);
     return url;
   };
 }
 
-function playingAudio(): ArrayBuffer {
+function playingAudio(): TapReply {
   const video = document.querySelector<HTMLVideoElement>(VIDEO_SELECTOR);
-  const source = video ? sourceUrls.get(video.src) : undefined;
-  const chunks = (source && tracks.get(source)) ?? [];
-  const joined = new Uint8Array(chunks.reduce((sum, chunk) => sum + chunk.length, 0));
+  const source = video ? sourceUrls.get(video.src)?.deref() : undefined;
+  const { chunks, complete } = (source && tracks.get(source)) ?? { chunks: [], complete: true };
+  const joined = new Uint8Array(sizeOf(chunks));
   let offset = 0;
   for (const chunk of chunks) {
     joined.set(chunk, offset);
     offset += chunk.length;
   }
-  return joined.buffer;
+  return { type: TAP_REPLY, bytes: joined.buffer, complete };
 }
 
 function answerRequests(): void {
   window.addEventListener("message", (event) => {
     if (event.source !== window) return;
     if ((event.data as { type?: unknown } | null)?.type !== TAP_REQUEST) return;
-    const reply: TapReply = { type: TAP_REPLY, bytes: playingAudio() };
+    const reply = playingAudio();
     window.postMessage(reply, window.location.origin, [reply.bytes]);
   });
 }
