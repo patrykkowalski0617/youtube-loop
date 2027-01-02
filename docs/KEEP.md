@@ -151,13 +151,13 @@ var(--ytloop-tag-hue))`. A custom property containing `var()` is substituted
   window: `offsetWidth` reads 0 while the `hidden` attribute is set, so the
   placement would be computed against a window of no size. Showing the window
   applies the position again.
-- Removing a saved video deletes `ytloop:<id>` and `ytloop:stat:<id>` and records
-  the id under `removed` in `ytloop:sync`. The tombstone is the only thing that
-  stops the next full sync from treating the surviving cloud document as the
-  newer copy and pulling the video back; `runFullSync` deletes those remote
-  documents and clears the list, and `pushVideos` deletes the remote document
-  for any id whose local record is gone. Dropping the tombstone makes deletion
-  look complete until the next sign-in.
+- Removing a saved video writes `ytloop:removed:<id>` before it deletes the video's
+  own keys. That tombstone is the only thing that stops the next full sync from
+  pulling the surviving cloud copy back. Each one is a key of its own because the
+  page and the service worker would overwrite each other in a shared list, and only
+  the sync that deleted the remote document may forget it. The worker tells the
+  user's changes from its own writes by `ytloop:edited:<id>`, so `writeVideoRecord`
+  must not write that key.
 
 - `src/i18n/index.ts` exports `languages`, `runtime`, `statsFormat` and `types`, not `en.ts` and
   `pl.ts`. The dictionaries are reached through `DICTIONARIES` in `languages.ts`,

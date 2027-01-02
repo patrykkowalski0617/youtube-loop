@@ -1,9 +1,4 @@
-import {
-  SAVED_LIST_KEY,
-  SYNC_META_KEY,
-  videoIdFromSettingsKey,
-  videoIdFromStatsKey,
-} from "../storage";
+import { videoIdFromEditedKey, videoIdFromRemovedKey } from "../storage";
 import {
   type AccountSnapshot,
   isSyncConfigured,
@@ -11,7 +6,6 @@ import {
   pushVideos,
   requestGoogleIdToken,
   runFullSync,
-  savedListChangedIds,
   signInWithGoogleIdToken,
   signOutAccount,
   SYNC_MESSAGE,
@@ -28,7 +22,7 @@ let state: SyncState = isSyncConfigured
   ? { status: "loading", account: null, lastError: null, lastSyncedAt: null }
   : unconfiguredState();
 
-let applyingRemote = false;
+let syncing = Promise.resolve();
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
 const pendingVideoIds = new Set<string>();
 
@@ -39,17 +33,19 @@ function setState(patch: Partial<SyncState>): void {
 
 const errorText = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
-async function withRemoteGuard(run: () => Promise<number | null>): Promise<void> {
-  applyingRemote = true;
+async function syncWith(run: () => Promise<number | null>): Promise<void> {
   try {
     const syncedAt = await run();
     setState({ lastSyncedAt: syncedAt ?? state.lastSyncedAt, lastError: null });
   } catch (e) {
     console.error("[ytloop] sync failed", e);
     setState({ lastError: errorText(e) });
-  } finally {
-    applyingRemote = false;
   }
+}
+
+function inTurn(run: () => Promise<number | null>): Promise<void> {
+  syncing = syncing.then(() => syncWith(run));
+  return syncing;
 }
 
 function broadcastPulled(): void {
@@ -59,7 +55,7 @@ function broadcastPulled(): void {
 function onAccountChanged(account: AccountSnapshot | null): void {
   setState({ account, status: account ? "signed-in" : "signed-out" });
   if (!account) return;
-  void withRemoteGuard(runFullSync).then(broadcastPulled);
+  void inTurn(runFullSync).then(broadcastPulled);
 }
 
 function flushPush(): void {
@@ -67,7 +63,7 @@ function flushPush(): void {
   const ids = [...pendingVideoIds];
   pendingVideoIds.clear();
   if (!ids.length || state.status !== "signed-in") return;
-  void withRemoteGuard(() => pushVideos(ids));
+  void inTurn(() => pushVideos(ids));
 }
 
 function queuePush(videoIds: string[]): void {
@@ -76,19 +72,10 @@ function queuePush(videoIds: string[]): void {
   pushTimer = setTimeout(flushPush, PUSH_DEBOUNCE_MS);
 }
 
-function changedVideoIds(changes: Record<string, chrome.storage.StorageChange>): string[] {
-  const ids: string[] = [];
-  for (const [key, change] of Object.entries(changes)) {
-    if (key === SYNC_META_KEY) continue;
-    if (key === SAVED_LIST_KEY) {
-      ids.push(...savedListChangedIds(change.oldValue, change.newValue));
-      continue;
-    }
-    const id = videoIdFromSettingsKey(key) ?? videoIdFromStatsKey(key);
-    if (id) ids.push(id);
-  }
-  return ids;
-}
+const videosChangedHere = (changes: Record<string, chrome.storage.StorageChange>): string[] =>
+  Object.entries(changes)
+    .filter(([, { newValue }]) => newValue !== undefined)
+    .flatMap(([key]) => videoIdFromEditedKey(key) ?? videoIdFromRemovedKey(key) ?? []);
 
 async function signIn(): Promise<void> {
   try {
@@ -125,8 +112,8 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) =>
 );
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== "local" || applyingRemote || state.status !== "signed-in") return;
-  const ids = changedVideoIds(changes);
+  if (areaName !== "local" || state.status !== "signed-in") return;
+  const ids = videosChangedHere(changes);
   if (ids.length) queuePush(ids);
 });
 

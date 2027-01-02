@@ -73,23 +73,3 @@ export function mergeSavedList(current: SavedEntry[], incoming: SavedEntry[]): S
   }
   return [...byId.values()].sort((a, b) => b.savedAt - a.savedAt);
 }
-
-export function savedListChangedIds(previous: unknown, next: unknown): string[] {
-  const asMap = (value: unknown): Map<string, SavedEntry> => {
-    const entries = Array.isArray(value) ? (value as unknown[]) : [];
-    const valid = entries.filter(
-      (e): e is SavedEntry =>
-        typeof e === "object" && e !== null && typeof (e as SavedEntry).videoId === "string",
-    );
-    return new Map(valid.map((e) => [e.videoId, e]));
-  };
-  const before = asMap(previous);
-  const after = asMap(next);
-  const changed = new Set<string>();
-  for (const [videoId, entry] of after) {
-    const old = before.get(videoId);
-    if (old?.savedAt !== entry.savedAt || old.title !== entry.title) changed.add(videoId);
-  }
-  for (const videoId of before.keys()) if (!after.has(videoId)) changed.add(videoId);
-  return [...changed];
-}

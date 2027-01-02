@@ -4,7 +4,7 @@ import { defaultVideoSettings, type SavedEntry } from "../core";
 import { type ChromeMock, installChromeMock, uninstallChromeMock } from "../testing/chromeMock";
 
 import { SAVED_LIST_KEY, SYNC_META_KEY, videoSettingsKey, videoStatsKey } from "./keys";
-import { loadAllVideos, loadSyncMeta } from "./localMirror";
+import { loadAllVideos, loadRemovedIds } from "./localMirror";
 import {
   loadSavedList,
   loadUsedTagNames,
@@ -135,9 +135,7 @@ describe("removeSavedEntry", () => {
 
   it("records the removal so the cloud copy cannot bring it back", async () => {
     await removeSavedEntry(TAGGED_VIDEO);
-    const meta = await loadSyncMeta();
-    expect(meta.removed).toEqual([TAGGED_VIDEO]);
-    expect(meta.videos).toEqual({});
+    expect(await loadRemovedIds()).toEqual([TAGGED_VIDEO]);
   });
 });
 

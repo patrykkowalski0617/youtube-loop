@@ -8,7 +8,6 @@ import {
   type LocalVideo,
   mergeSavedList,
   pickWinner,
-  savedListChangedIds,
   toRemoteVideo,
 } from "./merge";
 
@@ -100,32 +99,5 @@ describe("mergeSavedList", () => {
   it("adds entries that exist only on one side", () => {
     const merged = mergeSavedList([], [savedEntry()]);
     expect(merged).toHaveLength(1);
-  });
-});
-
-describe("savedListChangedIds", () => {
-  it("reports a newly saved video", () => {
-    expect(savedListChangedIds([], [savedEntry()])).toEqual([VIDEO_ID]);
-  });
-
-  it("reports a re-saved video and a renamed one", () => {
-    expect(savedListChangedIds([savedEntry()], [savedEntry({ savedAt: NEWER })])).toEqual([
-      VIDEO_ID,
-    ]);
-    expect(savedListChangedIds([savedEntry()], [savedEntry({ title: "Renamed" })])).toEqual([
-      VIDEO_ID,
-    ]);
-  });
-
-  it("reports a removed video, so the cloud copy stops resurrecting it", () => {
-    expect(savedListChangedIds([savedEntry()], [])).toEqual([VIDEO_ID]);
-  });
-
-  it("stays quiet when nothing about the entry changed", () => {
-    expect(savedListChangedIds([savedEntry()], [savedEntry()])).toEqual([]);
-  });
-
-  it("ignores malformed values", () => {
-    expect(savedListChangedIds(undefined, "nope")).toEqual([]);
   });
 });
