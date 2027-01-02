@@ -132,6 +132,10 @@
   --glass-plate: var(--glass-sheen), color-mix(in oklab, var(--bg) 22%, transparent);
   --glass-plate-solid: color-mix(in oklab, var(--bg) 94%, transparent);
   --glass-backdrop: url("#ytloop-glass-lens") blur(1px) saturate(1.3);
+  --glass-lamp-cool: var(--c-lamp-blue);
+  --glass-lamp-warm: var(--c-lamp-amber);
+  --glass-lamp-deep: var(--c-lamp-violet);
+  --glass-glint: var(--c-ink-0);
   --chord-dial-plate: var(--glass-plate);
   --chord-dial-plate-backdrop: var(--glass-backdrop);
   --chord-dial-note-ring: var(--glass-plate);
