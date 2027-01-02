@@ -10,13 +10,14 @@ import {
   resetFretboardHarness,
   useFretboardHarness,
 } from "#test/fretboardHarness";
+import { itemAt } from "#utils";
 
 import { useFretRangeMarkerDrag } from "./useFretRangeMarkerDrag";
 
 type SegmentDragParams = Parameters<typeof segmentRangeDrag>[0];
 
 const { useSegmentRangeDrag, matchMedia } = vi.hoisted(() => ({
-  useSegmentRangeDrag: vi.fn((_params: SegmentDragParams) => ({
+  useSegmentRangeDrag: vi.fn<(params: SegmentDragParams) => object>(() => ({
     trackRef: { current: null },
     onPointerDown: vi.fn(),
     consumeDragFlag: vi.fn(),
@@ -34,7 +35,10 @@ vi.mock("#hooks", async (importOriginal) => ({
   useMediaQuery: () => matchMedia.matches,
 }));
 
-const params = () => useSegmentRangeDrag.mock.calls.at(-1)![0];
+const params = (): SegmentDragParams => {
+  const [latest] = itemAt(useSegmentRangeDrag.mock.calls.slice(-1), 0);
+  return latest;
+};
 
 const mount = () =>
   renderHook(() => useFretRangeMarkerDrag(), {

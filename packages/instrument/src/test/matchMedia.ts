@@ -11,7 +11,7 @@ export interface MatchMediaStub {
 }
 
 export const stubMatchMedia = (initial: Record<string, boolean> = {}): MatchMediaStub => {
-  const original = window.matchMedia;
+  const original = window.matchMedia.bind(window);
   const stubbed = new Map<string, StubbedQuery>();
 
   const queryFor = (query: string): StubbedQuery => {
@@ -45,8 +45,8 @@ export const stubMatchMedia = (initial: Record<string, boolean> = {}): MatchMedi
       },
       removeEventListener: (_type: string, listener: () => void) =>
         entry.listeners.delete(listener),
-      addListener: () => {},
-      removeListener: () => {},
+      addListener: () => undefined,
+      removeListener: () => undefined,
       dispatchEvent: () => false,
     };
   }) as unknown as typeof window.matchMedia;

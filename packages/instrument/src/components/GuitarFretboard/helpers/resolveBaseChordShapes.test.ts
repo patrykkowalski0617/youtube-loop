@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import {
   BASE_CHORDS,
-  type BaseChord,
   type BaseChordShape,
   CAGED_BASE_CHORDS_SHAPES,
   UNIFIED_MUSIC_KEYS,
@@ -79,17 +78,11 @@ describe("resolveBaseChordShapes", () => {
 
   it("moves a grip along the neck without moving it across the strings", () => {
     const grip = firstGrip(resolveBaseChordShapes(major, inC), "A");
-    const original = CAGED_BASE_CHORDS_SHAPES.major.find((shape) => shape.CAGEDassigment === "A")!;
+    const original = firstGrip(CAGED_BASE_CHORDS_SHAPES.major, "A");
 
     expect(grip.coordinates.map(([string]) => string)).toEqual(
       original.coordinates.map(([string]) => string),
     );
-  });
-
-  it("hands back nothing for a chord with no CAGED grip on file", () => {
-    const unknown = { ...major, CAGEDchordShape: "not-a-shape" } as BaseChord;
-
-    expect(resolveBaseChordShapes(unknown, inC)).toEqual([]);
   });
 
   it("swaps in the easier fingering only where the grip has one", () => {
@@ -104,8 +97,6 @@ describe("resolveBaseChordShapes", () => {
     const grip = firstGrip(resolveBaseChordShapes(major, inD), "E");
 
     expect(grip.CAGEDassigment).toBe("E");
-    expect(grip.baseFretIndex).toBe(
-      CAGED_BASE_CHORDS_SHAPES.major.find((shape) => shape.CAGEDassigment === "E")!.baseFretIndex,
-    );
+    expect(grip.baseFretIndex).toBe(firstGrip(CAGED_BASE_CHORDS_SHAPES.major, "E").baseFretIndex);
   });
 });

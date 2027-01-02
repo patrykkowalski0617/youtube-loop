@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { _4, NOTES_SHARP } from "#data";
+import { itemAt } from "#utils";
 import { numberOfFrets, STRINGS_CONFIG } from "../constants";
 
 import { type BrickGridInput, computeBrickGrid } from "./computeBrickGrid";
@@ -22,6 +23,12 @@ const shapeNoteNames = (grid: GeneratedShape[][]): string[] => {
 };
 
 const anyShapeNote = (grid: GeneratedShape[][]) => grid.flat().some((note) => note.isShapeNote);
+
+const cellOf = (grid: GeneratedShape[][], name: string): GeneratedShape =>
+  itemAt(
+    grid.flat().filter((note) => note.sharpNoteName === name),
+    0,
+  );
 
 describe("computeBrickGrid", () => {
   it("covers the whole neck, whatever the brick holds", () => {
@@ -78,8 +85,8 @@ describe("computeBrickGrid", () => {
 
   it("names the intervals of the shape it marked, and nothing else", () => {
     const grid = computeBrickGrid(majorSeventhInC);
-    const root = grid.flat().find((note) => note.sharpNoteName === "C")!;
-    const outside = grid.flat().find((note) => note.sharpNoteName === "C#")!;
+    const root = cellOf(grid, "C");
+    const outside = cellOf(grid, "C#");
 
     expect(root.intervalName).toBe("1");
     expect(outside.intervalName).toBeNull();
@@ -87,7 +94,7 @@ describe("computeBrickGrid", () => {
 
   it("keeps the key's own scale marked apart from the brick's shape", () => {
     const grid = computeBrickGrid(majorSeventhInC);
-    const inKey = grid.flat().find((note) => note.sharpNoteName === "D")!;
+    const inKey = cellOf(grid, "D");
 
     expect(inKey.isShapeNote).toBe(false);
     expect(inKey.isInKeyTonality).toBe(true);

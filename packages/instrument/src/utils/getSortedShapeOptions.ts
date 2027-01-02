@@ -39,7 +39,7 @@ export const getSortedShapeOptions = (
       return {
         value: `${guitarShapeDataKey}|${semitoneOffsetFromMajorRoot}`,
         labelRootNote: guitarShapeNoteName,
-        labelShapeName: (guitarShapeLabel ?? "").trim(),
+        labelShapeName: guitarShapeLabel.trim(),
         guitarShapeDataKey,
         semitoneOffsetFromMajorRoot,
       };

@@ -16,15 +16,10 @@ export const resolveBaseChordShapes = (
   unifiedMusicKey: UnifiedMusicKeysDataKeyRecord,
   usePlayable = false,
 ): BaseChordShape[] => {
-  const shapes =
-    CAGED_BASE_CHORDS_SHAPES[baseChord.CAGEDchordShape as keyof typeof CAGED_BASE_CHORDS_SHAPES];
-  if (!shapes) return [];
-
-  const absoluteOffset =
-    unifiedMusicKey.semitonOffsetFromC + (baseChord.semitoneOffsetFromMajorRoot ?? 0);
+  const absoluteOffset = unifiedMusicKey.semitonOffsetFromC + baseChord.semitoneOffsetFromMajorRoot;
 
   return resolveAbsoluteFrets(
-    shapes,
+    CAGED_BASE_CHORDS_SHAPES[baseChord.CAGEDchordShape],
     (shape) => (usePlayable ? (shape.coordinatesPlayable ?? shape.coordinates) : shape.coordinates),
     (shape, coordinates) => ({ ...shape, coordinates }),
     (shape) => shape.baseFretIndex,

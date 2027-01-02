@@ -1,3 +1,4 @@
+import type { CAGEDChordShape } from "./CAGED_BASE_CHORDS_SHAPES";
 import type { ScaleSemitoneTemplateDataKey } from "./SCALE_SEMITONE_TEMPLATES";
 
 export type BaseChordDataKey = keyof typeof BASE_CHORDS;
@@ -9,7 +10,7 @@ export interface BaseChord {
   baseScaleDataKey: ScaleSemitoneTemplateDataKey;
   semitoneOffsetFromMajorRoot: number;
   modeExtendedName: string;
-  CAGEDchordShape: string;
+  CAGEDchordShape: keyof CAGEDChordShape;
   isRegularIonianModal: boolean;
   role: ChordRole;
 }

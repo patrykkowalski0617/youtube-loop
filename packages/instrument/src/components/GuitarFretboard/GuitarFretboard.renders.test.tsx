@@ -6,13 +6,15 @@ import { act, render } from "@testing-library/react";
 
 import { harnessController } from "#test/fretboardHarness";
 
+import type * as FretboardCellDisplay from "./elements/FretboardCell/hooks/useFretboardCellDisplay";
+import type * as NoteCellDisplay from "./elements/NoteLayer/helpers/noteCellDisplay";
 import { GuitarFretboard } from "./GuitarFretboard";
 import type { FretboardMarks } from "./types";
 
 const counts = vi.hoisted(() => ({ notes: 0, cells: 0 }));
 
 vi.mock("./elements/NoteLayer/helpers/noteCellDisplay", async (original) => {
-  const actual = await original<typeof import("./elements/NoteLayer/helpers/noteCellDisplay")>();
+  const actual = await original<typeof NoteCellDisplay>();
   return {
     ...actual,
     noteCellDisplay: (...args: Parameters<typeof actual.noteCellDisplay>) => {
@@ -23,8 +25,7 @@ vi.mock("./elements/NoteLayer/helpers/noteCellDisplay", async (original) => {
 });
 
 vi.mock("./elements/FretboardCell/hooks/useFretboardCellDisplay", async (original) => {
-  const actual =
-    await original<typeof import("./elements/FretboardCell/hooks/useFretboardCellDisplay")>();
+  const actual = await original<typeof FretboardCellDisplay>();
   return {
     ...actual,
     useFretboardCellDisplay: (...args: Parameters<typeof actual.useFretboardCellDisplay>) => {

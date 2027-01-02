@@ -4,13 +4,13 @@ import type React from "react";
 
 import type { SegmentRange } from "#types";
 import { ignoreThrow } from "#utils";
+import { dragRange, gripAt, isInRange, type SegmentGrip } from "../helpers/segmentRange";
 
 type Orientation = "horizontal" | "vertical";
-type DragType = "start" | "end" | "move";
 
 interface DragState {
-  type: DragType;
-  startIdx: number;
+  grip: SegmentGrip;
+  startPosition: number;
   initialRange: SegmentRange;
   downPos: number;
   pointerId: number;
@@ -32,209 +32,136 @@ interface Params {
 }
 
 const DRAG_THRESHOLD_PX = 4;
+const MIN_SEGMENTS = 2;
 
-export const useSegmentRangeDrag = ({
-  range,
-  totalSegments,
-  onChange,
-  orientation = "horizontal",
-  minSpan = 0,
-  maxSpan = Infinity,
-  disableMove = false,
-  disabled = false,
-  grabFromOutside = false,
-}: Params) => {
+const readGeometry = (track: HTMLElement | null, isVertical: boolean) => {
+  const [first, second] = track?.children ?? [];
+  if (!first) return null;
+  const edgeOf = (rect: DOMRect) => (isVertical ? rect.top : rect.left);
+  const firstRect = first.getBoundingClientRect();
+  const origin = edgeOf(firstRect);
+  const size = isVertical ? firstRect.height : firstRect.width;
+  const stride = second ? edgeOf(second.getBoundingClientRect()) - origin : size;
+  return stride > 0 ? { origin, stride } : null;
+};
+
+const showDrag = ({ element, pointerId, grip }: DragState, isVertical: boolean) => {
+  element.dataset.dragging = "";
+  ignoreThrow(() => {
+    element.setPointerCapture(pointerId);
+  });
+  const resizeCursor = isVertical ? "ns-resize" : "ew-resize";
+  document.body.style.userSelect = "none";
+  document.body.style.cursor = grip === "move" ? "grabbing" : resizeCursor;
+};
+
+const hideDrag = ({ element, pointerId }: DragState) => {
+  element.classList.remove("at-min");
+  delete element.dataset.dragging;
+  ignoreThrow(() => {
+    element.releasePointerCapture(pointerId);
+  });
+  document.body.style.userSelect = "";
+  document.body.style.cursor = "";
+};
+
+export const useSegmentRangeDrag = (params: Params) => {
   const trackRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<DragState | null>(null);
+  const isDraggingRef = useRef(false);
   const didDragRef = useRef(false);
-
-  const rangeRef = useRef(range);
-  const onChangeRef = useRef(onChange);
-  const totalRef = useRef(totalSegments);
-  const orientationRef = useRef(orientation);
-  const minSpanRef = useRef(minSpan);
-  const maxSpanRef = useRef(maxSpan);
-  const disableMoveRef = useRef(disableMove);
-  const disabledRef = useRef(disabled);
-  const grabFromOutsideRef = useRef(grabFromOutside);
+  const paramsRef = useRef(params);
 
   useLayoutEffect(() => {
-    rangeRef.current = range;
-    onChangeRef.current = onChange;
-    totalRef.current = totalSegments;
-    orientationRef.current = orientation;
-    minSpanRef.current = minSpan;
-    maxSpanRef.current = maxSpan;
-    disableMoveRef.current = disableMove;
-    disabledRef.current = disabled;
-    grabFromOutsideRef.current = grabFromOutside;
+    paramsRef.current = params;
   });
 
-  const isVertical = () => orientationRef.current === "vertical";
+  const isVertical = () => paramsRef.current.orientation === "vertical";
   const posOf = (e: PointerEvent | React.PointerEvent) => (isVertical() ? e.clientY : e.clientX);
 
-  const readGeometry = (): { origin: number; stride: number } | null => {
-    const track = trackRef.current;
-    if (!track || track.children.length === 0) return null;
-    const first = (track.children[0] as HTMLElement).getBoundingClientRect();
-    const vertical = isVertical();
-    const origin = vertical ? first.top : first.left;
-    let stride = vertical ? first.height : first.width;
-    if (track.children.length > 1) {
-      const second = (track.children[1] as HTMLElement).getBoundingClientRect();
-      stride = (vertical ? second.top : second.left) - origin;
-    }
-    return stride > 0 ? { origin, stride } : null;
+  const positionOn = (pos: number): number | null => {
+    const geometry = readGeometry(trackRef.current, isVertical());
+    return geometry && (pos - geometry.origin) / geometry.stride;
   };
 
-  const stableMoveRef = useRef<EventListener | null>(null);
-  const stableUpRef = useRef<EventListener | null>(null);
+  const moveDrag = (drag: DragState, e: PointerEvent) => {
+    const pos = posOf(e);
+    if (!drag.moved) {
+      if (Math.abs(pos - drag.downPos) < DRAG_THRESHOLD_PX) return;
+      drag.moved = true;
+      didDragRef.current = true;
+      showDrag(drag, isVertical());
+    }
+    e.preventDefault();
 
-  useLayoutEffect(() => {
-    stableMoveRef.current = (e: Event) => {
-      const ds = dragRef.current;
-      if (!ds) return;
-      const pos = posOf(e as PointerEvent);
+    const position = positionOn(pos);
+    if (position === null) return;
+    const {
+      range: current,
+      totalSegments,
+      minSpan = 0,
+      maxSpan = Infinity,
+      onChange,
+    } = paramsRef.current;
+    const { range, isBlockedByMinSpan } = dragRange({
+      grip: drag.grip,
+      initialRange: drag.initialRange,
+      offset: Math.round(position - drag.startPosition),
+      last: totalSegments - 1,
+      minSpan,
+      maxSpan,
+    });
 
-      if (!ds.moved) {
-        if (Math.abs(pos - ds.downPos) < DRAG_THRESHOLD_PX) return;
-        ds.moved = true;
-        ds.element.dataset.dragging = "";
-        didDragRef.current = true;
+    drag.element.classList.toggle("at-min", isBlockedByMinSpan);
+    if (range.start !== current.start || range.end !== current.end) onChange(range);
+  };
 
-        ignoreThrow(() => {
-          ds.element.setPointerCapture(ds.pointerId);
-        });
-        document.body.style.userSelect = "none";
-        document.body.style.cursor =
-          ds.type === "move" ? "grabbing" : isVertical() ? "ns-resize" : "ew-resize";
-      }
-
-      e.preventDefault();
-
-      const geometry = readGeometry();
-      if (!geometry) return;
-      const currentIdx = (pos - geometry.origin) / geometry.stride;
-      const diff = Math.round(currentIdx - ds.startIdx);
-      const last = totalRef.current - 1;
-      const span = minSpanRef.current;
-      const maxSpanLimit = maxSpanRef.current;
-      const next: SegmentRange = { ...ds.initialRange };
-
-      let blockedByMinSpan = false;
-
-      if (ds.type === "move") {
-        const width = ds.initialRange.end - ds.initialRange.start;
-        const s = Math.max(0, Math.min(ds.initialRange.start + diff, last - width));
-        next.start = s;
-        next.end = s + width;
-      } else if (ds.type === "start") {
-        const maxStart = ds.initialRange.end - span;
-        const minStart = Math.max(0, ds.initialRange.end - maxSpanLimit);
-        const desired = ds.initialRange.start + diff;
-        next.start = Math.max(minStart, Math.min(desired, maxStart));
-        blockedByMinSpan = desired > maxStart;
-      } else {
-        const minEnd = ds.initialRange.start + span;
-        const maxEnd = Math.min(last, ds.initialRange.start + maxSpanLimit);
-        const desired = ds.initialRange.end + diff;
-        next.end = Math.max(minEnd, Math.min(desired, maxEnd));
-        blockedByMinSpan = desired < minEnd;
-      }
-
-      ds.element.classList.toggle("at-min", blockedByMinSpan && span > 0);
-
-      const cur = rangeRef.current;
-      if (next.start !== cur.start || next.end !== cur.end) {
-        onChangeRef.current(next);
-      }
+  const followPointer = (drag: DragState) => {
+    const listening = new AbortController();
+    const { signal } = listening;
+    const release = () => {
+      listening.abort();
+      isDraggingRef.current = false;
+      hideDrag(drag);
+    };
+    const move = (e: PointerEvent) => {
+      moveDrag(drag, e);
     };
 
-    stableUpRef.current = () => {
-      const ds = dragRef.current;
-      if (!ds) return;
-      ds.element.classList.remove("at-min");
-      delete ds.element.dataset.dragging;
-      ignoreThrow(() => {
-        ds.element.releasePointerCapture(ds.pointerId);
-      });
-      document.body.style.userSelect = "";
-      document.body.style.cursor = "";
-      dragRef.current = null;
-      window.removeEventListener("pointermove", stableMoveRef.current!);
-      window.removeEventListener("pointerup", stableUpRef.current!);
-      window.removeEventListener("pointercancel", stableUpRef.current!);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    isDraggingRef.current = true;
+    window.addEventListener("pointermove", move, { signal });
+    window.addEventListener("pointerup", release, { signal });
+    window.addEventListener("pointercancel", release, { signal });
+  };
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    if (disabledRef.current) return;
-    if (dragRef.current) return;
-    if (e.button !== 0) return;
+  const onPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    const { range, totalSegments, disabled, disableMove, grabFromOutside } = paramsRef.current;
+    if (disabled || isDraggingRef.current || e.button !== 0) return;
 
     didDragRef.current = false;
+    if (totalSegments < MIN_SEGMENTS) return;
 
-    const total = totalRef.current;
-    if (total < 2) return;
+    const position = positionOn(posOf(e));
+    if (position === null || position < 0 || position >= totalSegments) return;
+    if (!grabFromOutside && !isInRange(range, Math.floor(position))) return;
 
-    const geometry = readGeometry();
-    if (!geometry) return;
-    const { origin, stride } = geometry;
+    const grip = gripAt(range, position);
+    if (grip === "move" && disableMove) return;
 
-    const rawIndex = (posOf(e) - origin) / stride;
-    if (rawIndex < 0 || rawIndex >= total) return;
-    const index = Math.floor(rawIndex);
-    const { start, end } = rangeRef.current;
-    const outside = index < start || index > end;
-    if (outside && !grabFromOutsideRef.current) return;
-
-    const fraction = rawIndex - index;
-    const width = end - start + 1;
-
-    let type: DragType;
-    if (outside) {
-      type = index < start ? "start" : "end";
-    } else if (width === 1) {
-      if (fraction < 1 / 3) type = "start";
-      else if (fraction < 2 / 3) type = "move";
-      else type = "end";
-    } else if (width === 2) {
-      if (index === start) type = fraction < 0.5 ? "start" : "move";
-      else type = fraction < 0.5 ? "move" : "end";
-    } else if (index === start) {
-      type = "start";
-    } else if (index === end) {
-      type = "end";
-    } else {
-      type = "move";
-    }
-
-    if (type === "move" && disableMoveRef.current) return;
-
-    const element = e.currentTarget as HTMLElement;
-
-    dragRef.current = {
-      type,
-      startIdx: rawIndex,
-      initialRange: { start, end },
+    followPointer({
+      grip,
+      startPosition: position,
+      initialRange: { start: range.start, end: range.end },
       downPos: posOf(e),
       pointerId: e.pointerId,
-      element,
+      element: e.currentTarget,
       moved: false,
-    };
-
-    window.addEventListener("pointermove", stableMoveRef.current!);
-    window.addEventListener("pointerup", stableUpRef.current!);
-    window.addEventListener("pointercancel", stableUpRef.current!);
+    });
   };
 
   const consumeDragFlag = () => {
-    if (didDragRef.current) {
-      didDragRef.current = false;
-      return true;
-    }
-    return false;
+    const didDrag = didDragRef.current;
+    didDragRef.current = false;
+    return didDrag;
   };
 
   return { trackRef, onPointerDown, consumeDragFlag };

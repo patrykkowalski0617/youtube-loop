@@ -19,8 +19,8 @@ export const useFretboardScroll = (
         return;
       }
 
-      const lowestCell = container.querySelector(`[data-fret="${range.start}"]`)!;
-      const highestCell = container.querySelector(`[data-fret="${range.end}"]`)!;
+      const lowestCell = container.querySelector(`[data-fret="${range.start}"]`);
+      const highestCell = container.querySelector(`[data-fret="${range.end}"]`);
 
       if (lowestCell && highestCell) {
         const containerRect = container.getBoundingClientRect();

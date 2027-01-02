@@ -15,8 +15,8 @@ interface GetShapeNameProps {
   semitoneOffsetFromMajorRoot: number;
 }
 
-const abbreviateShapeLabel = (label: string | undefined) =>
-  label?.replace(/Arpeggio/g, "Arp").replace(/Pentatonic/g, "Pent");
+const abbreviateShapeLabel = (label: string) =>
+  label.replace(/Arpeggio/g, "Arp").replace(/Pentatonic/g, "Pent");
 
 export const getGuitarShapeName = ({
   guitarShapeDataKey,
@@ -28,8 +28,8 @@ export const getGuitarShapeName = ({
   const totalOffset = musicKeyOffset + semitoneOffsetFromMajorRoot;
   const notes = getNotes({ length: 24 });
 
-  const guitarShapeType = guitarShape?.type;
-  const guitarShapeLabel = abbreviateShapeLabel(guitarShape?.label);
+  const guitarShapeType = guitarShape.type;
+  const guitarShapeLabel = abbreviateShapeLabel(guitarShape.label);
   const guitarShapeNoteName = getEnharmonicNoteName(
     itemAt(notes, totalOffset),
     unifiedMusicKeysDataKey,

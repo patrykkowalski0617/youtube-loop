@@ -22,10 +22,10 @@ export const getShapePitchClasses = (
   );
 
   return new Set(
-    data.guitarShapeIndices
-      .map((i) => data.sharpNoteNames[i])
-      .filter(Boolean)
-      .map((name) => NOTES_SHARP.indexOf(name!)),
+    data.guitarShapeIndices.flatMap((i) => {
+      const name = data.sharpNoteNames[i];
+      return name ? [NOTES_SHARP.indexOf(name)] : [];
+    }),
   );
 };
 

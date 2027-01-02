@@ -1,5 +1,5 @@
 import { FRETBOARD_WIDTH, numberOfFrets } from "#components/GuitarFretboard/constants";
-import { fretboardRPadding } from "#components/GuitarFretboard/parts";
+import { fretboardRPadding } from "#components/GuitarFretboard/constants";
 import {
   PLATE_FILLET,
   PLATE_HEIGHT,

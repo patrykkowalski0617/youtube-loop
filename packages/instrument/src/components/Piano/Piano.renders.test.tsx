@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import { fireEvent, render } from "@testing-library/react";
 
+import type * as NoteLabelModule from "#components/ui/NoteLabel";
+import { itemAt } from "#utils";
+
 import { DEFAULT_FIRST_NOTE_ID, DEFAULT_NUMBER_OF_KEYS } from "./constants";
 import { getPianoKeys } from "./helpers";
 import { Piano } from "./Piano";
@@ -10,7 +13,7 @@ import type { PianoState } from "./types";
 const counts = vi.hoisted(() => ({ labels: 0 }));
 
 vi.mock("#components/ui/NoteLabel", async (original) => {
-  const actual = await original<typeof import("#components/ui/NoteLabel")>();
+  const actual = await original<typeof NoteLabelModule>();
   return {
     ...actual,
     NoteLabel: (props: Parameters<typeof actual.NoteLabel>[0]) => {
@@ -71,9 +74,12 @@ describe("Piano redraws", { timeout: 30_000 }, () => {
 });
 
 describe("Piano pitch under the pointer", { timeout: 30_000 }, () => {
-  const silent = keysOf(STATE).find((key) => key.label === null)!;
+  const silent = itemAt(
+    keysOf(STATE).filter((key) => key.label === null),
+    0,
+  );
   const keyOf = (container: HTMLElement) =>
-    container.querySelector(`[data-note="${silent.noteId}"]`)!;
+    itemAt([...container.querySelectorAll(`[data-note="${silent.noteId}"]`)], 0);
 
   it("reports the key the pointer is on", () => {
     const onNoteHover = vi.fn();

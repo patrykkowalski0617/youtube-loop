@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 
 import type { useSegmentRangeDrag as segmentRangeDrag } from "#components/ui";
+import { itemAt } from "#utils";
 import { STRINGS_CONFIG } from "../constants";
 
 import { useStringRangeDrag } from "./useStringRangeDrag";
@@ -10,7 +11,7 @@ import { useStringRangeDrag } from "./useStringRangeDrag";
 type SegmentDragParams = Parameters<typeof segmentRangeDrag>[0];
 
 const { useSegmentRangeDrag } = vi.hoisted(() => ({
-  useSegmentRangeDrag: vi.fn((_params: SegmentDragParams) => ({
+  useSegmentRangeDrag: vi.fn<(params: SegmentDragParams) => object>(() => ({
     trackRef: { current: null },
     onPointerDown: vi.fn(),
     consumeDragFlag: vi.fn(),
@@ -22,14 +23,17 @@ vi.mock("#components/ui", async (importOriginal) => ({
   useSegmentRangeDrag,
 }));
 
-const params = () => useSegmentRangeDrag.mock.calls.at(-1)![0];
+const params = (): SegmentDragParams => {
+  const [latest] = itemAt(useSegmentRangeDrag.mock.calls.slice(-1), 0);
+  return latest;
+};
 
-const onVisibleStringsChange = vi.fn();
+const onVisibleStringsChange = vi.fn<(strings: number[]) => void>();
 
 const mount = (visibleStrings: number[]) =>
   renderHook(() => useStringRangeDrag(visibleStrings, onVisibleStringsChange));
 
-const visible = () => onVisibleStringsChange.mock.calls.at(-1)![0];
+const visible = () => itemAt(onVisibleStringsChange.mock.calls.slice(-1), 0)[0];
 
 beforeEach(() => {
   useSegmentRangeDrag.mockClear();

@@ -19,7 +19,7 @@ const YOUTUBE_SELECTOR = {
 const PAGE_GLOBALS = ["document", "window", "navigator", "localStorage", "chrome"];
 
 export default tseslint.config(
-  { ignores: ["dist/", "release/", "coverage/", "node_modules/", "docs/fixtures/", "packages/"] },
+  { ignores: ["dist/", "release/", "coverage/", "node_modules/", "docs/fixtures/"] },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
@@ -59,12 +59,17 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx}", "packages/*/src/**/*.{ts,tsx}"],
     rules: { "local/no-comments": "error" },
   },
   {
-    files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/**/*.test.{ts,tsx}", "src/testing/**", "src/i18n/{en,pl}.ts"],
+    files: ["src/**/*.{ts,tsx}", "packages/*/src/**/*.{ts,tsx}"],
+    ignores: [
+      "**/*.test.{ts,tsx}",
+      "src/testing/**",
+      "src/i18n/{en,pl}.ts",
+      "packages/instrument/src/data/**",
+    ],
     rules: {
       "max-lines": ["error", { max: MAX_LINES, skipBlankLines: true, skipComments: true }],
     },
@@ -95,7 +100,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["vite.config.ts", "vitest.config.ts", "eslint.config.js", ".dependency-cruiser.js"],
+    files: ["**/vite.config.ts", "vitest.config.ts", "eslint.config.js", ".dependency-cruiser.js"],
     rules: { "no-restricted-syntax": "off" },
   },
   {

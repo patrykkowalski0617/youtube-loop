@@ -7,7 +7,7 @@ import {
   FRETBOARD_WIDTH,
   NUMBERS_VISIBILITY_PROPERTY,
 } from "../../constants";
-import { fretboardLPadding, fretboardRPadding } from "../../parts";
+import { fretboardLPadding, fretboardRPadding } from "../../constants";
 
 export const FretNumbers = styled.div`
   display: flex;

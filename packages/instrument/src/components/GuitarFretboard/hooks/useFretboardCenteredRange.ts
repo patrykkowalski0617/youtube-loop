@@ -3,57 +3,15 @@ import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { _4 } from "#data";
 import { useMediaQuery } from "#hooks";
 import { numberOfFrets } from "../constants";
+import { applySpacers, measureFrets } from "../helpers/fretGeometry";
 import type { FretboardRangeView } from "../types";
 
 import type { FretboardEventsApi } from "./useFretboardEvents";
 
-interface Geometry {
-  fret0Center: number;
-  stride: number;
-}
+const LOCKED_SNAP_BACK_MS = 3000;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), Math.max(min, max));
-
-const measure = (container: HTMLElement): Geometry | null => {
-  const c0 = container.querySelector<HTMLElement>('[data-fret="0"]');
-  const c1 = container.querySelector<HTMLElement>('[data-fret="1"]');
-  if (!c0 || !c1) return null;
-
-  const containerRect = container.getBoundingClientRect();
-  const r0 = c0.getBoundingClientRect();
-  const r1 = c1.getBoundingClientRect();
-  const stride = r1.left - r0.left;
-  if (stride <= 0) return null;
-
-  const fret0Center = r0.left - containerRect.left + container.scrollLeft + r0.width / 2;
-  return { fret0Center, stride };
-};
-
-const applySpacers = (container: HTMLElement, span: number) => {
-  const content = container.querySelector<HTMLElement>("[data-fb-content]");
-  const lead = container.querySelector<HTMLElement>('[data-fb-spacer="leading"]');
-  const trail = container.querySelector<HTMLElement>('[data-fb-spacer="trailing"]');
-  const first = container.querySelector<HTMLElement>('[data-fret="0"]');
-  const last = container.querySelector<HTMLElement>(`[data-fret="${numberOfFrets - 1}"]`);
-  if (!content || !lead || !trail || !first || !last) return;
-
-  const contentRect = content.getBoundingClientRect();
-  const firstRect = first.getBoundingClientRect();
-  const lastRect = last.getBoundingClientRect();
-
-  const firstCenter = firstRect.left + firstRect.width / 2 - contentRect.left;
-  const lastCenter = lastRect.left + lastRect.width / 2 - contentRect.left;
-  const stride = (lastCenter - firstCenter) / (numberOfFrets - 1);
-
-  const half = container.clientWidth / 2;
-  const midOffset = ((span - 1) / 2) * stride;
-  const lowMid = firstCenter + midOffset;
-  const highMid = lastCenter - midOffset;
-
-  lead.style.flexBasis = `${Math.max(0, half - lowMid)}px`;
-  trail.style.flexBasis = `${Math.max(0, half - (contentRect.width - highMid))}px`;
-};
 
 export const useFretboardCenteredRange = (
   scrollRef: RefObject<HTMLDivElement | null>,
@@ -77,7 +35,7 @@ export const useFretboardCenteredRange = (
   const snapTimerRef = useRef<number | null>(null);
 
   const centerScroll = (container: HTMLElement) => {
-    const geometry = measure(container);
+    const geometry = measureFrets(container);
     if (!geometry) return;
     const { start, end } = rangeRef.current;
     const midFret = (start + end - 1) / 2;
@@ -101,7 +59,7 @@ export const useFretboardCenteredRange = (
     }
 
     const apply = () => {
-      const geometry = measure(container);
+      const geometry = measureFrets(container);
       if (!geometry) return;
 
       const fit = Math.max(_4, Math.floor(container.clientWidth / geometry.stride));
@@ -144,11 +102,11 @@ export const useFretboardCenteredRange = (
           if (snapTimerRef.current != null) clearTimeout(snapTimerRef.current);
           snapTimerRef.current = window.setTimeout(() => {
             centerScroll(container);
-          }, 3000);
+          }, LOCKED_SNAP_BACK_MS);
           return;
         }
 
-        const geometry = measure(container);
+        const geometry = measureFrets(container);
         if (!geometry) return;
 
         const viewportCenterX = container.scrollLeft + container.clientWidth / 2;

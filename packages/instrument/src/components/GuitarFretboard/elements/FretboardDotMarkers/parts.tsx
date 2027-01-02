@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 
 import { guitarColor } from "../../colors";
-import { fretboardRPadding } from "../../parts";
+import { fretboardRPadding } from "../../constants";
 
 export const FretboardDotMarkers = styled.div`
   position: absolute;

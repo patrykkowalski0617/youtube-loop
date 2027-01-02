@@ -5,14 +5,14 @@ import type { FretboardEvents } from "../types";
 export type FretboardEventsApi = Required<FretboardEvents>;
 
 const SILENT: FretboardEventsApi = {
-  onRangeChange: () => {},
-  onMaxSpanChange: () => {},
-  onVisibleStringsChange: () => {},
-  onNoteHover: () => {},
-  onNotePress: () => {},
-  onNoteToggle: () => {},
-  onTargetToggle: () => {},
-  onPositionPress: () => {},
+  onRangeChange: () => undefined,
+  onMaxSpanChange: () => undefined,
+  onVisibleStringsChange: () => undefined,
+  onNoteHover: () => undefined,
+  onNotePress: () => undefined,
+  onNoteToggle: () => undefined,
+  onTargetToggle: () => undefined,
+  onPositionPress: () => undefined,
 };
 
 export const FretboardEventsContext = createContext<FretboardEventsApi>(SILENT);

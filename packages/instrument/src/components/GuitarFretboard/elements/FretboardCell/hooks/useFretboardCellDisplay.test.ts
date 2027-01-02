@@ -76,12 +76,6 @@ describe("useFretboardCellDisplay()", () => {
     it("is the note's index in the chromatic scale", () => {
       expect(render(makeNote({ sharpNoteName: "D" })).result.current.noteChromatic).toBe(2);
     });
-
-    it("is null for a cell with no note name", () => {
-      const note = makeNote({ sharpNoteName: null as never });
-
-      expect(render(note).result.current.noteChromatic).toBeNull();
-    });
   });
 
   describe("hover handlers", () => {

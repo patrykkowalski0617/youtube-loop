@@ -2,80 +2,26 @@ import styled, { css } from "styled-components";
 
 import { keyToneFill } from "#components/GuitarFretboard/colors";
 import type { NoteTone } from "#components/GuitarFretboard/types";
-import {
-  color,
-  dimTone,
-  ember,
-  font,
-  notePill,
-  PLAYED_TONE_PROPERTY,
-  PLAYING_MARK_ATTRIBUTE,
-  WarningMark as WarningMarkBase,
-} from "#components/ui";
+import { color, dimTone, font, notePill, WarningMark as WarningMarkBase } from "#components/ui";
 
 import {
   GHOST_LABEL_STRENGTH,
   ghostAvoidColor,
   LEAD_ARROW_HALF_WIDTH,
   LEAD_ARROW_HEIGHT,
-  MARK_GLOW,
-  MARK_RING_PROPERTY,
   noteCommon,
-  SWELL_SCALE,
 } from "./constants";
 import { frameColor } from "./helpers";
+import {
+  glowlessFrame,
+  markFrame,
+  markRing,
+  ownShadow,
+  playedFrames,
+  splitFrame,
+  swell,
+} from "./mixins";
 import type { Variant } from "./NoteLabel";
-
-const markRing = `var(${MARK_RING_PROPERTY}, ${notePill.frame})`;
-
-const frameShape = css`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: ${markRing};
-  background: transparent;
-`;
-
-const insetRing = (frameColor: string) => `inset 0 0 0 ${markRing} ${frameColor}`;
-
-const markFrame = (frameColor: string) => css`
-  ${frameShape}
-  box-shadow:
-    ${insetRing(frameColor)},
-    0 0 ${MARK_GLOW.near} color-mix(in oklab, ${frameColor} 50%, transparent),
-    0 0 ${MARK_GLOW.far} color-mix(in oklab, ${frameColor} 26%, transparent);
-`;
-
-const glowlessFrame = (frameColor: string) => css`
-  ${frameShape}
-  box-shadow: ${insetRing(frameColor)};
-`;
-
-const splitFrame = (topColor: string, bottomColor: string) => css`
-  ${frameShape}
-  box-shadow:
-    0 0 ${MARK_GLOW.near} color-mix(in oklab, ${topColor} 50%, transparent),
-    0 0 ${MARK_GLOW.far} color-mix(in oklab, ${bottomColor} 40%, transparent);
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-
-  &::before {
-    box-shadow: ${insetRing(topColor)};
-    clip-path: inset(0 0 50% 0);
-  }
-
-  &::after {
-    box-shadow: ${insetRing(bottomColor)};
-    clip-path: inset(50% 0 0 0);
-  }
-`;
 
 export const Note = styled.div<{
   $isVisible: boolean;
@@ -109,17 +55,7 @@ export const Note = styled.div<{
       height: ${notePill.height};
       width: ${notePill.width};
       border-radius: ${notePill.radius};
-      ${
-        $hasOwnShadow
-          ? css`
-              box-shadow:
-                0 0 8px color-mix(in oklab, ${ember.glow} 18%, transparent),
-                4px 3px 5px 1px color-mix(in oklab, ${color.black} 55%, transparent),
-                inset 0 1px 0 color-mix(in oklab, ${color.white} 35%, transparent),
-                inset 0 -1px 2px color-mix(in oklab, ${color.black} 22%, transparent);
-            `
-          : ""
-      }
+      ${$hasOwnShadow ? ownShadow : ""}
     `}
 
   ${({ $variant }) =>
@@ -170,19 +106,6 @@ export const WarningMark = styled(WarningMarkBase)`
   z-index: 70;
 `;
 
-const playedTone = `var(${PLAYED_TONE_PROPERTY})`;
-
-const playedFrames = css`
-  [data-note-cell][${PLAYING_MARK_ATTRIBUTE}] & {
-    ${markFrame(playedTone)}
-  }
-
-  [data-note-cell][${PLAYING_MARK_ATTRIBUTE}="chordA"] &,
-  [data-note-cell][${PLAYING_MARK_ATTRIBUTE}="chordB"] & {
-    ${glowlessFrame(dimTone(playedTone))}
-  }
-`;
-
 export const LeadArrow = styled.div<{ $color: string; $pointsUp: boolean }>`
   position: absolute;
   left: 50%;
@@ -202,11 +125,6 @@ export const LeadArrow = styled.div<{ $color: string; $pointsUp: boolean }>`
           bottom: calc(-1 * ${LEAD_ARROW_HEIGHT});
           border-top: ${LEAD_ARROW_HEIGHT} solid ${$color};
         `}
-`;
-
-const swell = css`
-  transform: scale(${SWELL_SCALE});
-  transition: none;
 `;
 
 export const NoteWrapper = styled.div<{

@@ -1,4 +1,4 @@
-import type { FretboardCoordinate, StringValidIndex } from "#data";
+import type { FretboardCoordinate, StringValidIndex } from "./GUITAR_SHAPES";
 
 export interface BaseChordShape {
   CAGEDassigment: string;

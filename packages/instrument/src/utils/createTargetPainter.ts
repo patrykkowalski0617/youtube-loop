@@ -2,6 +2,7 @@ import type { CellPaint } from "#components/GuitarFretboard/types";
 import { NOTES_SHARP } from "#data";
 
 import { calculateMatrixData } from "./calculateMatrixData";
+import { itemAt } from "./itemAt";
 import { mod12 } from "./mod12";
 import { getNoteRole } from "./noteRole";
 import type { ShapeSelectionKeys } from "./resolveShapeSelection";
@@ -40,12 +41,13 @@ export const createTargetPainter = (
   )
     return NOTHING;
 
-  const rootName = calculateMatrixData(
+  const { sharpNoteNames } = calculateMatrixData(
     unifiedMusicKeysDataKey,
     baseChordDataKey,
     guitarShapeDataKey,
     semitoneOffsetFromMajorRoot,
-  ).sharpNoteNames[0]!;
+  );
+  const rootName = itemAt(sharpNoteNames, 0);
   const chosen =
     targets === "all"
       ? null

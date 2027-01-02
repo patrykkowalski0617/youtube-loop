@@ -42,7 +42,7 @@ describe("getAvailableShapesForChord", () => {
     const wrong = CHORDS.flatMap((chord) =>
       getAvailableShapesForChord(chord).filter(
         ({ guitarShapeDataKey, semitoneOffsetFromMajorRoot }) => {
-          const offsets = GUITAR_SHAPES[guitarShapeDataKey].semitoneOffsetFromMajorRoot?.[chord];
+          const offsets = GUITAR_SHAPES[guitarShapeDataKey].semitoneOffsetFromMajorRoot[chord];
           return !offsets?.includes(semitoneOffsetFromMajorRoot);
         },
       ),

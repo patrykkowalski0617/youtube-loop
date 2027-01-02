@@ -148,7 +148,7 @@ beforeEach(() => {
     scrolled.push(callback);
     return scrolled.length;
   });
-  vi.stubGlobal("cancelAnimationFrame", () => {});
+  vi.stubGlobal("cancelAnimationFrame", () => undefined);
   resetFretboardHarness();
 });
 
@@ -322,7 +322,9 @@ describe("useFretboardCenteredRange", () => {
     scrollTo(container, 0);
     expect(state().intent).toEqual({ start: 7, end: 12 });
 
-    act(() => vi.advanceTimersByTime(3000));
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
     expect(container.scrollLeft).toBe(centred);
   });
 
@@ -334,10 +336,14 @@ describe("useFretboardCenteredRange", () => {
 
     scrollTo(container, 0);
 
-    act(() => vi.advanceTimersByTime(2999));
+    act(() => {
+      vi.advanceTimersByTime(2999);
+    });
     expect(container.scrollLeft).toBe(0);
 
-    act(() => vi.advanceTimersByTime(1));
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
     expect(container.scrollLeft).toBe(centred);
   });
 
@@ -347,9 +353,13 @@ describe("useFretboardCenteredRange", () => {
     settleProgrammaticScroll(container);
 
     scrollTo(container, 0);
-    act(() => vi.advanceTimersByTime(2000));
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
     scrollTo(container, 40);
-    act(() => vi.advanceTimersByTime(2000));
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
 
     expect(container.scrollLeft).toBe(40);
   });

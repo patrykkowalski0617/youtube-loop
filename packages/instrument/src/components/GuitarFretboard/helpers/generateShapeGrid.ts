@@ -12,7 +12,8 @@ export interface GeneratedShape extends NoteObject, NoteClassification {
   coordinate: FretboardCoordinate;
 }
 
-interface BaseCell extends NoteObject {
+interface BaseCell {
+  note: NoteObject;
   coordinate: FretboardCoordinate;
   noteChromatic: number;
 }
@@ -24,7 +25,7 @@ const baseGrid: BaseCell[][] = STRINGS_CONFIG.map(
       firstOctave: firstNoteOctaveNumber,
       length: numberOfFrets,
     }).map((note, fretIndex) => ({
-      ...note,
+      note,
       coordinate: [stringIndex, fretIndex] as FretboardCoordinate,
       noteChromatic: NOTES_SHARP.indexOf(note.sharpNoteName),
     })),
@@ -32,7 +33,7 @@ const baseGrid: BaseCell[][] = STRINGS_CONFIG.map(
 
 export const emptyShapeGrid = (): GeneratedShape[][] =>
   baseGrid.map((row) =>
-    row.map(({ noteChromatic: _noteChromatic, coordinate, ...note }) => ({
+    row.map(({ note, coordinate }) => ({
       ...note,
       isShapeNote: false,
       isAvoidNote: false,
@@ -48,7 +49,7 @@ export const generateShapeGrid = (params: NoteClassifierParams): GeneratedShape[
   const classify = createNoteClassifier(params);
 
   return baseGrid.map((row) =>
-    row.map(({ noteChromatic, coordinate, ...note }) => ({
+    row.map(({ note, coordinate, noteChromatic }) => ({
       ...note,
       ...classify(noteChromatic),
       coordinate,

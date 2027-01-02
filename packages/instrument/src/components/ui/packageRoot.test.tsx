@@ -6,8 +6,9 @@ import styled from "styled-components";
 import { guitarColor as guitarPalette } from "#components/GuitarFretboard/colors";
 import { itemAt } from "#utils";
 
+import { COLOR_PROPERTY, PACKAGE_VARIABLES, packageRoot } from "./packageRoot";
 import * as tokens from "./tokens";
-import { COLOR_PROPERTY, markColor, PACKAGE_VARIABLES, packageRoot } from "./tokens";
+import { markColor } from "./tokens";
 
 const HOST_OR_LOCAL = new Set(["--chord-a", "--chord-b", "--device-px"]);
 

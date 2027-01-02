@@ -16,8 +16,7 @@ export const getBaseChordPitchClasses = (
   baseChordDataKey: BaseChordDataKey,
 ): Set<number> => {
   const chord = BASE_CHORDS[baseChordDataKey];
-  const shapes =
-    CAGED_BASE_CHORDS_SHAPES[chord.CAGEDchordShape as keyof typeof CAGED_BASE_CHORDS_SHAPES] ?? [];
+  const shapes = CAGED_BASE_CHORDS_SHAPES[chord.CAGEDchordShape];
   const offset =
     UNIFIED_MUSIC_KEYS[unifiedMusicKeysDataKey].semitonOffsetFromC +
     chord.semitoneOffsetFromMajorRoot;

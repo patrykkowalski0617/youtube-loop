@@ -25,7 +25,7 @@ export function useFretboardCellDisplay(
     !noteObject.isShapeNote &&
     (noteObject.isInKeyTonality || noteObject.isAvailableShapeNote);
 
-  const noteChromatic = sharpNoteName === null ? null : NOTES_SHARP.indexOf(sharpNoteName);
+  const noteChromatic = NOTES_SHARP.indexOf(sharpNoteName);
 
   const noteId = noteObject.noteId;
   const handleMouseEnter = useCallback(() => {

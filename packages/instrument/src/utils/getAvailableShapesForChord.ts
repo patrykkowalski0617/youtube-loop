@@ -12,8 +12,6 @@ export const getAvailableShapesForChord = (
 
   const shapes: AvailableShapeOption[] = [];
   Object.entries(GUITAR_SHAPES).forEach(([guitarShapeDataKey, guitarShape]) => {
-    if (!guitarShape.semitoneOffsetFromMajorRoot) return;
-
     const offsets = guitarShape.semitoneOffsetFromMajorRoot[baseChordDataKey];
     if (offsets === undefined) return;
 

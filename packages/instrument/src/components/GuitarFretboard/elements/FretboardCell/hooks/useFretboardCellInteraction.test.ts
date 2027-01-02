@@ -37,8 +37,8 @@ const display = (): FretboardCellDisplay => ({
   noteChromatic: 4,
   isShapeCell: true,
   isEnableCandidate: false,
-  handleMouseEnter: () => {},
-  handleMouseLeave: () => {},
+  handleMouseEnter: () => undefined,
+  handleMouseLeave: () => undefined,
 });
 
 const events = fretboardEventSpies();
@@ -93,7 +93,9 @@ describe("what a cell reports to the host", () => {
     act(() => {
       result.current.handleClick();
     });
-    act(() => vi.advanceTimersByTime(300));
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
 
     expect(events.onTargetToggle).toHaveBeenCalledWith(PRESSED);
     expect(events.onNoteToggle).not.toHaveBeenCalled();
@@ -134,7 +136,9 @@ describe("what a cell reports to the host", () => {
     act(() => {
       result.current.handleClick();
     });
-    act(() => vi.advanceTimersByTime(300));
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
 
     expect(result.current.isCellInteractive).toBe(false);
     expect(events.onNoteToggle).not.toHaveBeenCalled();
@@ -147,7 +151,9 @@ describe("what a cell reports to the host", () => {
     act(() => {
       result.current.handleClick();
     });
-    act(() => vi.advanceTimersByTime(300));
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
 
     expect(events.onTargetToggle).not.toHaveBeenCalled();
   });

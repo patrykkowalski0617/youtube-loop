@@ -72,12 +72,11 @@ function rankedShapes(state: FretboardState): RankedShape[] {
   return getAvailableShapesForChord(chordKey)
     .map<RankedShape>(({ guitarShapeDataKey: shapeKey, semitoneOffsetFromMajorRoot: offset }) => {
       const notes = getShapePitchClasses(musicKey, chordKey, shapeKey, offset);
-      const { guitarShapeNoteName, guitarShapeLabel } = getGuitarShapeName({
+      const { guitarShapeNoteName, guitarShapeLabel: label } = getGuitarShapeName({
         guitarShapeDataKey: shapeKey,
         unifiedMusicKeysDataKey: musicKey,
         semitoneOffsetFromMajorRoot: offset,
       });
-      const label = guitarShapeLabel ?? "";
       const rootCost = offset % PITCH_COUNT === chordRoot ? 0 : OTHER_ROOT_COST;
       return {
         shapeKey,

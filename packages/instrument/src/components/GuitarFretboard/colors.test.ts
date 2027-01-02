@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { guitarColor } from "./colors";
 
 const leaves = (node: object): string[] =>
-  Object.values(node).flatMap((value) => (typeof value === "string" ? [value] : leaves(value)));
+  (Object.values(node) as (string | object)[]).flatMap((value) =>
+    typeof value === "string" ? [value] : leaves(value),
+  );
 
 const FALLBACK = /^var\(--fretboard-[a-z-]+, (.+)\)$/;
 

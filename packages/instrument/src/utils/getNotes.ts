@@ -1,5 +1,7 @@
 import { type FlatNoteName, NOTES_FLAT, NOTES_SHARP, type SharpNoteName } from "#data";
 
+import { itemAt } from "./itemAt";
+
 export type NoteId = `${SharpNoteName}-${number}`;
 export interface NoteObject {
   sharpNoteName: SharpNoteName;
@@ -31,8 +33,8 @@ export const getNotes = ({
     const noteIndex = totalIndex % 12;
     const octaveOffset = Math.floor(totalIndex / 12);
 
-    const sharpNoteName = NOTES_SHARP[noteIndex]!;
-    const flatNoteName = NOTES_FLAT[noteIndex]!;
+    const sharpNoteName = itemAt(NOTES_SHARP, noteIndex);
+    const flatNoteName = itemAt(NOTES_FLAT, noteIndex);
     const octaveNumber = firstOctave + octaveOffset;
     const isEnharmonic = flatNoteName !== sharpNoteName;
     const noteId: NoteId = `${sharpNoteName}-${octaveNumber}`;

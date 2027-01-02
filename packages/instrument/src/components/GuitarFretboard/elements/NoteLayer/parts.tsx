@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 
+import { fretboardRPadding } from "../../constants";
 import { borderHalo, keyTonalityHalo, stringMask } from "../../mixins";
-import { fretboardRPadding } from "../../parts";
 
 const overlayGeometry = css`
   position: absolute;

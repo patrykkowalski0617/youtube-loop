@@ -15,7 +15,7 @@ export interface FretboardCellDisplay {
   isPlaying: boolean;
   buildActive: boolean;
   sharpNoteName: SharpNoteName | null;
-  noteChromatic: number | null;
+  noteChromatic: number;
   handleMouseEnter: () => void;
   handleMouseLeave: () => void;
 }

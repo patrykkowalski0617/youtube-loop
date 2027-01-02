@@ -20,7 +20,6 @@ const chordCellKeys = (
 
   const baseChord = BASE_CHORDS[selection.baseChordDataKey];
   const unifiedMusicKey = UNIFIED_MUSIC_KEYS[selection.unifiedMusicKeysDataKey];
-  if (!baseChord || !unifiedMusicKey) return EMPTY;
 
   return getBaseChordCellKeys(
     resolveBaseChordShapes(baseChord, unifiedMusicKey, usePlayable),

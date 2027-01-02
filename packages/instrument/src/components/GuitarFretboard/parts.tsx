@@ -4,36 +4,20 @@ import { breakPoint, elevation, packageRoot } from "#components/ui";
 
 import { blackShadow, guitarColor } from "./colors";
 import {
-  DEFAULT_WOOD_TEXTURE,
   ENTRANCE_PROPERTY,
   FRETBOARD_BOTTOM_CLIP,
   FRETBOARD_TOP_CLIP,
   FRETBOARD_WIDTH,
+  fretboardLPadding,
+  fretboardRPadding,
   NECK_BACK_OVERLAP,
   NECK_DEPTH_PROPERTY,
-  numberOfFrets,
-  WOOD_BRIGHTNESS,
-  WOOD_SATURATION,
-  WOOD_TEXTURE_VAR,
 } from "./constants";
+import { woodFace } from "./woodFace";
 
-export const fretboardRPadding = "40px";
-export const fretboardLPadding = "0px";
 const fretboardRadius = "12px";
 const fretboardTopClip = FRETBOARD_TOP_CLIP;
 const fretboardBottomClip = FRETBOARD_BOTTOM_CLIP;
-
-const headstockWidth = `calc((100% - 5px) / ${numberOfFrets} - 8px)`;
-
-const fretboardCrown = `linear-gradient(
-  180deg,
-  ${blackShadow(0)} 0%,
-  ${blackShadow(0)} 10%,
-  ${blackShadow(0)} 38%,
-  ${blackShadow(0.02)} 60%,
-  ${blackShadow(0.06)} 82%,
-  ${blackShadow(0.13)} 100%
-)`;
 
 const GLOW_ROOM = "16px";
 
@@ -135,27 +119,7 @@ export const Fretboard = styled.div`
     bottom: ${fretboardBottomClip};
     right: calc(${fretboardRPadding} - 15px);
     left: 10px;
-    background-color: ${guitarColor.wood.base};
-    background-image:
-      linear-gradient(
-        90deg,
-        ${guitarColor.wood.headstock} 0,
-        ${guitarColor.wood.headstock} calc(${headstockWidth} - 3px),
-        ${guitarColor.wood.headstockFade} ${headstockWidth}
-      ),
-      ${fretboardCrown},
-      linear-gradient(
-        0deg,
-        color-mix(in oklab, ${guitarColor.wood.sheenLow} 82%, transparent) 0%,
-        color-mix(in oklab, ${guitarColor.wood.sheenMid} 24%, transparent) 60%,
-        color-mix(in oklab, ${guitarColor.wood.sheenHigh} 78%, transparent) 90%,
-        color-mix(in oklab, ${guitarColor.wood.sheenEdge} 40%, transparent) 100%
-      ),
-      var(${WOOD_TEXTURE_VAR}, url(${DEFAULT_WOOD_TEXTURE}));
-
-    background-size: cover;
-    background-blend-mode: normal, normal, overlay, overlay;
-    filter: brightness(${WOOD_BRIGHTNESS}) saturate(${WOOD_SATURATION});
+    ${woodFace}
     box-shadow:
       inset 0 10px 16px -12px ${guitarColor.wood.crownSheen},
       inset 0 -14px 20px -12px ${blackShadow(0.7)},

@@ -28,14 +28,14 @@ export function useFretboardCellInteraction(
     buildActive && !isPlaying && noteEditing && (isShapeCell || isEnableCandidate);
 
   const handleToggleNote = useCallback(() => {
-    if (!isCellInteractive || noteChromatic === null) return;
+    if (!isCellInteractive) return;
     onNoteToggle(note, isShapeCell ? "disable" : "enable");
-  }, [isCellInteractive, noteChromatic, isShapeCell, note, onNoteToggle]);
+  }, [isCellInteractive, isShapeCell, note, onNoteToggle]);
 
   const handleToggleTargetNote = useCallback(() => {
-    if (!isCellInteractive || !isShapeCell || noteChromatic === null) return;
+    if (!isCellInteractive || !isShapeCell) return;
     onTargetToggle(note);
-  }, [isCellInteractive, isShapeCell, noteChromatic, note, onTargetToggle]);
+  }, [isCellInteractive, isShapeCell, note, onTargetToggle]);
 
   const gesture = useDoubleTapOrHold(handleToggleTargetNote, handleToggleNote);
 

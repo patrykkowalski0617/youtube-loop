@@ -6,6 +6,7 @@ import type {
 } from "#data";
 
 import { calculateMatrixData } from "./calculateMatrixData";
+import { itemAt } from "./itemAt";
 
 export const resolveTargetSharpNoteNames = (
   unifiedMusicKeysDataKey: UnifiedMusicKeysDataKey,
@@ -23,6 +24,5 @@ export const resolveTargetSharpNoteNames = (
 
   return data.chordNoteIndices
     .filter((_, position) => targetNoteIndices.includes(position))
-    .map((i) => data.sharpNoteNames[i])
-    .filter((n): n is SharpNoteName => n !== null);
+    .map((i) => itemAt(data.sharpNoteNames, i));
 };

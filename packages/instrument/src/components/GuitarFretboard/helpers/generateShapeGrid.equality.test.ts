@@ -155,7 +155,7 @@ describe("generateShapeGrid matches the legacy implementation", () => {
               const legacy = legacyView(legacyGenerate(params));
               if (next !== legacy) {
                 mismatches.push(
-                  `${chordKey}/${shapeKey}/key${keyOffset}/off${semitoneOffsetFromMajorRoot}/custom${custom}/avail${!!available}`,
+                  `${chordKey}/${shapeKey}/key${keyOffset}/off${semitoneOffsetFromMajorRoot}/custom${JSON.stringify(custom)}/avail${!!available}`,
                 );
               }
             }
